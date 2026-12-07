@@ -1830,8 +1830,18 @@ function installSheetHTML(it) {
     : d.browser === 'chrome' ? 'Chrome에서 열기 · 새 탭'
       : d.browser === 'edge' ? 'Edge에서 열기 · 새 탭'
         : '새 탭에서 열기';
+  /* 시트에서 가장 먼저 보이는 두 버튼: 링크 복사(클립보드) / 공유(Web Share) */
   let html = '<h2>' + esc(it.name) + ' · 홈 화면에 추가</h2>' +
-    '<p class="sh-sub">' + esc(installStateLine(d)) + '</p>';
+    '<p class="sh-sub">' + esc(installStateLine(d)) + '</p>' +
+    '<div class="inst-core">' +
+    '<button type="button" class="btn-wide primary" data-copy-url="' + esc(url) + '">' +
+    '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><rect x="9" y="9" width="11" height="11" rx="2.4" stroke="currentColor" stroke-width="1.9"/><path d="M15 6.5V5.4A1.4 1.4 0 0013.6 4H5.4A1.4 1.4 0 004 5.4v8.2A1.4 1.4 0 005.4 15h1.1" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>' +
+    '링크 복사</button>' +
+    '<button type="button" class="btn-wide share" data-share-app="' + it.id + '">' +
+    '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><path d="M12 15V4m0 0L8.4 7.6M12 4l3.6 3.6M5.5 13.2v5.1A1.7 1.7 0 007.2 20h9.6a1.7 1.7 0 001.7-1.7v-5.1" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+    '공유</button>' +
+    '</div>' +
+    '<p class="inst-status" id="installStatus" role="status" aria-live="polite" hidden></p>';
   if (d.standalone) {
     html += '<div class="inst-done"><b>이미 홈 화면에 있어요</b><p>홈 화면의 아이콘에서 열면 브라우저 주소창 없이 앱처럼 뜨는 PWA입니다.</p></div>';
   } else {
@@ -1844,7 +1854,7 @@ function installSheetHTML(it) {
   }
   /* 기본: 허브 뷰어에서 열기 — 같은 화면, ✕로 복귀 */
   if (it.url && !String(it.url).startsWith('#')) {
-    html += '<button type="button" class="btn-wide ' + (d.ios && !d.safari ? 'plain' : 'primary') + '" data-install-open="' + it.id + '">이 탭에서 열기</button>';
+    html += '<button type="button" class="btn-wide plain" data-install-open="' + it.id + '">이 탭에서 열기</button>';
   }
   if (d.ios && !d.safari && !d.standalone) {
     html += '<button type="button" class="btn-wide primary" data-external="safari" data-url="' + esc(url) + '">Safari에서 열기</button>';
@@ -1854,9 +1864,7 @@ function installSheetHTML(it) {
   }
   html += '<button type="button" class="btn-wide plain inst-newtab" data-target-open="' + it.id + '">' + newTabLabel + '</button>' +
     '<p class="inst-tip">새 탭은 브라우저 탭 닫기나 뒤로가기로 나와요.</p>' +
-    '<button type="button" class="btn-wide ghost" data-copy-url="' + esc(url) + '">링크 복사</button>' +
     '<button type="button" class="btn-wide ghost" data-sheet-act="sheet-close">닫기</button>' +
-    '<p class="inst-status" id="installStatus" role="status" aria-live="polite" hidden></p>' +
     '</div>' +
     '<p class="auth-note">' + esc(openNote) + '</p>' +
     '<p class="auth-note">홈 화면에 추가해도 허브 계정·기록은 그대로 이어집니다. 허브 자체(23개가 모인 이 페이지)는 처음부터 해금되어 있습니다.</p>';
@@ -1865,6 +1873,32 @@ function installSheetHTML(it) {
 function openInstallSheet(id) {
   const it = app.byId.get(id); if (!it) return;
   openSheet(installSheetHTML(it));
+}
+/* 공유 — navigator.share가 진짜 공유 창을 연다. 없거나 실패하면 링크를 대신 복사한다 */
+async function shareFallback(url) {
+  const ok = await copyText(url);
+  setInstallStatus(ok
+    ? '이 브라우저는 공유 창을 지원하지 않아 링크를 대신 복사했어요'
+    : '이 브라우저는 공유 창도 복사도 열어 주지 않아요. 주소를 길게 눌러 직접 복사해 주세요.', 'warn');
+  toast(ok ? '이 브라우저는 공유를 지원하지 않아 링크를 대신 복사했어요' : '공유도 복사도 막혔어요. 주소를 직접 복사해 주세요', ok ? '⧉' : '');
+}
+async function shareAppLink(id) {
+  const it = app.byId.get(id); if (!it) return;
+  const url = appURL(it, false, true);
+  const data = { title: it.name, text: it.desc || it.name, url };
+  if (typeof navigator.share !== 'function') { await shareFallback(url); return; }
+  try {
+    await navigator.share(data);
+    setInstallStatus('공유를 완료했어요', '');
+    toast('공유를 완료했어요', '↗');
+  } catch (err) {
+    if (err && err.name === 'AbortError') {
+      setInstallStatus('공유를 취소했어요', 'warn');
+      toast('공유를 취소했어요');
+      return;
+    }
+    await shareFallback(url);
+  }
 }
 
 /* ── '새 탭에서 열기' 브라우저 선택 시트 (공유 시트처럼) ── */
@@ -2262,12 +2296,14 @@ function bind() {
     if (openNewTab) { noteOpen(openNewTab.dataset.installNewtab); return; } /* 기본 동작(새 탭)은 그대로 */
     const extBtn = e.target.closest('[data-external]');
     if (extBtn) { e.preventDefault(); externalOpen(extBtn.dataset.external, extBtn.dataset.url); return; }
+    const shareAppBtn = e.target.closest('[data-share-app]');
+    if (shareAppBtn) { e.preventDefault(); shareAppLink(shareAppBtn.dataset.shareApp); return; }
     const copyUrlBtn = e.target.closest('[data-copy-url]');
     if (copyUrlBtn) {
       e.preventDefault();
       copyText(copyUrlBtn.dataset.copyUrl).then((ok) => {
-        setInstallStatus(ok ? '링크를 복사했어요. 브라우저 주소창에 붙여넣어 열어 주세요.' : '복사가 막혔어요. 주소를 길게 눌러 직접 복사해 주세요.', ok ? '' : 'warn');
-        toast(ok ? '링크를 복사했습니다' : '복사가 막혔습니다', ok ? '⧉' : '');
+        setInstallStatus(ok ? '링크를 복사했어요' : '복사가 막혔어요. 주소를 길게 눌러 직접 복사해 주세요.', ok ? '' : 'warn');
+        toast(ok ? '링크를 복사했어요' : '복사가 막혔습니다', ok ? '⧉' : '');
       });
       return;
     }

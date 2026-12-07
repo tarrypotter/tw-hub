@@ -1169,6 +1169,11 @@ html[data-theme="light"] .price-row b{color:#a8730a}
 .install-steps{margin:6px 0 0;padding-left:18px;font-size:12.5px;color:var(--ink-2);line-height:1.9}
 .install-steps li::marker{color:var(--accent);font-weight:800}
 /* 홈 화면 추가 시트 — 열기 경로가 섞이지 않게 버튼을 세로로 또렷하게 */
+.inst-core{display:flex;flex-direction:column;gap:8px;margin:4px 0 10px}
+.inst-core .btn-wide{min-height:50px;height:auto;padding:12px 14px;font-size:15px}
+.inst-core .btn-wide svg{width:19px;height:19px;flex:0 0 auto}
+.inst-core .btn-wide.share{background:rgba(255,106,44,.1);border:1px solid rgba(255,106,44,.55);color:var(--ink)}
+.inst-core .btn-wide.share:active{background:rgba(255,106,44,.2)}
 .inst-actions{display:flex;flex-direction:column;gap:8px;margin-top:14px}
 .inst-actions .btn-wide{min-height:46px;height:auto;padding:11px 14px;text-decoration:none}
 .inst-actions .btn-wide+.btn-wide{margin-top:0}
