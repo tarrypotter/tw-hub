@@ -1130,6 +1130,13 @@ function mountViewer(id) {
   frame.onload = () => {
     VW.loaded = true;
     clearTimeout(VW.timer);
+    if (VW.fallback) {
+      /* 폴백을 보여 준 뒤에라도 실제 화면이 떴으면 되돌린다 */
+      if (checkBlank()) return;
+      VW.fallback = false; fb.hidden = true; frame.hidden = false;
+      setVwState('ok');
+      return;
+    }
     if (checkBlank()) { showFallback(); return; }
     setVwState('ok');
     setTimeout(() => { if (!VW.fallback && VW.loaded && checkBlank()) showFallback(); }, 1200);
