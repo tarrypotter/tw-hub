@@ -165,6 +165,7 @@ iframe.on{display:block}
       f.title=m.title; f.src=m.src;
       $('#stage').appendChild(f);
       frames[m.id]=f;
+      f.classList.add('on');
       f.addEventListener('load',()=>{ /* titles stay inside the game */ });
     }
     location.hash='#/'+m.id;
