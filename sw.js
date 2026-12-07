@@ -1,5 +1,5 @@
 /* TW HUB service worker — shell + wasm + catalog, nothing else */
-const VERSION = 'twhub-v2.2.0';
+const VERSION = 'twhub-v2.2.1';
 const SHELL = [
   './',
   './index.html',

@@ -605,13 +605,17 @@ async function doSignup(email, pw, nickname, emoji) {
   const dup = await AC.api.getDocs(AC.api.query(AC.api.collection(AC.db, 'hub_profiles'), AC.api.where('nickname', '==', nick), AC.api.limit(1)));
   if (!dup.empty) throw new Error('이미 쓰고 있는 닉네임입니다. 다른 이름을 골라 주세요.');
   pendingSignup = { nickname: nick, emoji: emoji || '🙂' };
+  const coinsNow = num(S.coins);
+  const fee = coinsNow >= COST.signup ? COST.signup : 0;
   const cred = await AC.api.createUserWithEmailAndPassword(AC.auth, email.trim(), pw);
   const u = cred.user;
   await AC.api.setDoc(AC.api.doc(AC.db, 'hub_profiles', u.uid), {
     nickname: nick, emoji: emoji || '🙂', bio: '', xp: 0, xpWeek: 0, weekKey: kstWeekKey(),
     weekApps: [], weekLab: 0, weekRank: 0, weekClaimed: {}, streak: 0, lastDay: '',
+    coins: coinsNow - fee, owned: Array.isArray(S.owned) ? S.owned.slice() : [],
     favs: [], recent: [], email: u.email || '', createdAt: AC.api.serverTimestamp(), updatedAt: AC.api.serverTimestamp()
   }, { merge: true });
+  S.coins = coinsNow - fee; S.signupPaid = true; save();
   return u;
 }
 async function doLogin(email, pw) {
