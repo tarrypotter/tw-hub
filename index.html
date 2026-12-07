@@ -55,6 +55,9 @@
         <span class="acct-ava" id="acctAva">?</span>
         <span class="acct-txt"><b id="acctName">로그인</b><small id="acctLv">게스트</small></span>
       </button>
+      <button type="button" class="coin-chip" id="coinChip" data-nav="quests" aria-label="코인 잔액, 퀘스트에서 코인 벌기">
+        <span aria-hidden="true">🪙</span><b id="coinBalance">0</b>
+      </button>
     </div>
   </div>
 </header>
@@ -74,15 +77,11 @@
     <div class="home-results" id="homeResults" hidden></div>
     <div class="home-searches" id="homeSearches" hidden></div>
     <div class="home-grid" id="homeShortcuts"></div>
-    <section class="home-block" id="homeChecklist" hidden></section>
     <section class="home-block" id="homeRecentBlock" hidden>
       <div class="block-head"><h2>최근 연 앱</h2><button type="button" class="block-more" data-nav="works">전체</button></div>
       <div class="recent-strip" id="homeRecent"></div>
     </section>
-    <section class="home-block" id="homeMeBlock">
-      <div class="block-head"><h2>내 기록</h2><button type="button" class="block-more" data-nav="me" id="homeMeMore">내정보</button></div>
-      <div id="homeMe"></div>
-    </section>
+    <section class="home-block" id="homeChecklist" hidden></section>
   </section>
 
   <!-- 작업 -->
@@ -200,6 +199,33 @@
     <div id="meBody"></div>
   </section>
 </main>
+
+<!-- 앱 뷰어 (허브 안에서 앱을 열 때: 상단 바 + iframe) -->
+<section class="viewer" id="viewer" hidden aria-label="앱 보기">
+  <div class="vw-bar">
+    <button type="button" class="vw-close" data-viewer-close aria-label="닫기">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="vw-id">
+      <b id="vwName">앱</b>
+      <span class="vw-dot" id="vwDot" data-s="load" aria-hidden="true"></span>
+      <small id="vwState">불러오는 중</small>
+    </div>
+    <a class="vw-new" id="vwNew" href="#" target="_blank" rel="noopener">새 창에서 열기</a>
+  </div>
+  <div class="vw-body">
+    <iframe id="vwFrame" title="앱" referrerpolicy="no-referrer"></iframe>
+    <div class="vw-fallback" id="vwFallback" hidden>
+      <p class="vw-fb-mark" aria-hidden="true">↗</p>
+      <b>이 앱은 새 창에서 열어야 해요</b>
+      <p>이 앱이 화면 안에 뜨는 걸 막고 있습니다. 새 창에서 열면 그대로 쓸 수 있어요.</p>
+      <div class="vw-fb-actions">
+        <a class="vw-fb-open" id="vwFbOpen" href="#" target="_blank" rel="noopener">새 창에서 열기</a>
+        <button type="button" class="vw-fb-close" data-viewer-close aria-label="닫기">✕ 닫기</button>
+      </div>
+    </div>
+  </div>
+</section>
 
 <nav class="tabbar" id="tabbar" aria-label="하단 메뉴">
   <a href="#/home" class="tab" data-tab="home" aria-label="홈">

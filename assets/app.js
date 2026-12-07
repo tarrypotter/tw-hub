@@ -91,7 +91,7 @@ function freshQ() {
 }
 function freshState() {
   return {
-    v: SCHEMA, profile: { nickname: '', emoji: '🙂', bio: '' }, xp: 0,
+    v: SCHEMA, profile: { nickname: '', emoji: '🙂', bio: '' }, xp: 0, coins: 0, owned: [],
     favs: [], recent: [], lastOpen: {}, ever: [],
     settings: { theme: null, view: 'grid', sort: 0, searches: [], onboarded: false, coach: {}, seen: {} },
     rankSnap: {},
@@ -133,6 +133,8 @@ function normalizeState(raw) {
   out.settings.searches = out.settings.searches.filter((x) => typeof x === 'string').slice(0, 6);
   out.rankSnap = raw.rankSnap && typeof raw.rankSnap === 'object' ? raw.rankSnap : {};
   out.xp = num(raw.xp);
+  out.coins = num(raw.coins);
+  out.owned = Array.isArray(raw.owned) ? Array.from(new Set(raw.owned.filter((x) => typeof x === 'string'))) : [];
   out.favs = Array.isArray(raw.favs) ? raw.favs.filter((x) => typeof x === 'string') : [];
   out.recent = Array.isArray(raw.recent) ? raw.recent.filter((x) => typeof x === 'string').slice(0, 12) : [];
   out.ever = Array.isArray(raw.ever) ? raw.ever.filter((x) => typeof x === 'string') : [];
@@ -265,23 +267,24 @@ function favSet() { return S.favs; }
 
 /* ---------------------------------------------------------------- quests */
 const ATT_XP = [10, 12, 15, 18, 22, 26, 35];
+const ATT_COIN = [5, 8, 10, 12, 15, 20, 30];
 function dayClaimedCount(q) { return QUESTS.day.items.filter((i) => i.id !== 'bonus' && q.claimed.day[i.id]).length; }
 const QUESTS = {
   day: {
     label: '일일', reset: '매일 KST 00:00', items: [
-      { id: 'apps3', name: '서로 다른 앱 3개 열기', goal: 3, xp: 30, get: (q) => q.today.apps.length },
-      { id: 'fresh1', name: '오늘 처음 연 앱 1개', goal: 1, xp: 20, get: (q) => q.today.fresh },
-      { id: 'fav1', name: '즐겨찾기 1개 추가', goal: 1, xp: 15, get: (q) => q.today.fav },
-      { id: 'lab1', name: '랩 앱 1개 실행', goal: 1, xp: 15, get: (q) => q.today.lab },
-      { id: 'today1', name: '오늘의 추천 앱 열기', goal: 1, xp: 25, get: (q) => q.today.rec },
-      { id: 'bonus', name: '일일 올클리어 보너스', goal: 5, xp: 50, get: (q) => dayClaimedCount(q) }
+      { id: 'apps3', name: '서로 다른 앱 3개 열기', goal: 3, xp: 30, coin: 25, get: (q) => q.today.apps.length },
+      { id: 'fresh1', name: '오늘 처음 연 앱 1개', goal: 1, xp: 20, coin: 20, get: (q) => q.today.fresh },
+      { id: 'fav1', name: '즐겨찾기 1개 추가', goal: 1, xp: 15, coin: 15, get: (q) => q.today.fav },
+      { id: 'lab1', name: '랩 앱 1개 실행', goal: 1, xp: 15, coin: 15, get: (q) => q.today.lab },
+      { id: 'today1', name: '오늘의 추천 앱 열기', goal: 1, xp: 25, coin: 25, get: (q) => q.today.rec },
+      { id: 'bonus', name: '일일 올클리어 보너스', goal: 5, xp: 50, coin: 30, get: (q) => dayClaimedCount(q) }
     ]
   },
   week: {
     label: '주간', reset: '매주 월요일 KST 00:00', items: [
-      { id: 'wapps10', name: '서로 다른 앱 10개 열기', goal: 10, xp: 120, get: (q) => q.weekC.apps.length },
-      { id: 'wlab3', name: '랩 앱 3회 실행', goal: 3, xp: 60, get: (q) => q.weekC.lab },
-      { id: 'wrank1', name: '랭킹 1회 확인', goal: 1, xp: 30, get: (q) => q.weekC.rank }
+      { id: 'wapps10', name: '서로 다른 앱 10개 열기', goal: 10, xp: 120, coin: 120, get: (q) => q.weekC.apps.length },
+      { id: 'wlab3', name: '랩 앱 3회 실행', goal: 3, xp: 60, coin: 60, get: (q) => q.weekC.lab },
+      { id: 'wrank1', name: '랭킹 1회 확인', goal: 1, xp: 30, coin: 60, get: (q) => q.weekC.rank }
     ]
   }
 };
@@ -293,6 +296,25 @@ function ensureActive() {
   if (AC.on) { AC.q = normalizeQ(AC.q); return AC.q; }
   S.q = normalizeQ(S.q); return S.q;
 }
+
+/* ---------- 코인 · 홈 화면 추가 해금 ---------- */
+const UNLOCK_PRICE = {
+  notes: 20, novel: 20, voice: 20, cafe: 20, qt: 20, bma: 20, medical: 20, 'medical-archive': 20,
+  albalog: 25, moneylog: 25, room: 25, albajangbu: 25, nexus: 25, serviq: 25, wms: 25, devportal: 25, sermon: 25, sports: 30,
+  burger: 35, typearena: 35, orbitone: 35,
+  draftxi: 40, gag: 40, soccer: 40
+};
+function priceOf(id) { const it = app.byId.get(id); if (it && it.free) return 0; return UNLOCK_PRICE[id] || 30; }
+const COST = { export: 10, signup: 50 };
+function myCoins() { return AC.on && AC.ready ? num(AC.profile && AC.profile.coins) : num(S.coins); }
+function ownedIds() { return new Set(AC.on && AC.ready ? ((AC.profile && Array.isArray(AC.profile.owned)) ? AC.profile.owned : []) : S.owned); }
+function isUnlocked(id) {
+  if (id === 'hub') return true;
+  const it = app.byId.get(id);
+  if (it && it.free) return true;
+  return ownedIds().has(id);
+}
+function addLocalCoins(n) { S.coins = Math.max(0, num(S.coins) + Math.round(Number(n) || 0)); }
 
 function noteOpen(id) {
   const it = app.byId.get(id);
@@ -343,8 +365,9 @@ function claimLocal(scope, id) {
   if (item.get(q) < item.goal) return { ok: false, msg: '아직 조건을 채우지 못했습니다' };
   q.claimed[scope][id] = 1;
   S.xp += item.xp;
+  addLocalCoins(item.coin);
   save();
-  return { ok: true, msg: '+' + item.xp + ' XP · ' + item.name };
+  return { ok: true, msg: '+' + item.xp + ' XP · +' + (item.coin || 0) + ' 코인 · ' + item.name };
 }
 function claimAttLocal() {
   const q = normalizeQ(S.q);
@@ -352,9 +375,11 @@ function claimAttLocal() {
   q.login.streak = q.login.last === kstDay(-1) ? q.login.streak + 1 : 1;
   q.login.last = kstDay();
   const xp = ATT_XP[Math.min(q.login.streak, 7) - 1];
+  const coin = ATT_COIN[Math.min(q.login.streak, 7) - 1];
   S.xp += xp;
+  addLocalCoins(coin);
   save();
-  return { ok: true, msg: '출석 ' + q.login.streak + '일차 · +' + xp + ' XP', xp };
+  return { ok: true, msg: '출석 ' + q.login.streak + '일차 · +' + xp + ' XP · +' + coin + ' 코인', xp, coin };
 }
 
 /* ---------------------------------------------------------------- firebase */
@@ -427,9 +452,12 @@ async function onAuth(u) {
       p = {
         nickname: nick || 'twhub', emoji: (pendingSignup && pendingSignup.emoji) || '🙂', bio: '', xp: 0, xpWeek: 0, weekKey: kstWeekKey(),
         weekApps: [], weekLab: 0, weekRank: 0, weekClaimed: {}, streak: 0, lastDay: '',
+        coins: Math.max(0, num(S.coins) - (num(S.coins) >= COST.signup ? COST.signup : 0)),
+        owned: Array.isArray(S.owned) ? S.owned.slice() : [],
         favs: [], recent: [], createdAt: AC.api.serverTimestamp(), updatedAt: AC.api.serverTimestamp(),
         email: u.email || ''
       };
+      S.coins = p.coins; save();
       await AC.api.setDoc(profileRef(), p);
       p = await AC.api.getDoc(profileRef()).then((s) => s.data());
     }
@@ -510,16 +538,19 @@ async function claimAccount(scope, id) {
       if (item.get(q) < item.goal) return { ok: false, msg: '아직 조건을 채우지 못했습니다' };
       const baseXp = Math.max(0, Number(p.xp) || 0);
       const baseWeek = p.weekKey === wk ? Math.max(0, Number(p.xpWeek) || 0) : 0;
+      const baseCoins = Math.max(0, Number(p.coins) || 0);
+      const gainCoin = Math.max(0, Math.round(Number(item.coin) || 0));
       if (scope === 'day') claimedDay[id] = 1; else claimedWeek[id] = 1;
       tx.set(dRef, { claimed: claimedDay, day: kstDay(), updatedAt: AC.api.serverTimestamp() }, { merge: true });
       tx.set(pRef, {
         xp: baseXp + item.xp, xpWeek: baseWeek + item.xp, weekKey: wk,
+        coins: baseCoins + gainCoin,
         weekClaimed: claimedWeek, updatedAt: AC.api.serverTimestamp()
       }, { merge: true });
-      return { ok: true, msg: '+' + item.xp + ' XP · ' + item.name, xp: item.xp };
+      return { ok: true, msg: '+' + item.xp + ' XP · +' + gainCoin + ' 코인 · ' + item.name, xp: item.xp, coin: gainCoin };
     });
     if (res.ok) {
-      AC.profile = Object.assign({}, AC.profile, { xp: (Number(AC.profile.xp) || 0) + item.xp });
+      AC.profile = Object.assign({}, AC.profile, { xp: (Number(AC.profile.xp) || 0) + item.xp, coins: num(AC.profile.coins) + (item.coin || 0) });
       AC.q = normalizeQ(AC.q);
       AC.q.claimed[scope][id] = 1;
       /* the device copy follows along so a later backup still has it */
@@ -539,6 +570,7 @@ async function claimAttAccount() {
   if (AC.q.login.last === kstDay()) { toast('오늘 출석은 이미 받았습니다'); return { ok: false }; }
   const streak = AC.q.login.last === kstDay(-1) ? AC.q.login.streak + 1 : 1;
   const xp = ATT_XP[Math.min(streak, 7) - 1];
+  const coin = ATT_COIN[Math.min(streak, 7) - 1];
   try {
     await AC.api.runTransaction(AC.db, async (tx) => {
       const pRef = profileRef();
@@ -550,14 +582,15 @@ async function claimAttAccount() {
       const baseWeek = p.weekKey === wk ? Math.max(0, Number(p.xpWeek) || 0) : 0;
       tx.set(pRef, {
         xp: Math.max(0, Number(p.xp) || 0) + xp, xpWeek: baseWeek + xp, weekKey: wk,
+        coins: Math.max(0, Number(p.coins) || 0) + coin,
         streak, lastDay: kstDay(), updatedAt: AC.api.serverTimestamp()
       }, { merge: true });
     });
     AC.q.login = { last: kstDay(), streak };
-    AC.profile = Object.assign({}, AC.profile, { xp: (Number(AC.profile.xp) || 0) + xp });
+    AC.profile = Object.assign({}, AC.profile, { xp: (Number(AC.profile.xp) || 0) + xp, coins: num(AC.profile.coins) + coin });
     claimAttLocal();
     renderAll();
-    toast('출석 ' + streak + '일차 · +' + xp + ' XP');
+    toast('출석 ' + streak + '일차 · +' + xp + ' XP · +' + coin + ' 코인');
     return { ok: true };
   } catch (e) { toast(fbError(e)); return { ok: false }; }
 }
@@ -658,6 +691,9 @@ async function runMigration(uid) {
     const lastDay = (p.lastDay || '') > lq.login.last ? p.lastDay : lq.login.last;
     const mergedFavs = Array.from(new Set([...(p.favs || []), ...S.favs]));
     const mergedRecent = Array.from(new Set([...(p.recent || []), ...S.recent])).slice(0, 12);
+    const acctCoins = Math.max(0, Number(p.coins) || 0);
+    const mergedCoins = Math.max(acctCoins, num(S.coins));
+    const mergedOwned = Array.from(new Set([...(Array.isArray(p.owned) ? p.owned : []), ...S.owned]));
 
     const batch = AC.api.writeBatch(AC.db);
     batch.set(dailyRef(), {
@@ -669,11 +705,12 @@ async function runMigration(uid) {
       xp: mergedXp, xpWeek: mergedWeek, weekKey: wk, weekApps: mergedWeekApps,
       weekLab: Math.max(Number(pWeek.weekLab) || 0, lq.weekC.lab), weekRank: Math.max(Number(pWeek.weekRank) || 0, lq.weekC.rank),
       weekClaimed: mergedClaimedWeek, streak: mergedStreak, lastDay,
-      favs: mergedFavs, recent: mergedRecent, updatedAt: AC.api.serverTimestamp()
+      favs: mergedFavs, recent: mergedRecent, coins: mergedCoins, owned: mergedOwned, updatedAt: AC.api.serverTimestamp()
     }, { merge: true });
     await batch.commit();
 
-    AC.profile = Object.assign({}, p, { xp: mergedXp, xpWeek: mergedWeek, weekKey: wk, streak: mergedStreak, lastDay, favs: mergedFavs, recent: mergedRecent });
+    AC.profile = Object.assign({}, p, { xp: mergedXp, xpWeek: mergedWeek, weekKey: wk, streak: mergedStreak, lastDay, favs: mergedFavs, recent: mergedRecent, coins: mergedCoins, owned: mergedOwned });
+    S.coins = mergedCoins; S.owned = mergedOwned;
     AC.q = normalizeQ({
       day: kstDay(), week: wk,
       today: { apps: mergedOpens, fresh: Math.max(sameDay ? d.fresh || 0 : 0, lq.today.fresh), fav: Math.max(sameDay ? d.favs || 0 : 0, lq.today.fav), lab: Math.max(sameDay ? d.lab || 0 : 0, lq.today.lab), rec: !!(d.rec || lq.today.rec) },
@@ -769,12 +806,15 @@ function helpSheet() {
 }
 
 /* ---------------------------------------------------------------- router */
-const ROUTES = ['home', 'works', 'ranking', 'quests', 'me', 'about'];
+const ROUTES = ['home', 'works', 'ranking', 'quests', 'me', 'about', 'open'];
 let routeName = 'home';
 function parseHash() {
   const h = location.hash.replace(/^#\/?/, '');
-  const name = h.split('/')[0] || 'home';
-  return ROUTES.includes(name) ? name : 'home';
+  const parts = h.split('/');
+  const name = parts[0] || 'home';
+  let param = parts[1] || '';
+  try { param = decodeURIComponent(param); } catch (e) {}
+  return { name: ROUTES.includes(name) ? name : 'home', param };
 }
 function go(name, opts) {
   if (!ROUTES.includes(name)) name = 'home';
@@ -790,20 +830,24 @@ function go(name, opts) {
 const scrollMem = {};
 let lastRoute = null;
 function paintRoute() {
-  const name = parseHash();
+  const { name, param } = parseHash();
   if (lastRoute && lastRoute !== name) scrollMem[lastRoute] = window.scrollY;
+  if (name !== 'open') VWfrom = name;
   routeName = name; lastRoute = name;
   $$('.screen').forEach((s) => s.classList.toggle('is-on', s.dataset.screen === name));
   $$('.hdr-link').forEach((a) => a.classList.toggle('is-on', a.dataset.nav === name));
   $$('.tab').forEach((a) => a.classList.toggle('is-on', a.dataset.tab === name));
-  document.body.classList.toggle('has-tabbar', true);
+  document.body.classList.toggle('has-tabbar', name !== 'open');
+  document.body.classList.toggle('is-viewer', name === 'open');
+  if (name === 'open') { mountViewer(param); }
+  else { unmountViewer(); }
   if (name === 'works') { renderWorks(); }
   if (name === 'ranking' || name === 'quests') markSeen(name);
   if (name === 'home') { renderHome(); }
   if (name === 'quests') { renderQuests(); }
   if (name === 'ranking') { noteRank(); renderRanking(); if (AC.on) loadRanking(); }
   if (name === 'me') { renderMe(); }
-  window.scrollTo({ top: Math.min(scrollMem[name] || 0, 2000), behavior: 'auto' });
+  if (name !== 'open') window.scrollTo({ top: Math.min(scrollMem[name] || 0, 2000), behavior: 'auto' });
 }
 
 /* ---------------------------------------------------------------- header + home */
@@ -821,6 +865,10 @@ function renderHeader() {
   $('#acctName').textContent = l.name;
   $('#acctLv').textContent = l.lv;
   $('#acctChip').classList.toggle('is-on', AC.on || !!S.profile.nickname);
+  const cb = $('#coinBalance');
+  if (cb) cb.textContent = fmt(myCoins());
+  const chip = $('#coinChip');
+  if (chip) chip.title = '코인 ' + fmt(myCoins()) + '개 · 퀘스트에서 벌고 앱 홈 화면 추가에 씁니다';
 }
 function myXp() { return AC.on ? Math.max(0, Number(AC.profile && AC.profile.xp) || 0) : S.xp; }
 function lvlCardHTML(q, xp, label) {
@@ -857,11 +905,12 @@ function renderHome() {
   $('#homeRecent').innerHTML = recents.map((it) =>
     '<button type="button" class="recent-chip" data-open="' + it.id + '"><s>' + esc(it.glyph || '•') + '</s><b>' + esc(it.name) + '</b></button>'
   ).join('');
-  $('#homeMe').innerHTML = lvlCardHTML(q, myXp(), AC.on ? '내 계정' : '이 기기 기록') +
-    '<div style="margin-top:10px;display:flex;gap:7px;flex-wrap:wrap">' +
-    '<button type="button" class="btn-sm primary" data-nav="quests">오늘 퀘스트 받으러 가기</button>' +
-    '<button type="button" class="btn-sm" data-nav="' + (AC.on ? 'me' : 'me') + '">' + (AC.on ? '내정보' : '로그인 · 계정 만들기') + '</button></div>';
-  $('#homeMeMore').textContent = AC.on ? '내정보' : '로그인';
+  /* 순서: 바로가기 → (최근 있으면 최근 연 앱) → 체크리스트 / 처음이면 체크리스트가 위로 */
+  const checklist = $('#homeChecklist');
+  if (checklist) {
+    if (recents.length === 0) $('#homeShortcuts').insertAdjacentElement('afterend', checklist);
+    else $('#homeRecentBlock').insertAdjacentElement('afterend', checklist);
+  }
   renderRecentSearches();
   renderChecklist();
 }
@@ -952,6 +1001,8 @@ function openDetail(id) {
   const it = app.byId.get(id);
   if (!it) return;
   const fav = S.favs.includes(id);
+  const unlocked = isUnlocked(id);
+  const price = priceOf(id);
   const inPage = String(it.url).startsWith('#') || String(it.url).startsWith('./');
   const next = app.items.filter((x) => x.cat === it.cat && x.id !== it.id).slice(0, 3);
   $('#drawerScroll').innerHTML =
@@ -960,7 +1011,8 @@ function openDetail(id) {
     '<div class="d-glyph">' + esc(it.glyph) + '</div><div class="d-kind">' + esc(it.kind) + (it.ver ? ' · ' + esc(it.ver) : '') + (it.status ? ' · ' + esc(it.status) : '') + '</div></div>' +
     '<h2 class="d-title" id="drawerTitle">' + esc(it.name) + '</h2><p class="d-sub">' + esc(it.sub) + '</p>' +
     '<div class="d-meta"><span class="accent">' + (CAT_LABEL[it.cat] || '') + '</span>' + (it.date ? '<span>' + esc(String(it.date).replace(/-/g, '.')) + ' 업데이트</span>' : '') + '</div>' +
-    '<div class="d-actions"><a class="act primary" href="' + esc(it.url) + '"' + (inPage ? '' : ' target="_blank" rel="noopener"') + ' data-launch="' + it.id + '">열기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>' +
+    '<div class="d-actions"><a class="act primary" href="#/open/' + encodeURIComponent(it.id) + '" data-launch="' + it.id + '">열기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>' +
+    '<button type="button" class="act' + (unlocked ? ' is-on' : '') + '" data-unlock="' + it.id + '">' + (unlocked ? '✓ 홈 화면에 추가' : (price === 0 ? '무료 · 바로 설치 안내' : '🔒 홈 화면에 추가 · 🪙' + price)) + '</button>' +
     '<button type="button" class="act' + (fav ? ' is-on' : '') + '" data-fav="' + it.id + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9a4.2 4.2 0 017-2.9A4.2 4.2 0 0119 11c0 4.6-7 9-7 9z"/></svg>' + (fav ? '저장됨' : '즐겨찾기') + '</button>' +
     '<button type="button" class="act" data-copy="' + it.id + '">링크 복사</button></div>' +
     '<div class="d-sec"><h4>소개</h4><p class="d-desc">' + esc(it.desc) + '</p></div>' +
@@ -1014,6 +1066,94 @@ function launch(id, href) {
   return false;
 }
 
+/* ---------------------------------------------------------------- viewer (#/open/<id>) */
+let VWfrom = 'works';
+const VW = { id: '', timer: 0, loaded: false, fallback: false, src: '' };
+function appURL(it, embed) {
+  const u = new URL(String(it.url), location.href);
+  if (embed) u.searchParams.set('from', 'tw-hub');
+  else u.searchParams.delete('from');
+  return u.href;
+}
+function setVwState(kind) {
+  const dot = $('#vwDot'), label = $('#vwState');
+  if (!dot || !label) return;
+  dot.dataset.s = kind;
+  label.textContent = kind === 'ok' ? '열림' : kind === 'warn' ? '새 창 필요' : '불러오는 중';
+}
+function openViewer(id) {
+  const it = app.byId.get(id);
+  if (!it) return;
+  if (routeName !== 'open') VWfrom = routeName || 'works';
+  noteOpen(id);
+  closeDetail();
+  const hash = '#/open/' + encodeURIComponent(id);
+  if (location.hash === hash) { mountViewer(id); return; }
+  location.hash = hash;
+}
+function mountViewer(id) {
+  const it = app.byId.get(id);
+  if (!it) { go('works', { replace: true }); return; }
+  const v = $('#viewer');
+  const frame = $('#vwFrame'), fb = $('#vwFallback');
+  v.hidden = false;
+  $('#vwName').textContent = it.name;
+  document.title = it.name + ' · TW HUB';
+  const embedSrc = appURL(it, true), real = appURL(it, false);
+  $('#vwNew').href = real;
+  $('#vwFbOpen').href = real;
+  fb.hidden = true;
+  frame.hidden = false;
+  VW.loaded = false; VW.fallback = false;
+  clearTimeout(VW.timer);
+  setVwState('load');
+  const checkBlank = () => {
+    let blank = false;
+    try {
+      const d = frame.contentDocument;
+      if (d && d.body) blank = d.body.innerText.trim().length < 2 && !d.querySelector('canvas,img,video,svg,iframe');
+    } catch (e) { blank = false; }
+    return blank;
+  };
+  const showFallback = () => {
+    if (VW.fallback) return;
+    VW.fallback = true;
+    clearTimeout(VW.timer);
+    frame.hidden = true;
+    fb.hidden = false;
+    setVwState('warn');
+  };
+  frame.onload = () => {
+    VW.loaded = true;
+    clearTimeout(VW.timer);
+    if (checkBlank()) { showFallback(); return; }
+    setVwState('ok');
+    setTimeout(() => { if (!VW.fallback && VW.loaded && checkBlank()) showFallback(); }, 1200);
+  };
+  if (!VW.id || VW.src !== embedSrc) {
+    VW.id = id; VW.src = embedSrc;
+    frame.src = embedSrc;
+  }
+  frame.title = it.name;
+  VW.timer = setTimeout(() => { if (!VW.loaded) showFallback(); }, 3000);
+}
+function unmountViewer() {
+  const v = $('#viewer');
+  if (!v || v.hidden) return;
+  clearTimeout(VW.timer);
+  v.hidden = true;
+  const frame = $('#vwFrame');
+  try { frame.src = 'about:blank'; } catch (e) {}
+  VW.id = ''; VW.src = ''; VW.loaded = false; VW.fallback = false;
+  document.title = 'TW HUB · 태웅의 웹앱·게임';
+}
+function closeViewer() {
+  const from = (VWfrom && VWfrom !== 'open') ? VWfrom : 'works';
+  const target = '#/' + from;
+  try { history.replaceState(null, '', target); } catch (e) { location.hash = target; }
+  paintRoute();
+}
+
 /* ---------------------------------------------------------------- quests screen */
 function questSectionHTML(scope, q) {
   const def = QUESTS[scope];
@@ -1023,9 +1163,9 @@ function questSectionHTML(scope, q) {
     const ok = raw >= it.goal;
     const claimed = !!q.claimed[scope][it.id];
     const btn = claimed ? '<div class="q-claim done">완료</div>'
-      : '<button type="button" class="q-claim' + (ok ? '' : ' off') + '" data-claim="' + scope + ':' + it.id + '">' + (ok ? '+' + it.xp + ' XP' : it.xp + ' XP') + '</button>';
+      : '<button type="button" class="q-claim' + (ok ? '' : ' off') + '" data-claim="' + scope + ':' + it.id + '">' + (ok ? '+' + it.xp + ' XP · 🪙' + it.coin : it.xp + ' XP · 🪙' + it.coin) + '</button>';
     return '<div class="q' + (ok && !claimed ? ' on' : '') + '"><div class="qi"><b>' + esc(it.name) + '</b>' +
-      '<span>' + fmt(v) + '/' + fmt(it.goal) + ' · 보상 ' + it.xp + ' XP</span>' +
+      '<span>' + fmt(v) + '/' + fmt(it.goal) + ' · <i class="rw xp">+' + it.xp + ' XP</i> <i class="rw coin">🪙 +' + it.coin + '</i></span>' +
       '<div class="q-bar"><s style="width:' + clamp((v / it.goal) * 100, 0, 100).toFixed(1) + '%"></s></div></div>' + btn + '</div>';
   }).join('');
   return '<div class="qsect"><div class="qsect-h"><div class="eyebrow-g">' + def.label + '</div><div class="tiny">' + def.reset + '</div></div>' +
@@ -1046,20 +1186,24 @@ function renderQuests() {
   const pick = app.byId.get(todayPick());
   const ladder = ATT_XP.map((xp, i) => {
     const day = i + 1, now = !a.done && day === Math.min(a.streak, 7), done = a.done && day <= Math.min(q.login.streak, 7);
-    return '<div class="' + (now ? 'now' : done ? 'done' : '') + '"><span>' + day + '일</span><b>' + xp + '</b></div>';
+    return '<div class="' + (now ? 'now' : done ? 'done' : '') + '"><span>' + day + '일</span><b>' + xp + '<i>🪙' + ATT_COIN[i] + '</i></b></div>';
   }).join('');
   $('#questMode').textContent = AC.on ? '계정 기록' : '로컬 기록';
   $('#questBody').innerHTML =
+    '<div class="coin-bar"><span class="coin-ic" aria-hidden="true">🪙</span><div><b>' + fmt(myCoins()) + ' 코인</b>' +
+    '<small>퀘스트·출석 보상으로 모아 앱의 ‘홈 화면에 추가’를 해금합니다.</small></div>' +
+    '<button type="button" class="btn-sm" data-nav="works">앱 고르기</button></div>' +
     '<button type="button" class="qall' + (pending ? '' : ' off') + '"' + (pending ? '' : ' disabled') + ' data-claim-all>' +
     '<b>' + (pending ? '모두 받기 · ' + pending + '건' : '받을 보상 없음') + '</b>' +
     '<small>' + (pending ? '받을 수 있는 보상을 한 번에 수령' : '완료한 퀘스트가 생기면 열립니다') + '</small></button>' +
     '<div class="att-card"><div class="att-head"><div><b>출석체크</b><small>연속 ' + (q.login.streak || 0) + '일' + (a.done ? ' · 오늘 완료' : '') + '</small></div>' +
-    '<button type="button" class="q-claim ' + (a.done ? 'done' : '') + '" data-att>' + (a.done ? '완료' : '+' + ATT_XP[Math.min(a.streak, 7) - 1] + ' XP') + '</button></div>' +
+    '<button type="button" class="q-claim ' + (a.done ? 'done' : '') + '" data-att>' + (a.done ? '완료' : '+' + ATT_XP[Math.min(a.streak, 7) - 1] + ' XP · 🪙' + ATT_COIN[Math.min(a.streak, 7) - 1]) + '</button></div>' +
     '<div class="att-ladder">' + ladder + '</div></div>' +
     (pick ? '<div class="att-card"><div class="att-head"><div><b>오늘의 추천 앱</b><small>' + esc(pick.sub || '') + '</small></div>' +
       '<button type="button" class="q-claim ' + (q.today.rec ? 'done' : '') + '" data-open="' + pick.id + '">' + (q.today.rec ? '완료' : '열기') + '</button></div>' +
       '<p style="font-size:13px;font-weight:750;margin-top:8px">' + esc(pick.glyph) + ' ' + esc(pick.name) + '</p></div>' : '') +
     questSectionHTML('day', q) + questSectionHTML('week', q) +
+    '<p class="quest-note">코인은 퀘스트·출석을 받을 때 XP와 함께 쌓입니다. 앱 상세에서 ‘홈 화면에 추가’를 열 때만 쓰고, 앱을 그냥 열어 보는 건 지금처럼 무료입니다.</p>' +
     '<p class="quest-note">진행도는 앱 열기·즐겨찾기·랩 실행 같은 실제 행동에서만 오릅니다. 모든 기간은 한국시간(KST) 기준으로 초기화됩니다.' + (AC.on ? '' : ' 지금은 이 기기에만 쌓이고, 로그인하면 계정으로 옮길 수 있습니다.') + '</p>' +
     (AC.on ? '' : '<div class="guest-banner"><p>로그인하면 같은 기록으로 전체 랭킹에 참여합니다.</p><button type="button" class="btn-sm primary" data-nav="me">로그인</button></div>');
   if (!app.ready) $('#questBody').insertAdjacentHTML('beforeend', '<div class="qgrid" style="margin-top:14px">' + skeletonCards(3) + '</div>');
@@ -1087,22 +1231,22 @@ async function claimOne(key, btn) {
 async function claimAll() {
   if (activeQ().login.last !== kstDay()) await claimAttendance();
   const scopes = ['day', 'week'];
-  let n = 0, xp = 0;
+  let n = 0, xp = 0, coin = 0;
   for (const sc of scopes) {
     for (const it of QUESTS[sc].items) {
       const q = activeQ();
       if (q.claimed[sc][it.id] || it.get(q) < it.goal) continue;
       if (AC.on && AC.ready) {
         const r = await claimAccount(sc, it.id);
-        if (r && r.ok) { n++; xp += it.xp; }
+        if (r && r.ok) { n++; xp += it.xp; coin += it.coin || 0; }
       } else {
         const r = claimLocal(sc, it.id);
-        if (r.ok) { n++; xp += it.xp; }
+        if (r.ok) { n++; xp += it.xp; coin += it.coin || 0; }
       }
     }
   }
   if (!n) { toast('받을 보상이 없습니다'); return; }
-  toast('보상 ' + n + '건 · +' + xp + ' XP', '✦');
+  toast('보상 ' + n + '건 · +' + xp + ' XP · +' + coin + ' 코인', '✦');
   renderAll();
 }
 async function claimAttendance() {
@@ -1203,20 +1347,24 @@ const meUI = { mode: 'login', err: '', busy: false, emoji: '🙂' };
 const EMOJIS = ['🙂', '😎', '🦊', '🐼', '🌙', '🔥', '🧩', '🎮', '🚀', '🍀', '🐧', '🪐'];
 function meLoginHTML() {
   const login = meUI.mode === 'login';
+  const bal = myCoins(), need = COST.signup, canSignup = bal >= need;
   return '<div class="auth-card">' +
     '<div class="auth-seg"><button type="button" class="' + (login ? 'on' : '') + '" data-auth-mode="login">로그인</button>' +
     '<button type="button" class="' + (!login ? 'on' : '') + '" data-auth-mode="signup">회원가입</button></div>' +
+    (login ? '' : '<div class="coin-ask ' + (canSignup ? 'ok' : 'short') + '"><b>' + (canSignup ? '가입 준비 완료 · 🪙' + need + '코인으로 계정 만들기' : '가입에는 🪙' + need + '코인이 필요해요') + '</b>' +
+      '<span>보유 🪙' + fmt(bal) + ' / 필요 🪙' + need + ' · 로그인은 무료</span>' +
+      (canSignup ? '' : '<button type="button" data-nav="quests">퀘스트로 모으기</button>') + '</div>') +
     '<form id="authForm" novalidate>' +
     (login ? '' : '<div class="form-field"><label for="au-nick">닉네임</label><input id="au-nick" autocomplete="nickname" maxlength="16" placeholder="2~16자"><div class="hint">다른 사람과 겹치지 않게 정해 주세요.</div></div>' +
       '<div class="form-field"><label>아바타</label><div class="emoji-grid">' + EMOJIS.map((e) => '<button type="button" class="' + (meUI.emoji === e ? 'on' : '') + '" data-emoji="' + e + '">' + e + '</button>').join('') + '</div></div>') +
     '<div class="form-field"><label for="au-email">이메일</label><input id="au-email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com"></div>' +
     '<div class="form-field"><label for="au-pw">비밀번호</label><input id="au-pw" type="password" autocomplete="' + (login ? 'current-password' : 'new-password') + '" placeholder="' + (login ? '비밀번호' : '6자 이상') + '"></div>' +
     '<div class="form-err" id="authErr">' + esc(meUI.err) + '</div>' +
-    '<button type="submit" class="btn-wide primary" ' + (meUI.busy ? 'disabled' : '') + '>' + (login ? '로그인' : '계정 만들기') + '</button>' +
+    '<button type="submit" class="btn-wide primary" ' + (meUI.busy || (!login && !canSignup) ? 'disabled' : '') + '>' + (login ? '로그인' : '계정 만들기' + (canSignup ? '' : ' · 🪙' + need + ' 필요')) + '</button>' +
     '</form>' +
     '<button type="button" class="btn-wide plain" style="margin-top:8px" data-google>Google로 계속하기</button>' +
     (login ? '<div class="auth-alt"><button type="button" data-reset>비밀번호를 잊었나요?</button> · <button type="button" data-nav="home">가입 없이 체험</button></div>' : '<div class="auth-alt"><button type="button" data-nav="home">가입 없이 체험하기</button></div>') +
-    '<p class="auth-note">로그인하지 않아도 허브의 모든 앱과 로컬 퀘스트를 쓸 수 있습니다. 계정을 만들면 이 기기의 기록을 그대로 가져올 수 있습니다.</p>' +
+    '<p class="auth-note">로그인하지 않아도 허브의 모든 앱과 로컬 퀘스트를 쓸 수 있습니다. 계정을 만들면(XP·코인·해금 그대로) 이 기기의 기록을 그대로 가져올 수 있습니다.</p>' +
     '</div>';
 }
 function meProfileHTML() {
@@ -1231,6 +1379,8 @@ function meProfileHTML() {
     '<div class="lvl-foot"><span>' + fmt(p.xp) + ' XP</span><span>' + (l.next ? '다음까지 ' + fmt(Math.max(0, l.next - (p.xp || 0))) : '최고 레벨') + '</span></div>' +
     (p.bio ? '<p class="me-bio">' + esc(p.bio) + '</p>' : '') +
     '<div class="chip-row" style="margin-top:10px"><span class="chip">연속 ' + (q.login.streak || 0) + '일</span><span class="chip">즐겨찾기 ' + S.favs.length + '</span>' + (joined ? '<span class="chip">가입 ' + joined + '</span>' : '') + '</div></div>' +
+    meRecordsHTML() +
+    priceTableHTML() +
     '<div class="me-sec"><h3>내 기록</h3>' +
     '<button type="button" class="me-row" data-act="backup"><span>백업 · 불러오기<small>기기에 쌓인 로컬 사본을 JSON으로</small></span><span class="chev">›</span></button>' +
     '<button type="button" class="me-row" data-act="help"><span>도움말 · 소개 다시 보기<small>레벨·퀘스트·랭킹이 뭐였는지 다시 확인</small></span><span class="chev">›</span></button>' +
@@ -1248,11 +1398,23 @@ function meGuestHTML() {
     '<div class="lvl-foot"><span>' + fmt(S.xp) + ' XP</span><span>' + (l.next ? '다음까지 ' + fmt(Math.max(0, l.next - S.xp)) : '최고 레벨') + '</span></div>' +
     (p.bio ? '<p class="me-bio">' + esc(p.bio) + '</p>' : '') + '</div>' : '') +
     meLoginHTML() +
+    meRecordsHTML() +
+    priceTableHTML() +
     '<div class="me-sec" style="margin-top:14px"><h3>로컬 기록</h3>' +
     '<button type="button" class="me-row" data-act="help"><span>도움말 · 소개 다시 보기<small>레벨·퀘스트·랭킹 설명</small></span><span class="chev">›</span></button>' +
     '<button type="button" class="me-row" data-act="backup"><span>백업 · 불러오기<small>XP·퀘스트·즐겨찾기·설정을 JSON 한 파일로</small></span><span class="chev">›</span></button>' +
     (p.nickname ? '' : '<button type="button" class="me-row" data-act="local-profile"><span>로컬 프로필 만들기<small>닉네임·아바타·소개 (계정 아님)</small></span><span class="chev">›</span></button>') +
     '</div>';
+}
+function meRecordsHTML() {
+  const q = activeQ();
+  return '<div class="me-rec"><div class="me-rec-head"><h3>내 기록</h3><button type="button" data-nav="quests">퀘스트 · 코인 더 모으기</button></div>' +
+    lvlCardHTML(q, myXp(), AC.on ? '내 계정' : '이 기기 기록') +
+    '<div class="chip-row" style="margin-top:10px">' +
+    '<span class="chip coin">🪙 ' + fmt(myCoins()) + ' 코인</span>' +
+    '<span class="chip">즐겨찾기 ' + S.favs.length + '</span>' +
+    '<span class="chip">최근 연 앱 ' + S.recent.length + '</span>' +
+    '<span class="chip">해금 ' + ownedIds().size + '/' + app.items.length + '</span></div></div>';
 }
 function renderMe() {
   $('#meMode').textContent = AC.on ? '계정 기록' : '로컬 기록';
@@ -1280,12 +1442,125 @@ function migrateSheet(uid) {
 }
 function backupSheet() {
   return '<h2>백업 · 불러오기</h2><p class="sh-sub">' +
-    (AC.on ? '이 백업은 <b>이 기기의 로컬 사본</b>을 담습니다. 계정 데이터와는 섞이지 않습니다.' : 'XP·레벨 근거·퀘스트 진행/수령·스트릭·즐겨찾기·최근 연 앱·설정을 JSON 한 파일에 담습니다.') +
-    '</p><div class="sheet-actions">' +
-    '<button type="button" class="btn-wide primary" data-sheet-act="backup-download">백업 파일 받기 (.json)</button>' +
-    '<label class="btn-wide plain" for="backupFile" style="cursor:pointer">불러오기 (파일 선택)</label>' +
+    (AC.on ? '이 백업은 <b>이 기기의 로컬 사본</b>을 담습니다. 계정 데이터와는 섞이지 않습니다.' : 'XP·레벨 근거·퀘스트 진행/수령·스트릭·즐겨찾기·최근 연 앱·해금한 앱·설정을 JSON 한 파일에 담습니다.') +
+    '</p><div class="price-inline"><span>🪙 백업 파일 받기 <b>' + COST.export + '코인</b> · 불러오기는 <b>무료</b></span><span class="bal">보유 🪙 ' + fmt(myCoins()) + '</span></div>' +
+    '<div class="sheet-actions">' +
+    '<button type="button" class="btn-wide primary" data-sheet-act="backup-ask">백업 파일 받기 (🪙' + COST.export + ')</button>' +
+    '<label class="btn-wide plain" for="backupFile" style="cursor:pointer">불러오기 (파일 선택 · 무료)</label>' +
     '<input id="backupFile" type="file" accept=".json,application/json" hidden>' +
     '<button type="button" class="btn-wide ghost" data-sheet-act="sheet-close">닫기</button></div>';
+}
+function priceTableHTML() {
+  return '<div class="me-sec"><h3>코인 가격표</h3>' +
+    '<div class="price-row"><span>앱 홈 화면에 추가</span><b>🪙 20~40 <small>기본 30</small></b></div>' +
+    '<div class="price-row"><span>백업 파일 받기</span><b>🪙 ' + COST.export + '</b></div>' +
+    '<div class="price-row"><span>회원가입 <small>로그인은 무료</small></span><b>🪙 ' + COST.signup + '</b></div>' +
+    '<div class="price-row"><span>백업 파일 불러오기</span><b class="free">무료</b></div>' +
+    '<div class="price-row"><span>앱 열어 보기</span><b class="free">무료</b></div>' +
+    '<p class="price-note">코인은 퀘스트와 출석 보상으로 모읍니다. 데이터 복구(불러오기)는 막지 않습니다.</p></div>';
+}
+function needCoinsSheet(title, need) {
+  const bal = myCoins();
+  return '<h2>코인이 모자라요</h2><p class="sh-sub">' + esc(title) + '에는 🪙' + need + '코인이 필요합니다. 지금 보유는 🪙' + fmt(bal) + '코인입니다.</p>' +
+    '<div class="coin-line"><span>보유</span><b>🪙 ' + fmt(bal) + '</b><span>필요</span><b>🪙 ' + need + '</b></div>' +
+    '<div class="sheet-actions"><button type="button" class="btn-wide primary" data-nav-sheet="quests">퀘스트로 코인 모으기</button>' +
+    '<button type="button" class="btn-wide ghost" data-sheet-act="sheet-close">닫기</button></div>';
+}
+function confirmUnlockSheet(id) {
+  const it = app.byId.get(id);
+  const price = priceOf(id), bal = myCoins();
+  if (price === 0) { openInstallSheet(id); return; }
+  if (bal < price) { openSheet(needCoinsSheet(it.name + ' 홈 화면에 추가', price)); return; }
+  openSheet('<h2>홈 화면에 추가 열기</h2><p class="sh-sub"><b>' + esc(it.name) + '</b>를 폰 홈 화면에 설치할 수 있게 열까요? 한 번 열면 다시 차감하지 않습니다.</p>' +
+    '<div class="coin-line"><span>보유</span><b>🪙 ' + fmt(bal) + '</b><span>사용</span><b>🪙 ' + price + '</b><span>남는 코인</span><b>🪙 ' + fmt(bal - price) + '</b></div>' +
+    '<div class="sheet-actions"><button type="button" class="btn-wide primary" data-buy="' + it.id + '">🪙 ' + price + '코인 쓰고 열기</button>' +
+    '<button type="button" class="btn-wide ghost" data-sheet-act="sheet-close">취소</button></div>');
+}
+async function chargeCoins(amount) {
+  const n = Math.max(0, Math.round(Number(amount) || 0));
+  if (AC.on && AC.ready) {
+    try {
+      const res = await AC.api.runTransaction(AC.db, async (tx) => {
+        const ref = profileRef();
+        const snap = await tx.get(ref);
+        const p = snap.exists() ? snap.data() : {};
+        const coins = Math.max(0, Number(p.coins) || 0);
+        if (coins < n) return { ok: false, coins };
+        tx.set(ref, { coins: coins - n, updatedAt: AC.api.serverTimestamp() }, { merge: true });
+        return { ok: true, coins: coins - n };
+      });
+      if (!res.ok) return false;
+      AC.profile = Object.assign({}, AC.profile, { coins: res.coins });
+      renderAll();
+      return true;
+    } catch (e) { toast(fbError(e)); return false; }
+  }
+  if (num(S.coins) < n) return false;
+  addLocalCoins(-n); save(); renderAll();
+  return true;
+}
+async function buyUnlock(id) {
+  const it = app.byId.get(id); if (!it) return;
+  const price = priceOf(id);
+  if (isUnlocked(id)) { closeSheet(); openInstallSheet(id); return; }
+  if (myCoins() < price) { openSheet(needCoinsSheet(it.name + ' 홈 화면에 추가', price)); return; }
+  let ok = false;
+  if (AC.on && AC.ready) {
+    try {
+      const res = await AC.api.runTransaction(AC.db, async (tx) => {
+        const ref = profileRef();
+        const snap = await tx.get(ref);
+        const p = snap.exists() ? snap.data() : {};
+        const owned = Array.isArray(p.owned) ? p.owned.slice() : [];
+        if (owned.includes(id)) return { ok: true, already: true, coins: Math.max(0, Number(p.coins) || 0), owned };
+        const coins = Math.max(0, Number(p.coins) || 0);
+        if (coins < price) return { ok: false, coins };
+        const nextOwned = owned.concat([id]);
+        tx.set(ref, { coins: coins - price, owned: nextOwned, updatedAt: AC.api.serverTimestamp() }, { merge: true });
+        return { ok: true, coins: coins - price, owned: nextOwned };
+      });
+      if (res.ok) {
+        AC.profile = Object.assign({}, AC.profile, { coins: res.coins, owned: res.owned });
+        if (!res.already) { S.owned = Array.from(new Set([...S.owned, id])); addLocalCoins(0); }
+        ok = true;
+      }
+    } catch (e) { toast(fbError(e)); }
+  } else {
+    if (num(S.coins) >= price) {
+      addLocalCoins(-price);
+      S.owned = Array.from(new Set([...S.owned, id]));
+      ok = true;
+    }
+  }
+  if (!ok) { openSheet(needCoinsSheet(it.name + ' 홈 화면에 추가', price)); return; }
+  save();
+  renderAll();
+  toast(it.name + ' · 홈 화면 추가를 열었습니다', '🎉');
+  openInstallSheet(id);
+}
+function platformKind() {
+  const ua = navigator.userAgent || '';
+  if (/iPhone|iPad|iPod/i.test(ua)) return 'ios';
+  if (/Android/i.test(ua)) return 'android';
+  return 'desktop';
+}
+let installPrompt = null;
+function installTips(kind) {
+  if (kind === 'ios') return ['Safari로 앱을 엽니다', '아래 공유 버튼(□↑)을 누릅니다', '‘홈 화면에 추가’를 고릅니다'];
+  if (kind === 'android') return ['Chrome으로 앱을 엽니다', '오른쪽 위 ⋮ 메뉴를 누릅니다', '‘앱 설치’ 또는 ‘홈 화면에 추가’를 고릅니다'];
+  return ['주소창 오른쪽의 설치 아이콘을 누릅니다', '‘설치’를 고릅니다'];
+}
+function openInstallSheet(id) {
+  const it = app.byId.get(id); if (!it) return;
+  const kind = platformKind();
+  const url = appURL(it, false);
+  openSheet('<h2>' + esc(it.name) + ' · 홈 화면에 추가</h2><p class="sh-sub">이 앱만 설치형으로 쓸 수 있게 열렸습니다. 기기에 맞는 방법으로 추가해 보세요.</p>' +
+    '<ol class="install-steps">' + installTips(kind).map((t) => '<li>' + esc(t) + '</li>').join('') + '</ol>' +
+    '<div class="sheet-actions">' +
+    (kind !== 'ios' && installPrompt ? '<button type="button" class="btn-wide primary" data-install-fire>설치 창 열기</button>' : '') +
+    '<a class="btn-wide primary" href="' + esc(url) + '" target="_blank" rel="noopener">앱 새 창에서 열기</a>' +
+    '<button type="button" class="btn-wide ghost" data-sheet-act="sheet-close">닫기</button></div>' +
+    '<p class="auth-note">홈 화면에 추가해도 허브 계정·기록은 그대로 이어집니다. 허브 자체(23개가 모인 이 페이지)는 처음부터 해금되어 있습니다.</p>');
 }
 function profileSheet(localOnly) {
   const p = localOnly ? S.profile : (AC.profile || {});
@@ -1305,6 +1580,7 @@ function backupPayload() {
     local: {
       profile: S.profile, xp: S.xp, level: levelOf(S.xp),
       favs: S.favs, recent: S.recent, lastOpen: S.lastOpen, ever: S.ever,
+      coins: S.coins, owned: S.owned,
       settings: S.settings,
       quests: { day: q.day, week: q.week, today: q.today, weekC: q.weekC, claimed: q.claimed, login: q.login },
       lastActivity: kstDay(), createdAt: S.createdAt
@@ -1335,8 +1611,8 @@ function parseBackup(text) {
   return src;
 }
 function applyBackup(src, mode) {
-  const incoming = normalizeState({
-    profile: src.profile, xp: src.xp, favs: src.favs, recent: src.recent, lastOpen: src.lastOpen,
+    const incoming = normalizeState({
+    profile: src.profile, xp: src.xp, coins: src.coins, owned: src.owned, favs: src.favs, recent: src.recent, lastOpen: src.lastOpen,
     ever: src.ever, settings: src.settings, q: src.quests, createdAt: src.createdAt
   });
   if (mode === 'overwrite') {
@@ -1345,6 +1621,8 @@ function applyBackup(src, mode) {
     S.settings.theme = S.settings.theme || keepTheme;
   } else {
     S.xp = Math.max(S.xp, incoming.xp);
+    S.coins = Math.max(num(S.coins), num(incoming.coins));
+    S.owned = Array.from(new Set([...S.owned, ...incoming.owned]));
     S.favs = Array.from(new Set([...S.favs, ...incoming.favs]));
     S.recent = Array.from(new Set([...S.recent, ...incoming.recent])).slice(0, 12);
     S.ever = Array.from(new Set([...S.ever, ...incoming.ever]));
@@ -1503,13 +1781,21 @@ function bind() {
     const pick = e.target.closest('[data-pick]');
     if (pick) { paletteClose(); openDetail(pick.dataset.pick); return; }
     if (e.target.closest('[data-close-palette]')) { paletteClose(); return; }
+    if (e.target.closest('[data-viewer-close]')) { closeViewer(); return; }
+    const navSheet = e.target.closest('[data-nav-sheet]');
+    if (navSheet) { closeSheet(); go(navSheet.dataset.navSheet); return; }
+    const unlockBtn = e.target.closest('[data-unlock]');
+    if (unlockBtn) { e.preventDefault(); const uid = unlockBtn.dataset.unlock; if (isUnlocked(uid)) openInstallSheet(uid); else confirmUnlockSheet(uid); return; }
+    const buyBtn = e.target.closest('[data-buy]');
+    if (buyBtn) { e.preventDefault(); buyUnlock(buyBtn.dataset.buy); return; }
+    if (e.target.closest('[data-install-fire]')) {
+      (async () => { try { if (installPrompt) { installPrompt.prompt(); await installPrompt.userChoice; installPrompt = null; closeSheet(); toast('설치 창을 열었습니다'); } } catch (err) {} })();
+      return;
+    }
     if (e.target.closest('[data-close-drawer]')) { closeDetail(); return; }
     if (e.target.closest('[data-close-sheet]')) { closeSheet(); return; }
     const launchA = e.target.closest('[data-launch]');
-    if (launchA) {
-      if (launch(launchA.dataset.launch, launchA.getAttribute('href'))) e.preventDefault();
-      return;
-    }
+    if (launchA) { e.preventDefault(); openViewer(launchA.dataset.launch); return; }
     /* sheet actions */
     const sa = e.target.closest('[data-sheet-act]');
     if (sa) { handleSheetAct(sa.dataset.sheetAct, sa); return; }
@@ -1580,6 +1866,7 @@ function bind() {
     const pal = !$('#palette').hidden;
     if (e.key === 'Escape') {
       if (pal) paletteClose();
+      else if (!$('#viewer').hidden) closeViewer();
       else if (!$('#sheetHost').hidden) closeSheet();
       else if (!$('#drawer').hidden) closeDetail();
       return;
@@ -1659,6 +1946,13 @@ function bind() {
   })();
 
   addEventListener('hashchange', paintRoute);
+  addEventListener('message', (e) => {
+    const frame = $('#vwFrame');
+    if (!frame || !e.data || e.data.type !== 'twhub-close') return;
+    if (e.source !== frame.contentWindow) return;
+    closeViewer();
+  });
+  addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installPrompt = e; });
   addEventListener('resize', () => { movePill(); });
 }
 
@@ -1688,8 +1982,25 @@ function handleMeAct(act) {
   if (act === 'reset-pw') { openSheet(pwSheet()); return; }
   if (act === 'delete') { openSheet(deleteSheet()); return; }
 }
+function exportAskSheet() {
+  const bal = myCoins(), cost = COST.export;
+  if (bal < cost) { openSheet(needCoinsSheet('백업 파일 받기', cost)); return; }
+  openSheet('<h2>백업 파일 받기</h2><p class="sh-sub">이 기기에 쌓인 기록을 JSON 한 파일로 받습니다. 내보낼 때 🪙' + cost + '코인을 쓰고, 불러오기는 언제나 무료입니다.</p>' +
+    '<div class="coin-line"><span>보유</span><b>🪙 ' + fmt(bal) + '</b><span>사용</span><b>🪙 ' + cost + '</b><span>남는 코인</span><b>🪙 ' + fmt(bal - cost) + '</b></div>' +
+    '<div class="sheet-actions"><button type="button" class="btn-wide primary" data-sheet-act="backup-charge">🪙 ' + cost + '코인 쓰고 받기</button>' +
+    '<button type="button" class="btn-wide ghost" data-sheet-act="sheet-close">취소</button></div>');
+}
 function handleSheetAct(act) {
   if (act === 'sheet-close') { closeSheet(); return; }
+  if (act === 'backup-ask') { exportAskSheet(); return; }
+  if (act === 'backup-charge') {
+    (async () => {
+      if (myCoins() < COST.export) { openSheet(needCoinsSheet('백업 파일 받기', COST.export)); return; }
+      if (await chargeCoins(COST.export)) { closeSheet(); downloadBackup(); toast('🪙' + COST.export + ' 사용 · 백업 파일을 받았습니다'); }
+      else toast('코인이 모자랍니다');
+    })();
+    return;
+  }
   if (act === 'backup-download') { downloadBackup(); return; }
   if (act === 'migrate-import') { runMigration(AC.user.uid); return; }
   if (act === 'migrate-skip') {
@@ -1726,6 +2037,7 @@ async function authSubmit() {
   try {
     if (!email) { $('#au-email').focus(); throw new Error('이메일을 입력해 주세요.'); }
     if (!pw) { $('#au-pw').focus(); throw new Error('비밀번호를 입력해 주세요.'); }
+    if (meUI.mode === 'signup' && myCoins() < COST.signup) { throw new Error('가입에는 🪙' + COST.signup + '코인이 필요합니다. 퀘스트에서 코인을 모아 주세요.'); }
     if (meUI.mode === 'signup' && String(pw).length < 6) { $('#au-pw').focus(); throw new Error('비밀번호는 6자 이상으로 정해 주세요.'); }
     if (meUI.mode === 'signup') {
     if (nick.length < 2 || nick.length > 16) { $('#au-nick').focus(); throw new Error('닉네임은 2~16자로 정해 주세요.'); }

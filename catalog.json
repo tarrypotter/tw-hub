@@ -326,7 +326,8 @@
    "order": 8,
    "sortOrder": 8,
    "pinBottom": true,
-   "group": "교회"
+   "group": "교회",
+   "free": true
   },
   {
    "id": "cafe",
@@ -367,7 +368,8 @@
    "order": 9,
    "sortOrder": 9,
    "pinBottom": true,
-   "group": "교회"
+   "group": "교회",
+   "free": true
   },
   {
    "id": "sermon",
@@ -404,7 +406,8 @@
    "order": 10,
    "sortOrder": 10,
    "pinBottom": true,
-   "group": "교회"
+   "group": "교회",
+   "free": true
   },
   {
    "id": "qt",
