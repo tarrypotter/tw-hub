@@ -1135,7 +1135,8 @@ function mountViewer(id) {
     frame.src = embedSrc;
   }
   frame.title = it.name;
-  VW.timer = setTimeout(() => { if (!VW.loaded) showFallback(); }, 3000);
+  if (it.noEmbed) { try { frame.src = 'about:blank'; } catch (e) {} showFallback(); return; }
+  VW.timer = setTimeout(() => { if (!VW.loaded) showFallback(); }, 9000);
 }
 function unmountViewer() {
   const v = $('#viewer');
