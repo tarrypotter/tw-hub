@@ -1,7 +1,7 @@
 /* TYPE ARENA — three typing games and their records */
-const VERSION = 'typearena-v1.0.0';
+const VERSION = 'typearena-v1.0.1';
 const SHELL = ['./', './index.html', './manifest.json',
-  './_games/typerace.html', './_games/typetaxi.html', './_games/typedefense.html',
+  './games/typerace.html', './games/typetaxi.html', './games/typedefense.html',
   './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon-32.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then(async (c) => {

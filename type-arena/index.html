@@ -76,11 +76,11 @@ iframe.on{display:block}
   'use strict';
   const ONE='typearena.v1', THEME='typearena.theme';
   const MODES=[
-    {id:'typerace',title:'TYPE RACER',label:'레이스',unit:'초',lower:true,src:'./_games/typerace.html',
+    {id:'typerace',title:'TYPE RACER',label:'레이스',unit:'초',lower:true,src:'./games/typerace.html',
      desc:'문장팩 · 콤보·CPM 게이지 · 라이벌 고스트 대결'},
-    {id:'typetaxi',title:'TYPE TAXI',label:'택시',unit:'점',lower:false,src:'./_games/typetaxi.html',
+    {id:'typetaxi',title:'TYPE TAXI',label:'택시',unit:'점',lower:false,src:'./games/typetaxi.html',
      desc:'연속 미션 · 급행 보너스 · 피버 타임 운행'},
-    {id:'typedefense',title:'TYPE DEFENSE',label:'디펜스',unit:'점',lower:false,src:'./_games/typedefense.html',
+    {id:'typedefense',title:'TYPE DEFENSE',label:'디펜스',unit:'점',lower:false,src:'./games/typedefense.html',
      desc:'웨이브 · 보스 단어 · 특수 아이템 단어 방어전'}
   ];
   const byId={}; MODES.forEach(m=>byId[m.id]=m);

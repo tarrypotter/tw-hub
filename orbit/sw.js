@@ -1,10 +1,10 @@
 /* ORBIT ONE service worker — app shell + the five embedded apps */
-const VERSION = 'orbitone-v1.0.0';
+const VERSION = 'orbitone-v1.0.1';
 const SHELL = [
   './', './index.html', './manifest.json',
-  './_apps/orbit.html', './_apps/pocket.html', './_apps/budget.html',
-  './_apps/splitpay.html', './_apps/sleepwave.html',
-  './_apps/vendor/bootstrap.min.css', './_apps/vendor/bootstrap.bundle.min.js',
+  './apps/orbit.html', './apps/pocket.html', './apps/budget.html',
+  './apps/splitpay.html', './apps/sleepwave.html',
+  './apps/vendor/bootstrap.min.css', './apps/vendor/bootstrap.bundle.min.js',
   './icon-192.png', './icon-512.png', './icon-maskable-512.png',
   './apple-touch-icon.png', './favicon-32.png'
 ];
