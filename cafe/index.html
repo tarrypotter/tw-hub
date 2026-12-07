@@ -1,0 +1,1986 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="세종카페">
+<meta name="theme-color" content="#08080a">
+<meta name="format-detection" content="telephone=no">
+<title>세종월드교회 카페 · 주문</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="stylesheet" href="./style.css?v=23">
+<style>
+  /* ---- 손님 앱 전용 · 다크 글래스 ---- */
+  .tier-pill {
+    display: flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px;
+    background: var(--brand-soft); border: 1px solid rgba(233, 189, 148, .24);
+    color: var(--brand); font-size: 12px; font-weight: 800; white-space: nowrap;
+    transition: .2s var(--spring);
+  }
+  .tier-pill:active { transform: scale(.96); }
+
+  .hero {
+    position: relative; overflow: hidden; margin: 14px 16px 0; padding: 16px;
+    border-radius: var(--radius); background: var(--card); border: 1px solid var(--line);
+    box-shadow: var(--card-shadow);
+  }
+  .hero::after {
+    content: ''; position: absolute; right: -54px; top: -76px; width: 190px; height: 190px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(233, 189, 148, .22), transparent 68%); pointer-events: none;
+  }
+  .hero b { font-size: 15px; letter-spacing: -.01em; }
+  .hero p { font-size: 12px; color: var(--sub); margin-top: 5px; }
+  .hero .hero-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .hero .hero-chip { background: rgba(255, 255, 255, .06); border: 1px solid var(--line); border-radius: 999px; padding: 5px 10px; font-size: 11px; font-weight: 700; color: var(--sub); }
+
+  .cat-head { display: flex; align-items: center; gap: 10px; padding: 18px 16px 9px; }
+  .cat-head b { font-size: 11px; letter-spacing: .18em; color: var(--brand); font-weight: 800; }
+  .cat-head .line { flex: 1 1 auto; height: 1px; background: var(--line); }
+  .cat-head em { font-size: 10.5px; color: var(--muted); font-style: normal; }
+
+  .cartbar {
+    position: fixed; left: 12px; right: 12px; bottom: calc(env(safe-area-inset-bottom) + var(--dock-h) + 12px);
+    display: flex; align-items: center; gap: 10px; padding: 10px 11px 10px 15px; border-radius: 19px;
+    background: var(--glass); border: 1px solid var(--line-2); backdrop-filter: blur(20px) saturate(160%);
+    box-shadow: 0 22px 44px -24px #000, inset 0 1px 0 var(--sheen); z-index: 38;
+    transform: translateY(150%); opacity: 0; transition: .34s var(--spring);
+  }
+  .cartbar.show { transform: none; opacity: 1; }
+  /* 장바구니 바가 떠 있는 동안엔 마지막 메뉴가 바 뒤로 숨지 않게 아래 여백을 더 줍니다 */
+  body.cart-on .main { padding-bottom: calc(env(safe-area-inset-bottom) + var(--dock-h) + 94px); }
+  .cartbar .c-info { flex: 1 1 auto; min-width: 0; }
+  .cartbar .c-info b { font-size: 14px; display: block; letter-spacing: -.01em; }
+  .cartbar .c-info span { font-size: 11px; color: var(--sub); }
+  .cartbar .c-go { background: linear-gradient(180deg, #fff, #e8e8ee); color: #0b0b0e; border-radius: 12px; padding: 10px 15px; font-size: 13px; font-weight: 800; }
+
+  .order-card {
+    margin: 0 16px 10px; padding: 14px; border-radius: 17px;
+    background: var(--card); border: 1px solid var(--line); box-shadow: var(--card-shadow);
+  }
+  .order-card.done { opacity: .78; }
+  .o-top { display: flex; align-items: center; gap: 7px; margin-bottom: 8px; }
+  .o-no { font-size: 11.5px; font-weight: 800; color: var(--brand); letter-spacing: .08em; }
+  .o-items { font-size: 12.5px; color: var(--sub); }
+  .o-msg { margin-top: 9px; font-size: 12px; background: rgba(233, 189, 148, .09); border: 1px solid rgba(233, 189, 148, .16); border-radius: 11px; padding: 8px 10px; color: var(--brand-2); }
+
+  .seg { display: flex; gap: 4px; padding: 4px; background: rgba(255, 255, 255, .04); border-radius: 14px; border: 1px solid var(--line); }
+  .seg button { flex: 1 1 0; padding: 9px 6px; border-radius: 11px; font-size: 13px; font-weight: 700; color: var(--sub); transition: .22s var(--spring); }
+  .seg button.on { background: linear-gradient(180deg, #fff, #e8e8ee); color: #0b0b0e; box-shadow: 0 8px 18px -14px rgba(255, 255, 255, .8); }
+
+  .opt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .opt-btn {
+    padding: 15px 10px; border-radius: 15px; border: 1px solid var(--line-2);
+    background: rgba(255, 255, 255, .045); font-size: 14px; font-weight: 800; color: var(--sub);
+    transition: .22s var(--spring); box-shadow: inset 0 1px 0 var(--sheen);
+  }
+  .opt-btn.on { border-color: rgba(233, 189, 148, .6); background: var(--brand-soft); color: var(--brand-2); box-shadow: 0 0 0 4px rgba(233, 189, 148, .1); }
+
+  .qty { display: flex; align-items: center; gap: 14px; justify-content: center; padding: 6px 0; }
+  .qty button {
+    width: 44px; height: 44px; border-radius: 14px; background: rgba(255, 255, 255, .06);
+    border: 1px solid var(--line-2); font-size: 20px; font-weight: 700; color: var(--brand-2);
+    transition: .2s var(--spring);
+  }
+  .qty button:active { transform: scale(.93); }
+  .qty b { font-size: 19px; min-width: 34px; text-align: center; }
+
+  /* 주문서 한 줄 — 이름·가격 + 온도(HOT/ICED)·수량·삭제 */
+  .o-line { padding: 11px 0; border-bottom: 1px solid var(--line); }
+  .o-line:last-child { border-bottom: 0; padding-bottom: 3px; }
+  .ol-top { display: flex; align-items: flex-start; gap: 8px; }
+  .ol-name { flex: 1 1 auto; min-width: 0; font-size: 14px; font-weight: 800; line-height: 1.35; letter-spacing: -.01em; word-break: keep-all; }
+  .ol-price { display: block; font-size: 11.5px; font-weight: 600; color: var(--sub); margin-top: 2px; letter-spacing: 0; }
+  /* 개별 삭제 — 닫기(✕)와 헷갈리지 않게 붉은 톤 + '삭제' 글자 라벨 */
+  .ol-del { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 11px 0 9px; border-radius: 10px; background: rgba(240, 138, 128, .14); border: 1px solid rgba(240, 138, 128, .4); color: var(--danger); font-size: 12px; font-weight: 800; letter-spacing: -.01em; line-height: 1; white-space: nowrap; transition: .18s var(--spring); }
+  .ol-del svg { width: 13px; height: 13px; flex: 0 0 auto; }
+  #orderClear svg { width: 12px; height: 12px; flex: 0 0 auto; }
+  .ol-del:active { transform: scale(.94); background: rgba(240, 138, 128, .26); border-color: rgba(240, 138, 128, .62); color: #ffb7af; }
+  .ol-bot { display: flex; align-items: center; gap: 8px; margin-top: 9px; }
+  .tseg { display: inline-flex; gap: 2px; padding: 3px; border-radius: 11px; background: rgba(255, 255, 255, .04); border: 1px solid var(--line); }
+  .tseg button { padding: 5px 10px; border-radius: 8px; font-size: 11px; font-weight: 800; color: var(--muted); letter-spacing: .03em; transition: .18s var(--spring); }
+  .tseg button.on { background: var(--brand-soft); color: var(--brand-2); box-shadow: inset 0 0 0 1px rgba(233, 189, 148, .3); }
+  .ol-fix { font-size: 10.5px; font-weight: 800; color: var(--muted); letter-spacing: .08em; }
+  .stepper { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+  .stepper button { width: 31px; height: 31px; border-radius: 10px; background: rgba(255, 255, 255, .06); border: 1px solid var(--line-2); font-size: 16px; font-weight: 700; color: var(--brand-2); line-height: 1; transition: .18s var(--spring); }
+  .stepper button:active { transform: scale(.94); }
+  .stepper button:disabled { opacity: .3; }
+  .stepper b { min-width: 20px; text-align: center; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+
+  .sum-row { display: flex; justify-content: space-between; padding: 7px 0; font-size: 13.5px; color: var(--sub); }
+  .sum-row b { color: var(--ink); }
+  .sum-row.total { border-top: 1px solid var(--line); margin-top: 6px; padding-top: 12px; font-size: 16px; font-weight: 800; color: var(--ink); }
+  .sum-row.total span:last-child { color: var(--brand); font-size: 19px; font-weight: 900; }
+
+  .acct { background: var(--brand-soft); border: 1px solid rgba(233, 189, 148, .22); border-radius: 15px; padding: 13px; }
+  .acct .a-row { display: flex; align-items: center; gap: 8px; }
+  .acct .a-num { font-size: 15px; font-weight: 800; letter-spacing: .02em; color: var(--brand-2); }
+
+  .ok-mark {
+    width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; margin: 4px auto 14px;
+    background: var(--ok-soft); border: 1px solid rgba(134, 217, 168, .3); color: var(--ok); font-size: 28px;
+    box-shadow: 0 0 0 10px rgba(134, 217, 168, .06);
+  }
+
+  .prof-card { margin: 14px 16px 0; padding: 16px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); box-shadow: var(--card-shadow); }
+  .kv { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 12.5px; }
+  .kv:last-child { border-bottom: 0; }
+  .kv span { color: var(--muted); flex: 0 0 auto; }
+  .kv b { text-align: right; font-size: 12.5px; }
+
+  .list-btn {
+    display: flex; align-items: center; gap: 10px; width: 100%; padding: 14px 15px;
+    background: transparent; border-bottom: 1px solid var(--line); font-size: 13.5px; color: var(--ink);
+  }
+  .list-btn:last-child { border-bottom: 0; }
+  .list-btn .l-ico { width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; background: rgba(255, 255, 255, .06); border: 1px solid var(--line); font-size: 14px; }
+  .list-btn .l-right { margin-left: auto; color: var(--muted); font-size: 11.5px; }
+
+  .check-row {
+    display: flex; align-items: flex-start; gap: 10px; padding: 13px; border-radius: 15px;
+    background: rgba(255, 255, 255, .04); border: 1px solid var(--line-2); text-align: left;
+    transition: .2s var(--spring); box-shadow: inset 0 1px 0 var(--sheen);
+  }
+  .check-row input { width: 20px; height: 20px; margin-top: 1px; accent-color: var(--brand); flex: 0 0 auto; }
+  .check-row b { font-size: 13px; }
+  .check-row span { display: block; font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+  .skel { height: 68px; border-radius: 16px; margin: 0 16px 8px; background: linear-gradient(90deg, rgba(255, 255, 255, .04), rgba(255, 255, 255, .1), rgba(255, 255, 255, .04)); background-size: 200% 100%; animation: sh 1.3s infinite; }
+  @keyframes sh { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+  /* ---- 알림·채팅 ---- */
+  .chat-thread {
+    margin: 0 16px 10px; border-radius: 18px; overflow: hidden;
+    background: var(--card); border: 1px solid var(--line); box-shadow: var(--card-shadow);
+  }
+  .ct-hdr { display: flex; align-items: center; gap: 8px; padding: 11px 13px; background: rgba(255, 255, 255, .03); border-bottom: 1px solid var(--line); }
+  .ct-hdr b { font-size: 12.5px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ct-body { max-height: 232px; overflow-y: auto; overscroll-behavior: contain; padding: 11px 12px; display: flex; flex-direction: column; gap: 6px; scrollbar-width: none; }
+  .ct-body::-webkit-scrollbar { display: none; }
+  .bub { max-width: 84%; padding: 8px 11px; border-radius: 14px; font-size: 12.5px; line-height: 1.45; word-break: break-word; }
+  .bub.shop { align-self: flex-start; background: rgba(255, 255, 255, .06); border: 1px solid var(--line); border-bottom-left-radius: 5px; }
+  .bub.guest { align-self: flex-end; background: var(--brand-soft); border: 1px solid rgba(233, 189, 148, .24); color: var(--brand-2); border-bottom-right-radius: 5px; }
+  .bub .t { display: block; font-size: 9.5px; color: var(--muted); margin-top: 3px; font-variant-numeric: tabular-nums; }
+  .ct-in { display: flex; gap: 6px; padding: 9px 10px 11px; border-top: 1px solid var(--line); }
+  .ct-in .input { padding: 9px 12px; border-radius: 12px; }
+  .ct-in .btn { flex: 0 0 auto; }
+  /* ---- 알림 켜기 CTA ---- */
+  .noti-cta {
+    display: flex; align-items: center; gap: 10px; width: calc(100% - 32px); margin: 14px 16px 2px;
+    padding: 11px 13px; border-radius: 15px; text-align: left;
+    background: rgba(233, 189, 148, .1); border: 1px solid rgba(233, 189, 148, .26);
+    box-shadow: inset 0 1px 0 var(--sheen); transition: .2s var(--spring);
+  }
+  .noti-cta:active { transform: scale(.99); }
+  .noti-cta .nc-ico { font-size: 17px; flex: 0 0 auto; }
+  .noti-cta .nc-t { flex: 1 1 auto; min-width: 0; }
+  .noti-cta .nc-t b { display: block; font-size: 12.5px; color: var(--brand-2); }
+  .noti-cta .nc-t em { display: block; font-style: normal; font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+  .noti-cta .nc-go { flex: 0 0 auto; font-size: 11.5px; font-weight: 800; color: #0b0b0e; background: linear-gradient(180deg, #fff, #e8e8ee); border-radius: 999px; padding: 6px 11px; }
+  /* 독 5칸(메뉴·내 주문·현황·알림·내정보)이 390px 폭에서도 한 줄에 들어가게 */
+  .dock { gap: 3px; padding: 6px; }
+  .dock button { position: relative; min-width: 58px; padding: 8px 8px; }
+  .dock button .dot { position: absolute; top: 7px; right: 9px; width: 7px; height: 7px; border-radius: 50%; background: var(--danger); box-shadow: 0 0 0 2px var(--glass); }
+  .tieseg-txt { font-size: 11px; color: var(--muted); text-align: center; padding: 22px 16px 30px; }
+  .dot-live { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--brand); margin-right: 5px; vertical-align: middle; box-shadow: 0 0 0 3px rgba(233, 189, 148, .16); }
+
+  /* ---- 로그인 · 회원가입 ---- */
+  #sheetAuth .seg { margin-bottom: 14px; }
+  .auth-hero { margin: 2px 0 14px; }
+  .auth-hero > b { display: block; font-size: 17px; letter-spacing: -.02em; }
+  .auth-hero p { font-size: 12px; color: var(--sub); line-height: 1.55; margin-top: 6px; }
+  .auth-hero p b { color: var(--brand-2); }
+  .auth-err { min-height: 17px; margin: 2px 2px 10px; font-size: 12px; font-weight: 700; color: var(--danger); }
+  .auth-err.ok { color: var(--ok); }
+  .id-row { display: flex; gap: 8px; }
+  .id-row .input { flex: 1 1 auto; min-width: 0; }
+  .id-row .btn { flex: 0 0 auto; padding-left: 13px; padding-right: 13px; }
+  .auth-note { margin-top: 14px; font-size: 11px; color: var(--muted); line-height: 1.6; }
+  .auth-note b { color: var(--sub); }
+  .acct-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 999px; background: rgba(255,255,255,.05); border: 1px solid var(--line-2); font-size: 11.5px; font-weight: 700; color: var(--sub); font-variant-numeric: tabular-nums; }
+
+  /* ---- 더보기(분야별 메뉴) ---- */
+  .hdr-menu {
+    width: 36px; height: 36px; border-radius: 11px; flex: 0 0 auto; display: grid; place-items: center;
+    background: rgba(255, 255, 255, .05); border: 1px solid var(--line);
+    color: var(--sub); font-size: 16px; line-height: 1; transition: .2s var(--spring);
+  }
+  .hdr-menu:active { transform: scale(.94); background: rgba(255, 255, 255, .1); }
+  .cat-row {
+    display: flex; align-items: center; gap: 11px; width: 100%; margin-bottom: 7px; padding: 13px 13px;
+    border-radius: 15px; text-align: left; background: var(--card); border: 1px solid var(--line);
+    box-shadow: inset 0 1px 0 var(--sheen); transition: .2s var(--spring);
+  }
+  .cat-row:active { transform: scale(.985); }
+  .cat-row .c-ico {
+    width: 32px; height: 32px; border-radius: 10px; flex: 0 0 auto; display: grid; place-items: center;
+    background: rgba(255, 255, 255, .05); border: 1px solid var(--line); font-size: 15px;
+  }
+  .cat-row b { flex: 1 1 auto; min-width: 0; font-size: 14px; letter-spacing: -.01em; }
+  .cat-row .c-n {
+    flex: 0 0 auto; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 800;
+    color: var(--muted); background: rgba(255, 255, 255, .05); border: 1px solid var(--line);
+    font-variant-numeric: tabular-nums;
+  }
+  .cat-row .c-go { flex: 0 0 auto; color: var(--muted); font-size: 15px; }
+  .cat-row.on { border-color: rgba(233, 189, 148, .5); background: var(--brand-soft); }
+  .cat-row.on b { color: var(--brand-2); }
+  .cat-row.on .c-n { color: var(--brand); border-color: rgba(233, 189, 148, .24); background: rgba(233, 189, 148, .1); }
+  .cat-row.on .c-ico { color: var(--brand); border-color: rgba(233, 189, 148, .24); }
+
+  /* ---- 주문 3단계 상태 (접수 → 제조완료 → 입금확인) ---- */
+  .steps { display: flex; align-items: flex-start; margin: 12px 0 2px; }
+  .st { display: flex; flex-direction: column; align-items: center; gap: 5px; width: 62px; flex: 0 0 auto; }
+  .st i {
+    width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center;
+    background: rgba(255, 255, 255, .05); border: 1px solid var(--line-2); color: var(--muted);
+    font-size: 10px; font-style: normal; font-weight: 800; transition: .3s var(--spring);
+  }
+  .st span { font-size: 9.5px; color: var(--muted); font-weight: 700; white-space: nowrap; }
+  .st.on i { background: var(--brand); border-color: var(--brand); color: #0b0b0e; box-shadow: 0 0 12px rgba(233, 189, 148, .45); }
+  .st.on span { color: var(--brand-2); }
+  .st.end i { background: var(--ok); border-color: var(--ok); color: #06210f; box-shadow: 0 0 12px rgba(134, 217, 168, .4); }
+  .st.end span { color: var(--ok); }
+  .st-line { flex: 1 1 auto; height: 2px; border-radius: 2px; background: rgba(255, 255, 255, .08); margin-top: 9px; }
+  .st-line.on { background: linear-gradient(90deg, var(--brand), rgba(233, 189, 148, .5)); }
+  .st-line.end { background: linear-gradient(90deg, rgba(233, 189, 148, .5), var(--ok)); }
+  .paycta {
+    margin-top: 10px; display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 14px;
+    background: rgba(242, 174, 116, .1); border: 1px solid rgba(242, 174, 116, .3);
+  }
+  .paycta .pi { flex: 1 1 auto; min-width: 0; }
+  .paycta b { font-size: 12.5px; color: var(--warn); display: block; }
+  .paycta span { font-size: 11.5px; color: var(--brand-2); font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<div id="app" class="shell">
+
+  <header class="hdr">
+    <div class="hdr-row">
+      <button class="hdr-menu" id="menuBtn" type="button" aria-label="분야별 메뉴 열기">☰</button>
+      <div class="hdr-mark">☕</div>
+      <div class="hdr-title">
+        <b>세종월드교회 카페</b>
+        <span>SEJONG WORLD CAFE</span>
+      </div>
+      <div class="hdr-spacer"></div>
+      <button class="tier-pill" id="tierPill" type="button">
+        <span id="tierName">로그인</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="alert-stack" id="alertStack"></div>
+
+  <main class="main" id="main">
+    <section id="view-menu"></section>
+    <section id="view-orders" class="hide"></section>
+    <section id="view-live" class="hide"></section>
+    <section id="view-chat" class="hide"></section>
+    <section id="view-me" class="hide"></section>
+  </main>
+
+  <div class="cartbar" id="cartbar">
+    <div class="c-info"><b id="cartCount">0잔</b><span id="cartTotal">0원</span></div>
+    <button class="c-go" id="cartGo" type="button">주문서 열기</button>
+  </div>
+
+  <nav class="dock">
+    <button data-view="menu" class="on" type="button"><span class="ico">☕</span>메뉴</button>
+    <button data-view="orders" type="button"><span class="ico">🧾</span>내 주문</button>
+    <button data-view="live" type="button"><span class="ico">📢</span>현황</button>
+    <button data-view="chat" type="button"><span class="dot hide" id="chatDot"></span><span class="ico">💬</span>알림</button>
+    <button data-view="me" type="button"><span class="ico">👤</span>내정보</button>
+  </nav>
+</div>
+
+<!-- ============ 분야별 메뉴 시트 ============ -->
+<section class="sheet" id="sheetCats" aria-hidden="true">
+  <div class="sheet-hdr"><b>분야별 메뉴</b><button class="btn sm ghost" id="catsClose" type="button" style="margin-left:auto">닫기</button></div>
+  <div class="sheet-body" style="padding-top:12px">
+    <div id="catList"></div>
+    <p class="tiny muted" style="text-align:center;padding:4px 8px 18px">분야를 고르면 메뉴 탭에서 그 분야만 보입니다.</p>
+  </div>
+</section>
+
+<!-- ============ 로그인 / 회원가입 시트 ============ -->
+<section class="sheet fit" id="sheetAuth" aria-hidden="true">
+  <div class="sheet-hdr">
+    <b>세종월드교회 카페</b><span class="badge gray" id="authHint">회원 주문</span>
+    <button class="btn sm ghost" id="authClose" type="button" style="margin-left:auto">닫기</button>
+  </div>
+  <div class="sheet-body">
+    <div class="seg" id="authSeg">
+      <button data-tab="login" class="on" type="button">로그인</button>
+      <button data-tab="signup" type="button">회원가입</button>
+    </div>
+
+    <!-- 로그인 -->
+    <div id="authLogin">
+      <div class="auth-hero">
+        <b>다시 오셨네요</b>
+        <p>아이디와 비밀번호만 넣으면 <b>즐겨찾기·주문내역</b>이 그대로 이어집니다.</p>
+      </div>
+      <label class="field"><span>아이디</span>
+        <input class="input" id="liId" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="16" placeholder="예) honggildong">
+      </label>
+      <label class="field"><span>비밀번호</span>
+        <input class="input" id="liPw" type="password" autocomplete="current-password" maxlength="30" placeholder="4자 이상">
+      </label>
+      <p class="auth-err" id="liErr"></p>
+      <p class="auth-note">처음 오셨으면 위의 <b>회원가입</b>을 눌러 주세요. 아이디는 영문·숫자·한글로 2~16자예요.</p>
+    </div>
+
+    <!-- 회원가입 -->
+    <div id="authSignup" class="hide">
+      <div class="auth-hero">
+        <b>아이디 하나만 만들면 돼요</b>
+        <p>이름·나이를 적으면 <b>기수·부서·가격</b>이 자동으로 정해집니다.</p>
+      </div>
+      <label class="field"><span>아이디 (영문·숫자·한글 2~16자)</span>
+        <div class="id-row">
+          <input class="input" id="suId" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="16" placeholder="예) honggildong">
+          <button class="btn sm" id="suIdCheck" type="button">중복 확인</button>
+        </div>
+      </label>
+      <p class="auth-err" id="suIdMsg" style="margin-top:-4px"></p>
+      <label class="field"><span>비밀번호 (4자 이상)</span>
+        <input class="input" id="suPw" type="password" autocomplete="new-password" maxlength="30" placeholder="간편하게 숫자 4자리도 괜찮아요">
+      </label>
+      <label class="field"><span>이름</span>
+        <input class="input" id="suName" autocomplete="name" maxlength="20" placeholder="예) 홍길동">
+      </label>
+      <label class="field"><span>나이 (숫자만)</span>
+        <input class="input" id="suAge" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="예) 29">
+      </label>
+      <div style="padding:13px;border-radius:13px;background:var(--brand-soft)">
+        <div class="small sub">자동 계산</div>
+        <div class="row mt6" style="flex-wrap:wrap;gap:4px"><b id="suTier" style="font-size:16px;color:var(--brand);letter-spacing:-.01em">나이 입력 필요</b></div>
+        <div class="tiny muted mt6" id="suCalc">예) 29 입력 → 11기 · 청년3부 · 청년처 가격</div>
+      </div>
+      <p class="auth-err" id="suErr" style="margin-top:12px"></p>
+      <p class="auth-note">비밀번호는 그대로 두지 않고 <b>SHA-256 해시</b>로 바꿔 보관해요.<br>즐겨찾기·주문내역은 계정에 남아서, 로그아웃했다가 다시 로그인해도 그대로입니다.</p>
+    </div>
+  </div>
+  <div class="sheet-foot">
+    <button class="btn primary block" id="authSubmit" type="button">로그인</button>
+  </div>
+</section>
+
+<!-- ============ 내 정보 수정 시트 ============ -->
+<section class="sheet fit" id="sheetProfile" aria-hidden="true">
+  <div class="sheet-hdr">
+    <b>내 정보 수정</b><span class="badge gray" id="pfAcct">-</span>
+    <button class="btn sm ghost" id="profileClose" type="button" style="margin-left:auto">닫기</button>
+  </div>
+  <div class="sheet-body">
+    <p class="sub small">나이로 기수·부서를 계산해 청년처 / 대학부 가격이 자동 적용됩니다. <b>37세 이상은 청년처 가격</b>입니다.</p>
+    <div class="mt14">
+      <label class="field"><span>이름</span>
+        <input class="input" id="pfName" autocomplete="name" maxlength="20" placeholder="예) 홍길동">
+      </label>
+      <label class="field"><span>나이 (숫자만)</span>
+        <input class="input" id="pfAge" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="예) 29">
+      </label>
+      <div style="padding:13px;border-radius:13px;background:var(--brand-soft)">
+        <div class="small sub">자동 계산</div>
+        <div class="row mt6" style="flex-wrap:wrap;gap:4px"><b id="pfTier" style="font-size:16px;color:var(--brand);letter-spacing:-.01em">-</b></div>
+        <div class="tiny muted mt6" id="pfCalc">-</div>
+      </div>
+    </div>
+
+    <div class="mt20">
+      <div class="row between"><b style="font-size:12.5px">비밀번호 변경</b><span class="tiny muted">바꿀 때만 적어 주세요</span></div>
+      <label class="field mt10"><span>지금 비밀번호</span>
+        <input class="input" id="pfPwOld" type="password" autocomplete="current-password" maxlength="30">
+      </label>
+      <label class="field"><span>새 비밀번호 (4자 이상)</span>
+        <input class="input" id="pfPwNew" type="password" autocomplete="new-password" maxlength="30">
+      </label>
+      <p class="auth-err" id="pfErr"></p>
+    </div>
+  </div>
+  <div class="sheet-foot">
+    <button class="btn primary block" id="profileSave" type="button">저장</button>
+  </div>
+</section>
+
+<!-- ============ 옵션 시트 ============ -->
+<section class="sheet fit" id="sheetOpt" aria-hidden="true">
+  <div class="sheet-hdr"><b id="optName">옵션</b><button class="btn sm ghost" id="optClose" type="button" style="margin-left:auto">닫기</button></div>
+  <div class="sheet-body">
+    <div id="optBody"></div>
+    <div class="mt20">
+      <div class="small sub" style="margin-bottom:6px">수량</div>
+      <div class="qty">
+        <button id="qtyMinus" type="button">−</button>
+        <b id="qtyVal">1</b>
+        <button id="qtyPlus" type="button">+</button>
+      </div>
+    </div>
+  </div>
+  <div class="sheet-foot">
+    <button class="btn primary block" id="optAdd" type="button">장바구니 담기</button>
+  </div>
+</section>
+
+<!-- ============ 주문서 시트 ============ -->
+<section class="sheet" id="sheetOrder" aria-hidden="true">
+  <div class="sheet-hdr">
+    <b>주문서</b><span class="badge gray" id="orderCnt">0잔</span>
+    <button class="btn sm danger" id="orderClear" type="button" style="margin-left:auto"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v5M14 11v5"/></svg>전체 삭제</button>
+    <button class="btn sm ghost" id="orderClose" type="button">닫기</button>
+  </div>
+  <div class="sheet-body">
+    <div id="orderLines"></div>
+
+    <div class="mt14">
+      <div class="small sub" style="margin-bottom:6px">주문 방식</div>
+      <div class="seg" id="modeSeg">
+        <button data-mode="pre" class="on" type="button">미리 주문</button>
+        <button data-mode="onsite" type="button">현장 주문</button>
+      </div>
+      <p class="tiny muted mt6" id="modeHint">예배 전·중간에 미리 주문해 두면 카운터에서 받아 가시면 됩니다.</p>
+    </div>
+
+    <div class="mt14">
+      <label class="field"><span>주문 요청 메시지</span>
+        <textarea class="textarea" id="orderMsg" maxlength="200" placeholder="예) 얼음 적게 넣어 주세요 / 15분 뒤에 갈게요 / 텀블러 사용"></textarea>
+      </label>
+    </div>
+
+    <div class="mt6">
+      <div class="small sub" style="margin-bottom:6px">결제 방법</div>
+      <div class="seg" id="paySeg">
+        <button data-pay="transfer" class="on" type="button">계좌이체</button>
+        <button data-pay="cash" type="button">현장 현금</button>
+      </div>
+      <div class="note" id="payHint">결제 단말기가 없어 계좌이체 또는 현장 현금으로 결제합니다.</div>
+    </div>
+
+    <div class="mt14" id="orderSum"></div>
+  </div>
+  <div class="sheet-foot">
+    <div class="row between" style="margin-bottom:9px">
+      <span class="small sub">결제할 금액</span>
+      <b class="tnum" id="orderTotalFoot" style="font-size:18px;color:var(--brand);letter-spacing:-.02em">0원</b>
+    </div>
+    <button class="btn primary block" id="orderSubmit" type="button">주문하기</button>
+  </div>
+</section>
+
+<!-- ============ 접수 완료 시트 ============ -->
+<section class="sheet fit" id="sheetDone" aria-hidden="true">
+  <div class="sheet-hdr"><b>주문 접수</b><button class="btn sm ghost" id="doneClose" type="button" style="margin-left:auto">닫기</button></div>
+  <div class="sheet-body" id="doneBody"></div>
+  <div class="sheet-foot"><button class="btn primary block" id="doneOk" type="button">확인</button></div>
+</section>
+
+<script>
+  /* Firebase 모듈을 받아 오는 동안에도 로그인 화면이 먼저 뜨도록 (세션이 없을 때만) */
+  try {
+    var sess = JSON.parse(localStorage.getItem('cafe.session') || 'null');
+    if (!sess || !sess.acct) setTimeout(function () {
+      var box = document.getElementById('sheetAuth');
+      if (box) box.classList.add('open');
+    }, 240);
+  } catch (e) { }
+</script>
+<script type="module">
+import {
+  db, BRAND, CATS, CAT_NAME, HANDDRIP_NOTE, DEFAULT_CONFIG, won, tierOf, tierLabel, tierShort,
+  priceOf, deviceUid, shortId, timeAgo, hhmm, esc, lockZoom, ensureMenus, localProfile,
+  hydrateProfile, whoTag, tierName, getTiers, menuMatches, itemsSummary, memberKeyOf, giFromAge, profileFrom,
+  acctOf, acctProblem, pwProblem, pwHashOf, newSalt,
+  watchConfig, collection, doc, addDoc, getDoc, setDoc, updateDoc, arrayUnion, onSnapshot, query, where, ORDER_STATUS, channelLabel, copyText,
+  ownerStatusOf, ownerTitle, OWNER_PLACES, OWNER_ORDER,
+  beep, buzz, notify, askNotifyPermission, registerPush, pushTokenLocal, pushTokensOf, PUSH, pushAvailable, sendPush
+} from './core.js?v=23';
+
+lockZoom();
+
+/* ---------------- 상태 ---------------- */
+const S = {
+  profile: hydrateProfile(localProfile()),
+  cfg: { ...DEFAULT_CONFIG },
+  menus: [],
+  cart: {},           // key -> {id, name, price, option, qty}
+  view: 'menu',
+  cat: 'all',
+  mode: 'pre',
+  pay: 'transfer',
+  orders: [],
+  queue: [],           // 카페 전체 진행 중 주문(실시간 현황)
+  msgs: [],            // 내 알림·채팅 메시지
+  opt: null,          // {menu, option, qty}
+  q: '',              // 메뉴 검색어
+  fav: [],            // 즐겨찾기 메뉴 id
+  all: [],            // Firestore 전체 주문(내 것만 골라 쓰기 전)
+  authTab: 'login',   // 로그인 / 회원가입
+  ready: false
+};
+
+/* ---------------- 계정 세션 ----------------
+   로그인하면 uid 가 아이디(계정 문서 id)가 되고, 기기 식별자는 로그인 전에만 씁니다.
+   로그아웃해도 서버의 members/{아이디} 는 그대로 두므로 즐겨찾기·주문내역이 남습니다. */
+const SESSION_KEY = 'cafe.session';
+const deviceId = deviceUid();
+function readSession() {
+  try { const v = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); return v && typeof v.acct === 'string' ? v.acct : ''; } catch (e) { return ''; }
+}
+function writeSession(acct) {
+  try {
+    if (acct) localStorage.setItem(SESSION_KEY, JSON.stringify({ acct, at: Date.now() }));
+    else localStorage.removeItem(SESSION_KEY);
+  } catch (e) { }
+}
+let ACCT = readSession();
+let uid = ACCT || deviceId;
+if (!ACCT) { try { localStorage.removeItem('cafe.profile'); } catch (e) { } S.profile = null; }
+
+const tier = () => S.profile?.tier || tierOf(S.profile?.gi);
+const priceFor = m => S.profile ? priceOf(m, tier()) : null;
+
+const $ = s => document.querySelector(s);
+const el = (t, c, h) => { const n = document.createElement(t); if (c) n.className = c; if (h != null) n.innerHTML = h; return n; };
+
+/* ---------------- 토스트 ---------------- */
+let toastTimer;
+function toast(msg) {
+  let t = $('.toast');
+  if (!t) { t = el('div', 'toast'); document.body.appendChild(t); }
+  t.textContent = msg;
+  // 시트(가입·옵션·주문서)가 열려 있으면 토스트는 위쪽으로, 아니면 장바구니 바·독 위로
+  const sheetOn = !!document.querySelector('.sheet.open');
+  const bar = $('#cartbar');
+  const barOn = bar && bar.classList.contains('show');
+  t.classList.toggle('top', sheetOn);
+  // 바 높이는 움직임과 상관없는 offsetHeight 기준
+  const dockH = (document.querySelector('.dock') || {}).offsetHeight || 0;
+  t.style.bottom = (!sheetOn && barOn)
+    ? `calc(env(safe-area-inset-bottom) + ${dockH + bar.offsetHeight + 34}px)`
+    : '';
+  t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 1900);
+}
+
+/* ---------------- 설정(계좌·PIN) ---------------- */
+watchConfig(c => {
+  S.cfg = c;
+  // 사장님이 가격 그룹(나이 구간)을 바꾸면 내 가격도 다시 계산합니다
+  if (S.profile) {
+    const p2 = hydrateProfile(S.profile);
+    if (p2.tier !== S.profile.tier || p2.dept !== S.profile.dept) { S.profile = p2; renderTierPill(); }
+  }
+  if (S.view === 'orders') renderOrders();
+  if (S.view === 'live') renderLive();
+  if (S.view === 'me') renderMe();
+  if (S.view === 'menu') renderMenu(true);
+});
+
+/* ---------------- 메뉴 실시간 ---------------- */
+const menusQ = collection(db, 'menus');
+onSnapshot(menusQ, snap => {
+  S.menus = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+    .filter(m => m && m.name)
+    .sort((a, b) => (a.sort || 0) - (b.sort || 0) || String(a.name).localeCompare(String(b.name), 'ko'));
+  S.ready = true;
+  renderMenu();
+}, err => { console.warn('menus', err); $('.main').innerHTML = '<div class="empty"><b>메뉴를 불러오지 못했어요</b><span>잠시 후 다시 열어 주세요</span></div>'; });
+
+/* ---------------- 내 주문 + 카페 실시간 현황 ---------------- */
+/* 이 기기(uid)로 넣은 주문 + 같은 회원키(이름_나이)로 넣은 키오스크 주문을 모두 내 것으로 봅니다 */
+function isMine(o) {
+  if (!o) return false;
+  if (ACCT && (o.accountId === ACCT || o.uid === ACCT)) return true;
+  if (o.uid && o.uid === uid) return true;
+  const k = memberKeyOf(S.profile || {});
+  if (k && o.memberKey === k) return true;
+  if (S.profile && o.name === S.profile.name && Number(o.age) === Number(S.profile.age)) return true;
+  if (k && !o.memberKey && memberKeyOf({ name: o.name, age: o.age }) === k) return true;
+  return false;
+}
+/* 입금 확인까지 끝난 주문 = 정리된 주문. 내역에는 남기고 대화는 지웁니다. */
+const isSettled = o => !!o && (o.status === 'done' || o.payStatus === 'paid');
+
+/* 화면에 쓰는 내 주문·카페 전체 진행 주문을 S.all 에서 다시 골라냅니다 (로그인·로그아웃 직후에도 사용) */
+function deriveOrders() {
+  const all = S.all;
+  S.orders = all.filter(isMine).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+  S.queue = all.filter(o => o.status === 'new' || o.status === 'made').sort((a, b) => (a.ts || 0) - (b.ts || 0));
+}
+
+onSnapshot(collection(db, 'orders'), snap => {
+  S.all = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  deriveOrders();
+  tidySettledChats();
+  clearSettledAlerts();
+  checkAlerts();
+  updateChatDot();
+  if (S.view === 'orders') renderOrders();
+  if (S.view === 'live') renderLive();
+  if (S.view === 'chat') updateChatThreads();
+}, err => console.warn('orders', err));
+
+/* 예전에 끝난 주문에 남아 있는 대화는 이 기기에서 한 번만 비워 둡니다 */
+function tidySettledChats() {
+  for (const o of S.orders) {
+    if (!isSettled(o) || !orderMsgs(o).length) continue;
+    const key = 'cafe.chatclean.' + o.id;
+    try { if (localStorage.getItem(key)) continue; localStorage.setItem(key, '1'); } catch (e) { return; }
+    updateDoc(doc(db, 'orders', o.id), { chat: [], chatClearedAt: Date.now() }).catch(e => console.warn('chat clean', e));
+  }
+}
+
+/* 입금까지 끝난 주문의 배너(미입금 요청·나왔습니다·채팅)는 바로 내립니다 */
+function clearSettledAlerts() {
+  const settled = new Set(S.orders.filter(isSettled).map(o => o.id));
+  if (!settled.size) return;
+  document.querySelectorAll('#alertStack .alert[data-order]').forEach(b => {
+    if (settled.has(b.dataset.order)) b.remove();
+  });
+}
+
+/* ---------------- 알림(제조 완료 / 미입금 요청) ---------------- */
+let seenKey = 'cafe.seen.' + uid;
+let seen = {};
+function reloadSeen() {
+  seenKey = 'cafe.seen.' + uid;
+  try { seen = JSON.parse(localStorage.getItem(seenKey) || '{}'); } catch (e) { seen = {}; }
+}
+reloadSeen();
+const saveSeen = () => localStorage.setItem(seenKey, JSON.stringify(seen));
+
+let firstPass = true;
+function checkAlerts() {
+  let changed = false;
+  const now = Date.now();
+  for (const o of S.orders) {
+    if (isSettled(o)) continue;            // 입금까지 끝난 주문은 알림·대화를 띄우지 않습니다
+    const s = seen[o.id] || (seen[o.id] = {});
+    const fresh = ts => ts && (now - ts) < 15 * 60 * 1000;   // 15분 안에 온 알림만 처음 열 때도 띄움
+    if (o.madeAt && s.made !== o.madeAt) {
+      s.made = o.madeAt; changed = true;
+      if (!firstPass || fresh(o.madeAt)) pushAlert('ready', o);
+    }
+    if (o.payRequestAt && s.pay !== o.payRequestAt) {
+      s.pay = o.payRequestAt; changed = true;
+      if (!firstPass || fresh(o.payRequestAt)) pushAlert('pay', o);
+    }
+    const lastShop = orderMsgs(o).filter(m => m.from === 'shop' && m.kind === 'msg').pop();
+    if (lastShop && s.chat !== lastShop.ts) {
+      s.chat = lastShop.ts; changed = true;
+      if (!firstPass || fresh(lastShop.ts)) {
+        pushChatAlert(o, lastShop.text);
+        notify(`사장님 · #${shortId(o.id)}`, lastShop.text);
+      }
+    }
+  }
+  firstPass = false;
+  if (changed) saveSeen();
+}
+
+function pushAlert(kind, o) {
+  const stack = $('#alertStack');
+  const ready = kind === 'ready';
+  const box = el('div', 'alert ' + (ready ? 'ready' : 'pay'));
+  box.dataset.order = o.id;
+  box.innerHTML = ready
+    ? `<span class="a-ico">✅</span><div class="grow"><b>${esc(o.name)}님, 나왔습니다!</b><span>#${shortId(o.id)} · 카운터에서 받아 가세요</span></div>`
+    : `<span class="a-ico">💰</span><div class="grow"><b>미입금 결제 요청</b><span>#${shortId(o.id)} · ${esc(S.cfg.bank)} ${esc(S.cfg.account)}</span></div>`;
+  if (!ready) {
+    const cp = el('button', 'btn sm', '복사');
+    cp.style.cssText = 'background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.24);font-size:12px;padding:7px 10px';
+    cp.onclick = async () => { const ok = await copyText(S.cfg.account); toast(ok ? '계좌번호 복사됨' : '복사 실패'); };
+    box.appendChild(cp);
+  }
+  const x = el('button', 'a-x', '✕');
+  x.onclick = () => box.remove();
+  box.appendChild(x);
+  stack.appendChild(box);
+  setTimeout(() => box.remove(), 15000);
+
+  beep(ready ? 'ready' : 'pay');
+  buzz(ready ? [160, 80, 160, 80, 220] : [120, 60, 120]);
+  notify(ready ? '음료 나왔습니다 ☕' : '미입금 결제 요청',
+    ready ? `${o.name}님 주문 #${shortId(o.id)} 준비 완료` : `${won(o.total)} 입금 부탁드립니다`);
+  if (navigator.vibrate) { /* noop */ }
+}
+
+function pushChatAlert(o, text) {
+  const stack = $('#alertStack');
+  const box = el('div', 'alert ready');
+  box.dataset.order = o.id;
+  box.innerHTML = `<span class="a-ico">💬</span><div class="grow"><b>사장님 · #${shortId(o.id)}</b><span>${esc(text)}</span></div>`;
+  const x = el('button', 'a-x', '✕');
+  x.onclick = e => { e.stopPropagation(); box.remove(); };
+  box.appendChild(x);
+  box.onclick = () => { box.remove(); setView('chat'); };
+  stack.appendChild(box);
+  setTimeout(() => box.remove(), 15000);
+  beep('pay'); buzz([90, 60, 90]);
+}
+
+/* ---------------- 상단 요금제 표시 ---------------- */
+function renderTierPill() {
+  const p = $('#tierPill'), n = $('#tierName');
+  n.textContent = (S.profile && ACCT) ? `${tierShort(tier())} 가격` : '로그인';
+  p.classList.remove('hide');
+}
+$('#tierPill').onclick = () => {
+  if (!ACCT) openAuth('login');
+  else setView('me');
+};
+
+/* ---------------- 메뉴 즐겨찾기 ---------------- */
+const favKey = () => 'cafe.fav.' + uid;
+let favAt = 0;   // 즐겨찾기를 마지막으로 바꾼 시각 (기기 ↔ Firestore 비교용)
+
+function loadFavLocal() {
+  try {
+    const v = JSON.parse(localStorage.getItem(favKey()) || 'null');
+    if (Array.isArray(v)) { S.fav = v.filter(x => typeof x === 'string'); favAt = 0; }
+    else if (v && Array.isArray(v.ids)) { S.fav = v.ids.filter(x => typeof x === 'string'); favAt = Number(v.at) || 0; }
+    else { S.fav = []; favAt = 0; }
+  } catch (e) { S.fav = []; favAt = 0; }
+}
+function saveFavLocal() {
+  try { localStorage.setItem(favKey(), JSON.stringify({ ids: S.fav, at: favAt })); } catch (e) { }
+}
+function saveFavRemote() {
+  favAt = Date.now();
+  saveFavLocal();
+  if (!ACCT) return;                       // 로그인 전엔 서버에 쓰지 않습니다
+  setDoc(doc(db, 'members', ACCT),
+    { uid: ACCT, accountId: ACCT, name: S.profile?.name || '', fav: S.fav, favAt, updatedAt: favAt }, { merge: true })
+    .catch(e => console.warn('fav save', e));
+}
+async function pullFav() {
+  try {
+    const snap = await getDoc(doc(db, 'members', uid));
+    if (!snap.exists()) return;
+    const d = snap.data();
+    const remote = Array.isArray(d.fav) ? d.fav.filter(x => typeof x === 'string') : [];
+    const remoteAt = Number(d.favAt) || 0;
+    if (remoteAt > favAt) {
+      // 다른 기기에서 더 나중에 바꾼 기록이 있으면 그것을 따릅니다
+      S.fav = remote; favAt = remoteAt; saveFavLocal(); renderMenu();
+    } else if (!favAt && remote.length) {
+      // 이 기기에 기록이 없을 때(처음 접속)만 서버 목록을 합쳐 둡니다
+      S.fav = Array.from(new Set([...remote, ...S.fav])); favAt = Date.now(); saveFavLocal(); renderMenu();
+    }
+  } catch (e) { console.warn('fav pull', e); }
+}
+const isFav = id => S.fav.includes(id);
+let favBump = null;
+function toggleFav(id) {
+  if (!ACCT || !S.profile) { openAuth('login'); return; }   // 즐겨찾기는 계정에 담깁니다
+  const on = !isFav(id);
+  S.fav = on ? [...S.fav, id] : S.fav.filter(x => x !== id);
+  favBump = id;
+  saveFavRemote();
+  toast(on ? '★ 즐겨찾기에 담아 두었어요' : '즐겨찾기에서 뺐어요');
+  buzz(18);
+  renderChips(); fillMenuList();
+}
+
+/* ---------------- 메뉴 화면 ---------------- */
+const favCount = () => S.menus.filter(m => isFav(m.id)).length;
+
+function menuGroups() {
+  const favOnly = S.cat === 'fav';
+  const cats = (S.cat === 'all' || favOnly) ? CATS : CATS.filter(c => c.key === S.cat);
+  const out = [];
+  for (const c of cats) {
+    const items = S.menus.filter(m => m.cat === c.key && (!favOnly || isFav(m.id)) && menuMatches(m, S.q));
+    if (items.length) out.push({ cat: c, items });
+  }
+  return out;
+}
+
+function renderChips() {
+  const box = $('#catChips');
+  if (!box) return;
+  const n = favCount();
+  box.innerHTML = `
+    <button class="chip ${S.cat === 'all' ? 'on' : ''}" data-cat="all" type="button">전체</button>
+    <button class="chip ${S.cat === 'fav' ? 'on' : ''}" data-cat="fav" type="button">★ 즐겨찾기${n ? ` ${n}` : ''}</button>
+    ${CATS.map(c => `<button class="chip ${S.cat === c.key ? 'on' : ''}" data-cat="${c.key}" type="button">${c.name}</button>`).join('')}`;
+  box.querySelectorAll('.chip').forEach(b => b.onclick = () => {
+    S.cat = b.dataset.cat;
+    renderChips(); fillMenuList();
+    const chips = $('#catChips');
+    if (chips) chips.scrollIntoView({ block: 'nearest' });
+  });
+}
+
+function fillMenuList() {
+  const box = $('#menuList');
+  if (!box) return;
+  const groups = menuGroups();
+  const total = groups.reduce((a, g) => a + g.items.length, 0);
+  const q = S.q.trim();
+  let html = '';
+  if (q && total) {
+    html += `<div class="search-meta" style="padding:6px 16px 0">‘<b>${esc(q)}</b>’ ${total}종 찾았어요</div>`;
+  }
+  if (!total) {
+    const favEmpty = S.cat === 'fav' && !favCount();
+    html += `<div class="empty" style="padding:40px 20px">
+      <span class="e-ico">${favEmpty ? '☆' : '🔍'}</span>
+      <b>${favEmpty ? '아직 즐겨찾기한 메뉴가 없어요' : q ? '찾는 메뉴가 없어요' : '메뉴가 없어요'}</b>
+      <span>${favEmpty ? '메뉴 오른쪽 ☆ 를 누르면 여기에 모아 둘 수 있어요' : q ? '다른 낱말로 찾아보세요' : '사장님이 메뉴를 등록하면 여기에 보입니다'}</span>
+      ${q ? '<button class="btn sm mt14" id="clearQ" type="button">검색어 지우기</button>' : ''}
+    </div>`;
+  }
+  for (const g of groups) {
+    const c = g.cat, items = g.items;
+    html += `<div class="cat-head"><b>${c.name}</b><div class="line"></div><em>${items.length}종</em></div>`;
+    if (c.key === 'handdrip') html += `<div class="note" style="margin:0 16px 8px">⏳ ${esc(HANDDRIP_NOTE)}</div>`;
+    html += `<div class="pad" style="padding-top:0;padding-bottom:2px">`;
+    for (const m of items) {
+      const p = priceFor(m);
+      const on = isFav(m.id);
+      const tags = (m.tags || []).map(t => `<span class="badge ${/BEST/.test(t) ? '' : /NEW/.test(t) ? 'new' : /HOT/.test(t) ? 'hot' : 'gray'}">${esc(t)}</span>`).join('');
+      const priceHtml = p != null
+        ? `<div class="menu-price tnum">${won(p)}</div>`
+        : `<div class="menu-price tnum" style="font-size:12px;color:var(--sub)">${esc(tierName('youth'))} ${won(m.youth)}<br>${esc(tierName('college'))} ${won(m.college)}</div>`;
+      html += `<div class="menu-row ${m.soldout ? 'soldout' : ''}" data-id="${m.id}">
+        <div class="menu-info">
+          <div class="menu-name">${esc(m.name)} ${tags} ${m.soldout ? '<span class="badge gray">품절</span>' : ''}</div>
+          ${m.desc ? `<div class="menu-desc">${esc(m.desc)}</div>` : ''}
+          ${m.temp === 'both' ? '<div class="menu-desc">HOT / ICED</div>' : m.temp === 'hot' && !(m.tags || []).includes('ONLY HOT') ? '<div class="menu-desc">HOT</div>' : ''}
+        </div>
+        ${priceHtml}
+        <button class="fav-btn ${on ? 'on' : ''}" data-fav="${m.id}" type="button" aria-pressed="${on}" aria-label="${on ? '즐겨찾기 해제' : '즐겨찾기에 담기'}">${on ? '★' : '☆'}</button>
+        <button class="menu-add" data-add="${m.id}" type="button" ${m.soldout ? 'disabled' : ''}>+</button>
+      </div>`;
+    }
+    html += `</div>`;
+  }
+  box.innerHTML = html;
+  box.querySelectorAll('[data-fav]').forEach(b => b.onclick = e => { e.stopPropagation(); toggleFav(b.dataset.fav); });
+  box.querySelectorAll('[data-add]').forEach(b => b.onclick = e => {
+    e.stopPropagation();
+    const m = S.menus.find(x => x.id === b.dataset.add);
+    if (m) pickItem(m);
+  });
+  const cq = $('#clearQ');
+  if (cq) cq.onclick = () => setQ('');
+  if (favBump) {
+    const fb = box.querySelector(`[data-fav="${favBump}"]`);
+    if (fb) fb.classList.add('fav-pop');
+    favBump = null;
+  }
+}
+
+function setQ(v) {
+  S.q = v;
+  const wrap = $('#menuSearch'), inp = $('#menuQ');
+  if (wrap) wrap.classList.toggle('has-q', !!v);
+  if (inp && inp.value !== v) inp.value = v;
+  if (String(v).trim() && S.cat !== 'all' && S.cat !== 'fav') { S.cat = 'all'; renderChips(); }
+  fillMenuList();
+}
+
+/* ---------------- 사장님 위치·상태 배너 ----------------
+   사장님이 config/app 에 남긴 지금 계신 곳을 손님 화면 맨 위에 그대로 보여 줍니다.
+   출타중이면 색부터 다르게 해서 헛걸음하지 않게 합니다. */
+function ownerBanner() {
+  const st = ownerStatusOf(S.cfg);
+  const out = st.id === 'out';
+  const when = st.updatedAt ? timeAgo(st.updatedAt) + ' 확인' : '';
+  const sub = [st.memo, when].filter(Boolean).join(' · ');
+  return `<section class="owner-bar${out ? ' out' : ''}">
+      <div class="ob-ico">${out ? '🚶' : st.place.ico}</div>
+      <div class="ob-tx"><b>${esc(ownerTitle(st))}</b><span>${esc(sub || '방금 확인')}</span></div>
+      <i class="ob-live" aria-hidden="true"></i>
+    </section>`;
+}
+
+function renderMenu(force) {
+  const root = $('#view-menu');
+  if (!S.ready) {
+    root.innerHTML = '<div style="padding-top:14px">' + Array(6).fill('<div class="skel"></div>').join('') + '</div>';
+    return;
+  }
+  if (!S.menus.length) {
+    root.innerHTML = `<div class="empty"><span class="e-ico">☕</span><b>메뉴를 준비하고 있어요</b><span>사장님이 메뉴를 등록하면 여기에 보입니다</span></div>`;
+    return;
+  }
+  if (!force && $('#menuList')) { renderChips(); fillMenuList(); return; }
+  root.innerHTML = `
+    ${ownerBanner()}
+    <div class="hero">
+      <b>${(S.profile && ACCT) ? `${esc(S.profile.name)}님, 무엇을 드릴까요?` : '로그인하고 주문해 주세요'}</b>
+      <p>${(S.profile && ACCT) ? `${whoTag(S.profile)} 적용 중` : '아이디만 만들면 즐겨찾기·주문내역이 그대로 이어져요'}</p>
+      <div class="hero-row">
+        <span class="hero-chip">미리 주문 가능</span>
+        <span class="hero-chip">계좌이체 · 현금</span>
+        <span class="hero-chip">나오면 알림</span>
+      </div>
+    </div>
+    <div class="note">결제 단말기가 없어 <b>계좌이체(${esc(S.cfg.bank)} ${esc(S.cfg.holder)})</b> 또는 <b>현장 현금</b>으로 결제합니다.</div>
+    <div class="search-wrap">
+      <div class="searchbar ${S.q ? 'has-q' : ''}" id="menuSearch">
+        <span class="s-ico">🔍</span>
+        <input id="menuQ" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="메뉴 이름 · 설명으로 찾기" value="${esc(S.q)}">
+        <button class="s-clear" id="menuQClear" type="button" aria-label="검색어 지우기">✕</button>
+      </div>
+    </div>
+    <div class="chips" id="catChips"></div>
+    <div id="menuList"></div>`;
+
+  const inp = $('#menuQ');
+  const searchAcross = v => {
+    // 검색어를 넣으면 분야에 갇히지 않고 전체 메뉴에서 찾습니다 (TEA에서 '라떼' 검색해 빈 화면 보는 일 방지)
+    if (String(v).trim() && S.cat !== 'all' && S.cat !== 'fav') { S.cat = 'all'; renderChips(); }
+  };
+  inp.oninput = () => { S.q = inp.value; $('#menuSearch').classList.toggle('has-q', !!inp.value); searchAcross(inp.value); fillMenuList(); };
+  inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); inp.blur(); } };
+  $('#menuQClear').onclick = () => { setQ(''); inp.focus(); };
+  renderChips();
+  fillMenuList();
+}
+
+/* ---------------- 더보기 · 분야별 메뉴 ---------------- */
+const CAT_ICO = { coffee: '☕', beverage: '🥤', ade: '🍋', handdrip: '🫖', tea: '🍵', dessert: '🧁' };
+
+function catCount(key) {
+  if (key === 'all') return S.menus.filter(m => menuMatches(m, S.q)).length;
+  if (key === 'fav') return S.menus.filter(m => isFav(m.id) && menuMatches(m, S.q)).length;
+  return S.menus.filter(m => m.cat === key && menuMatches(m, S.q)).length;
+}
+
+function renderCatSheet() {
+  const rows = [
+    { key: 'all', name: '전체 메뉴', ico: '☰' },
+    { key: 'fav', name: '즐겨찾기', ico: '★' },
+    ...CATS.map(c => ({ key: c.key, name: c.name, ico: CAT_ICO[c.key] || '•' }))
+  ];
+  const box = $('#catList');
+  box.innerHTML = rows.map(r => `<button class="cat-row ${S.cat === r.key ? 'on' : ''}" data-cat="${r.key}" type="button">
+      <span class="c-ico">${r.ico}</span>
+      <b>${esc(r.name)}</b>
+      <span class="c-n">${catCount(r.key)}</span>
+      <span class="c-go">›</span>
+    </button>`).join('');
+  box.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => {
+    S.cat = b.dataset.cat;
+    $('#sheetCats').classList.remove('open');
+    setView('menu');            // 메뉴 탭으로 이동하면서 renderMenu → renderChips/fillMenuList 가 S.cat 를 반영합니다
+    $('.main').scrollTop = 0;
+    buzz(12);
+  });
+}
+
+$('#menuBtn').onclick = () => { renderCatSheet(); $('#sheetCats').classList.add('open'); };
+$('#catsClose').onclick = () => $('#sheetCats').classList.remove('open');
+
+/* ---------------- 아이템 옵션 ---------------- */
+function pickItem(m) {
+  if (!ACCT || !S.profile) { openAuth('login'); return; }
+  const flavors = m.flavors || [];
+  const needsTemp = m.temp === 'both';
+  if (!needsTemp && !flavors.length) { addToCart(m, '', 1); return; }
+  S.opt = { m, option: flavors.length ? flavors[0] : (m.temp === 'hot' ? 'HOT' : 'ICED'), qty: 1 };
+  $('#optName').textContent = m.name;
+  renderOpt();
+  $('#sheetOpt').classList.add('open');
+}
+function renderOpt() {
+  const { m, option } = S.opt;
+  const p = priceOf(m, tier());
+  let html = `<div class="row between"><span class="small sub">${tierLabel(tier())}</span><b style="color:var(--brand);font-size:17px" class="tnum">${won(p)}</b></div>`;
+  if (m.desc) html += `<div class="small muted mt6">${esc(m.desc)}</div>`;
+  const flavors = m.flavors || [];
+  if (flavors.length) {
+    html += `<div class="mt14"><div class="small sub" style="margin-bottom:6px">맛 선택</div><div class="opt-grid">
+      ${flavors.map(f => `<button class="opt-btn ${option === f ? 'on' : ''}" data-opt="${esc(f)}" type="button">${esc(f)}</button>`).join('')}
+    </div></div>`;
+  } else {
+    html += `<div class="mt14"><div class="small sub" style="margin-bottom:6px">온도 선택</div><div class="opt-grid">
+      <button class="opt-btn ${option === 'HOT' ? 'on' : ''}" data-opt="HOT" type="button">🔥 HOT</button>
+      <button class="opt-btn ${option === 'ICED' ? 'on' : ''}" data-opt="ICED" type="button">🧊 ICED</button>
+    </div></div>`;
+  }
+  $('#optBody').innerHTML = html;
+  $('#optBody').querySelectorAll('[data-opt]').forEach(b => b.onclick = () => { S.opt.option = b.dataset.opt; renderOpt(); });
+  $('#qtyVal').textContent = S.opt.qty;
+}
+$('#qtyMinus').onclick = () => { if (S.opt.qty > 1) { S.opt.qty--; $('#qtyVal').textContent = S.opt.qty; } };
+$('#qtyPlus').onclick = () => { if (S.opt.qty < 20) { S.opt.qty++; $('#qtyVal').textContent = S.opt.qty; } };
+$('#optAdd').onclick = () => { addToCart(S.opt.m, S.opt.option, S.opt.qty); $('#sheetOpt').classList.remove('open'); };
+$('#optClose').onclick = () => $('#sheetOpt').classList.remove('open');
+
+/* ---------------- 장바구니 ---------------- */
+function addToCart(m, option, qty) {
+  const key = m.id + '|' + (option || '');
+  const p = priceOf(m, tier());
+  if (S.cart[key]) S.cart[key].qty += qty;
+  else S.cart[key] = { id: m.id, name: m.name, option: option || '', price: p, qty };
+  renderCart();
+  toast(`${m.name} 담았어요`);
+  buzz(20);
+}
+function cartList() { return Object.values(S.cart); }
+function cartCount() { return cartList().reduce((a, i) => a + i.qty, 0); }
+function cartTotal() { return cartList().reduce((a, i) => a + i.qty * i.price, 0); }
+// 담아 둔 사이에 사장님이 가격을 바꿨거나 내 가격대가 달라졌으면 장바구니 가격도 지금 기준으로 맞춥니다
+function repricingCart() {
+  for (const i of cartList()) {
+    const m = S.menus.find(x => x.id === i.id);
+    if (m) i.price = priceOf(m, tier());
+  }
+}
+function renderCart() {
+  const bar = $('#cartbar');
+  repricingCart();
+  const c = cartCount();
+  document.body.classList.toggle('cart-on', c > 0);
+  if (!c) { bar.classList.remove('show'); return; }
+  $('#cartCount').textContent = `${c}잔`;
+  $('#cartTotal').textContent = `${won(cartTotal())} · ${tierShort(tier())} 가격`;
+  bar.classList.add('show');
+}
+
+/* ---------------- 주문서 ---------------- */
+$('#cartGo').onclick = () => openOrderSheet();
+function openOrderSheet() {
+  if (!cartList().length) return;
+  renderOrderLines();
+  $('#sheetOrder').classList.add('open');
+}
+function closeOrderSheet() { $('#sheetOrder').classList.remove('open'); }
+// 수량·온도·삭제를 마치면 주문서 줄과 하단 장바구니 바를 함께 다시 그립니다. 다 비면 시트가 스스로 닫힙니다.
+function afterCartEdit() {
+  renderOrderLines();
+  renderCart();
+  if (!cartList().length) closeOrderSheet();
+}
+// HOT ↔ ICED — 같은 메뉴의 반대 온도 줄이 이미 있으면 수량을 합쳐 한 줄로 정리합니다
+function setCartTemp(key, temp) {
+  const i = S.cart[key];
+  if (!i) return;
+  const m = S.menus.find(x => x.id === i.id);
+  if (!m || m.temp !== 'both' || (m.flavors || []).length || i.option === temp) return;
+  const nk = i.id + '|' + temp;
+  if (S.cart[nk]) { S.cart[nk].qty = Math.min(20, S.cart[nk].qty + i.qty); delete S.cart[key]; }
+  else { delete S.cart[key]; S.cart[nk] = { ...i, option: temp }; }
+  afterCartEdit();
+  toast(`${temp === 'HOT' ? '따뜻한' : '아이스'} ${i.name}로 바꿨어요`);
+  buzz(15);
+}
+function renderOrderLines() {
+  repricingCart();
+  const box = $('#orderLines');
+  const rows = Object.entries(S.cart).map(([k, i]) => {
+    const m = S.menus.find(x => x.id === i.id);
+    const temp = m ? m.temp : '';
+    const hasFlavor = !!(m && (m.flavors || []).length);   // 맛(레몬·자몽)을 고른 메뉴는 온도 대신 맛을 보여 줍니다
+    const canTemp = !hasFlavor && temp === 'both';
+    const tempMark = temp === 'hot' ? 'ONLY HOT' : temp === 'iced' ? 'ONLY ICED' : '';
+    const fix = hasFlavor ? [tempMark, i.option].filter(Boolean).join(' · ') : tempMark;
+    return `
+    <div class="o-line">
+      <div class="ol-top">
+        <div class="ol-name">${esc(i.name)}<span class="ol-price tnum">${won(i.price)} × ${i.qty} = ${won(i.price * i.qty)}</span></div>
+        <button class="ol-del" data-del="${esc(k)}" type="button" aria-label="${esc(i.name)} 삭제"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v5M14 11v5"/></svg>삭제</button>
+      </div>
+      <div class="ol-bot">
+        ${canTemp ? `<div class="tseg" role="group" aria-label="온도 선택">
+          <button type="button" data-temp="HOT" data-k="${esc(k)}" class="${i.option === 'HOT' ? 'on' : ''}">🔥 HOT</button>
+          <button type="button" data-temp="ICED" data-k="${esc(k)}" class="${i.option === 'ICED' ? 'on' : ''}">🧊 ICED</button>
+        </div>` : `<span class="ol-fix">${esc(fix)}</span>`}
+        <div class="stepper">
+          <button data-dec="${esc(k)}" type="button" aria-label="수량 줄이기"${i.qty <= 1 ? ' disabled' : ''}>−</button>
+          <b class="tnum">${i.qty}</b>
+          <button data-inc="${esc(k)}" type="button" aria-label="수량 늘리기"${i.qty >= 20 ? ' disabled' : ''}>+</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  box.innerHTML = rows || '<div class="empty"><b>장바구니가 비었어요</b></div>';
+  $('#orderCnt').textContent = `${cartCount()}잔`;
+  box.querySelectorAll('[data-inc]').forEach(b => b.onclick = () => {
+    const k = b.dataset.inc; if (!S.cart[k] || S.cart[k].qty >= 20) return;
+    S.cart[k].qty++; afterCartEdit(); buzz(12);
+  });
+  box.querySelectorAll('[data-dec]').forEach(b => b.onclick = () => {
+    const k = b.dataset.dec; if (!S.cart[k] || S.cart[k].qty <= 1) return;
+    S.cart[k].qty--; afterCartEdit(); buzz(12);
+  });
+  box.querySelectorAll('[data-del]').forEach(b => b.onclick = () => {
+    const k = b.dataset.del; if (!S.cart[k]) return;
+    const name = S.cart[k].name; delete S.cart[k];
+    afterCartEdit(); toast(`${name} 삭제했어요`); buzz(15);
+  });
+  box.querySelectorAll('[data-temp]').forEach(b => b.onclick = () => setCartTemp(b.dataset.k, b.dataset.temp));
+  const total = cartTotal();
+  $('#orderSum').innerHTML = `
+    <div class="sum-row"><span>주문 금액</span><b class="tnum">${won(total)}</b></div>
+    <div class="sum-row"><span>적용 요금제</span><b>${tierLabel(tier())}</b></div>`;
+  // 결제 금액은 아래 고정 버튼 위에 항상 보이게 둡니다 (스크롤해서 확인하지 않아도 되도록)
+  const foot = $('#orderTotalFoot');
+  if (foot) foot.textContent = won(total);
+}
+$('#modeSeg').querySelectorAll('button').forEach(b => b.onclick = () => {
+  S.mode = b.dataset.mode;
+  $('#modeSeg').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+  $('#modeHint').textContent = S.mode === 'pre'
+    ? '예배 전·중간에 미리 주문해 두면 카운터에서 받아 가시면 됩니다.'
+    : '지금 카운터에 계시면 현장 주문으로 접수해 주세요.';
+});
+$('#paySeg').querySelectorAll('button').forEach(b => b.onclick = () => {
+  S.pay = b.dataset.pay;
+  $('#paySeg').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+  $('#payHint').innerHTML = S.pay === 'transfer'
+    ? `계좌이체 · <b>${esc(S.cfg.bank)} ${esc(S.cfg.account)}</b> (예금주 ${esc(S.cfg.holder)})`
+    : `현장 현금 · 음료 받으실 때 카운터에 현금으로 결제해 주세요.`;
+});
+$('#orderClose').onclick = () => closeOrderSheet();
+// 전체 비우기 — 확인 창 없이 바로 비우고 주문서를 답습니다 (다시 담으면 됩니다)
+$('#orderClear').onclick = () => {
+  if (!cartList().length) return;
+  S.cart = {};
+  renderOrderLines(); renderCart(); closeOrderSheet();
+  toast('주문서를 모두 삭제했어요'); buzz(20);
+};
+
+$('#orderSubmit').onclick = async () => {
+  if (!ACCT || !S.profile) { openAuth('login'); return; }
+  const items = cartList();
+  if (!items.length) return;
+  repricingCart();
+  const btn = $('#orderSubmit');
+  btn.disabled = true; btn.textContent = '접수 중…';
+  try {
+    const total = cartTotal();
+    const docRef = await addDoc(collection(db, 'orders'), {
+      name: String(S.profile.name).slice(0, 20),
+      age: Number(S.profile.age) || 0,
+      gi: Number(S.profile.gi) || 0,
+      dept: S.profile.dept || '',
+      senior: !!S.profile.senior,
+      tier: tier(),
+      uid,
+      accountId: ACCT,
+      memberKey: memberKeyOf({ name: S.profile.name, age: S.profile.age }),
+      fcmTokens: pushTokenLocal() ? [pushTokenLocal()] : [],
+      channel: 'phone',
+      mode: S.mode,
+      items: items.map(i => ({ id: i.id, name: i.name, option: i.option || '', price: i.price, qty: i.qty })),
+      total,
+      message: ($('#orderMsg').value || '').slice(0, 200),
+      payMethod: S.pay,
+      payStatus: 'unpaid',
+      status: 'new',
+      ts: Date.now(),
+      madeAt: 0, payRequestAt: 0, paidAt: 0
+    });
+    S.cart = {}; renderCart(); $('#orderMsg').value = '';
+    $('#sheetOrder').classList.remove('open');
+    showDone(docRef.id, total, items);
+    buzz([40, 60, 120]);
+  } catch (e) {
+    console.error(e);
+    toast('주문이 접수되지 않았어요. 잠시 후 다시 시도해 주세요');
+  } finally {
+    btn.disabled = false; btn.textContent = '주문하기';
+  }
+};
+
+function showDone(orderId, total, items) {
+  const transfer = S.pay === 'transfer';
+  $('#doneBody').innerHTML = `
+    <div class="ok-mark">✓</div>
+    <div style="text-align:center">
+      <b style="font-size:17px">주문이 접수되었습니다</b>
+      <p class="small sub mt6">주문번호 <b>#${shortId(orderId)}</b> · ${S.mode === 'pre' ? '미리 주문' : '현장 주문'}</p>
+    </div>
+    <div class="card mt14" style="padding:13px;box-shadow:none">
+      ${items.map(i => `<div class="row between small" style="padding:4px 0">
+        <span>${esc(i.name)}${i.option ? ` (${esc(i.option)})` : ''} × ${i.qty}</span><b class="tnum">${won(i.price * i.qty)}</b></div>`).join('')}
+      <div class="divider"></div>
+      <div class="row between"><b>합계</b><b class="tnum" style="color:var(--brand)">${won(total)}</b></div>
+    </div>
+    ${transfer ? `
+      <div class="acct mt14">
+        <div class="small sub">계좌이체</div>
+        <div class="a-row mt6">
+          <div class="grow"><div class="a-num tnum">${esc(S.cfg.bank)} ${esc(S.cfg.account)}</div>
+          <div class="tiny muted">예금주 ${esc(S.cfg.holder)} · 토스 ${esc(S.cfg.toss)}</div></div>
+          <button class="btn sm" id="copyAcct" type="button" style="background:rgba(255,255,255,.12);color:var(--brand-2)">복사</button>
+        </div>
+      </div>` : `<div class="note mt14">음료 받으실 때 카운터에 <b>현금</b>으로 결제해 주세요.</div>`}
+    <p class="small muted mt14" style="text-align:center">음료가 나오면 알림으로 알려드릴게요.<br>화면을 닫아도 알림은 계속 옵니다.</p>`;
+  $('#sheetDone').classList.add('open');
+  const cp = $('#copyAcct');
+  if (cp) cp.onclick = async () => { const ok = await copyText(S.cfg.account); toast(ok ? '계좌번호를 복사했어요' : '복사 실패'); };
+}
+$('#doneClose').onclick = () => { $('#sheetDone').classList.remove('open'); setView('orders'); };
+$('#doneOk').onclick = () => { $('#sheetDone').classList.remove('open'); setView('orders'); };
+
+/* ---------------- 카페 전체 실시간 주문 현황 (전용 화면) ---------------- */
+function liveCounts() {
+  const q = S.queue || [];
+  return { all: q, wait: q.filter(o => o.status === 'new'), pick: q.filter(o => o.status === 'made') };
+}
+
+function liveRow(o, kind) {
+  const mine = isMine(o);
+  return `<div class="qrow ${kind}${mine ? ' mine' : ''}">
+      <div class="q-top">
+        <span class="lb-no">#${shortId(o.id)}</span>
+        <b class="lb-name">${esc(o.name || '손님')}</b>
+        ${mine ? '<span class="badge">내 주문</span>' : ''}
+        <span class="q-time">${timeAgo(o.ts)}</span>
+      </div>
+      <div class="q-items">${esc(itemsSummary(o.items) || '주문')}</div>
+    </div>`;
+}
+
+function liveInner() {
+  const { all, wait, pick } = liveCounts();
+  const mineQ = all.filter(isMine);
+  const myTop = mineQ.filter(o => o.status === 'made')[0] || mineQ.filter(o => o.status === 'new')[0];
+  let html = `<div class="live-hero">
+      <div class="lh-top"><span class="live-dot"></span><b>지금 카페</b><em>${all.length ? `${all.length}건 진행 중` : '대기 없음'}</em></div>
+      <div class="lh-stats">
+        <div class="lh-stat wait"><b>${wait.length}</b><span>조리 중</span></div>
+        <div class="lh-stat pick"><b>${pick.length}</b><span>픽업 대기</span></div>
+      </div>
+    </div>`;
+  if (myTop) {
+    html += `<button class="mine-card" data-go="orders" type="button">
+      <span class="lb-no">#${shortId(myTop.id)}</span>
+      <span class="mc-t">
+        <b>${myTop.status === 'made' ? '내 주문 나왔어요 · 카운터에서 받아 가세요' : '내 주문 조리 중이에요'}</b>
+        <span>${esc(itemsSummary(myTop.items) || '주문')}</span>
+      </span>
+      <span class="mc-go">내역 ›</span>
+    </button>`;
+  }
+  html += `<div class="qcard">`;
+  if (!all.length) {
+    html += `<div class="qempty"><b>지금은 주문이 밀려 있지 않아요 ☕</b><span>주문이 들어오면 조리 중 · 픽업 대기로 나뉘어 실시간으로 보입니다</span></div>`;
+  } else {
+    html += `<div class="qsec">조리 중 <em>${wait.length}</em></div>`;
+    html += wait.length
+      ? wait.map(o => liveRow(o, 'wait')).join('')
+      : `<div class="qempty" style="padding:12px 16px 6px"><span>조리 중인 주문이 없어요</span></div>`;
+    html += `<div class="qsec">픽업 대기 <em>${pick.length}</em></div>`;
+    html += pick.length
+      ? pick.map(o => liveRow(o, 'pick')).join('')
+      : `<div class="qempty" style="padding:12px 16px 6px"><span>픽업 대기 중인 주문이 없어요</span></div>`;
+  }
+  html += `</div>`;
+  html += `<div class="pad" style="padding:14px 16px 0"><a class="btn block" href="./board.html" style="text-decoration:none">전체 화면 전광판으로 크게 보기</a></div>`;
+  html += `<p class="tiny muted" style="text-align:center;padding:10px 16px 26px">주문이 들어오거나 나오면 바로 바뀝니다.<br>내 주문은 금색으로 표시됩니다.</p>`;
+  return html;
+}
+
+function renderLive() {
+  const root = $('#view-live');
+  if (!root) return;
+  root.innerHTML = liveInner();
+  root.querySelectorAll('[data-go]').forEach(b => b.onclick = () => setView(b.dataset.go));
+}
+
+/* ---------------- 내 주문내역 (내 주문만) ---------------- */
+function orderCard(o) {
+  const settled = isSettled(o);
+  const st = settled ? '<span class="badge ok">완료</span>'
+    : o.madeAt ? '<span class="badge warn">제조 완료 · 받아 가세요</span>'
+    : '<span class="badge">접수 · 준비 중</span>';
+  const pay = o.payStatus === 'paid' ? '<span class="badge ok">입금 확인</span>'
+    : o.payRequestAt ? '<span class="badge warn">미입금 · 결제 요청</span>'
+    : '<span class="badge gray">미입금</span>';
+  const paid = o.payStatus === 'paid';
+  const made = !!o.madeAt || paid;     // 입금까지 끝났으면 제조도 끝난 것으로 봅니다
+  return `<div class="order-card ${settled ? 'done' : ''}">
+    <div class="o-top">
+      <span class="o-no">#${shortId(o.id)}</span>
+      <span class="badge gray">${esc(channelLabel(o))}</span>
+      <span style="margin-left:auto" class="tiny muted">${hhmm(o.ts)} · ${timeAgo(o.ts)}</span>
+    </div>
+    <div class="o-items">${esc((o.items || []).map(i => `${i.name}${i.option ? '(' + i.option + ')' : ''} ×${i.qty}`).join(', '))}</div>
+    <div class="row between mt6">
+      <div class="row" style="gap:5px">${st}${pay}</div>
+      <b class="tnum" style="color:var(--brand);font-size:15px">${won(o.total)}</b>
+    </div>
+    <div class="steps">
+      <div class="st ${paid ? 'end' : 'on'}"><i>1</i><span>접수</span></div>
+      <div class="st-line ${made ? (paid ? 'end' : 'on') : ''}"></div>
+      <div class="st ${made ? (paid ? 'end' : 'on') : ''}"><i>2</i><span>제조 완료</span></div>
+      <div class="st-line ${paid ? 'end' : ''}"></div>
+      <div class="st ${paid ? 'end' : ''}"><i>3</i><span>입금 확인</span></div>
+    </div>
+    ${o.message ? `<div class="o-msg">💬 ${esc(o.message)}</div>` : ''}
+    ${!paid ? `<div class="paycta">
+      ${o.payMethod === 'cash'
+        ? `<div class="pi"><b>현장 현금 결제</b><span>음료 받으실 때 카운터에 현금으로 내주세요</span></div>`
+        : `<div class="pi"><b>계좌이체로 결제해 주세요</b>
+      <span>${esc(S.cfg.bank)} ${esc(S.cfg.account)}</span></div>
+      <button class="btn sm" data-copy="${esc(o.id)}" type="button" style="background:rgba(255,255,255,.12)">복사</button>`}
+    </div>` : `<div class="note" style="margin:10px 0 0;border-style:solid;border-color:rgba(134,217,168,.28);background:rgba(134,217,168,.08);color:var(--ok)">입금이 확인되어 주문이 완료되었습니다 ✓</div>`}
+  </div>`;
+}
+
+function renderOrders() {
+  const root = $('#view-orders');
+  const active = S.orders.filter(o => !isSettled(o));
+  const past = S.orders.filter(isSettled);
+  const inQueue = (S.queue || []).filter(isMine).length;
+  let html = `<div class="sec-title"><b>내 주문내역</b>
+    <button class="sec-link" data-go="live" type="button">${inQueue ? '<i class="dot-live"></i>' : ''}실시간 현황 ›</button></div>`;
+  if (!S.orders.length) {
+    html += `<div class="empty" style="padding:34px 20px"><span class="e-ico">🧾</span><b>내 주문이 아직 없어요</b><span>메뉴에서 음료를 골라 주문해 보세요</span></div>`;
+  } else {
+    if (active.length) {
+      html += `<div class="cat-head"><b>진행 중</b><div class="line"></div><em>${active.length}건</em></div>`;
+      html += active.map(orderCard).join('');
+    }
+    if (past.length) {
+      html += `<div class="cat-head"><b>지난 주문</b><div class="line"></div><em>${past.length}건</em></div>`;
+      html += past.map(orderCard).join('');
+      html += `<p class="tiny muted" style="text-align:center;padding:2px 16px 26px">입금까지 끝난 주문은 내역에 남고, 사장님과의 대화는 정리됩니다.</p>`;
+    }
+  }
+  root.innerHTML = html;
+  root.querySelectorAll('[data-copy]').forEach(b => b.onclick = async () => {
+    const ok = await copyText(S.cfg.account); toast(ok ? '계좌번호를 복사했어요' : '복사 실패');
+  });
+  root.querySelectorAll('[data-go]').forEach(b => b.onclick = () => setView(b.dataset.go));
+}
+
+/* ---------------- 알림 권한(PWA) ---------------- */
+function inAppBrowser() {
+  const ua = navigator.userAgent || '';
+  return /KAKAOTALK|Instagram|FBAN|FBAV|NAVER\(inapp|Line\/|DaumApps|everytimeApp|Twitter/i.test(ua);
+}
+const notifySupported = () => ('Notification' in window) && !inAppBrowser();
+const showNotiCta = () => notifySupported() && Notification.permission === 'default';
+/* 아이폰은 홈 화면에 추가한 PWA에서만 잠금화면 알림이 옵니다 (iOS 16.4+) */
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const NOTI_CTA = `<button class="noti-cta" id="notiCta" type="button">
+    <span class="nc-ico">🔔</span>
+    <span class="nc-t"><b>알림 켜기</b><em>제조완료 · 미입금 · 사장님 채팅을 폰으로 받아요</em></span>
+    <span class="nc-go">켜기</span>
+  </button>`;
+function bindNotiCta(root) {
+  const b = root.querySelector('#notiCta');
+  if (!b) return;
+  b.onclick = async () => {
+    const r = await askNotifyPermission();
+    if (r === 'granted') {
+      const tk = await registerPush(uid).catch(() => '');
+      if (tk) {
+        // 진짜 푸시(Worker → FCM)로 한 번 보내 봅니다 — 등록·저장·발송이 한 번에 확인됩니다
+        const res = await sendPush([tk], {
+          title: '알림 준비 완료 ☕',
+          body: '음료가 나오면 이렇게 알려드려요',
+          url: location.href, tag: 'ready-' + Date.now()
+        });
+        if (!(res && res.sent)) notify('알림 준비 완료', '음료가 나오면 알려드릴게요 ☕');
+        toast('알림을 켰어요 · 앱을 닫아 둬도 알림이 와요');
+      }
+      else if (isIOS && !isStandalone()) toast('아이폰은 홈 화면에 추가한 앱에서만 잠금화면 알림이 와요');
+      else { toast('알림이 켜졌어요'); notify('알림 준비 완료', '음료가 나오면 알려드릴게요 ☕'); }
+    }
+    else toast('알림 권한이 허용되지 않았어요');
+    renderChat();
+  };
+}
+
+/* ---------------- 알림·채팅 (사장님 ↔ 손님 · 주문 문서의 chat 배열) ---------------- */
+const CHAT_SEEN_KEY = () => 'cafe.chatseen.' + uid;
+let chatSeenAt = Number(localStorage.getItem(CHAT_SEEN_KEY()) || 0);
+function reloadChatSeen() { chatSeenAt = Number(localStorage.getItem(CHAT_SEEN_KEY()) || 0); }
+
+const orderMsgs = o => (o && Array.isArray(o.chat) ? o.chat.slice().sort((a, b) => (a.ts || 0) - (b.ts || 0)) : []);
+function allMyMsgs() {
+  const out = [];
+  for (const o of S.orders) {
+    if (isSettled(o)) continue;       // 끝난 주문의 대화는 세지 않습니다
+    for (const m of orderMsgs(o)) out.push(m);
+  }
+  return out;
+}
+function updateChatDot() {
+  const dot = $('#chatDot');
+  if (!dot) return;
+  const unread = allMyMsgs().filter(m => m.from === 'shop' && (m.ts || 0) > chatSeenAt).length;
+  dot.classList.toggle('hide', !unread);
+}
+function markChatSeen() {
+  chatSeenAt = Date.now();
+  try { localStorage.setItem(CHAT_SEEN_KEY(), String(chatSeenAt)); } catch (e) { }
+  updateChatDot();
+}
+async function sendChat(orderId, text) {
+  const body = String(text || '').trim();
+  if (!body) return;
+  try {
+    await updateDoc(doc(db, 'orders', orderId), {
+      chat: arrayUnion({ from: 'guest', kind: 'msg', text: body.slice(0, 200), name: S.profile?.name || '', ts: Date.now() })
+    });
+    markChatSeen();
+    buzz(15);
+  } catch (e) { console.warn('chat', e); toast('메시지를 보내지 못했어요'); }
+}
+
+function chatThreads() {
+  const out = S.orders
+    .filter(o => !isSettled(o))       // 입금까지 끝난 주문은 대화를 지우고 목록에서도 뺌
+    .map(o => ({ o, msgs: orderMsgs(o) }))
+    .filter(t => t.msgs.length || t.o.status !== 'done');
+  const lastTs = t => (t.msgs.length ? t.msgs[t.msgs.length - 1].ts : 0) || t.o.ts || 0;
+  return out.sort((a, b) => lastTs(b) - lastTs(a));
+}
+function bubble(m) {
+  return `<div class="bub ${m.from === 'guest' ? 'guest' : 'shop'}">${esc(m.text)}<span class="t">${hhmm(m.ts)}</span></div>`;
+}
+const THREAD_EMPTY = '<div class="tiny muted" style="text-align:center;padding:10px 0">사장님이 알림을 보내면 여기에 쌓입니다</div>';
+function threadHtml({ o, msgs }) {
+  const st = o.status === 'done' ? '<span class="badge ok">완료</span>'
+    : o.madeAt ? '<span class="badge warn">픽업 대기</span>' : '<span class="badge">조리 중</span>';
+  return `<div class="chat-thread" data-thread="${o.id}">
+    <div class="ct-hdr">
+      <span class="lb-no">#${shortId(o.id)}</span>
+      <b>${esc(itemsSummary(o.items) || '주문')}</b>
+      <span style="margin-left:auto">${st}</span>
+    </div>
+    <div class="ct-body" id="gmsgs-${o.id}">${msgs.map(bubble).join('') || THREAD_EMPTY}</div>
+    <div class="ct-in">
+      <input class="input" id="gin-${o.id}" data-send="${o.id}" maxlength="200" autocomplete="off" placeholder="예) 이체 완료했어요!">
+      <button class="btn primary sm" data-sendbtn="${o.id}" type="button">보내기</button>
+    </div>
+  </div>`;
+}
+function bindThreads(root) {
+  root.querySelectorAll('[data-sendbtn]').forEach(b => b.onclick = () => {
+    const id = b.dataset.sendbtn;
+    const inp = document.getElementById('gin-' + id);
+    const v = inp ? inp.value : '';
+    if (!v.trim()) return;
+    inp.value = '';
+    sendChat(id, v);
+  });
+  root.querySelectorAll('[data-send]').forEach(inp => inp.onkeydown = e => {
+    if (e.key === 'Enter') { e.preventDefault(); const b = document.querySelector(`[data-sendbtn="${inp.dataset.send}"]`); if (b) b.click(); }
+  });
+  root.querySelectorAll('.ct-body').forEach(b => { b.scrollTop = b.scrollHeight; });
+}
+function renderChat() {
+  const root = $('#view-chat');
+  const cta = showNotiCta() ? NOTI_CTA : '';
+  if (!ACCT || !S.profile) {
+    root.innerHTML = cta + `<div class="empty" style="padding-top:56px"><span class="e-ico">💬</span><b>로그인하면 알림이 여기로 와요</b><span>로그인하고 주문하면 사장님 알림·채팅이 이 화면에 쌓입니다</span><button class="btn sm mt14" id="chatLogin" type="button">로그인</button></div>`;
+    const cb = root.querySelector('#chatLogin');
+    if (cb) cb.onclick = () => openAuth('login');
+    bindNotiCta(root);
+    return;
+  }
+  const threads = chatThreads();
+  if (!threads.length) {
+    root.innerHTML = cta + `<div class="empty" style="padding-top:56px"><span class="e-ico">💬</span><b>아직 대화가 없어요</b><span>주문하면 사장님 알림이 여기로 옵니다</span></div>`;
+    bindNotiCta(root);
+    return;
+  }
+  root.innerHTML = cta + `<div class="sec-title"><b>알림 · 채팅</b><span class="small muted">사장님과 실시간</span></div>` + threads.map(threadHtml).join('')
+    + `<p class="tiny muted" style="text-align:center;padding:14px 16px 26px">입금 확인까지 끝난 주문의 대화는 자동으로 정리되고,<br>주문 기록은 내 주문에 남습니다.</p>`;
+  bindThreads(root);
+  bindNotiCta(root);
+}
+function updateThreadMsgs() {
+  for (const t of chatThreads()) {
+    const box = document.getElementById('gmsgs-' + t.o.id);
+    if (!box) { renderChat(); return; }
+    box.innerHTML = t.msgs.map(bubble).join('') || THREAD_EMPTY;
+    box.scrollTop = box.scrollHeight;
+  }
+}
+/* 스레드 목록 자체가 바뀌었면(끝난 주문 정리 등) 화면을 다시 그립니다 */
+function updateChatThreads() {
+  const want = chatThreads().map(t => t.o.id).join(',');
+  const have = Array.from(document.querySelectorAll('#view-chat .chat-thread')).map(n => n.dataset.thread).join(',');
+  if (want !== have) { renderChat(); return; }
+  updateThreadMsgs();
+}
+
+/* 내정보 가격 기준: 기본 2그룹은 나이 한 줄씩, 사장님이 추가한 그룹만 그 밑에 더 보입니다 */
+function tierGuideRows() {
+  const ts = getTiers();
+  const order = ['college', 'youth'];
+  const sorted = [...ts].sort((a, b) => {
+    const ia = order.indexOf(a.id), ib = order.indexOf(b.id);
+    return (ia < 0 ? 9 : ia) - (ib < 0 ? 9 : ib);
+  });
+  return sorted.map(t => {
+    const max = Number(t.maxAge);
+    const range = t.id === 'college' && max < 99 ? `${max}세 이하`
+      : t.minAge > 0 && max < 99 ? `${t.minAge}~${max}세`
+      : `${t.minAge}세 이상`;
+    return `<div class="kv"><span>${esc(tierName(t.id))} 가격</span><b>${range}</b></div>`;
+  }).join('');
+}
+
+/* 내정보 맨 윗줄: 4기 이상은 기수만, 3기 이하(37세 이상)는 나이만 — 공식은 화면에 쓰지 않습니다 */
+function meKeyRow(p) {
+  if (!p) return `<div class="kv"><span>기수</span><b>나이만 적으면 자동 계산</b></div>`;
+  const age = Number(p.age) || 0;
+  const gi = Number(p.gi) || giFromAge(age);
+  if (gi >= 4) return `<div class="kv"><span>기수</span><b>${gi}기</b></div>`;
+  return `<div class="kv"><span>나이</span><b>${age ? `${age}세` : '-'}</b></div>`;
+}
+
+/* ---------------- 내정보 ---------------- */
+function renderMe() {
+  const root = $('#view-me');
+  const p = S.profile;
+  if (!ACCT || !p) {
+    root.innerHTML = `
+      <div class="prof-card">
+        <div class="row">
+          <div class="hdr-mark" style="width:44px;height:44px;border-radius:14px;font-size:20px">👤</div>
+          <div class="grow">
+            <b style="font-size:16px">로그인하고 주문해 주세요</b>
+            <div class="small sub">아이디 하나면 즐겨찾기·주문내역이 그대로 이어져요</div>
+          </div>
+        </div>
+        <div class="mt14">${tierGuideRows()}</div>
+        <button class="btn primary block mt14" id="goLogin" type="button">로그인</button>
+        <button class="btn block mt6" id="goSignup" type="button">회원가입</button>
+      </div>
+      <div class="note" style="margin:14px 16px 0">
+        매장 <b>키오스크는 이름·나이만 적고</b> 바로 주문할 수 있어요.<br>
+        폰 앱 주문은 계정으로 이어집니다.
+      </div>
+      <p class="tiny muted" style="text-align:center;padding:20px 16px 30px">${esc(BRAND.name)} · ${esc(BRAND.nameEn)}</p>`;
+    $('#goLogin').onclick = () => openAuth('login');
+    $('#goSignup').onclick = () => openAuth('signup');
+    return;
+  }
+  root.innerHTML = `
+    <div class="prof-card">
+      <div class="row">
+        <div class="hdr-mark" style="width:44px;height:44px;border-radius:14px;font-size:20px">👤</div>
+        <div class="grow">
+          <b style="font-size:16px">${esc(p.name)}</b>
+          <div class="small sub">${esc(whoTag(p))}</div>
+        </div>
+        <span class="badge">${tierLabel(tier())}</span>
+      </div>
+      <div class="mt14">
+        <div class="kv"><span>아이디</span><b>${esc(ACCT)}</b></div>
+        ${meKeyRow(p)}
+        ${tierGuideRows()}
+        <div class="kv"><span>즐겨찾기</span><b>${S.fav.length}개</b></div>
+      </div>
+      <button class="btn block mt14" id="editProfile" type="button">내 정보 수정 · 비밀번호</button>
+      <button class="btn block mt6" id="logoutBtn" type="button" style="color:var(--danger);border-color:rgba(240,138,128,.3)">로그아웃</button>
+      <p class="tiny muted" style="margin-top:9px;line-height:1.5">로그아웃해도 즐겨찾기·주문내역은 계정에 남아 있어요.<br>같은 아이디로 다시 로그인하면 그대로 돌아옵니다.</p>
+    </div>
+
+    <div class="note" style="margin:14px 16px 0">
+      결제는 계좌이체 또는 현장 현금입니다.<br>
+      <b>${esc(S.cfg.bank)} ${esc(S.cfg.account)}</b> (예금주 ${esc(S.cfg.holder)})
+      <button class="btn sm mt6" id="copyAcctMe" type="button">계좌번호 복사</button>
+    </div>
+
+    <div class="pad" style="padding-top:12px">
+      <button class="btn block" id="pushTestMe" type="button">잠금화면 알림 테스트</button>
+      <p class="tiny muted" style="text-align:center;margin-top:8px">이 기기로 실제 알림을 한 번 보내 봅니다.<br>앱을 닫거나 홈 화면으로 나간 뒤 1~2초 안에 떠야 정상입니다.</p>
+    </div>
+
+    <p class="tiny muted" style="text-align:center;padding:20px 16px 30px">${esc(BRAND.name)} · ${esc(BRAND.nameEn)}</p>`;
+  $('#editProfile').onclick = () => openProfile();
+  $('#copyAcctMe').onclick = async () => { const ok = await copyText(S.cfg.account); toast(ok ? '계좌번호를 복사했어요' : '복사 실패'); };
+  const pt = $('#pushTestMe');
+  if (pt) pt.onclick = async () => {
+    const r = await askNotifyPermission();
+    if (r !== 'granted') return toast('알림 권한을 먼저 허용해 주세요');
+    toast('이 기기로 알림을 보내는 중…');
+    const tk = await registerPush(uid).catch(() => '');
+    if (!tk) return toast(isIOS && !isStandalone() ? '아이폰은 홈 화면에 추가한 앱에서만 잠금화면 알림이 와요' : '이 기기의 알림 토큰을 받지 못했어요');
+    linkDeviceToken(ACCT);
+    const res = await sendPush([tk], {
+      title: '☕ 알림 테스트', body: '이 알림이 배너로 뜨면 정상이에요',
+      url: location.href, tag: 't-' + Date.now()
+    });
+    toast(res && res.sent ? '테스트 알림을 보냈어요' : '발송하지 못했어요 · 잠시 후 다시');
+  };
+  const lo = $('#logoutBtn');
+  if (lo) lo.onclick = logout;
+}
+
+/* ---------------- 로그인 · 회원가입 · 로그아웃 ---------------- */
+function authErr(msg) {
+  const box = S.authTab === 'signup' ? $('#suErr') : $('#liErr');
+  if (box) box.textContent = msg || '';
+}
+function setAuthTab(tab) {
+  S.authTab = tab === 'signup' ? 'signup' : 'login';
+  $('#authSeg').querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === S.authTab));
+  $('#authLogin').classList.toggle('hide', S.authTab !== 'login');
+  $('#authSignup').classList.toggle('hide', S.authTab !== 'signup');
+  $('#authSubmit').textContent = S.authTab === 'signup' ? '가입하고 시작하기' : '로그인';
+  $('#authHint').textContent = S.authTab === 'signup' ? '처음 한 번' : '회원 주문';
+  $('#liErr').textContent = ''; $('#suErr').textContent = '';
+}
+function openAuth(tab) {
+  if (ACCT && S.profile) return;              // 이미 로그인됨
+  setAuthTab(tab || 'login');
+  $('#sheetAuth').classList.add('open');
+}
+function closeAuth() { $('#sheetAuth').classList.remove('open'); }
+$('#authSeg').querySelectorAll('[data-tab]').forEach(b => b.onclick = () => setAuthTab(b.dataset.tab));
+$('#authSubmit').onclick = () => (S.authTab === 'signup' ? signupNow() : loginNow());
+$('#authClose').onclick = () => closeAuth();
+$('#liId').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); $('#liPw').focus(); } };
+$('#liPw').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); loginNow(); } };
+
+/* 아이디 중복 확인 (가입 전에 미리) */
+async function checkIdFree() {
+  const box = $('#suIdMsg');
+  const id = acctOf($('#suId').value);
+  const bad = acctProblem(id);
+  if (bad) { box.textContent = bad; box.classList.remove('ok'); return false; }
+  box.textContent = '확인 중…'; box.classList.remove('ok');
+  try {
+    const snap = await getDoc(doc(db, 'members', id));
+    if (snap.exists() && snap.data().pwHash) {
+      box.textContent = '이미 쓰고 있는 아이디예요';
+      box.classList.remove('ok');
+      return false;
+    }
+    box.textContent = '쓸 수 있는 아이디예요';
+    box.classList.add('ok');
+    return true;
+  } catch (e) {
+    box.textContent = '중복을 확인하지 못했어요 (가입할 때 다시 확인합니다)';
+    box.classList.remove('ok');
+    return true;
+  }
+}
+$('#suIdCheck').onclick = () => checkIdFree();
+let idCheckTimer;
+$('#suId').oninput = () => {
+  $('#suId').value = $('#suId').value.replace(/\s+/g, '');
+  $('#suIdMsg').textContent = ''; $('#suIdMsg').classList.remove('ok');
+  clearTimeout(idCheckTimer);
+  const v = $('#suId').value.trim();
+  if (v.length >= 2) idCheckTimer = setTimeout(checkIdFree, 600);
+};
+
+function updateSuCalc() {
+  const age = Number($('#suAge').value) || 0;
+  if (!age) {
+    $('#suTier').textContent = '나이 입력 필요';
+    $('#suCalc').textContent = '예) 29 입력 → 11기 · 청년3부 · 청년처 가격';
+    return;
+  }
+  $('#suTier').textContent = `${whoTag({ age })} 가격`;
+  $('#suCalc').textContent = age >= 37
+    ? '37세 이상은 청년처 가격으로 적용됩니다'
+    : '기수는 40 − 나이로 자동 계산됩니다';
+}
+$('#suAge').oninput = () => { $('#suAge').value = $('#suAge').value.replace(/[^0-9]/g, ''); updateSuCalc(); };
+$('#suName').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); $('#suAge').focus(); } };
+$('#suAge').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); signupNow(); } };
+$('#suPw').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); $('#suName').focus(); } };
+
+/* 지금 기기의 푸시 토큰을 계정 문서에 이어 둡니다 (폰을 바꿔도 이 기기로 알림) */
+async function linkDeviceToken(acct) {
+  const t = pushTokenLocal();
+  if (!t || !acct) return;
+  try { await setDoc(doc(db, 'members', acct), { fcmTokens: arrayUnion(t), fcmAt: Date.now() }, { merge: true }); }
+  catch (e) { console.warn('link token', e); }
+}
+
+/* 계정 문서 → 화면에 쓰는 프로필 (비밀번호 해시는 들고 다니지 않습니다) */
+function profileOfDoc(acct, d) {
+  const p = hydrateProfile(d) || profileFrom(d);
+  return {
+    name: p.name, age: p.age, gi: p.gi, dept: p.dept, senior: !!p.senior, tier: p.tier,
+    memberKey: p.memberKey || memberKeyOf(p), accountId: acct
+  };
+}
+
+/* 로그인 상태를 화면 전체에 적용합니다 */
+function applyAccount(acct, d, how) {
+  ACCT = acct; uid = acct;
+  writeSession(acct);
+  S.profile = profileOfDoc(acct, d);
+  try { localStorage.setItem('cafe.profile', JSON.stringify(S.profile)); } catch (e) { }
+  S.fav = Array.isArray(d.fav) ? d.fav.filter(x => typeof x === 'string') : [];
+  favAt = Number(d.favAt) || 0;
+  saveFavLocal();
+  reloadSeen(); reloadChatSeen();
+  closeAuth();
+  renderTierPill(); renderMenu(true); renderCart();
+  deriveOrders(); renderOrders(); renderLive(); renderChat(); updateChatDot();
+  if (S.view === 'me') renderMe();
+  linkDeviceToken(acct);
+  if (pushAvailable() && 'Notification' in window && Notification.permission === 'granted') registerPush(acct).catch(() => { });
+  toast(`${S.profile.name}님 ${how}했어요 · 즐겨찾기 ${S.fav.length}개`);
+  buzz(30);
+}
+
+async function signupNow() {
+  const acct = acctOf($('#suId').value);
+  const pw = $('#suPw').value;
+  const name = $('#suName').value.trim();
+  const age = Number($('#suAge').value);
+  const bad = acctProblem(acct);
+  if (bad) return authErr(bad);
+  const badPw = pwProblem(pw);
+  if (badPw) return authErr(badPw);
+  if (!name) return authErr('이름을 적어 주세요');
+  if (!age || age < 15 || age > 99) return authErr('나이는 15~99 사이 숫자로 적어 주세요');
+  const btn = $('#authSubmit');
+  if (btn.disabled) return;                   // 두 번 눌러도 한 번만
+  btn.disabled = true; btn.textContent = '가입 중…';
+  try {
+    const ref = doc(db, 'members', acct);
+    const snap = await getDoc(ref);
+    if (snap.exists() && snap.data().pwHash) return authErr('이미 쓰고 있는 아이디예요. 다른 아이디로 해 주세요');
+    const salt = newSalt();
+    const p = profileFrom({ name, age });
+    const now = Date.now();
+    const data = {
+      uid: acct, accountId: acct, name: p.name, age: p.age, gi: p.gi, dept: p.dept,
+      senior: p.senior, tier: p.tier, memberKey: memberKeyOf(p),
+      pwHash: await pwHashOf(acct, salt, pw), pwSalt: salt,
+      fav: [], favAt: 0,
+      fcmTokens: pushTokenLocal() ? [pushTokenLocal()] : [],
+      source: 'app', createdAt: now, updatedAt: now
+    };
+    await setDoc(ref, data, { merge: true });
+    applyAccount(acct, data, '가입');
+  } catch (e) {
+    console.error(e);
+    authErr('가입하지 못했어요. 잠시 후 다시 시도해 주세요');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = S.authTab === 'signup' ? '가입하고 시작하기' : '로그인';
+  }
+}
+
+async function loginNow() {
+  const acct = acctOf($('#liId').value);
+  const pw = $('#liPw').value;
+  if (!acct) return authErr('아이디를 적어 주세요');
+  if (!pw) return authErr('비밀번호를 적어 주세요');
+  const btn = $('#authSubmit');
+  if (btn.disabled) return;
+  btn.disabled = true; btn.textContent = '로그인 중…';
+  try {
+    const snap = await getDoc(doc(db, 'members', acct));
+    if (!snap.exists()) return authErr('아이디를 찾을 수 없어요');
+    const d = snap.data();
+    if (!d.pwHash) return authErr('이 아이디는 비밀번호가 없어요. 회원가입으로 다시 만들어 주세요');
+    const h = await pwHashOf(acct, d.pwSalt, pw);
+    if (h !== d.pwHash) return authErr('비밀번호가 맞지 않아요');
+    $('#liPw').value = '';
+    applyAccount(acct, d, '로그인');
+  } catch (e) {
+    console.error(e);
+    authErr('로그인하지 못했어요. 연결을 확인하고 다시 시도해 주세요');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = S.authTab === 'signup' ? '가입하고 시작하기' : '로그인';
+  }
+}
+
+/* 앱을 다시 열었을 때: 저장해 둔 세션이 있으면 서버의 계정 문서로 복원 */
+async function restoreSession() {
+  if (!ACCT) return false;
+  try {
+    const snap = await getDoc(doc(db, 'members', ACCT));
+    if (!snap.exists() || !snap.data().pwHash) {
+      // 계정이 사라졌으면 이 기기 세션만 비웁니다
+      ACCT = ''; uid = deviceId; writeSession('');
+      S.profile = null;
+      try { localStorage.removeItem('cafe.profile'); } catch (e) { }
+      return false;
+    }
+    const d = snap.data();
+    S.profile = profileOfDoc(ACCT, d);
+    try { localStorage.setItem('cafe.profile', JSON.stringify(S.profile)); } catch (e) { }
+    S.fav = Array.isArray(d.fav) ? d.fav.filter(x => typeof x === 'string') : [];
+    favAt = Number(d.favAt) || 0;
+    saveFavLocal();
+    linkDeviceToken(ACCT);
+    return true;
+  } catch (e) {
+    console.warn('session', e);
+    return !!S.profile;      // 오프라인이면 기기에 캐시한 정보로 열어 둡니다
+  }
+}
+
+/* 로그아웃: 기기 세션만 비웁니다. 서버의 members/{아이디} 는 그대로 둡니다. */
+function logout() {
+  if (!confirm('로그아웃할까요?\n즐겨찾기와 주문내역은 계정에 그대로 남아 있어서, 같은 아이디로 다시 로그인하면 그대로 돌아옵니다.')) return;
+  const acct = ACCT;
+  try {
+    localStorage.removeItem('cafe.profile');    // 이름·나이 사본
+    localStorage.removeItem('cafe.seen.' + uid);     // 이 계정으로 확인한 알림 기록
+    localStorage.removeItem('cafe.chatseen.' + uid); // 읽은 대화 시점
+    writeSession('');
+  } catch (e) { }
+  ACCT = ''; uid = deviceId;
+  S.profile = null; S.fav = []; S.cart = {}; favAt = 0;
+  reloadSeen(); reloadChatSeen();
+  deriveOrders();
+  renderTierPill(); renderMenu(true); renderCart(); renderOrders(); renderLive(); renderChat(); updateChatDot();
+  if (S.view === 'me') renderMe();
+  setTimeout(() => openAuth('login'), 240);
+  toast(acct ? `${acct} 계정에서 로그아웃했어요` : '로그아웃했어요');
+}
+
+/* ---------------- 내 정보 수정 시트 ---------------- */
+function pfErr(msg) { const b = $('#pfErr'); if (b) b.textContent = msg || ''; }
+function updatePfCalc() {
+  const age = Number($('#pfAge').value) || 0;
+  if (!age) { $('#pfTier').textContent = '-'; $('#pfCalc').textContent = '나이를 적으면 가격이 정해집니다'; return; }
+  $('#pfTier').textContent = `${whoTag({ age })} 가격`;
+  $('#pfCalc').textContent = age >= 37 ? '37세 이상은 청년처 가격으로 적용됩니다' : '기수는 40 − 나이로 자동 계산됩니다';
+}
+function openProfile() {
+  const p = S.profile;
+  if (!ACCT || !p) return openAuth('login');
+  $('#pfAcct').textContent = ACCT;
+  $('#pfName').value = p.name || '';
+  $('#pfAge').value = p.age || '';
+  $('#pfPwOld').value = ''; $('#pfPwNew').value = '';
+  pfErr('');
+  updatePfCalc();
+  $('#sheetProfile').classList.add('open');
+}
+$('#profileClose').onclick = () => $('#sheetProfile').classList.remove('open');
+$('#pfAge').oninput = () => { $('#pfAge').value = $('#pfAge').value.replace(/[^0-9]/g, ''); updatePfCalc(); };
+$('#profileSave').onclick = async () => {
+  if (!ACCT) return openAuth('login');
+  const name = $('#pfName').value.trim();
+  const age = Number($('#pfAge').value);
+  const oldPw = $('#pfPwOld').value, newPw = $('#pfPwNew').value;
+  if (!name) return pfErr('이름을 적어 주세요');
+  if (!age || age < 15 || age > 99) return pfErr('나이는 15~99 사이 숫자로 적어 주세요');
+  const wantPw = !!(newPw || oldPw);
+  if (wantPw) {
+    const badPw = pwProblem(newPw);
+    if (badPw) return pfErr(badPw);
+    if (!oldPw) return pfErr('지금 비밀번호를 적어 주세요');
+  }
+  const btn = $('#profileSave');
+  if (btn.disabled) return;
+  btn.disabled = true; btn.textContent = '저장 중…';
+  try {
+    const ref = doc(db, 'members', ACCT);
+    const snap = await getDoc(ref);
+    if (!snap.exists()) return pfErr('계정을 찾을 수 없어요. 다시 로그인해 주세요');
+    const d = snap.data();
+    const patch = { uid: ACCT, accountId: ACCT, updatedAt: Date.now() };
+    if (wantPw) {
+      const h = await pwHashOf(ACCT, d.pwSalt, oldPw);
+      if (h !== d.pwHash) return pfErr('지금 비밀번호가 맞지 않아요');
+      patch.pwSalt = newSalt();
+      patch.pwHash = await pwHashOf(ACCT, patch.pwSalt, newPw);
+    }
+    const p = profileFrom({ name, age });
+    Object.assign(patch, {
+      name: p.name, age: p.age, gi: p.gi, dept: p.dept,
+      senior: p.senior, tier: p.tier, memberKey: memberKeyOf(p)
+    });
+    await setDoc(ref, patch, { merge: true });
+    S.profile = profileOfDoc(ACCT, { ...d, ...patch });
+    try { localStorage.setItem('cafe.profile', JSON.stringify(S.profile)); } catch (e) { }
+    $('#pfPwOld').value = ''; $('#pfPwNew').value = '';
+    pfErr('');
+    $('#sheetProfile').classList.remove('open');
+    renderTierPill(); renderMenu(true); renderCart(); renderOrders(); if (S.view === 'me') renderMe();
+    toast(`${p.name}님 · ${whoTag(S.profile)} 가격 적용`);
+  } catch (e) {
+    console.error(e); pfErr('저장하지 못했어요. 잠시 후 다시 시도해 주세요');
+  } finally {
+    btn.disabled = false; btn.textContent = '저장';
+  }
+};
+
+/* ---------------- 탭 ---------------- */
+/* 시트가 하나라도 열려 있으면 뒤 화면은 잠깐 잠급니다 */
+const sheetWatch = new MutationObserver(() => {
+  const open = !!document.querySelector('.sheet.open');
+  document.body.classList.toggle('sheet-open', open);
+  // 시트가 열리면 아래쪽에 떠 있던 토스트는 시트 내용을 가리므로 닫습니다
+  if (open) {
+    const t = document.querySelector('.toast.show');
+    if (t) t.classList.remove('show');
+  }
+});
+document.querySelectorAll('.sheet').forEach(s => sheetWatch.observe(s, { attributes: true, attributeFilter: ['class'] }));
+
+function setView(v) {
+  S.view = v;
+  $('#view-menu').classList.toggle('hide', v !== 'menu');
+  $('#view-orders').classList.toggle('hide', v !== 'orders');
+  $('#view-live').classList.toggle('hide', v !== 'live');
+  $('#view-chat').classList.toggle('hide', v !== 'chat');
+  $('#view-me').classList.toggle('hide', v !== 'me');
+  document.querySelectorAll('.dock button').forEach(b => b.classList.toggle('on', b.dataset.view === v));
+  $('.main').scrollTop = 0;
+  if (v === 'orders') renderOrders();
+  if (v === 'live') renderLive();
+  if (v === 'chat') { renderChat(); markChatSeen(); }
+  if (v === 'me') renderMe();
+  if (v === 'menu') renderMenu();
+}
+document.querySelectorAll('.dock button').forEach(b => b.onclick = () => setView(b.dataset.view));
+
+/* '3분 전' 같은 표시가 멈춰 보이지 않도록 20초마다 다시 그립니다 */
+setInterval(() => {
+  if (S.view === 'live') renderLive();
+  else if (S.view === 'orders') renderOrders();
+}, 20000);
+
+/* ---------------- 시작 ---------------- */
+(async function boot() {
+  document.querySelector('#payHint').innerHTML = `계좌이체 · <b>${esc(S.cfg.bank)} ${esc(S.cfg.account)}</b> (예금주 ${esc(S.cfg.holder)})`;
+  loadFavLocal();
+  renderTierPill(); renderMenu();
+  try { await ensureMenus(); } catch (e) { console.warn('seed', e); }
+  // 저장해 둔 로그인 세션이 있으면 계정 문서로 그대로 돌려 둡니다
+  let logged = false;
+  if (ACCT) logged = await restoreSession();
+  loadFavLocal();
+  renderTierPill(); renderMenu(true); renderCart();
+  if (logged) {
+    deriveOrders();
+    pullFav();
+    // 이미 알림을 허용해 둔 기기는 FCM 토큰을 새로 받아 둡니다(만료·갱신 대비)
+    if (pushAvailable() && Notification.permission === 'granted') registerPush(ACCT).catch(() => { });
+  } else if (!document.querySelector('#sheetAuth.open')) {
+    setTimeout(() => { if (!document.querySelector('#sheetAuth.open')) openAuth('login'); }, 320);   // 처음 열거나 로그아웃 상태 → 로그인·회원가입 시트
+  }
+  // 앱 바로가기(?view=orders · ?view=live)로 들어온 경우 그 화면부터
+  const want = new URLSearchParams(location.search).get('view');
+  if (want && ['menu', 'orders', 'live', 'chat', 'me'].includes(want)) setView(want);
+})();
+
+/* ---------------- PWA: 서비스 워커 ---------------- */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(e => console.warn('sw', e));
+  });
+}
+</script>
+</body>
+</html>

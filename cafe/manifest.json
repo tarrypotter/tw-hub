@@ -1,0 +1,24 @@
+{
+  "name": "세종월드교회 카페",
+  "short_name": "세종카페",
+  "description": "세종월드교회 카페 메뉴 주문 · 픽업 알림",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "portrait",
+  "background_color": "#08080a",
+  "theme_color": "#08080a",
+  "categories": ["food", "shopping"],
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "내 주문", "short_name": "내 주문", "url": "./?view=orders" },
+    { "name": "실시간 주문 현황", "short_name": "현황", "url": "./board.html" }
+  ]
+}
