@@ -327,7 +327,8 @@
    "sortOrder": 8,
    "pinBottom": true,
    "group": "교회",
-   "free": true
+   "free": true,
+   "noEmbed": true
   },
   {
    "id": "cafe",
