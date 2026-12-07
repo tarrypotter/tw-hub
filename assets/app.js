@@ -1880,7 +1880,7 @@ async function shareFallback(url) {
   setInstallStatus(ok
     ? '이 브라우저는 공유 창을 지원하지 않아 링크를 대신 복사했어요'
     : '이 브라우저는 공유 창도 복사도 열어 주지 않아요. 주소를 길게 눌러 직접 복사해 주세요.', 'warn');
-  toast(ok ? '이 브라우저는 공유를 지원하지 않아 링크를 대신 복사했어요' : '공유도 복사도 막혔어요. 주소를 직접 복사해 주세요', ok ? '⧉' : '');
+  toast(ok ? '이 브라우저는 공유를 지원하지 않아 링크를 대신 복사했어요' : '공유도 복사도 막혔어요. 주소를 직접 복사해 주세요', ok ? '🔗' : '');
 }
 async function shareAppLink(id) {
   const it = app.byId.get(id); if (!it) return;
@@ -1890,7 +1890,7 @@ async function shareAppLink(id) {
   try {
     await navigator.share(data);
     setInstallStatus('공유를 완료했어요', '');
-    toast('공유를 완료했어요', '↗');
+    toast('공유를 완료했어요', '📤');
   } catch (err) {
     if (err && err.name === 'AbortError') {
       setInstallStatus('공유를 취소했어요', 'warn');
@@ -2303,7 +2303,7 @@ function bind() {
       e.preventDefault();
       copyText(copyUrlBtn.dataset.copyUrl).then((ok) => {
         setInstallStatus(ok ? '링크를 복사했어요' : '복사가 막혔어요. 주소를 길게 눌러 직접 복사해 주세요.', ok ? '' : 'warn');
-        toast(ok ? '링크를 복사했어요' : '복사가 막혔습니다', ok ? '⧉' : '');
+        toast(ok ? '링크를 복사했어요' : '복사가 막혔습니다', ok ? '🔗' : '');
       });
       return;
     }
