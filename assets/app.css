@@ -259,7 +259,7 @@ main{max-width:1240px;margin:0 auto;padding:0 var(--pad) 0}
 .b-sub{font-size:12.5px;color:rgba(255,255,255,.66);margin-top:5px;line-height:1.45;max-width:34ch;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding-right:26px}
 .bcell.big .b-sub{font-size:14px;margin-top:8px;max-width:40ch}
-.b-live{display:flex;align-items:center;gap:7px;margin-top:10px;font-size:11.5px;color:rgba(255,255,255,.75);font-weight:700}
+.b-live{display:flex;align-items:center;gap:7px;margin-top:10px;font-size:11.5px;color:rgba(255,255,255,.75);font-weight:700;padding-right:34px;flex-wrap:wrap}
 .b-live b{color:#ffb98d;font-variant-numeric:tabular-nums}
 .b-arrow{
   position:absolute;right:16px;bottom:16px;z-index:3;width:30px;height:30px;border-radius:50%;
@@ -687,13 +687,13 @@ html[data-theme="dark"] .pill.is-on{color:#fff}
   .fav-btn{width:26px;height:26px;right:7px;top:7px}
   .tech{font-size:10px;padding:2px 7px}
   .tools{width:100%;gap:7px}
-  .field{order:1;flex:1 1 100%;min-width:0;height:44px}
+  .tools .field{order:-1;flex:1 1 100%;min-width:0;height:44px}
   .seg,.select-wrap{flex:none}
   .select-wrap{flex:1}
   .select-wrap select{width:100%}
   .filterbar{gap:8px;align-items:stretch}
   .pills{padding:3px;flex:1;min-width:0}
-  .pill{height:32px;padding:0 12px;font-size:12px}
+  .pill{height:32px;padding:0 11px;font-size:12px}
   .pill-ind{top:3px;height:32px}
   .fav-toggle{height:auto;padding:0 12px;font-size:11.5px}
   .count-line{font-size:11px}
@@ -701,11 +701,17 @@ html[data-theme="dark"] .pill.is-on{color:#fff}
 }
 @media (max-width:420px){
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  .bento{grid-template-columns:minmax(0,1fr)}
-  .bcell.big{grid-column:span 1}
-  .bcell{min-height:132px}
+  .bento{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .bcell.big{grid-column:span 2;min-height:170px}
+  .bcell{min-height:126px;padding:12px}
+  .b-glyph{font-size:34px;top:8px;right:8px}
+  .b-name{font-size:14px}
+  .b-sub{font-size:11px;-webkit-line-clamp:2}
+  .b-arrow{width:26px;height:26px;right:10px;bottom:10px;font-size:11px}
   .fav-toggle span{display:none}
   .fav-toggle{width:42px;justify-content:center}
+  .pill{padding:0 9px;font-size:11.5px}
+  .pill i{font-size:9.5px}
 }
 
 /* mobile bottom sheet */

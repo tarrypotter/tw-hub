@@ -17,8 +17,8 @@ const CORS = {
   'Access-Control-Allow-Headers': 'Content-Type, x-push-key',
   'Access-Control-Max-Age': '86400'
 };
-const ICON = '../cafe/icon-192.png';
-const BADGE = '../cafe/icon-192.png';
+const ICON = 'https://tarrypotter.github.io/tw-hub/cafe/icon-192.png';
+const BADGE = 'https://tarrypotter.github.io/tw-hub/cafe/icon-192.png';
 
 export default {
   async fetch(request, env) {
@@ -53,8 +53,8 @@ export default {
     const title = String(payload.title || '세종월드교회 카페').slice(0, 120);
     const body = String(payload.body || '').slice(0, 300);
     const tag = String(payload.tag || 'sejong-' + Date.now()).slice(0, 64);
-    let link = String(payload.url || '../cafe/');
-    if (!/^https:\/\//.test(link)) link = '../cafe/';
+    let link = String(payload.url || 'https://tarrypotter.github.io/tw-hub/cafe/');
+    if (!/^https:\/\//.test(link)) link = 'https://tarrypotter.github.io/tw-hub/cafe/';
 
     if (!tokens.length) return json({ ok: false, error: 'no_tokens' }, 400);
 
