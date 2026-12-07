@@ -1109,7 +1109,7 @@ function mountViewer(id) {
   fb.hidden = true;
   frame.hidden = false;
   VW.loaded = false; VW.fallback = false;
-  clearTimeout(VW.timer);
+  clearTimeout(VW.timer); clearInterval(VW.recover);
   setVwState('load');
   const checkBlank = () => {
     let blank = false;
@@ -1126,6 +1126,17 @@ function mountViewer(id) {
     frame.hidden = true;
     fb.hidden = false;
     setVwState('warn');
+    /* 화면이 늦게 떠도 되돌아오게 잠시 지켜본다 */
+    clearInterval(VW.recover);
+    let n = 0;
+    VW.recover = setInterval(() => {
+      n += 1;
+      if (!VW.fallback || n > 12 || !$('#viewer') || $('#viewer').hidden) { clearInterval(VW.recover); return; }
+      if (!checkBlank()) {
+        VW.fallback = false; fb.hidden = true; frame.hidden = false;
+        setVwState('ok'); clearInterval(VW.recover);
+      }
+    }, 1200);
   };
   frame.onload = () => {
     VW.loaded = true;
@@ -1152,7 +1163,7 @@ function mountViewer(id) {
 function unmountViewer() {
   const v = $('#viewer');
   if (!v || v.hidden) return;
-  clearTimeout(VW.timer);
+  clearTimeout(VW.timer); clearInterval(VW.recover);
   v.hidden = true;
   const frame = $('#vwFrame');
   try { frame.src = 'about:blank'; } catch (e) {}
