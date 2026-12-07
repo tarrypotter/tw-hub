@@ -1,15 +1,13 @@
-"""허브 카탈로그 23개 앱을 허브 링크로 열어 상태를 수집한다 (1차 탐색: 로드/콘솔/네트워크/넓이/스크린샷)."""
-import asyncio, json, os, sys, time
+"""허브 뷰어로 카탈로그 23개 앱을 열어 상태를 수집한다 (라이브)."""
+import asyncio, json, os, sys
 from playwright.async_api import async_playwright
 
-HUB = "https://tarrypotter.github.io/tw-hub/#/works"
+HUB = "https://tarrypotter.github.io/tw-hub/"
 OUT = "/workspace/tw-hub/qa/shots/v2/fix"
 RES = "/workspace/tw-hub/qa/fix_results.json"
 ITEMS = json.load(open("/workspace/tw-hub/catalog.json"))["items"]
 
-
-def log(*a):
-    print(*a, flush=True)
+BUF = {"err": [], "net": [], "fail": []}
 
 
 def load_res():
@@ -23,83 +21,54 @@ def load_res():
 
 async def scan_one(ctx, hub, idx, it, results):
     aid = it["id"]
-    url = it["url"]
-    rec = {"idx": idx, "id": aid, "name": it["name"], "url": url, "cat": it["cat"]}
-    # 허브: 작업 화면에서 카드 찾아 상세 열기
+    rec = {"idx": idx, "id": aid, "name": it["name"], "url": it["url"], "cat": it["cat"], "free": bool(it.get("free"))}
+    BUF["err"].clear(); BUF["net"].clear(); BUF["fail"].clear()
     try:
-        if "#/works" not in hub.url:
-            await hub.goto(HUB, wait_until="domcontentloaded")
-        await hub.wait_for_selector(f'.card-open[data-open="{aid}"]', timeout=15000)
+        if await hub.is_visible("#onboard"):
+            await hub.click("[data-onboard-skip]", timeout=3000)
+            await hub.wait_for_timeout(300)
+        await hub.goto(HUB + "#/works", wait_until="load")
+        await hub.wait_for_timeout(800)
         await hub.click(f'.card-open[data-open="{aid}"]')
-        await hub.wait_for_selector(f'[data-launch="{aid}"]', state="visible", timeout=8000)
-        launch = hub.locator(f'[data-launch="{aid}"]')
-        rec["hub_link"] = await launch.get_attribute("href")
-        rec["hub_target"] = await launch.get_attribute("target")
-    except Exception as e:
-        rec["hub_error"] = f"{type(e).__name__}: {e}"[:300]
-        results[aid] = rec
-        return rec
-
-    page = None
-    try:
-        try:
-            async with ctx.expect_page(timeout=5000) as pi:
-                await launch.click()
-            page = await pi.value
-            rec["opened"] = "new_tab"
-        except Exception:
-            page = hub
-            rec["opened"] = "same_tab"
-
-        errs, netbad, failed = [], [], []
-        page.on("console", lambda m: errs.append(m.text[:300]) if m.type == "error" else None)
-        page.on("pageerror", lambda e: errs.append("pageerror: " + str(e)[:300]))
-        page.on("response", lambda r: netbad.append(f"{r.status} {r.url}") if r.status >= 400 else None)
-        page.on("requestfailed", lambda r: failed.append(f"{r.failure} {r.url}"))
-
-        t0 = time.time()
-        try:
-            await page.wait_for_load_state("load", timeout=30000)
-        except Exception as e:
-            rec["load_wait"] = str(e)[:120]
-        await page.wait_for_timeout(2500)
-        rec["final_url"] = page.url
-        rec["title"] = await page.title()
-        rec["body_text_len"] = await page.evaluate("document.body ? document.body.innerText.trim().length : 0")
-        rec["scroll_w"] = await page.evaluate("document.documentElement.scrollWidth")
-        rec["inner_w"] = await page.evaluate("window.innerWidth")
-        rec["overflow_px"] = rec["scroll_w"] - rec["inner_w"]
-        rec["buttons"] = await page.evaluate(
-            """() => [...document.querySelectorAll('button,a[href],input,select,textarea')]
-                 .filter(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; })
-                 .slice(0, 40)
-                 .map(e => (e.tagName.toLowerCase() + '|' + (e.id ? '#' + e.id : '') + '|' + (e.getAttribute('data-act') || '') + '|' + (e.innerText || e.getAttribute('aria-label') || e.getAttribute('placeholder') || e.type || '').trim().replace(/\\s+/g, ' ').slice(0, 40)))"""
-        )
-        rec["h1"] = await page.evaluate("(document.querySelector('h1,h2,.title,.app-title')||{}).innerText?.slice(0,80) || ''")
-        rec["console_errors"] = errs[:12]
-        rec["net_bad"] = netbad[:15]
-        rec["req_failed"] = failed[:8]
-        rec["secs"] = round(time.time() - t0, 1)
-        shot = f"{OUT}/{idx:02d}_{aid}.png"
-        await page.screenshot(path=shot)
+        await hub.wait_for_timeout(450)
+        rec["unlock_label"] = await hub.inner_text(f'[data-unlock="{aid}"]')
+        rec["drawer_launch_href"] = await hub.get_attribute(f'[data-launch="{aid}"]', "href")
+        await hub.click(f'[data-launch="{aid}"]')
+        await hub.wait_for_timeout(3600)
+        rec["hash"] = hub.url.split("#")[-1]
+        rec["viewer_visible"] = await hub.is_visible("#viewer")
+        rec["bar_name"] = await hub.inner_text("#vwName")
+        rec["state"] = await hub.inner_text("#vwState")
+        rec["dot"] = await hub.get_attribute("#vwDot", "data-s")
+        rec["frame_src"] = await hub.get_attribute("#vwFrame", "src")
+        rec["fallback"] = await hub.is_visible("#vwFallback")
+        rec["new_href"] = await hub.get_attribute("#vwNew", "href")
+        rec["overflow"] = await hub.evaluate("document.documentElement.scrollWidth - window.innerWidth")
+        rec["bar_box"] = await hub.evaluate("()=>{const r=document.querySelector('.vw-close').getBoundingClientRect();return [Math.round(r.width),Math.round(r.height)]}")
+        frames = [f for f in hub.frames if f != hub.main_frame]
+        rec["frame_count"] = len(frames)
+        if frames:
+            f = frames[-1]
+            try:
+                rec["frame_body_len"] = await f.evaluate("document.body ? document.body.innerText.trim().length : 0")
+                rec["in_app_close"] = await f.evaluate("()=>{const b=document.querySelector('.twhub-back'); if(!b) return null; const r=b.getBoundingClientRect(); return [b.getAttribute('aria-label'), Math.round(r.width), Math.round(r.height)];}")
+            except Exception as e:
+                rec["frame_read_error"] = str(e)[:120]
+        shot = f"{OUT}/{idx:02d}_{aid}_viewer.png"
+        await hub.screenshot(path=shot)
         rec["shot"] = shot
+        await hub.click(".vw-fb-close" if rec["fallback"] else ".vw-close")
+        await hub.wait_for_timeout(700)
+        rec["after_close_hash"] = hub.url.split("#")[-1]
+        rec["works_visible"] = await hub.is_visible("#screen-works")
+        rec["console_errors"] = list(dict.fromkeys(BUF["err"]))[:10]
+        rec["net_bad"] = list(dict.fromkeys(BUF["net"]))[:12]
+        rec["req_failed"] = list(dict.fromkeys(BUF["fail"]))[:6]
     except Exception as e:
-        rec["error"] = f"{type(e).__name__}: {e}"[:400]
-    finally:
-        if page is not None and page is not hub:
-            await page.close()
-        # 허브가 다른 곳으로 이동했으면 되돌린다
+        rec["error"] = f"{type(e).__name__}: {str(e)[:300]}"
         try:
-            if hub.url.split("#")[0].rstrip("/").endswith("tw-hub") and "#/works" not in hub.url:
-                pass
-            if "/albalog/" in hub.url or "/draftxi/" in hub.url or "/moneylog/" in hub.url or "/novel/" in hub.url or "/cafe/" in hub.url or "/medical-archive/" in hub.url:
-                await hub.goto(HUB, wait_until="domcontentloaded")
-            else:
-                # 상세 닫기
-                try:
-                    await hub.click("[data-close-drawer]", timeout=2000)
-                except Exception:
-                    await hub.keyboard.press("Escape")
+            shot = f"{OUT}/{idx:02d}_{aid}_viewer.png"
+            await hub.screenshot(path=shot); rec["shot"] = shot
         except Exception:
             pass
     results[aid] = rec
@@ -112,14 +81,17 @@ async def main():
     results = load_res()
     async with async_playwright() as p:
         b = await p.chromium.launch()
-        ctx = await b.new_context(viewport={"width": 390, "height": 844}, locale="ko-KR",
-                                  device_scale_factor=2, is_mobile=True, has_touch=True)
+        ctx = await b.new_context(viewport={"width": 390, "height": 844}, locale="ko-KR", is_mobile=True, has_touch=True, device_scale_factor=2)
         hub = await ctx.new_page()
-        await hub.goto(HUB, wait_until="domcontentloaded")
-        await hub.wait_for_timeout(1500)
+        hub.on("console", lambda m: BUF["err"].append(m.text[:260]) if m.type == "error" else None)
+        hub.on("pageerror", lambda e: BUF["err"].append("pageerror: " + str(e)[:260]))
+        hub.on("response", lambda r: BUF["net"].append(f"{r.status} {r.url}") if r.status >= 400 else None)
+        hub.on("requestfailed", lambda r: BUF["fail"].append(f"{r.failure} {r.url}") if "ERR_ABORTED" not in str(r.failure) else None)
+        await hub.goto(HUB, wait_until="load")
+        await hub.wait_for_timeout(1200)
         for idx, it in enumerate(ITEMS[i0:i1], start=i0):
             rec = await scan_one(ctx, hub, idx + 1, it, results)
-            log(json.dumps(rec, ensure_ascii=False)[:400])
+            print(json.dumps({k: rec.get(k) for k in ("idx", "id", "state", "fallback", "overflow", "console_errors", "net_bad", "after_close_hash", "works_visible", "in_app_close", "error")}, ensure_ascii=False), flush=True)
             json.dump(results, open(RES, "w"), ensure_ascii=False, indent=1)
         await b.close()
 
