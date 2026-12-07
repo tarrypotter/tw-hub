@@ -925,8 +925,16 @@ function renderWorks() {
   const grid = $('#grid');
   grid.innerHTML = list.map(cardHTML).join('');
   grid.classList.toggle('is-list', app.view === 'list');
-  $('#empty').hidden = list.length > 0;
+  const empty = $('#empty');
+  empty.hidden = list.length > 0;
   grid.hidden = list.length === 0;
+  if (empty.hidden === false) {
+    empty.innerHTML = fl.favOnly
+      ? '<p class="empty-mark">♥</p><b>아직 담아둔 앱이 없습니다</b><p>카드 오른쪽 위 하트를 누르면 여기에 모입니다.</p><button type="button" class="btn btn-ghost" data-empty-all>전체 앱 보기</button>'
+      : app.q
+        ? '<p class="empty-mark">⌕</p><b>"' + esc(app.q) + '"에 걸리는 게 없습니다</b><p>초성으로도 찾아보세요. 예: <button type="button" class="inline-btn" data-query="ㅇㅂㄹㄱ">ㅇㅂㄹㄱ</button> · <button type="button" class="inline-btn" data-query="ㄱㅇ">ㄱㅇ</button></p><button type="button" class="btn btn-ghost" id="resetBtn">전체 보기</button>'
+        : '<p class="empty-mark">🗂</p><b>여기에 앱이 없습니다</b><p>분류를 바꾸거나 검색어를 지워 보세요.</p><button type="button" class="btn btn-ghost" data-empty-all>전체 보기</button>';
+  }
   $('#count').textContent = list.length + '개' + (app.q ? ' · 검색 결과' : '');
   $('#engineLine').innerHTML = '<span class="e-dot"></span>Rust WASM <b>' + fmtMs(res.ms) + '</b>';
   $('#pills').innerHTML = pillsHTML();
@@ -1479,7 +1487,7 @@ function bind() {
     if (e.target.closest('[data-search-clear]')) { S.settings.searches = []; saveSoon(); renderRecentSearches(); return; }
     const qbtn = e.target.closest('[data-query]');
     if (qbtn) { if ($('#q')) $('#q').value = qbtn.dataset.query; app.q = qbtn.dataset.query; renderWorks(); return; }
-    if (e.target.closest('#resetBtn')) {
+    if (e.target.closest('[data-empty-all]') || e.target.closest('#resetBtn')) {
       app.q = ''; app.cat = 'all'; fl.favOnly = false;
       if ($('#q')) $('#q').value = '';
       $('#favToggle').classList.remove('is-on');
