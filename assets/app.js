@@ -457,7 +457,7 @@ async function onAuth(u) {
         favs: [], recent: [], createdAt: AC.api.serverTimestamp(), updatedAt: AC.api.serverTimestamp(),
         email: u.email || ''
       };
-      S.coins = p.coins; save();
+      S.coins = p.coins; S.signupPaid = true; save();
       await AC.api.setDoc(profileRef(), p);
       p = await AC.api.getDoc(profileRef()).then((s) => s.data());
     }
@@ -692,7 +692,7 @@ async function runMigration(uid) {
     const mergedFavs = Array.from(new Set([...(p.favs || []), ...S.favs]));
     const mergedRecent = Array.from(new Set([...(p.recent || []), ...S.recent])).slice(0, 12);
     const acctCoins = Math.max(0, Number(p.coins) || 0);
-    const mergedCoins = Math.max(acctCoins, num(S.coins));
+    const mergedCoins = S.signupPaid ? acctCoins : Math.max(acctCoins, num(S.coins));
     const mergedOwned = Array.from(new Set([...(Array.isArray(p.owned) ? p.owned : []), ...S.owned]));
 
     const batch = AC.api.writeBatch(AC.db);
@@ -710,7 +710,7 @@ async function runMigration(uid) {
     await batch.commit();
 
     AC.profile = Object.assign({}, p, { xp: mergedXp, xpWeek: mergedWeek, weekKey: wk, streak: mergedStreak, lastDay, favs: mergedFavs, recent: mergedRecent, coins: mergedCoins, owned: mergedOwned });
-    S.coins = mergedCoins; S.owned = mergedOwned;
+    S.coins = mergedCoins; S.owned = mergedOwned; S.signupPaid = false;
     AC.q = normalizeQ({
       day: kstDay(), week: wk,
       today: { apps: mergedOpens, fresh: Math.max(sameDay ? d.fresh || 0 : 0, lq.today.fresh), fav: Math.max(sameDay ? d.favs || 0 : 0, lq.today.fav), lab: Math.max(sameDay ? d.lab || 0 : 0, lq.today.lab), rec: !!(d.rec || lq.today.rec) },
