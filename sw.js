@@ -1,6 +1,6 @@
 /* TW HUB service worker — shell + wasm + catalog, nothing else */
-const VERSION = 'twhub-v2.3.0';
-const BUILD = '2026-12-07T13:40Z';
+const VERSION = 'twhub-v2.4.0';
+const BUILD = '2026-12-08T01:50+09:00';
 const SHELL = [
   './',
   './index.html',
@@ -24,25 +24,34 @@ const NETWORK_FIRST = [/\/assets\/app\.js$/, /\/assets\/app\.css$/, /\/catalog\.
 
 function cachePut(req, res) {
   if (!res || !res.ok) return;
-  const copy = res.clone();
-  caches.open(VERSION).then((c) => c.put(req, copy)).catch(() => {});
+  try {
+    const copy = res.clone();
+    caches.open(VERSION).then((c) => c.put(req, copy)).catch(() => {});
+  } catch (e) {}
+}
+/* 캐시 조회는 실패해도 null로 — 여기서 던지면 respondWith가 빈 응답이 된다 */
+function cacheMatch(req) {
+  return caches.match(req).catch(() => null);
 }
 function networkFirst(req, ms) {
   return new Promise((resolve) => {
     let settled = false;
-    const finish = (res) => { if (!settled) { settled = true; resolve(res); } };
+    const finish = (res) => {
+      if (settled) return;
+      settled = true;
+      resolve(res || Response.error());
+    };
     const timer = setTimeout(() => {
-      caches.match(req).then((cached) => finish(cached || Response.error()));
+      cacheMatch(req).then((cached) => finish(cached || Response.error()));
     }, ms);
     fetch(req).then(async (res) => {
       clearTimeout(timer);
       if (res && res.ok) { cachePut(req, res); finish(res); return; }
-      const cached = await caches.match(req);
+      const cached = await cacheMatch(req);
       finish(cached || res || Response.error());
     }).catch(async () => {
       clearTimeout(timer);
-      const cached = await caches.match(req);
-      finish(cached || Response.error());
+      finish((await cacheMatch(req)) || Response.error());
     });
   });
 }
@@ -58,9 +67,9 @@ self.addEventListener('install', (e) => {
 
 self.addEventListener('activate', (e) => {
   e.waitUntil((async () => {
-    const keys = await caches.keys();
+    const keys = await caches.keys().catch(() => []);
     const old = keys.filter((k) => k !== VERSION && k.startsWith('twhub-'));
-    await Promise.all(old.map((k) => caches.delete(k)));
+    await Promise.all(old.map((k) => caches.delete(k).catch(() => {})));
     await self.clients.claim();
     if (old.length) {
       const list = await self.clients.matchAll({ includeUncontrolled: true, type: 'window' });
@@ -76,7 +85,8 @@ self.addEventListener('message', (e) => {
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
-  const url = new URL(req.url);
+  let url;
+  try { url = new URL(req.url); } catch (err) { return; }
   if (url.origin !== self.location.origin) return;
 
   const inScope = url.pathname.startsWith(self.registration.scope.replace(self.location.origin, ''));
@@ -86,12 +96,16 @@ self.addEventListener('fetch', (e) => {
   if (req.mode === 'navigate') {
     const isHub = /\/tw-hub\/(?:index\.html)?$/.test(url.pathname) || url.pathname === new URL(self.registration.scope).pathname;
     if (!isHub) return; // sub apps keep their own service workers and network
-    e.respondWith(
-      fetch(req).then((res) => {
-        cachePut(new Request('./index.html'), res);
+    e.respondWith((async () => {
+      try {
+        const res = await fetch(req);
+        if (res && res.ok) cachePut(new Request('./index.html'), res);
         return res;
-      }).catch(() => caches.match('./index.html').then((r) => r || caches.match('./')))
-    );
+      } catch (err) {
+        const cached = (await cacheMatch('./index.html')) || (await cacheMatch('./'));
+        return cached || Response.error();
+      }
+    })());
     return;
   }
 
@@ -103,14 +117,19 @@ self.addEventListener('fetch', (e) => {
 
   // static assets: serve cache, refresh in the background
   if (CACHEABLE.test(url.pathname)) {
-    e.respondWith(
-      caches.match(req).then((cached) => {
-        const net = fetch(req).then((res) => {
-          cachePut(req, res);
-          return res;
-        }).catch(() => cached);
-        return cached || net;
-      })
-    );
+    e.respondWith((async () => {
+      const cached = await cacheMatch(req);
+      if (cached) {
+        fetch(req).then((res) => cachePut(req, res)).catch(() => {});
+        return cached;
+      }
+      try {
+        const res = await fetch(req);
+        cachePut(req, res);
+        return res || Response.error();
+      } catch (err) {
+        return (await cacheMatch(req)) || Response.error();
+      }
+    })());
   }
 });

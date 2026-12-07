@@ -7,7 +7,7 @@
 <meta name="description" content="알바로그·DRAFT XI·오늘도 버거집까지, 직접 만든 웹앱과 게임 23개. 로그인하면 레벨·퀘스트·랭킹이 이어집니다.">
 <meta name="theme-color" content="#0a0b0d" id="metaTheme">
 <meta name="color-scheme" content="dark light">
-<meta name="tw-build" content="2026-12-07T13:40Z">
+<meta name="tw-build" content="2026-12-08T01:50+09:00">
 <meta name="format-detection" content="telephone=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css">
-<link rel="stylesheet" href="./assets/app.css?v=2026-12-07T13:40Z">
+<link rel="stylesheet" href="./assets/app.css?v=2026-12-08T01:50+09:00">
 </head>
 <body>
 <a class="skip-link" href="#main">본문으로 바로가기</a>
@@ -129,7 +129,10 @@
     </div>
 
     <div class="count-line">
-      <span id="count">0개</span>
+      <span class="count-left">
+        <span id="count">0개</span>
+        <span class="cat-state" id="catalogState" hidden></span>
+      </span>
       <span class="engine" id="engineLine"><span class="e-dot"></span>Rust WASM <b>—</b></span>
     </div>
 
@@ -209,7 +212,7 @@
       <span class="vw-dot" id="vwDot" data-s="load" aria-hidden="true"></span>
       <small id="vwState">불러오는 중</small>
     </div>
-    <a class="vw-new" id="vwNew" href="#" target="_blank" rel="noopener">새 창에서 열기</a>
+    <a class="vw-new" id="vwNew" href="#" target="_blank" rel="noopener" title="새 탭으로 열립니다 · 돌아올 때는 탭을 닫으세요">새 탭에서 열기</a>
     <button type="button" class="vw-close" data-viewer-close aria-label="닫기">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
@@ -218,10 +221,10 @@
     <iframe id="vwFrame" title="앱" referrerpolicy="no-referrer"></iframe>
     <div class="vw-fallback" id="vwFallback" hidden>
       <p class="vw-fb-mark" aria-hidden="true">↗</p>
-      <b>이 앱은 새 창에서 열어야 해요</b>
-      <p>이 앱이 화면 안에 뜨는 걸 막고 있습니다. 새 창에서 열면 그대로 쓸 수 있어요.</p>
+      <b>이 앱은 새 탭에서 열어야 해요</b>
+      <p>이 앱이 화면 안에 뜨는 걸 막고 있습니다. 새 탭에서 열면 그대로 쓸 수 있고, 돌아올 때는 탭을 닫으면 됩니다.</p>
       <div class="vw-fb-actions">
-        <a class="vw-fb-open" id="vwFbOpen" href="#" target="_blank" rel="noopener">새 창에서 열기</a>
+        <a class="vw-fb-open" id="vwFbOpen" href="#" target="_blank" rel="noopener">새 탭에서 열기</a>
         <button type="button" class="vw-fb-close" data-viewer-close aria-label="닫기">✕ 닫기</button>
       </div>
     </div>
@@ -301,6 +304,6 @@
 
 <div class="toast-stack" id="toastStack" aria-live="polite"></div>
 
-<script type="module" src="./assets/app.js?v=2026-12-07T13:40Z"></script>
+<script type="module" src="./assets/app.js?v=2026-12-08T01:50+09:00"></script>
 </body>
 </html>
