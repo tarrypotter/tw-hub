@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>TYPE ARENA · 레이스·택시·디펜스</title>
+<meta name="description" content="TYPE RACER, TYPE TAXI, TYPE DEFENSE 세 가지 타이핑 게임을 한 앱에서. 모드별 최고 기록을 한곳에 모아 보여 주는 설치형 PWA.">
+<meta name="theme-color" content="#07130f" id="metaTheme">
+<meta name="color-scheme" content="dark light">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TYPE ARENA">
+<meta name="application-name" content="TYPE ARENA">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css">
+<style>
+:root{
+  --bg:#07110d;--surface:#0e1c17;--surface-2:#14261f;--line:rgba(255,255,255,.09);--line-2:rgba(255,255,255,.18);
+  --ink:#eefaf4;--ink-2:#b8d2c7;--muted:#7f9c90;--accent:#5df2b3;--accent-soft:rgba(93,242,179,.12);
+  --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);
+  --font:"SUIT Variable","SUIT",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-text-size-adjust:100%}
+body{position:fixed;inset:0;display:flex;flex-direction:column;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+header{flex:none;padding:calc(var(--sat) + 8px) 12px 0}
+.th{display:flex;align-items:center;gap:9px;padding:0 4px 8px}
+.th .mark{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(150deg,#7dffc9,#1fa774);color:#04140d;font-size:14px;font-weight:900;box-shadow:0 4px 14px rgba(40,220,150,.3)}
+.th b{font-size:16px;font-weight:850;letter-spacing:.02em}
+.th button{margin-left:auto;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font-family:inherit;font-size:11px;font-weight:750;padding:6px 10px;border-radius:9px;cursor:pointer}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:3px;border-radius:14px;background:var(--surface);border:1px solid var(--line);margin-bottom:8px}
+.mode{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px 6px;border-radius:10px;border:0;background:none;color:var(--muted);font-family:inherit;font-size:10.5px;font-weight:750;cursor:pointer}
+.mode i{font-style:normal;font-size:15px;line-height:1}
+.mode.on{background:var(--accent-soft);color:var(--accent)}
+main{position:relative;flex:1;min-height:0;padding:0 6px calc(6px + var(--sab))}
+iframe{width:100%;height:100%;border:0;border-radius:16px;background:var(--surface);display:none}
+iframe.on{display:block}
+#toast{position:fixed;left:50%;bottom:calc(26px + var(--sab));transform:translate(-50%,12px);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:999px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:60}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.sheet{position:fixed;inset:0;z-index:50;display:none;align-items:flex-end;justify-content:center}
+.sheet.open{display:flex}
+.scrim{position:absolute;inset:0;background:rgba(3,10,7,.66);backdrop-filter:blur(6px)}
+.panel{position:relative;width:min(540px,100%);max-height:86dvh;overflow:auto;background:var(--surface);border:1px solid var(--line-2);border-bottom:0;border-radius:20px 20px 0 0;padding:18px 18px calc(20px + var(--sab))}
+.panel .grab{width:36px;height:4px;border-radius:2px;background:var(--line-2);margin:-4px auto 12px}
+.panel h2{font-size:18px;font-weight:850;margin:0 0 4px;letter-spacing:-.03em}
+.panel p{font-size:12px;color:var(--muted);line-height:1.6;margin:0 0 12px}
+.rec-group{margin-top:14px}
+.rec-group h3{font-size:11px;font-weight:850;letter-spacing:.14em;color:var(--accent);text-transform:uppercase;margin:0 0 6px}
+.rec{display:flex;align-items:center;justify-content:space-between;padding:9px 11px;border-radius:10px;background:var(--surface-2);font-size:12.5px;margin-bottom:5px}
+.rec b{font-variant-numeric:tabular-nums;font-weight:800}
+.rec span{color:var(--muted);font-weight:650}
+.panel button.close{width:100%;height:44px;margin-top:14px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--ink);font-family:inherit;font-size:13px;font-weight:750;cursor:pointer}
+</style>
+</head>
+<body>
+<header>
+  <div class="th"><span class="mark">⌨</span><b>TYPE ARENA</b><button type="button" data-act="records">최고 기록</button></div>
+  <div class="modes" role="tablist" aria-label="모드">
+    <button class="mode on" data-mode="typerace" role="tab" aria-selected="true"><i>🏎️</i>레이스</button>
+    <button class="mode" data-mode="typetaxi" role="tab" aria-selected="false"><i>🚕</i>택시</button>
+    <button class="mode" data-mode="typedefense" role="tab" aria-selected="false"><i>☄️</i>디펜스</button>
+  </div>
+</header>
+<main id="stage"></main>
+<div class="sheet" id="sheet" aria-hidden="true"><div class="scrim" data-close></div><div class="panel" id="panel"></div></div>
+<div id="toast" role="status"></div>
+<script>
+(function(){
+  'use strict';
+  const ONE='typearena.v1', THEME='typearena.theme';
+  const MODES=[
+    {id:'typerace',title:'TYPE RACER',label:'레이스',unit:'초',lower:true,src:'./_games/typerace.html',
+     desc:'문장팩 · 콤보·CPM 게이지 · 라이벌 고스트 대결'},
+    {id:'typetaxi',title:'TYPE TAXI',label:'택시',unit:'점',lower:false,src:'./_games/typetaxi.html',
+     desc:'연속 미션 · 급행 보너스 · 피버 타임 운행'},
+    {id:'typedefense',title:'TYPE DEFENSE',label:'디펜스',unit:'점',lower:false,src:'./_games/typedefense.html',
+     desc:'웨이브 · 보스 단어 · 특수 아이템 단어 방어전'}
+  ];
+  const byId={}; MODES.forEach(m=>byId[m.id]=m);
+  const LEVEL_NAME={easy:'초급',normal:'중급',hard:'하드'};
+  const $=s=>document.querySelector(s);
+  const read=k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}};
+  const write=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}};
+  const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2000)};
+
+  /* every best score lives in one file: typearena.v1 */
+  function collect(){
+    const out={};
+    try{
+      for(let i=0;i<localStorage.length;i++){
+        const k=localStorage.key(i);
+        if(k && k.indexOf('appverse.typing.')===0 && k.indexOf('.best.')>0) out[k]=localStorage.getItem(k);
+      }
+    }catch(e){}
+    return out;
+  }
+  let state=null;
+  function load(){
+    const raw=read(ONE);
+    if(raw){ try{ const s=JSON.parse(raw); if(s && s.records) return s; }catch(e){} }
+    return {v:1, records:collect(), createdAt:Date.now()};
+  }
+  function save(){
+    state.records=collect();
+    state.updatedAt=Date.now();
+    write(ONE, JSON.stringify(state));
+  }
+  /* restore the unified records into the keys the games read (if the game copy is missing) */
+  function restore(){
+    Object.keys(state.records||{}).forEach(k=>{ if(!read(k)) write(k, state.records[k]); });
+  }
+
+  function keyParts(k){
+    const m=/^appverse\.typing\.(race|taxi|defense)\.best\.v2\.(.*)$/.exec(k);
+    if(!m) return null;
+    const id={race:'typerace',taxi:'typetaxi',defense:'typedefense'}[m[1]];
+    const rest=m[2].split('.');
+    const level=rest[rest.length-1];
+    const pack=rest.length>1?rest.slice(0,-1).join('.'):'';
+    return {id,level,pack};
+  }
+  function fmtVal(mode,v){
+    const n=Number(v);
+    if(!Number.isFinite(n)) return String(v);
+    if(mode.lower){
+      const s=n;
+      return (s<60? s.toFixed(1)+'초' : Math.floor(s/60)+'분 '+Math.round(s%60)+'초');
+    }
+    return n.toLocaleString('ko-KR')+'점';
+  }
+  function recordsHTML(){
+    const groups={};
+    Object.keys(state.records).forEach(k=>{
+      const p=keyParts(k); if(!p) return;
+      (groups[p.id]=groups[p.id]||[]).push({p, v:state.records[k]});
+    });
+    const body=MODES.map(m=>{
+      const rows=(groups[m.id]||[]).sort((a,b)=>String(a.p.level).localeCompare(String(b.p.level)));
+      if(!rows.length) return '<div class="rec-group"><h3>'+m.label+' · '+m.title+'</h3><div class="rec"><span>아직 기록이 없습니다</span><b>—</b></div></div>';
+      return '<div class="rec-group"><h3>'+m.label+' · '+m.title+'</h3>'+rows.map(r=>{
+        const lv=LEVEL_NAME[r.p.level]||r.p.level;
+        const pack=r.p.pack?' · '+r.p.pack.toUpperCase():'';
+        return '<div class="rec"><span>'+lv+pack+'</span><b>'+fmtVal(m,r.v)+'</b></div>';
+      }).join('')+'</div>';
+    }).join('');
+    return '<h2>최고 기록</h2><p>세 모드의 최고 기록을 한 파일(typearena.v1)에 모아 둡니다. 모드·난이도별로 따로 표시합니다.</p>'+body+
+      '<button class="close" data-close>닫기</button>';
+  }
+
+  const frames={};
+  function show(id){
+    const m=byId[id]||MODES[0];
+    document.querySelectorAll('.mode').forEach(b=>{const on=b.dataset.mode===m.id;b.classList.toggle('on',on);b.setAttribute('aria-selected',String(on));});
+    Object.keys(frames).forEach(k=>frames[k].classList.remove('on'));
+    if(frames[m.id]){ frames[m.id].classList.add('on'); }
+    else{
+      const f=document.createElement('iframe');
+      f.title=m.title; f.src=m.src;
+      $('#stage').appendChild(f);
+      frames[m.id]=f;
+      f.addEventListener('load',()=>{ /* titles stay inside the game */ });
+    }
+    location.hash='#/'+m.id;
+    try{ localStorage.setItem('typearena.last',m.id); }catch(e){}
+  }
+
+  document.addEventListener('click',e=>{
+    const t=e.target.closest('[data-mode]');
+    if(t){ show(t.dataset.mode); return; }
+    if(e.target.closest('[data-close]')){ $('#sheet').classList.remove('open'); return; }
+    if(e.target.closest('[data-act="records"]')){ save(); $('#panel').innerHTML='<div class="grab"></div>'+recordsHTML(); $('#sheet').classList.add('open'); return; }
+  });
+  window.addEventListener('storage',e=>{ if(e.key && e.key.indexOf('appverse.typing.')===0) { save(); } });
+  setInterval(()=>{ if(document.visibilityState==='visible') save(); }, 5000);
+  document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden') save(); });
+
+  state=load();
+  restore(); save();
+  const savedTheme=read(THEME);
+  if(savedTheme==='light'){ document.documentElement.dataset.theme='light'; }
+  const start=(location.hash||'').replace(/^#\//,'');
+  show(byId[start]?start:(byId[read('typearena.last')]?read('typearena.last'):'typerace'));
+  if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+    navigator.serviceWorker.register('./sw.js').catch(()=>{});
+  }
+})();
+</script>
+</body>
+</html>

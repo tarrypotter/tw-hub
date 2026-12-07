@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>ORBIT ONE · 오빗·포켓·가계부·더치페이·수면</title>
+<meta name="description" content="습관·목표·집중, 캘린더·메모·타이머, 월 가계부, 더치페이, 수면 주기까지 다섯 앱을 하나로 합친 개인 앱. 설치형 PWA.">
+<meta name="theme-color" content="#101322" id="metaTheme">
+<meta name="color-scheme" content="dark light">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ORBIT ONE">
+<meta name="application-name" content="ORBIT ONE">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css">
+<style>
+:root{
+  --bg:#0b0e18;--surface:#141a2b;--surface-2:#1c2338;--line:rgba(255,255,255,.09);--line-2:rgba(255,255,255,.18);
+  --ink:#f2f4fb;--ink-2:#c3c9dd;--muted:#8b93ab;--accent:#7c8cff;--accent-soft:rgba(124,140,255,.14);
+  --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);
+  --font:"SUIT Variable","SUIT",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  color-scheme:dark;
+}
+html[data-theme="light"]{
+  --bg:#eff1f8;--surface:#ffffff;--surface-2:#e9ecf6;--line:rgba(20,26,45,.1);--line-2:rgba(20,26,45,.2);
+  --ink:#161b2b;--ink-2:#454c66;--muted:#6d748c;--accent:#4a5cd6;--accent-soft:rgba(74,92,214,.12);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{position:fixed;inset:0;display:flex;flex-direction:column;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+header{flex:none;padding:calc(var(--sat) + 8px) 12px 0}
+.oh{display:flex;align-items:center;gap:9px;padding:0 4px 8px}
+.oh .mark{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(150deg,#8a98ff,#4a5cd6);color:#fff;font-size:14px;box-shadow:0 4px 14px rgba(90,110,255,.35)}
+.oh b{font-size:16px;font-weight:850;letter-spacing:.01em}
+.oh small{margin-left:auto;font-size:10.5px;color:var(--muted);font-weight:700}
+.otabs{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;padding:3px;border-radius:14px;background:var(--surface);border:1px solid var(--line);margin-bottom:8px}
+.otab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px 6px;border-radius:10px;border:0;background:none;color:var(--muted);font-family:inherit;font-size:10.5px;font-weight:750;cursor:pointer}
+.otab i{font-style:normal;font-size:15px;line-height:1}
+.otab.on{background:var(--accent-soft);color:var(--accent)}
+.otab:active{transform:scale(.97)}
+#stage{position:relative;flex:1;min-height:0;padding:0 6px calc(6px + var(--sab));}
+iframe{width:100%;height:100%;border:0;border-radius:16px;background:var(--surface);display:none}
+iframe.on{display:block}
+#stage.loading iframe.on{opacity:.35}
+.spinner{position:absolute;inset:0;display:none;place-items:center;pointer-events:none;color:var(--muted);font-size:12px;font-weight:700;gap:8px}
+#stage.loading .spinner{display:grid}
+.spin{width:20px;height:20px;border-radius:50%;border:2px solid var(--line-2);border-top-color:var(--accent);animation:sp .8s linear infinite;margin:0 auto 8px}
+@keyframes sp{to{transform:rotate(360deg)}}
+footer{flex:none;display:flex;justify-content:center;align-items:center;gap:6px;padding:2px 10px calc(6px + var(--sab));font-size:10px;color:var(--muted)}
+footer button{border:0;background:none;color:var(--muted);font-family:inherit;font-size:10px;font-weight:700;padding:4px 6px;border-radius:6px;cursor:pointer}
+footer button:hover{color:var(--ink)}
+.sheet{position:fixed;inset:0;z-index:50;display:none;align-items:flex-end;justify-content:center}
+.sheet.open{display:flex}
+.scrim{position:absolute;inset:0;background:rgba(5,8,18,.6);backdrop-filter:blur(6px)}
+.panel{position:relative;width:min(520px,100%);max-height:86dvh;overflow:auto;background:var(--surface);border:1px solid var(--line-2);border-bottom:0;border-radius:20px 20px 0 0;padding:18px 18px calc(20px + var(--sab))}
+.panel .grab{width:36px;height:4px;border-radius:2px;background:var(--line-2);margin:-4px auto 12px}
+.panel h2{font-size:18px;font-weight:850;margin:0 0 6px;letter-spacing:-.03em}
+.panel p{font-size:12px;color:var(--muted);line-height:1.65;margin:0 0 12px}
+.panel .row{display:flex;gap:8px;flex-wrap:wrap}
+.panel button{flex:1;min-width:120px;height:44px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--ink);font-family:inherit;font-size:13px;font-weight:750;cursor:pointer}
+.panel button.primary{background:linear-gradient(160deg,#8a98ff,#5064d8);color:#fff;border-color:transparent}
+.panel button.ghost{background:none;color:ink}
+.panel label{display:block}
+#toast{position:fixed;left:50%;bottom:calc(30px + var(--sab));transform:translate(-50%,12px);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:999px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:60}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<header>
+  <div class="oh"><span class="mark">◍</span><b>ORBIT ONE</b><small id="saveState">기록 저장됨</small></div>
+  <div class="otabs" role="tablist" aria-label="영역">
+    <button class="otab on" data-tab="orbit" role="tab" aria-selected="true"><i>🪐</i>오빗</button>
+    <button class="otab" data-tab="pocket" role="tab" aria-selected="false"><i>📅</i>포켓</button>
+    <button class="otab" data-tab="budget" role="tab" aria-selected="false"><i>💳</i>가계부</button>
+    <button class="otab" data-tab="split" role="tab" aria-selected="false"><i>🧾</i>더치페이</button>
+    <button class="otab" data-tab="sleep" role="tab" aria-selected="false"><i>🌙</i>수면</button>
+  </div>
+</header>
+<main id="stage">
+  <div class="spinner"><div><div class="spin"></div>불러오는 중</div></div>
+</main>
+<footer>
+  <button type="button" data-act="backup">백업</button>
+  <button type="button" data-act="theme">테마</button>
+  <span>다섯 앱 · 하나의 기록</span>
+</footer>
+
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="scrim" data-close></div>
+  <div class="panel" id="panel"></div>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+(function(){
+  'use strict';
+  const ONE_KEY = 'orbitone.v1';
+  const LEGACY = [
+    { id: 'orbit',  key: 'orbit.v1',      title: '오빗',     src: './_apps/orbit.html' },
+    { id: 'pocket', key: 'pocketday.v1',  title: '포켓',     src: './_apps/pocket.html' },
+    { id: 'budget', key: 'budget-v1',     title: '가계부',   src: './_apps/budget.html' },
+    { id: 'split',  key: 'splitpay.v2',   title: '더치페이', src: './_apps/splitpay.html' },
+    { id: 'sleep',  key: 'sleepwave.v1',  title: '수면',     src: './_apps/sleepwave.html' }
+  ];
+  const byId = {};
+  LEGACY.forEach(a => byId[a.id] = a);
+  const $ = s => document.querySelector(s);
+  const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 2000); };
+  const read = k => { try { return localStorage.getItem(k) || ''; } catch(e){ return ''; } };
+  const write = (k, v) => { try { localStorage.setItem(k, v); return true; } catch(e){ return false; } };
+
+  let state = null;
+
+  function freshState(){ return { v: 1, migrated: false, updatedAt: 0, data: {} }; }
+  function loadState(){
+    const raw = read(ONE_KEY);
+    if(raw){
+      try{
+        const s = JSON.parse(raw);
+        if(s && s.data && typeof s.data === 'object'){ s.migrated = true; return s; }
+      }catch(e){}
+    }
+    /* first run: pull the five apps' own records in, once */
+    const s = freshState();
+    let had = false;
+    LEGACY.forEach(a => { const v = read(a.key); if(v){ s.data[a.id] = v; had = true; } });
+    s.migrated = true; s.updatedAt = Date.now();
+    write(ONE_KEY, JSON.stringify(s));
+    if(had) setTimeout(() => toast('기존 다섯 앱의 기록을 합쳤습니다'), 600);
+    return s;
+  }
+  function saveState(){
+    state.data = {};
+    LEGACY.forEach(a => { const v = read(a.key); if(v) state.data[a.id] = v; });
+    state.updatedAt = Date.now();
+    write(ONE_KEY, JSON.stringify(state));
+    const el = $('#saveState'); if(el){ el.textContent = '기록 저장됨'; }
+  }
+  function seed(a){
+    /* the unified copy is authoritative; push it back into the app's key before it loads */
+    const v = state.data[a.id];
+    if(typeof v === 'string' && v) { if(read(a.key) !== v) write(a.key, v); }
+  }
+  function status(m){ const el = $('#saveState'); if(el) el.textContent = m; }
+
+  const frames = {};
+  function iframeFor(a){
+    if(frames[a.id]) return frames[a.id];
+    seed(a);
+    const f = document.createElement('iframe');
+    f.title = 'ORBIT ONE · ' + a.title;
+    f.setAttribute('loading', 'eager');
+    f.src = a.src;
+    f.className = '';
+    $('#stage').insertBefore(f, $('.spinner'));
+    frames[a.id] = f;
+    f.addEventListener('load', () => { $('#stage').classList.remove('loading'); status('기록 저장됨'); });
+    return f;
+  }
+  function show(id, first){
+    const a = byId[id] || byId.orbit;
+    document.querySelectorAll('.otab').forEach(b => {
+      const on = b.dataset.tab === a.id;
+      b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on));
+    });
+    Object.keys(frames).forEach(k => frames[k].classList.remove('on'));
+    const f = iframeFor(a);
+    if(!f.classList.contains('on')){
+      $('#stage').classList.add('loading');
+      setTimeout(() => $('#stage').classList.remove('loading'), 1500);
+    }
+    f.classList.add('on');
+    location.hash = '#/' + a.id;
+    try { localStorage.setItem('orbitone.last', a.id); } catch(e){}
+  }
+
+  /* the embedded apps write to their own keys; mirror them into the one file */
+  let syncT = 0;
+  function syncSoon(){ clearTimeout(syncT); syncT = setTimeout(saveState, 400); }
+  window.addEventListener('storage', e => { if(LEGACY.some(a => a.key === e.key)) syncSoon(); });
+  setInterval(() => { if(document.visibilityState === 'visible') saveState(); }, 4000);
+  document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'hidden') saveState(); });
+
+  /* backup */
+  function openSheet(html){ $('#panel').innerHTML = '<div class="grab"></div>' + html; $('#sheet').classList.add('open'); }
+  function closeSheet(){ $('#sheet').classList.remove('open'); }
+  function download(){
+    saveState();
+    const payload = { format: 'orbit-one-backup', schemaVersion: 1, exportedAt: new Date().toISOString(), app: 'ORBIT ONE', data: state.data };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const d = new Date(), stamp = d.getFullYear() + String(d.getMonth()+1).padStart(2,'0') + String(d.getDate()).padStart(2,'0');
+    const a = document.createElement('a');
+    a.href = url; a.download = 'orbit-one-backup-' + stamp + '.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => { try{ URL.revokeObjectURL(url); }catch(e){} }, 1500);
+    toast('백업 파일을 받았습니다');
+  }
+  function importFile(file){
+    const r = new FileReader();
+    r.onload = () => {
+      let o;
+      try { o = JSON.parse(r.result); } catch(e){ toast('JSON 형식이 아닙니다'); return; }
+      if(!o || o.format !== 'orbit-one-backup' || !o.data) { toast('ORBIT ONE 백업 파일이 아닙니다'); return; }
+      LEGACY.forEach(a => {
+        if(typeof o.data[a.id] === 'string'){ write(a.key, o.data[a.id]); if(state.data) state.data[a.id] = o.data[a.id]; }
+      });
+      saveState();
+      closeSheet();
+      toast('불러왔습니다 · 화면을 새로 고칩니다');
+      setTimeout(() => location.reload(), 700);
+    };
+    r.onerror = () => toast('파일을 읽을 수 없습니다');
+    r.readAsText(file);
+  }
+
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-tab]');
+    if(t){ show(t.dataset.tab); return; }
+    if(e.target.closest('[data-close]')) { closeSheet(); return; }
+    const act = e.target.closest('[data-act]');
+    if(act){
+      const a = act.dataset.act;
+      if(a === 'backup'){
+        saveState();
+        openSheet('<h2>백업 · 불러오기</h2><p>다섯 영역의 기록이 JSON 한 파일에 담깁니다. 불러오면 이 기기의 기록을 그 파일로 바꿉니다.</p>' +
+          '<div class="row"><button class="primary" data-act="download">백업 파일 받기</button></div>' +
+          '<div class="row" style="margin-top:8px"><label><input type="file" id="imp" accept=".json,application/json" hidden><button data-act="pick">불러오기 (파일)</button></label></div>' +
+          '<div class="row" style="margin-top:8px"><button class="ghost" data-close>닫기</button></div>');
+        return;
+      }
+      if(a === 'download'){ download(); return; }
+      if(a === 'pick'){ const i = $('#imp'); if(i) i.click(); return; }
+      if(a === 'theme'){
+        const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+        document.documentElement.dataset.theme = next;
+        try{ localStorage.setItem('orbitone.theme', next); }catch(e){}
+        $('#metaTheme').content = next === 'light' ? '#eff1f8' : '#0b0e18';
+        return;
+      }
+    }
+    const bm = e.target.closest('[data-import-mode]');
+    if(bm){ /* reserved */ }
+  });
+  document.addEventListener('change', e => {
+    if(e.target && e.target.id === 'imp' && e.target.files && e.target.files[0]) importFile(e.target.files[0]);
+  });
+  window.addEventListener('hashchange', () => {
+    const id = (location.hash || '').replace(/^#\//, '');
+    if(byId[id]) show(id, false);
+  });
+
+  /* boot */
+  state = loadState();
+  const savedTheme = read('orbitone.theme');
+  if(savedTheme === 'light' || savedTheme === 'dark'){
+    document.documentElement.dataset.theme = savedTheme;
+    $('#metaTheme').content = savedTheme === 'light' ? '#eff1f8' : '#0b0e18';
+  }
+  const startId = (location.hash || '').replace(/^#\//, '');
+  if(byId[startId]) show(startId, true);
+  else if(byId[read('orbitone.last')]) show(read('orbitone.last'), true);
+  else show('orbit', true);
+  saveState();
+
+  if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+})();
+</script>
+</body>
+</html>

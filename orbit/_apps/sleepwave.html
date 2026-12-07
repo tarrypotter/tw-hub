@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0B0E1A">
+<title>SLEEPWAVE · 수면 사이클</title>
+<style>
+:root{
+  --bg:#0B0E1A; --panel:#151A2C; --panel2:#1C2237; --line:#252C45; --line2:#333C5C;
+  --ink:#EDEFFA; --ink2:#A9B0CC; --ink3:#737B99;
+  --moon:#B9C4FF; --moon-ink:#10142A; --warm:#FFC98B;
+  --sat:env(safe-area-inset-top,0px); --sab:env(safe-area-inset-bottom,0px);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;height:100dvh;display:flex;flex-direction:column;overflow:hidden;overscroll-behavior:none;
+  background:radial-gradient(120% 70% at 50% -10%,#182041 0%,var(--bg) 58%);
+  color:var(--ink);
+  font:16px/1.45 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--moon);outline-offset:2px;border-radius:8px}
+p,h1,h2,h3{margin:0}
+
+.top{flex:none;padding:calc(var(--sat) + 12px) 18px 0}
+.top-row{display:flex;align-items:baseline;justify-content:space-between}
+.brand{font-size:13px;font-weight:800;letter-spacing:.18em}
+.brand span{color:var(--moon)}
+.clock{font-size:12px;color:var(--ink3);font-variant-numeric:tabular-nums}
+.seg{display:flex;gap:4px;margin:12px 0 0;background:#0E1226;border:1px solid var(--line);border-radius:12px;padding:4px}
+.seg button{flex:1;min-height:38px;border-radius:9px;font-size:13.5px;font-weight:750;color:var(--ink3)}
+.seg button[aria-pressed="true"]{background:var(--panel2);color:var(--ink);box-shadow:0 0 0 1px var(--line2) inset}
+
+.scroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:16px 18px 22px;scrollbar-width:none;display:flex;flex-direction:column}
+.scroll::-webkit-scrollbar{display:none;width:0}
+.lead{font-size:12px;color:var(--ink3);letter-spacing:.02em}
+.nowline{display:flex;align-items:flex-end;gap:8px;margin:2px 0 4px}
+.nowline b{font-size:44px;font-weight:850;letter-spacing:-.045em;font-variant-numeric:tabular-nums;line-height:1}
+.nowline span{font-size:13px;color:var(--ink2);padding-bottom:6px}
+.stepper{display:flex;align-items:center;gap:6px;margin:12px 0 18px}
+.stepper button{min-width:44px;height:38px;border-radius:10px;border:1px solid var(--line2);background:var(--panel);font-size:13px;font-weight:800;color:var(--ink2)}
+.stepper button:active{background:var(--panel2)}
+.stepper .val{font-size:12px;color:var(--ink3);margin-left:2px;font-variant-numeric:tabular-nums}
+.stepper .reset{margin-left:auto;font-size:12px;color:var(--moon);padding:0 6px;height:38px}
+
+.list{display:grid;gap:8px;margin-top:4px}
+.row{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;
+  padding:14px 14px;border-radius:14px;border:1px solid var(--line);background:var(--panel)}
+.row.best{border-color:var(--moon);background:#1A2140}
+.row .cyc{font-size:12px;font-weight:800;letter-spacing:.02em;color:var(--ink2);min-width:56px}
+.row .mid{font-size:12px;color:var(--ink3)}
+.row .time{font-size:22px;font-weight:850;letter-spacing:-.03em;font-variant-numeric:tabular-nums;text-align:right}
+.row .tag{grid-column:1/-1;font-size:11px;font-weight:700;color:var(--moon);margin-top:-2px}
+
+.foot{margin-top:auto;padding-top:20px;font-size:12px;line-height:1.65;color:var(--ink3);border-top:1px solid var(--line);padding-top:12px}
+.foot b{color:var(--ink2);font-weight:700}
+
+.timepick{display:flex;align-items:center;gap:8px;margin:12px 0 18px}
+.timepick .big{font-size:40px;font-weight:850;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.timepick input[type=time]{flex:1;min-width:0;height:52px;border:1px solid var(--line2);border-radius:12px;background:var(--panel);
+  padding:0 12px;font-size:24px;font-weight:750;font-variant-numeric:tabular-nums;color:var(--ink)}
+.timepick button{flex:none;width:46px;height:52px;border-radius:12px;border:1px solid var(--line2);background:var(--panel);font-size:18px;font-weight:700;color:var(--ink2)}
+
+/* 하단 고정 타이머 */
+.dock{flex:none;border-top:1px solid var(--line);background:#0D1123;padding:10px 16px calc(10px + var(--sab))}
+.nap-top{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.nap-top .lbl{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--ink3)}
+.nap-chips{display:flex;gap:5px;margin-left:auto}
+.nap-chips button{min-width:46px;height:30px;border-radius:8px;border:1px solid var(--line);font-size:12px;font-weight:750;color:var(--ink3)}
+.nap-chips button[aria-pressed="true"]{border-color:var(--moon);color:var(--moon)}
+.nap-main{display:flex;align-items:center;gap:10px}
+.nap-time{font-size:30px;font-weight:850;letter-spacing:-.03em;font-variant-numeric:tabular-nums;min-width:104px}
+.nap-time.done{color:var(--warm)}
+.nap-main .primary{flex:1;min-height:48px;border-radius:13px;background:var(--moon);color:var(--moon-ink);font-size:15px;font-weight:850}
+.nap-main .primary.stop{background:var(--panel2);color:var(--ink);border:1px solid var(--line2)}
+.nap-main .snooze{flex:0 0 84px;min-height:48px;border-radius:13px;border:1px solid var(--line2);font-size:13px;font-weight:750;color:var(--ink2)}
+.toast{position:fixed;left:50%;bottom:calc(120px + var(--sab));transform:translateX(-50%) translateY(6px);z-index:40;
+  padding:10px 16px;border-radius:11px;background:#EDF0FF;color:#12172B;font-size:13px;font-weight:800;
+  opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;max-width:88vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-row">
+    <span class="brand">SLEEP<span>WAVE</span></span>
+    <span class="clock" id="clock">--:--</span>
+  </div>
+  <div class="seg" role="group" aria-label="계산 방향">
+    <button type="button" data-mode="now" aria-pressed="true">지금 자면</button>
+    <button type="button" data-mode="wake" aria-pressed="false">기상 시간으로</button>
+  </div>
+</header>
+
+<main class="scroll" id="scroll"></main>
+
+<footer class="dock">
+  <div class="nap-top">
+    <span class="lbl">파워냅</span>
+    <div class="nap-chips" role="group" aria-label="낮잠 시간">
+      <button type="button" data-nap="20" aria-pressed="true">20분</button>
+      <button type="button" data-nap="30" aria-pressed="false">30분</button>
+      <button type="button" data-nap="45" aria-pressed="false">45분</button>
+    </div>
+  </div>
+  <div class="nap-main">
+    <span class="nap-time" id="napTime" aria-live="off">20:00</span>
+    <button type="button" class="snooze" id="napReset" hidden>리셋</button>
+    <button type="button" class="primary" id="napBtn">낮잠 시작</button>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(()=>{
+'use strict';
+const $=(s,r=document)=>r.querySelector(s);
+const KEY='sleepwave.v1';
+const LATENCY=15, CYCLE=90;
+const S={mode:'now', wake:'07:00', offset:0, nap:20, napEnd:0};
+
+let ac=null;
+
+/* 저장 */
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify({mode:S.mode,wake:S.wake,offset:S.offset,nap:S.nap,napEnd:S.napEnd})); }catch(e){} }
+function load(){
+  try{
+    const raw=JSON.parse(localStorage.getItem(KEY)||'null');
+    if(raw){
+      if(raw.mode==='now'||raw.mode==='wake') S.mode=raw.mode;
+      if(/^\d{2}:\d{2}$/.test(raw.wake||'')) S.wake=raw.wake;
+      if(typeof raw.offset==='number') S.offset=Math.max(-720,Math.min(720,raw.offset));
+      if([20,30,45].includes(raw.nap)) S.nap=raw.nap;
+      if(typeof raw.napEnd==='number') S.napEnd=raw.napEnd;
+    }
+  }catch(e){}
+}
+
+/* 시간 도우미 */
+const pad=n=>String(n).padStart(2,'0');
+function hm(d){ return pad(d.getHours())+':'+pad(d.getMinutes()); }
+function dayTag(from,to){
+  const a=new Date(from.getFullYear(),from.getMonth(),from.getDate());
+  const b=new Date(to.getFullYear(),to.getMonth(),to.getDate());
+  const diff=Math.round((b-a)/86400000);
+  return diff<=0?'':diff===1?'내일':'모레';
+}
+function plusMin(base,min){ return new Date(base.getTime()+min*60000); }
+function duration(n){
+  const total=CYCLE*n;
+  const h=Math.floor(total/60), m=total%60;
+  return h+'시간'+(m?' '+m+'분':'');
+}
+function parseWake(str){
+  const [h,m]=str.split(':').map(Number);
+  const d=new Date();
+  d.setHours(h||0,m||0,0,0);
+  return d;
+}
+function cycleLabel(n){
+  return ['','1','2','3','4','5','6'][n]||String(n);
+}
+
+/* 화면 */
+function render(){
+  const sc=$('#scroll');
+  const now=new Date();
+  $('#clock').textContent=hm(now)+' · '+['일','월','화','수','목','금','토'][now.getDay()]+'요일';
+  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===S.mode)));
+  sc.innerHTML='';
+
+  if(S.mode==='now'){
+    const bed=plusMin(now,S.offset);
+    const lead=document.createElement('p'); lead.className='lead'; lead.textContent='취침 시각';
+    const line=document.createElement('div'); line.className='nowline';
+    const b=document.createElement('b'); b.textContent=hm(bed);
+    const sp=document.createElement('span'); sp.textContent=(S.offset===0?'지금 눕는다면':(S.offset>0?S.offset+'분 뒤':'이미 '+(-S.offset)+'분 지남'));
+    line.append(b,sp);
+    sc.append(lead,line);
+
+    const st=document.createElement('div'); st.className='stepper';
+    const minus=document.createElement('button'); minus.type='button'; minus.textContent='−30'; minus.dataset.offset='-30';
+    const plus=document.createElement('button'); plus.type='button'; plus.textContent='+30'; plus.dataset.offset='30';
+    const val=document.createElement('span'); val.className='val'; val.textContent='입면 15분 포함';
+    const rst=document.createElement('button'); rst.type='button'; rst.className='reset'; rst.textContent='지금으로'; rst.dataset.offset='reset';
+    st.append(minus,plus,val,rst);
+    sc.append(st);
+
+    sc.append(rowsFor(bed,true));
+  }else{
+    const wake=parseWake(S.wake);
+    const lead=document.createElement('p'); lead.className='lead'; lead.textContent='깨어날 시각';
+    const pick=document.createElement('div'); pick.className='timepick';
+    const minus=document.createElement('button'); minus.type='button'; minus.textContent='−'; minus.dataset.wakestep='-10'; minus.setAttribute('aria-label','10분 앞당기기');
+    const inp=document.createElement('input'); inp.type='time'; inp.value=S.wake; inp.id='wakeInput'; inp.setAttribute('aria-label','기상 시간');
+    const plus=document.createElement('button'); plus.type='button'; plus.textContent='+'; plus.dataset.wakestep='10'; plus.setAttribute('aria-label','10분 늦추기');
+    pick.append(minus,inp,plus);
+    sc.append(lead,pick);
+    sc.append(rowsFor(wake,false));
+
+    inp.addEventListener('change',()=>{
+      if(/^\d{2}:\d{2}$/.test(inp.value)){ S.wake=inp.value; save(); render(); }
+    });
+  }
+
+  const foot=document.createElement('p'); foot.className='foot';
+  foot.innerHTML='<b>90분 주기</b>는 얕은잠·깊은잠·렘수면이 한 번 도는 시간입니다. 잠들기까지 <b>15분</b>을 더해 계산했어요. 주기가 끝날 때 깨면 잠이 덜 깹니다.';
+  sc.append(foot);
+}
+
+function rowsFor(base,forward){
+  const list=document.createElement('div'); list.className='list';
+  [4,5,6].forEach((n,i)=>{
+    const t=plusMin(base,(forward?1:-1)*(LATENCY+CYCLE*n));
+    const row=document.createElement('div');
+    row.className='row'+(n===5?' best':'');
+    const cyc=document.createElement('span'); cyc.className='cyc'; cyc.textContent=cycleLabel(n)+'주기';
+    const mid=document.createElement('span'); mid.className='mid';
+    mid.textContent=(forward?'기상 ':'취침 ')+duration(n)+' · '+(n===4?'짧게':n===5?'추천':'길게');
+    const time=document.createElement('b'); time.className='time';
+    const tag=dayTag(base,t);
+    time.textContent=(tag?tag+' ':'')+hm(t);
+    row.append(cyc,mid,time);
+    list.append(row);
+  });
+  return list;
+}
+
+/* 모드 / 스텝 */
+document.addEventListener('click',e=>{
+  const m=e.target.closest('[data-mode]');
+  if(m){ S.mode=m.dataset.mode; save(); render(); return; }
+  const off=e.target.closest('[data-offset]');
+  if(off){
+    if(off.dataset.offset==='reset') S.offset=0;
+    else S.offset=Math.max(-720,Math.min(720,S.offset+Number(off.dataset.offset)));
+    save(); render(); return;
+  }
+  const ws=e.target.closest('[data-wakestep]');
+  if(ws){
+    const wake=parseWake(S.wake);
+    const next=plusMin(wake,Number(ws.dataset.wakestep));
+    S.wake=pad(next.getHours())+':'+pad(next.getMinutes());
+    save(); render(); return;
+  }
+});
+
+/* 파워냅 */
+function napRemaining(){ return S.napEnd?Math.max(0,S.napEnd-Date.now()):0; }
+function fmtLeft(ms){
+  const total=Math.ceil(ms/1000);
+  const m=Math.floor(total/60), s=total%60;
+  return pad(m)+':'+pad(s);
+}
+function paintNap(){
+  const btn=$('#napBtn'), rt=$('#napReset'), t=$('#napTime');
+  document.querySelectorAll('[data-nap]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.nap)===S.nap)));
+  if(S.napEnd){
+    const left=napRemaining();
+    if(left>0){
+      t.textContent=fmtLeft(left); t.classList.remove('done');
+      btn.textContent='그만 자기'; btn.classList.add('stop');
+      rt.hidden=true;
+      return;
+    }
+    t.textContent='00:00'; t.classList.add('done');
+    btn.textContent='다시 시작'; btn.classList.remove('stop');
+    rt.hidden=false;
+    return;
+  }
+  t.textContent=S.nap+':00'; t.classList.remove('done');
+  btn.textContent='낮잠 시작'; btn.classList.remove('stop');
+  rt.hidden=true;
+}
+$('#napBtn').addEventListener('click',()=>{
+  if(S.napEnd&&napRemaining()>0){ S.napEnd=0; save(); paintNap(); toast('타이머를 멈췄어요'); return; }
+  unlockAudio();
+  S.napEnd=Date.now()+S.nap*60000;
+  save(); paintNap(); toast(S.nap+'분 뒤에 깨워드릴게요');
+});
+$('#napReset').addEventListener('click',()=>{ S.napEnd=0; save(); paintNap(); });
+document.querySelectorAll('[data-nap]').forEach(b=>b.addEventListener('click',()=>{
+  if(S.napEnd&&napRemaining()>0) return;
+  S.nap=Number(b.dataset.nap); S.napEnd=0; save(); paintNap();
+}));
+
+function unlockAudio(){
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(AC&&!ac){ ac=new AC(); }
+    if(ac&&ac.state==='suspended') ac.resume();
+  }catch(e){}
+}
+function beep(){
+  if(!ac)return;
+  try{
+    const t0=ac.currentTime;
+    [0,0.42,0.84].forEach((off,i)=>{
+      const o=ac.createOscillator(), g=ac.createGain();
+      o.type='sine'; o.frequency.value=i===2?1046:880;
+      g.gain.setValueAtTime(0.0001,t0+off);
+      g.gain.exponentialRampToValueAtTime(0.22,t0+off+0.04);
+      g.gain.exponentialRampToValueAtTime(0.0001,t0+off+0.36);
+      o.connect(g); g.connect(ac.destination);
+      o.start(t0+off); o.stop(t0+off+0.4);
+    });
+  }catch(e){}
+  try{ if(navigator.vibrate) navigator.vibrate([180,120,180,120,320]); }catch(e){}
+}
+
+/* 시계 */
+let lastMinute=null;
+setInterval(()=>{
+  const now=new Date();
+  $('#clock').textContent=hm(now)+' · '+['일','월','화','수','목','금','토'][now.getDay()]+'요일';
+  const key=hm(now);
+  if(key!==lastMinute){
+    lastMinute=key;
+    if(S.mode==='now'&&S.offset===0) render();
+  }
+},20000);
+
+setInterval(()=>{
+  if(S.napEnd){
+    if(napRemaining()>0){ paintNap(); return; }
+    S.napEnd=0; save(); paintNap(); beep(); toast('일어날 시간이에요');
+  }
+},1000);
+
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) paintNap(); });
+
+/* 토스트 */
+let tt=0;
+function toast(m){
+  const t=$('#toast'); t.textContent=m; t.classList.add('on');
+  clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('on'),2200);
+}
+
+/* 확대 방지 */
+document.addEventListener('gesturestart',e=>e.preventDefault());
+document.addEventListener('dblclick',e=>{ if(!e.target.closest('input')) e.preventDefault(); },{passive:false});
+document.addEventListener('touchmove',e=>{ if(e.touches.length>1) e.preventDefault(); },{passive:false});
+
+load();
+render();
+paintNap();
+})();
+</script>
+</body>
+</html>

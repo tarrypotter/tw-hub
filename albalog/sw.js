@@ -1,6 +1,6 @@
-/* 알바로그 — 서비스 워커 (scope: /TWP/albalog/)
+/* 알바로그 — 서비스 워커 (scope: /tw-hub/albalog/)
    원칙
-   - 이 SW는 /TWP/albalog/ 안의 요청만 다룹니다. 루트(/TWP/sw.js)와 다른 앱 SW는 건드리지 않습니다.
+   - 이 SW는 /tw-hub/albalog/ 안의 요청만 다룹니다. 루트(/tw-hub/sw.js)와 다른 앱 SW는 건드리지 않습니다.
    - 캐시 이름은 알바로그 전용 접두사(albalog-v4-)를 써서 루트 허브 캐시(twp-hub-*)와 섞이지 않습니다.
    - 화면(HTML)은 네트워크 우선 → 새 배포가 바로 뜨고, 끊기면 캐시로 엽니다.
    - 아이콘·manifest 같은 고정 자산은 캐시 우선 + 뒤에서 갱신합니다. */

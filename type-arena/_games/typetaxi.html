@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0d0f16">
+<title>TYPE TAXI · APPVERSE LAB</title>
+<style>
+:root{color-scheme:dark;--bg:#0d0f16;--panel:#171b26;--line:#2a3140;--ink:#f3f6ff;--muted:#98a2b8;--amber:#fac26b;--lime:#9dfbc0;--hot:#ff7d9c;--avh:100dvh}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;height:var(--avh);display:flex;flex-direction:column;overflow:hidden;background:var(--bg);color:var(--ink);
+  font:16px/1.4 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+  -webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;touch-action:manipulation;overscroll-behavior:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+[hidden]{display:none!important}
+
+.hud{flex:none;padding:calc(env(safe-area-inset-top,0px) + 7px) 11px 6px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#191d29,#0f131c)}
+.hud-top{display:flex;align-items:center;gap:7px;height:26px}
+.hud-top .timer{font-size:12px;font-weight:850;font-variant-numeric:tabular-nums;color:var(--muted);min-width:46px;text-align:right}
+.bar{flex:1;height:8px;border-radius:99px;background:#252b39;overflow:hidden}
+.bar i{display:block;height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#fac26b,#ff9d5c);transition:width .12s}
+.iconbtn{width:26px;height:26px;border-radius:8px;border:1px solid var(--line);background:var(--panel);font-size:12px;font-weight:800;color:var(--muted);display:grid;place-items:center;flex:none}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:6px}
+.stats div{border:1px solid #2a3140;border-radius:9px;background:#141824;padding:3px 2px;text-align:center;min-width:0}
+.stats b{display:block;font-size:14px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stats span{font-size:9.5px;color:var(--muted);font-weight:700}
+.mission{display:flex;align-items:center;gap:6px;margin-top:5px;height:18px;font-size:10.5px;color:#b9c4d8;white-space:nowrap;overflow:hidden}
+.mission b{color:var(--lime);font-weight:800;overflow:hidden;text-overflow:ellipsis}
+.mission .ex{margin-left:auto;flex:none;color:#ffce7a;font-weight:850}
+.feverbar{height:5px;border-radius:99px;background:#252b39;overflow:hidden;margin-top:3px}
+.feverbar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#ff8a5c,#ffd36e);border-radius:99px}
+
+.stage{flex:1 1 auto;min-height:0;position:relative;overflow:hidden;background:#0a0d14}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.flash{position:absolute;left:50%;top:8px;transform:translateX(-50%);padding:5px 11px;border-radius:99px;background:#121722e6;
+  border:1px solid #38455c;font-size:11px;font-weight:800;color:#e6eefc;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis;
+  opacity:0;transition:opacity .2s;pointer-events:none;z-index:3}
+.flash.on{opacity:1}
+.signal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;display:none;text-align:center;pointer-events:none}
+body.stop .signal{display:block}
+.signal b{display:block;padding:9px 18px;border-radius:14px;background:#ff33551f;border:1px solid #ff5577;color:#ffdbe3;font-size:17px;font-weight:900;letter-spacing:.02em}
+.signal small{display:block;margin-top:5px;font-size:10.5px;font-weight:800;color:#ffd0d8}
+
+.dock{flex:none;flex-shrink:0;padding:6px 10px calc(6px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:#0e121b}
+.prompt{min-height:46px;max-height:52px;overflow-y:auto;border:1px solid #3a4460;border-radius:11px;padding:6px 10px;background:#0a0e18;
+  font-size:15px;line-height:1.45;font-weight:700;word-break:keep-all;overflow-wrap:anywhere;scrollbar-width:none}
+.prompt::-webkit-scrollbar{display:none}
+.prompt .done{color:#ffd58a}
+.prompt .next{background:#ffe8a8;color:#221a08;border-radius:3px}
+.prompt .rest{color:#c9d2e4}
+.prompt.idle{color:#8d97ad;font-weight:600}
+input.txt{width:100%;height:42px;margin-top:5px;padding:0 12px;border-radius:11px;border:2px solid #46506c;background:#eaf0ff;color:#131a2a;
+  font-size:16px;font-weight:700;outline:none;-webkit-appearance:none;appearance:none}
+input.txt:focus{border-color:#fac26b}
+input.txt.bad{border-color:#ff6b85;background:#ffe7ec}
+input.txt:disabled{opacity:.55}
+.dock-foot{display:flex;align-items:center;gap:6px;margin-top:5px;height:22px}
+.dock-foot .hint{flex:1;min-width:0;font-size:10px;color:#8793ab;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dock-foot button{flex:none;height:22px;padding:0 9px;border-radius:6px;border:1px solid #39435c;background:#161c29;font-size:10px;font-weight:800;color:#a9b7d0}
+
+.overlay{position:fixed;inset:0;z-index:40;background:radial-gradient(ellipse at 50% 0%,#2b2313,#08090d 72%);display:flex;align-items:center;justify-content:center;padding:14px;overflow-y:auto}
+.overlay[hidden]{display:none}
+.card{width:min(100%,430px);background:#12151f;border:1px solid #333a4c;border-radius:20px;padding:16px 15px;box-shadow:0 24px 60px #0008}
+.card .eyebrow{font-size:9.5px;font-weight:900;letter-spacing:.2em;color:var(--amber)}
+.card h1{margin:4px 0 2px;font-size:24px;font-weight:900;letter-spacing:-.05em}
+.card p{margin:0 0 12px;font-size:12px;line-height:1.6;color:#9aa6bd}
+.group{margin-bottom:9px}
+.group>span{display:block;font-size:10px;font-weight:850;letter-spacing:.1em;color:#8b97ae;margin-bottom:4px}
+.chips{display:flex;gap:5px}
+.chips button{flex:1;min-height:32px;border-radius:8px;border:1px solid #37405a;background:#1a2030;font-size:11.5px;font-weight:800;color:#a9b7d0;padding:0 3px}
+.chips button[aria-pressed="true"]{background:#fac26b;border-color:#fac26b;color:#221a08}
+.start{width:100%;min-height:46px;margin-top:4px;border-radius:12px;background:linear-gradient(110deg,#ffd88f,#ffa95c);color:#241605;font-size:15px;font-weight:900}
+.best{margin-top:9px;font-size:11px;color:#8b97ae;text-align:center}
+.result-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0 12px}
+.result-row div{background:#1a2030;border:1px solid #333d55;border-radius:10px;padding:7px 4px;text-align:center}
+.result-row b{display:block;font-size:16px;font-variant-numeric:tabular-nums}
+.result-row span{font-size:9.5px;color:#8b97ae}
+body.compact .hud{padding-top:calc(env(safe-area-inset-top,0px) + 4px);padding-bottom:4px}
+body.compact .hud-top{height:22px}
+body.compact .stats{margin-top:4px;gap:4px}
+body.compact .stats b{font-size:12px}
+body.compact .stats div{padding:2px 1px}
+body.compact .mission{margin-top:3px;height:15px;font-size:9.5px}
+body.compact .feverbar{margin-top:2px;height:4px}
+body.compact .prompt{min-height:34px;max-height:38px;font-size:14px;padding:3px 9px}
+body.compact input.txt{height:36px;margin-top:3px}
+body.compact .dock{padding-top:4px}
+body.compact .dock-foot{height:18px;margin-top:3px}
+body.compact .dock-foot .hint{font-size:9.5px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>
+(function(){
+  var vv=window.visualViewport, parentH=0;
+  function apply(){
+    var h=vv?vv.height:window.innerHeight;
+    if(parentH>120)h=Math.min(h,parentH);
+    h=Math.max(260,Math.round(h));
+    document.documentElement.style.setProperty('--avh',h+'px');
+    if(document.body)document.body.classList.toggle('compact',h<430);
+    window.dispatchEvent(new Event('avfit'));
+  }
+  document.addEventListener('DOMContentLoaded',apply);
+  if(vv){vv.addEventListener('resize',apply);vv.addEventListener('scroll',apply);}
+  window.addEventListener('resize',apply);
+  window.addEventListener('orientationchange',function(){setTimeout(apply,150)});
+  window.addEventListener('message',function(e){
+    if(e.data&&e.data.kind==='appverse-typing-viewport'){parentH=Number(e.data.height)||0;apply();}
+  });
+  window.addEventListener('load',apply);
+  apply();
+  window.__avFit=apply;
+})();
+</script>
+</head>
+<body>
+
+<header class="hud">
+  <div class="hud-top">
+    <button class="iconbtn" id="pause" type="button" aria-label="일시정지" disabled>⏸</button>
+    <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+    <span class="timer" id="timer">0.0s</span>
+  </div>
+  <div class="stats">
+    <div><b id="score">0</b><span>점수</span></div>
+    <div><b id="combo">0</b><span>연속 미션</span></div>
+    <div><b id="fever">x1</b><span>배율</span></div>
+    <div><b id="remain">0m</b><span>남은 거리</span></div>
+  </div>
+  <div class="mission"><span id="passenger">🧍 손님 대기</span><b id="dest">→ 목적지</b><span class="ex" id="express"></span></div>
+  <div class="feverbar" aria-hidden="true"><i id="feverfill"></i></div>
+</header>
+
+<main class="stage">
+  <canvas id="cv"></canvas>
+  <div class="flash" id="flash" role="status"></div>
+  <div class="signal"><b id="signalText">🔴 정지</b><small id="signalSub">신호가 바뀔 때까지 입력을 멈추세요</small></div>
+</main>
+
+<footer class="dock">
+  <div class="prompt idle" id="prompt">운행을 시작하면 문장이 나와요.</div>
+  <input id="typed" class="txt" type="text" disabled inputmode="text" enterkeyhint="next"
+         autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="여기에 입력">
+  <div class="dock-foot">
+    <span class="hint" id="hint">문장을 입력하면 택시가 목적지로 달려요</span>
+    <button id="again" type="button">다시</button>
+  </div>
+</footer>
+
+<div class="overlay" id="startOverlay">
+  <div class="card">
+    <div class="eyebrow">APPVERSE · BUILT-IN LAB</div>
+    <h1>🚕 TYPE TAXI</h1>
+    <p>손님을 태우고 목적지까지. 신호가 빨간불이면 잠깐 멈추고, 미션을 연속으로 성공해 피버를 켜세요.</p>
+    <div class="group"><span>문장팩</span>
+      <div class="chips" role="group" aria-label="문장팩">
+        <button type="button" data-pack="ride" aria-pressed="true">운행</button>
+        <button type="button" data-pack="daily" aria-pressed="false">일상</button>
+        <button type="button" data-pack="english" aria-pressed="false">English</button>
+      </div>
+    </div>
+    <div class="group"><span>난이도</span>
+      <div class="chips" role="group" aria-label="난이도">
+        <button type="button" data-level="easy" aria-pressed="true">초급</button>
+        <button type="button" data-level="normal" aria-pressed="false">중급</button>
+        <button type="button" data-level="hard" aria-pressed="false">하드</button>
+      </div>
+    </div>
+    <button class="start" id="startBtn" type="button">▶ 운행 시작</button>
+    <div class="best" id="bestLine">최고 점수 없음</div>
+  </div>
+</div>
+
+<div class="overlay" id="resultOverlay" hidden>
+  <div class="card">
+    <div class="eyebrow">DRIVE REPORT</div>
+    <h1 id="resultTitle">오늘의 운행 종료</h1>
+    <p id="resultSub"></p>
+    <div class="result-row">
+      <div><b id="rScore">0</b><span>점수</span></div>
+      <div><b id="rMissions">0</b><span>완료 미션</span></div>
+      <div><b id="rAcc">100%</b><span>정확도</span></div>
+    </div>
+    <button class="start" id="retryBtn" type="button">↻ 다시 운행</button>
+  </div>
+</div>
+
+<script>
+(()=>{
+'use strict';
+const APP='typetaxi';
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const LEVELS={
+  easy:{name:'초급',signals:2,redMs:2300,expressSec:38,base:2},
+  normal:{name:'중급',signals:2,redMs:2900,expressSec:32,base:2},
+  hard:{name:'하드',signals:3,redMs:3400,expressSec:26,base:2}
+};
+const PACKS={
+  ride:[
+    '오늘도 안전하게 모시겠습니다','목적지까지 빠르게 달려가요','빨간 신호에서는 꼭 멈춰요',
+    '손님이 안전벨트를 맸는지 확인해요','횡단보도 앞에서는 천천히 가요','승객의 안전이 가장 중요해요',
+    '차분하게 앞차와 거리를 둬요','교차로에서는 좌우를 살펴요','도로 위에는 다양한 변수가 있어요',
+    '무사히 목적지에 도착했습니다','차선을 바꾸기 전에 방향지시등','도시의 야경이 참 아름답습니다',
+    '운전 중에는 휴대폰을 보지 않아요','정확한 입력으로 길을 달려요','안전 운전이 최고의 서비스예요',
+    '비가 오면 속도를 줄여야 해요','골목길에서는 보행자를 먼저 봐요','주차는 반듯하게 해 두세요',
+    '손님이 목적지를 알려 주셨어요','다음 목적지를 확인하겠습니다'
+  ],
+  daily:[
+    '오늘은 날씨가 정말 좋네요','커피 한 잔 마시고 출발해요','장바구니에 우유를 넣어 둬요',
+    '약속 시간에 늦지 않게 출발해요','편의점에서 간단히 사 먹어요','주말 계획을 세워 보고 있어요',
+    '친구에게 오랜만에 연락해 봐요','세탁기 돌린 걸 잊고 있었어요','오늘 할 일을 하나씩 지워 봐요',
+    '지하철에서 노래를 듣고 있어요','내일 입을 옷을 미리 골라요','택배가 오늘 도착한대요',
+    '운동은 짧게라도 매일 하기','청소를 하면 기분이 좋아져요','핸드폰 충전기를 챙겨야 해요',
+    '밥 먹고 산책이라도 해 봐요','알람을 세 번이나 껐어요','오늘 하루도 수고했어요'
+  ],
+  english:[
+    'take me to the station please','the light is red so stop here','watch the road ahead carefully',
+    'a safe ride is a good ride','turn left after the next corner','keep a calm and steady pace',
+    'your passenger is in a hurry','mind the crossing ahead','the city looks bright tonight',
+    'drive smooth and arrive safe','check the mirror before changing lanes','thank you for riding with me',
+    'the next stop is right around here','watch out for the bicycle','slow down at the junction',
+    'we will arrive in a moment','please fasten your seat belt','keep both hands on the wheel'
+  ]
+};
+const PASSENGERS=[
+  {n:'출근하는 회사원',e:'💼'},{n:'급한 손님',e:'🚨'},{n:'느긋한 여행객',e:'🧳'},
+  {n:'장 보러 가는 손님',e:'🛍️'},{n:'공항 가는 손님',e:'✈️'},{n:'늦은 귀가 손님',e:'🌙'}
+];
+const PLACES=['중앙역','시청 광장','해변 산책로','공항 터미널','북쪽 도서관','별빛 전망대','종합병원','미술관 앞','대학 캠퍼스','야시장 골목'];
+const SHIFT=8;
+
+let pack='ride', level='easy';
+let state=null, raf=0, lastT=0, pausedAt=0, pausedMs=0, composing=false;
+let shake=0, floaters=[];
+
+/* ── 캔버스 ── */
+const cv=$('cv'),cx=cv.getContext('2d');
+let cw=0,ch=0,dpr=1;
+function sizeCanvas(){
+  dpr=Math.min(2,window.devicePixelRatio||1);
+  cw=cv.clientWidth||360; ch=cv.clientHeight||180;
+  cv.width=Math.round(cw*dpr); cv.height=Math.round(ch*dpr);
+  cx.setTransform(dpr,0,0,dpr,0,0);
+}
+if(window.ResizeObserver)new ResizeObserver(sizeCanvas).observe(cv);
+window.addEventListener('avfit',sizeCanvas);
+window.addEventListener('resize',sizeCanvas);
+sizeCanvas();
+
+const bestKey=()=>'appverse.typing.taxi.best.v2.'+level;
+function best(){const v=Number(localStorage.getItem(bestKey())||0);return Number.isFinite(v)?v:0;}
+function bestText(){const b=best();return b?b.toLocaleString('ko-KR')+'점':'최고 점수 없음';}
+function saveBest(v){try{if(v>best())localStorage.setItem(bestKey(),String(v));}catch(e){}}
+
+/* ── 미션 ── */
+function makeMission(idx){
+  const p=PASSENGERS[Math.floor(Math.random()*PASSENGERS.length)];
+  const dest=PLACES[Math.floor(Math.random()*PLACES.length)];
+  const count=2+(idx>=3?1:0);
+  const sentences=[];
+  for(let k=0;k<count;k++)sentences.push(PACKS[pack][Math.floor(Math.random()*PACKS[pack].length)]);
+  const total=sentences.reduce((a,s)=>a+s.length,0);
+  const express=idx>0&&idx%4===3;
+  const L=LEVELS[level];
+  const sigAt=[];
+  for(let k=0;k<L.signals;k++)sigAt.push((k+1)/(L.signals+1)+0.02);
+  return {
+    passenger:p,dest,sentences,total,typed:0,idx:0,offset:0,
+    express,limit:express?L.expressSec:0,deadline:0,
+    signals:sigAt.map(f=>({at:f,state:'green',redUntil:0,done:false})),
+    meter:Math.round(420+idx*90+Math.random()*160)
+  };
+}
+
+function start(){
+  composing=false;
+  cancelAnimationFrame(raf);
+  pausedMs=0;pausedAt=0;shake=0;floaters=[];
+  state={
+    score:0,combo:0,peak:0,fever:0,feverUntil:0,
+    missions:0,correct:0,typos:0,violations:0,
+    started:performance.now(),active:true,paused:false,
+    mission:makeMission(0)
+  };
+  state.mission.sentences=state.mission.sentences;
+  $('startOverlay').hidden=true;
+  $('resultOverlay').hidden=true;
+  $('typed').disabled=false;
+  $('typed').value='';
+  $('typed').classList.remove('bad');
+  setPrompt();
+  flash('출발! 첫 손님을 태우세요');
+  $('hint').textContent=LEVELS[level].name+' · 신호 '+LEVELS[level].signals+'회';
+  lastT=performance.now();
+  raf=requestAnimationFrame(step);
+  focusInput();
+  view();
+}
+function focusInput(){const f=$('typed');try{f.focus({preventScroll:true});}catch(e){try{f.focus();}catch(e2){}}}
+function reportFocus(on){try{parent.postMessage({kind:'appverse-typing-focus',app:APP,focused:on},'*');}catch(e){}}
+
+function curSentence(){
+  const m=state.mission;
+  return m.sentences[m.idx%m.sentences.length];
+}
+function setPrompt(){
+  const t=curSentence();
+  const el=$('prompt');
+  el.classList.remove('idle');
+  el.innerHTML='<span class="done"></span><span class="next">'+esc(t[0]||'')+'</span><span class="rest">'+esc(t.slice(1))+'</span>';
+  $('typed').value='';
+  state.mission.offset=0;
+}
+function renderPrompt(){
+  const m=state.mission,t=curSentence(),n=m.offset;
+  $('prompt').innerHTML='<span class="done">'+esc(t.slice(0,n))+'</span>'
+    +(n<t.length?'<span class="next">'+esc(t[n])+'</span>':'')
+    +'<span class="rest">'+esc(t.slice(n+1))+'</span>';
+}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+
+function view(){
+  if(!state)return;
+  const s=state,m=s.mission;
+  const elapsed=Math.max(0,((s.paused?pausedAt:performance.now())-s.started-pausedMs)/1000);
+  $('timer').textContent=elapsed.toFixed(1)+'s';
+  $('score').textContent=s.score.toLocaleString('ko-KR');
+  $('combo').textContent=String(s.combo);
+  const feverOn=performance.now()<s.feverUntil;
+  $('fever').textContent=feverOn?'x2':'x1';
+  $('feverfill').style.width=s.fever+'%';
+  const left=Math.max(0,Math.round(m.meter*(1-m.typed/Math.max(1,m.total))));
+  $('remain').textContent=left+'m';
+  $('prog').style.width=(100*clamp(m.typed/Math.max(1,m.total),0,1))+'%';
+  $('passenger').textContent=m.passenger.e+' '+m.passenger.n;
+  $('dest').textContent='→ '+m.dest;
+  if(m.express&&!m.done){
+    const sec=Math.max(0,Math.round((m.deadline-performance.now())/1000));
+    $('express').textContent='⚡ '+sec+'s · '+s.missions+'/'+SHIFT;
+  }else $('express').textContent='미션 '+s.missions+'/'+SHIFT;
+  $('pause').disabled=!s.active;
+  $('pause').textContent=s.paused?'▶':'⏸';
+}
+function flash(msg,ms){
+  const el=$('flash');el.textContent=msg;el.classList.add('on');
+  clearTimeout(flash._t);flash._t=setTimeout(()=>el.classList.remove('on'),ms||1500);
+}
+function addFloat(text,color){
+  floaters.push({text,color,life:1});
+  if(floaters.length>14)floaters.shift();
+}
+
+/* ── 신호 ── */
+function checkSignals(){
+  const m=state.mission;
+  const p=m.typed/Math.max(1,m.total);
+  const now=performance.now();
+  for(const sg of m.signals){
+    if(sg.state==='green'&&!sg.done&&p>=sg.at-0.14&&p<sg.at){
+      sg.state='red';sg.redUntil=now+LEVELS[level].redMs;sg.done=true;
+      flash('🔴 빨간불! 입력을 멈추세요',LEVELS[level].redMs);
+    }
+    if(sg.state==='red'){
+      if(now>=sg.redUntil)sg.state='green';
+      else if(p>=sg.at){
+        sg.state='green';
+        state.violations++;
+        state.combo=0;
+        state.score=Math.max(0,state.score-60);
+        shake=340;
+        flash('🚨 신호 위반 −60점 · 콤보 초기화',1800);
+      }
+    }
+  }
+  document.body.classList.toggle('stop',m.signals.some(sg=>sg.state==='red'));
+  const red=m.signals.find(sg=>sg.state==='red');
+  if(red){
+    $('signalText').textContent='🔴 정지';
+    $('signalSub').textContent=Math.max(0,((red.redUntil-now)/1000)).toFixed(1)+'초 뒤 초록불';
+  }
+}
+
+/* ── 입력 ── */
+function handleInput(ev){
+  const s=state;
+  if(!s||!s.active||s.paused||!s.mission)return;
+  const field=$('typed');
+  const value=field.value.normalize('NFC');
+  const isComp=composing||!!(ev&&ev.isComposing);
+  const stable=isComp?value.slice(0,-1):value;
+  const m=s.mission,t=curSentence();
+  if(!t.startsWith(stable)){
+    if(!isComp){
+      if(!field.classList.contains('bad')){s.typos++;s.combo=Math.max(0,s.combo-0);}
+      field.classList.add('bad');
+    }
+    return;
+  }
+  field.classList.remove('bad');
+  if(stable.length<m.offset){m.offset=stable.length;renderPrompt();return;}
+  if(stable.length===m.offset)return;
+  const gained=stable.length-m.offset;
+  m.offset=stable.length;
+  m.typed=Math.min(m.total,m.typed+gained);
+  s.correct+=gained;
+  const feverOn=performance.now()<s.feverUntil;
+  const mult=(feverOn?2:1)*(s.combo>=8?1.5:1);
+  s.score+=Math.round(LEVELS[level].base*gained*mult);
+  checkSignals();
+  if(m.offset>=t.length){
+    m.idx++;
+    if(m.idx>=m.sentences.length){completeMission();}
+    else{setPrompt();flash('👍 다음 문장');}
+  }else renderPrompt();
+  view();
+}
+function completeMission(){
+  const s=state,m=s.mission;
+  const feverOn=performance.now()<s.feverUntil;
+  const late=m.express&&performance.now()>m.deadline;
+  const base=80+30*s.combo;
+  const bonus=Math.round(base*(m.express?(late?1:1.6):1)*(feverOn?2:1));
+  s.score+=bonus;
+  if(!late)s.combo++;
+  else{s.combo=0;flash('⌛ 급행 시간 초과 · 보너스 없음',1800);}
+  s.peak=Math.max(s.peak,s.combo);
+  s.missions++;
+  if(s.missions>=SHIFT){s.mission=nextMissionOnly();view();finish();return;}
+  s.fever=Math.min(100,s.fever+(feverOn?0:34));
+  if(s.fever>=100){s.fever=0;s.feverUntil=performance.now()+9000;flash('🔥 피버 타임! 9초 점수 2배',2200);}
+  addFloat('+'+bonus,'#ffd88f');
+  shake=120;
+  const next=makeMission(s.missions);
+  s.mission=next;
+  if(next.express)next.deadline=performance.now()+next.limit*1000;
+  flash('✅ '+m.dest+' 도착 · +'+bonus+(next.express?' · ⚡ 급행 손님!':''),1900);
+  setPrompt();
+}
+function nextMissionOnly(){return makeMission(SHIFT);}
+function addFloat(text,color){
+  floaters.push({text,color,life:1});
+  if(floaters.length>14)floaters.shift();
+}
+
+/* ── 루프 ── */
+function step(now){
+  if(!state||!state.active||state.paused)return;
+  const s=state;
+  const dt=Math.min(0.08,(now-lastT)/1000||0);
+  lastT=now;
+  const fld=$('typed');
+  if(!composing&&fld.value&&s.mission&&s.mission.offset===0){
+    const t=curSentence();
+    if(t&&!t.startsWith(fld.value.normalize('NFC')))fld.value='';
+  }
+  if(s.mission.express&&!s.mission.done&&now>s.mission.deadline+12000){/* 급행 시간 초과는 미션 완료 시 반영 */}
+  if(shake>0)shake=Math.max(0,shake-dt*900);
+  for(const f of floaters)f.life-=dt*0.9;
+  floaters=floaters.filter(f=>f.life>0);
+  checkSignals();
+  draw(now);
+  view();
+  raf=requestAnimationFrame(step);
+}
+
+/* ── 렌더 ── */
+function rrect(g,x,y,w,h,r){
+  r=Math.min(r,Math.abs(w)/2,Math.abs(h)/2);
+  g.beginPath();
+  g.moveTo(x+r,y);g.lineTo(x+w-r,y);g.quadraticCurveTo(x+w,y,x+w,y+r);
+  g.lineTo(x+w,y+h-r);g.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+  g.lineTo(x+r,y+h);g.quadraticCurveTo(x,y+h,x,y+h-r);
+  g.lineTo(x,y+r);g.quadraticCurveTo(x,y,x+r,y);g.closePath();
+}
+function draw(t){
+  if(!cw||!ch)return;
+  const g=cx;
+  g.save();
+  g.clearRect(0,0,cw,ch);
+  const sh=shake>0?(Math.random()-0.5)*shake*0.03:0;
+  g.translate(sh,0);
+  const m=state?state.mission:null;
+  const p=m?clamp(m.typed/Math.max(1,m.total),0,1):0;
+  const roadW=Math.min(cw*0.62,300);
+  const roadX=(cw-roadW)/2;
+  // 배경 건물
+  g.fillStyle='#0a0d14';g.fillRect(0,0,cw,ch);
+  const scroll=p*ch*3.2;
+  for(let side=0;side<2;side++){
+    for(let i=0;i<7;i++){
+      const bw=roadX*0.82, bh=ch*0.2;
+      const bx=side===0?roadX*0.08:roadX+roadW+roadX*0.08;
+      const y=((i*bh*1.25+scroll)%(ch+bh))-bh;
+      g.fillStyle=i%2?'#131a28':'#101725';
+      g.fillRect(bx,y,bw,bh-3);
+      g.fillStyle='rgba(250,194,107,.5)';
+      for(let wy=0;wy<3;wy++)for(let wx=0;wx<2;wx++){
+        if((i+wy+wx)%3===0)continue;
+        g.fillRect(bx+bw*0.18+wx*bw*0.38,y+bh*0.16+wy*bh*0.26,bw*0.16,bh*0.12);
+      }
+    }
+  }
+  // 도로
+  g.fillStyle='#1b2130';g.fillRect(roadX,0,roadW,ch);
+  g.fillStyle='#232a3b';g.fillRect(roadX+4,0,roadW-8,ch);
+  // 차선
+  g.fillStyle='#3d465e';
+  for(let i=0;i<7;i++){
+    const y=((i*ch*0.22+scroll*1.6)%(ch+40))-40;
+    g.fillRect(cw/2-2,y,4,ch*0.1);
+  }
+  // 목적지 표시
+  const destY=ch*0.12;
+  g.fillStyle='#0f1420';g.fillRect(roadX,destY-14,roadW,28);
+  g.fillStyle='#fac26b';g.font='700 12px system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';
+  g.fillText('📍 '+(m?m.dest:'목적지')+(m?'  '+Math.max(0,Math.round(m.meter*(1-p)))+'m':''),cw/2,destY);
+  // 신호등
+  const red=m&&m.signals.some(sg=>sg.state==='red');
+  const sigNear=m&&m.signals.some(sg=>!sg.done||sg.state==='red');
+  if(sigNear){
+    const sx=roadX-26, sy=ch*0.34;
+    g.fillStyle='#0d1220';g.fillRect(sx-9,sy-26,18,44);
+    g.fillStyle=red?'#ff4d6b':'#2b3346';
+    g.beginPath();g.arc(sx,sy-14,6,0,7);g.fill();
+    g.fillStyle=red?'#2b3346':'#5cf0a4';
+    g.beginPath();g.arc(sx,sy+8,6,0,7);g.fill();
+    if(red){g.fillStyle='#ff4d6b';g.globalAlpha=.18;g.beginPath();g.arc(sx,sy-14,16,0,7);g.fill();g.globalAlpha=1;}
+  }
+  // 택시
+  const ty=ch*0.72, tx=cw/2;
+  const bob=Math.sin(t*0.006)*(state&&state.active?2:0);
+  g.save();
+  g.translate(tx,ty+bob);
+  g.textAlign='center';
+  // 그림자
+  g.fillStyle='rgba(0,0,0,.4)';
+  g.beginPath();g.ellipse(0,31,18,6,0,0,7);g.fill();
+  // 차체
+  rrect(g,-17,-30,34,60,9);g.fillStyle='#ffce6a';g.fill();
+  g.strokeStyle='#c79a3f';g.lineWidth=1.5;g.stroke();
+  // 유리
+  g.fillStyle='#101a29';rrect(g,-12,-24,24,15,4);g.fill();
+  rrect(g,-11,11,22,12,4);g.fill();
+  // 지붕 표시등 · 헤드라이트 · 사이드미러
+  g.fillStyle='#fff3c8';rrect(g,-5,-34,10,5,2);g.fill();
+  g.fillStyle='#fffbe8';g.fillRect(-13,-31,7,3);g.fillRect(6,-31,7,3);
+  g.fillStyle='#e2b45a';g.fillRect(-21,-19,4,8);g.fillRect(17,-19,4,8);
+  // 지붕 글자
+  g.fillStyle='#2b1b06';g.font='900 8px system-ui,sans-serif';
+  g.fillText('TAXI',0,2);
+  g.restore();
+  // 속도선 (피버)
+  const feverOn=state&&performance.now()<state.feverUntil;
+  if(feverOn){
+    g.strokeStyle='rgba(255,203,102,.45)';
+    for(let i=0;i<8;i++){
+      const y=((t*0.9+i*47)%ch);
+      g.lineWidth=1+(i%2);
+      g.beginPath();g.moveTo(roadX+6+((i*13)%(roadW-12)),y);g.lineTo(roadX+6+((i*13)%(roadW-12)),y+18);g.stroke();
+    }
+  }
+  // 플로팅 텍스트
+  g.textAlign='center';
+  for(const f of floaters){
+    g.globalAlpha=Math.max(0,f.life);
+    g.fillStyle=f.color;g.font='900 16px system-ui,sans-serif';
+    g.fillText(f.text,cw/2,ch*0.42-(1-f.life)*46);
+  }
+  g.globalAlpha=1;
+  g.restore();
+}
+
+function finish(){
+  if(!state||!state.active)return;
+  const s=state;
+  s.active=false;
+  cancelAnimationFrame(raf);
+  $('typed').disabled=true;
+  $('pause').disabled=true;
+  document.body.classList.remove('stop');
+  const acc=Math.round(100*s.correct/Math.max(1,s.correct+s.typos+s.violations*2));
+  $('resultTitle').textContent=s.score+'점 운행 완료';
+  $('resultSub').textContent=(LEVELS[level].name)+' · 미션 '+s.missions+'건 · 신호 위반 '+s.violations+'회';
+  $('rScore').textContent=s.score.toLocaleString('ko-KR');
+  $('rMissions').textContent=String(s.missions);
+  $('rAcc').textContent=acc+'%';
+  saveBest(s.score);
+  $('bestLine').textContent='최고 점수 · '+bestText();
+  $('resultOverlay').hidden=false;
+  view();
+}
+
+/* ── 버튼 ── */
+const field=$('typed');
+field.addEventListener('compositionstart',()=>{composing=true;});
+field.addEventListener('compositionend',()=>{composing=false;queueMicrotask(()=>{if(!composing&&state&&state.active)handleInput({isComposing:false});});});
+field.addEventListener('input',handleInput);
+field.addEventListener('focus',()=>reportFocus(true));
+field.addEventListener('blur',()=>reportFocus(false));
+
+$('pause').addEventListener('click',()=>{
+  const s=state;
+  if(!s||!s.active)return;
+  if(!s.paused){
+    s.paused=true;pausedAt=performance.now();
+    cancelAnimationFrame(raf);
+    $('hint').textContent='일시정지 · 운행 시간도 멈춥니다';
+  }else{
+    pausedMs+=performance.now()-pausedAt;
+    if(s.feverUntil>pausedAt)s.feverUntil+=performance.now()-pausedAt;
+    if(s.mission.deadline>pausedAt)s.mission.deadline+=performance.now()-pausedAt;
+    s.paused=false;lastT=performance.now();
+    raf=requestAnimationFrame(step);
+    $('hint').textContent=LEVELS[level].name+' · 신호 '+LEVELS[level].signals+'회';
+    focusInput();
+  }
+  view();
+});
+$('again').addEventListener('click',()=>{
+  cancelAnimationFrame(raf);
+  if(state)finish();
+  state=null;
+  $('startOverlay').hidden=false;
+  $('resultOverlay').hidden=true;
+  $('typed').disabled=true;
+  $('prompt').className='prompt idle';
+  $('prompt').textContent='운행을 시작하면 문장이 나와요.';
+  $('bestLine').textContent='최고 점수 · '+bestText();
+  document.body.classList.remove('stop');
+  draw(performance.now());
+});
+$('startBtn').addEventListener('click',start);
+$('retryBtn').addEventListener('click',start);
+
+document.querySelectorAll('[data-pack]').forEach(b=>b.addEventListener('click',()=>{
+  pack=b.dataset.pack;
+  document.querySelectorAll('[data-pack]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.pack===pack)));
+}));
+document.querySelectorAll('[data-level]').forEach(b=>b.addEventListener('click',()=>{
+  level=b.dataset.level;
+  document.querySelectorAll('[data-level]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.level===level)));
+  $('bestLine').textContent='최고 점수 · '+bestText();
+}));
+
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden&&state&&state.active&&!state.paused)$('pause').click();
+});
+window.addEventListener('pagehide',()=>cancelAnimationFrame(raf));
+document.addEventListener('gesturestart',e=>e.preventDefault());
+
+draw(performance.now());
+$('bestLine').textContent='최고 점수 · '+bestText();
+})();
+</script>
+</body>
+</html>

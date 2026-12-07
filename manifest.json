@@ -1,25 +1,62 @@
 {
   "name": "TW HUB · 태웅의 웹앱·게임",
   "short_name": "TW HUB",
-  "description": "알바로그·DRAFT XI·오늘도 버거집까지, 직접 만든 웹앱과 게임 38개. 검색과 랭킹은 Rust WASM 엔진이 처리합니다.",
+  "description": "알바로그·DRAFT XI·오늘도 버거집까지, 직접 만든 웹앱과 게임 23개. 로그인하면 레벨·퀘스트·랭킹이 이어집니다.",
   "lang": "ko",
   "id": "/tw-hub/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui"],
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "any",
   "background_color": "#0a0b0d",
   "theme_color": "#0a0b0d",
-  "categories": ["productivity", "games", "utilities"],
+  "categories": [
+    "productivity",
+    "games",
+    "utilities"
+  ],
   "icons": [
-    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "./icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ],
   "shortcuts": [
-    { "name": "알바로그", "short_name": "알바로그", "url": "./albalog/", "description": "N잡 급여·출퇴근 장부" },
-    { "name": "아케이드", "short_name": "아케이드", "url": "./lab/#/mini", "description": "미니게임 54종" },
-    { "name": "Rust WASM 랩", "short_name": "랩", "url": "./#lab", "description": "검색 엔진 벤치마크" }
+    {
+      "name": "ORBIT ONE",
+      "short_name": "ORBIT",
+      "url": "https://tarrypotter.github.io/orbit/",
+      "description": "오빗·포켓·가계부·더치페이·수면 통합"
+    },
+    {
+      "name": "TYPE ARENA",
+      "short_name": "TYPE",
+      "url": "https://tarrypotter.github.io/type-arena/",
+      "description": "타이핑 게임 3종"
+    },
+    {
+      "name": "킹받는 연구소",
+      "short_name": "GAG",
+      "url": "https://tarrypotter.github.io/Gag-Hub/",
+      "description": "개그 100종 PWA"
+    }
   ]
 }

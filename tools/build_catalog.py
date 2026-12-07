@@ -41,27 +41,15 @@ KIND = {
     "webapp": "WEB APP",
     "game": "GAME",
     "lab": "LAB",
-    "portfolio": "WORK",
 }
 
 # old GitHub Pages paths -> folders carried into the unified hub
-LOCAL = {
-    "https://tarrypotter.github.io/TWP/medical-archive/": "./medical-archive/",
-    "https://tarrypotter.github.io/TWP/albalog/": "./albalog/",
-    "https://tarrypotter.github.io/TWP/moneylog/": "./moneylog/",
-    "https://tarrypotter.github.io/TWP/abyssblade/": "./abyssblade/",
-    "https://tarrypotter.github.io/TWP/cardduel/": "./cardduel/",
-    "https://tarrypotter.github.io/TWP/draftxi/": "./draftxi/",
-    "https://tarrypotter.github.io/TWP/novel/": "./novel/",
-    "https://tarrypotter.github.io/TWP/cafe/": "./cafe/",
-    "https://tarrypotter.github.io/WAH/": "./lab/",
-}
 
 
 ORDER = [
     "albalog", "draftxi", "burger", "notes", "moneylog", "novel", "abyssblade", "shadowduel",
     "voice", "room", "cafe", "sermon", "qt", "bma", "albajangbu", "medical", "nexus", "serviq",
-    "wms", "devportal", "sports", "gag", "soccer", "portfolio", "twp", "wah", "rust-engine",
+    "wms", "devportal", "sports", "gag", "soccer", "twp", "wah", "rust-engine",
     "lab-orbit", "lab-pocket", "lab-budget", "lab-splitpay", "lab-qrpass", "lab-snapstudio",
     "lab-sleepwave", "lab-typerace", "lab-typetaxi", "lab-typedefense", "arcade",
 ]
@@ -116,49 +104,6 @@ for p in twp:
         "order": order_of(p["id"]),
     })
 
-# TWP/WAH hubs and the portfolio page
-for extra in [
-    {
-        "id": "portfolio",
-        "name": "이태웅 포트폴리오",
-        "sub": "개발자 이력과 프로젝트 소개 페이지",
-        "desc": "지금까지 만든 프로젝트를 이력 순서로 정리한 포트폴리오입니다. 문제를 발견하고 직접 만들어 고친 기록, "
-                "각 프로젝트에서 맡은 부분과 쓴 기술, 배포 방식까지 한 페이지에 담았습니다.",
-        "cat": "portfolio", "kind": "WORK",
-        "tags": ["포트폴리오", "이력", "Flutter", "Spring Boot"],
-        "stack": ["HTML5", "CSS3", "Vanilla JS"],
-        "feats": ["프로젝트별 문제·해결·기술 정리", "PDF 소개서 내려받기", "모바일 우선 레이아웃"],
-        "why": "GitHub Pages", "data": "정적 페이지", "ver": "", "date": "2026-11-11",
-        "url": "./portfolio/", "glyph": "CV", "hue": hue_of("portfolio"), "kw": "이력서 소개 이력", "order": 1,
-    },
-    {
-        "id": "twp",
-        "name": "TWP · Digital Works",
-        "sub": "이전 프로젝트 허브 — 이 허브로 통합",
-        "desc": "24개 프로젝트를 소개하던 첫 번째 허브입니다. 이제 이 페이지가 그 역할을 이어받았고, 각 프로젝트는 "
-                "같은 저장소 안 폴더로 옮겨져 예전 주소 없이도 그대로 열립니다.",
-        "cat": "portfolio", "kind": "WORK",
-        "tags": ["허브", "포트폴리오", "통합"],
-        "stack": ["HTML5", "CSS3", "Vanilla JS"],
-        "feats": ["24개 프로젝트 카드와 상세 보기", "검색·분류·즐겨찾기", "웹앱 미리보기"],
-        "why": "GitHub Pages", "data": "브라우저 로컬 저장", "ver": "통합", "date": "2026-12-07",
-        "url": "./", "glyph": "TWP", "hue": hue_of("twp"), "kw": "허브 이전 통합 허브", "order": 2,
-    },
-    {
-        "id": "wah",
-        "name": "APPVERSE · WAH",
-        "sub": "이전 앱 허브 — 내장 LAB과 미니게임 보존",
-        "desc": "웹앱을 모아 보여주던 두 번째 허브입니다. 여기서 만든 내장 LAB 앱 10종과 미니게임 54종은 "
-                "그대로 살아 있고, 이 허브의 랩 섹션에서 바로 열 수 있습니다.",
-        "cat": "portfolio", "kind": "WORK",
-        "tags": ["허브", "LAB", "미니게임", "앱 갤러리"],
-        "stack": ["HTML5", "CSS3", "Vanilla JS"],
-        "feats": ["웹앱 카탈로그와 실행", "내장 LAB 앱 10종", "미니게임 54종"],
-        "why": "GitHub Pages", "data": "IndexedDB · localStorage", "ver": "3.0", "date": "2026-12-03",
-        "url": "./lab/", "glyph": "WAH", "hue": hue_of("wah"), "kw": "허브 앱 갤러리 보존", "order": 3,
-    },
-]:
-    items = [i for i in items if i["id"] != extra["id"]] + [extra]
 
 # Rust WASM engine card (in-page)
 items.append({

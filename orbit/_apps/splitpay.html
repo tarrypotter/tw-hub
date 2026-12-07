@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#F7F4ED">
+<title>SPLITPAY · 더치페이 정산</title>
+<style>
+:root{
+  --paper:#F7F4ED; --card:#FFFFFF; --field:#FCFAF4;
+  --ink:#17150F; --ink2:#5C564B; --ink3:#8B8377;
+  --line:#E3DDD0; --line2:#CFC7B6;
+  --accent:#14533F; --accent-ink:#F3FBF7; --danger:#9C3B1E;
+  --r:14px; --sat:env(safe-area-inset-top,0px); --sab:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;height:100dvh;display:flex;flex-direction:column;overflow:hidden;overscroll-behavior:none;
+  background:var(--paper);color:var(--ink);
+  font:16px/1.45 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-font-smoothing:antialiased;
+}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+h1,h2,h3,p,ul{margin:0}
+ul{list-style:none;padding:0}
+
+/* ── 고정 상단 ── */
+.top{flex:none;padding:calc(var(--sat) + 12px) 18px 12px;background:var(--paper);border-bottom:1px solid var(--line)}
+.top-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.brand{font-size:13px;font-weight:800;letter-spacing:.18em}
+.brand em{font-style:normal;margin-left:8px;font-size:11px;font-weight:600;letter-spacing:0;color:var(--ink3)}
+.ghost{font-size:12px;font-weight:700;color:var(--ink3);padding:6px 9px;border-radius:9px;border:1px solid transparent}
+.ghost:active{background:#EDE8DC}
+.sum{display:flex;align-items:baseline;gap:4px;margin-top:4px}
+.sum b{font-size:31px;font-weight:850;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.sum .won{font-size:14px;color:var(--ink2);font-weight:700}
+.sum small{margin-left:auto;font-size:11px;color:var(--ink3);font-variant-numeric:tabular-nums}
+
+/* ── 스크롤 본문 ── */
+.scroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:14px 14px 20px;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none;width:0;height:0}
+.blk{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:13px;margin-bottom:11px}
+.blk-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:9px}
+.blk-head h2{font-size:12px;font-weight:850;letter-spacing:.06em;color:var(--ink2)}
+.blk-head span{font-size:11px;color:var(--ink3)}
+
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:999px;
+  background:#F0ECE2;border:1px solid var(--line2);font-size:13px;font-weight:700}
+.chip.sel{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.chip[aria-pressed="false"]{color:var(--ink3);background:#F4F1E9;border-style:dashed}
+.chip .x{display:grid;place-items:center;width:20px;height:20px;margin-right:-5px;font-size:12px;color:var(--ink3);border-radius:50%}
+.chip .x:active{background:#E2DCCE}
+
+.addrow{display:flex;gap:7px;margin-top:10px}
+.addrow input{flex:1;min-width:0;min-height:44px;padding:0 12px;border:1px solid var(--line2);border-radius:11px;background:var(--field);font-size:16px}
+.addrow button{min-height:44px;padding:0 16px;border-radius:11px;background:var(--ink);color:#FBF8F1;font-size:14px;font-weight:800}
+
+.items{display:grid;gap:8px}
+.item{display:flex;align-items:center;gap:10px;width:100%;padding:11px;border:1px solid var(--line);border-radius:12px;background:var(--field);text-align:left}
+.item:active{border-color:var(--line2);background:#F7F3E9}
+.item .nm{flex:1;min-width:0}
+.item .nm b{display:block;font-size:14px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .nm small{font-size:11px;color:var(--ink3)}
+.item .amt{font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.additem{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:46px;margin-top:9px;
+  border:1px dashed var(--line2);border-radius:12px;color:var(--ink2);font-size:13px;font-weight:750}
+.additem:active{background:#F4F0E6}
+.additem span{font-size:17px;line-height:1}
+
+.bal{display:grid;gap:0}
+.bal li{display:flex;align-items:center;gap:8px;padding:9px 2px;border-bottom:1px solid var(--line);font-size:14px}
+.bal li:last-child{border-bottom:0}
+.bal .nm{font-weight:700}
+.bal .tag{margin-left:auto;font-size:11px;font-weight:800;padding:3px 8px;border-radius:99px;background:#EAE6DA;color:var(--ink2);font-variant-numeric:tabular-nums}
+.bal .tag.give{background:#E4F0EA;color:var(--accent)}
+.bal .tag.take{background:#F4E6DF;color:var(--danger)}
+.sub-title{display:flex;align-items:baseline;gap:6px;margin:14px 0 2px;font-size:12px;font-weight:850;letter-spacing:.06em;color:var(--ink2)}
+.sub-title em{font-style:normal;font-size:11px;color:var(--ink3);font-weight:600}
+.tx li{display:flex;align-items:center;gap:7px;padding:11px 2px;border-bottom:1px solid var(--line);font-size:14px}
+.tx li:last-child{border-bottom:0}
+.tx .from{color:var(--ink2);font-weight:650;max-width:34%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tx .arrow{color:var(--ink3);font-size:12px}
+.tx .to{font-weight:750;max-width:34%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tx .val{margin-left:auto;font-weight:850;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
+.empty{padding:14px 4px;font-size:13px;line-height:1.55;color:var(--ink3)}
+.empty b{display:block;color:var(--ink2);font-size:13px;margin-bottom:3px}
+
+/* ── 고정 하단 ── */
+.dock{flex:none;display:flex;gap:8px;padding:10px 14px calc(10px + var(--sab));background:var(--paper);border-top:1px solid var(--line)}
+.primary{flex:1;min-height:52px;border-radius:14px;background:var(--accent);color:var(--accent-ink);font-size:15px;font-weight:850;letter-spacing:-.01em}
+.primary:active{transform:scale(.99)}
+.primary[disabled]{background:#C9C3B4;color:#F7F4ED;cursor:default}
+.dock .icon{flex:none;width:52px;min-height:52px;border-radius:14px;border:1px solid var(--line2);background:var(--card);font-size:23px;line-height:1}
+
+/* ── 시트 ── */
+.sheet-wrap{position:fixed;inset:0;z-index:30;display:flex;align-items:flex-end}
+.sheet-wrap[hidden]{display:none}
+.scrim{position:absolute;inset:0;background:rgba(23,21,15,.44);animation:fade .2s ease-out}
+.sheet{position:relative;width:100%;max-height:90%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;background:var(--card);
+  border-radius:20px 20px 0 0;padding:8px 16px calc(14px + var(--sab));animation:up .26s cubic-bezier(.22,1,.36,1)}
+.sheet::-webkit-scrollbar{display:none}
+@keyframes up{from{transform:translateY(16px);opacity:.5}to{transform:none;opacity:1}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.grab{width:38px;height:4px;border-radius:99px;background:var(--line2);margin:2px auto 10px}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.sheet-head h2{font-size:16px;font-weight:800;letter-spacing:-.02em}
+.sheet-head .x{width:34px;height:34px;border-radius:50%;font-size:15px;color:var(--ink3);background:#F2EEE4;display:grid;place-items:center}
+.fld{display:block;margin:12px 0}
+.fld>span{display:block;font-size:11px;font-weight:850;letter-spacing:.04em;color:var(--ink2);margin-bottom:6px}
+.fld>span em{font-style:normal;color:var(--ink3);font-weight:600;margin-left:4px}
+.fld input{width:100%;min-height:48px;padding:0 13px;border:1px solid var(--line2);border-radius:12px;background:var(--field);font-size:16px}
+.amtwrap{position:relative}
+.amtwrap em{position:absolute;right:13px;top:15px;font-style:normal;font-size:13px;color:var(--ink3)}
+.sheet-actions{display:flex;gap:8px;margin-top:16px}
+.sheet-actions .primary{min-height:50px}
+.sheet-actions .danger{flex:none;width:88px;min-height:50px;border-radius:14px;border:1px solid #E1C9BF;color:var(--danger);font-size:14px;font-weight:800;background:#FBF3EF}
+.copy-area{width:100%;min-height:150px;margin-top:10px;padding:12px;border:1px solid var(--line2);border-radius:12px;
+  background:var(--field);font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;resize:none}
+.hintline{font-size:12px;color:var(--ink3);margin-top:8px;line-height:1.5}
+.toast{position:fixed;left:50%;bottom:calc(84px + var(--sab));transform:translateX(-50%) translateY(6px);z-index:40;
+  padding:10px 16px;border-radius:11px;background:var(--ink);color:#FAF7F0;font-size:13px;font-weight:700;
+  opacity:0;pointer-events:none;transition:opacity .18s,transform .18s}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-row">
+    <span class="brand">SPLITPAY<em>더치페이 정산</em></span>
+    <button class="ghost" id="resetBtn" type="button">처음부터</button>
+  </div>
+  <div class="sum">
+    <b id="totalAmt">0</b><span class="won">원</span>
+    <small id="sumMeta">참여자 0명 · 항목 0개</small>
+  </div>
+</header>
+
+<main class="scroll" id="scroll">
+  <section class="blk">
+    <div class="blk-head"><h2>참여자</h2><span id="pcHint">이름만 넣으면 돼요</span></div>
+    <div class="chips" id="peopleChips"></div>
+    <form class="addrow" id="addPersonForm" autocomplete="off">
+      <input id="personName" type="text" placeholder="이름" maxlength="12" enterkeyhint="done" aria-label="참여자 이름">
+      <button type="submit">추가</button>
+    </form>
+  </section>
+
+  <section class="blk">
+    <div class="blk-head"><h2>항목</h2><span id="itemHint">결제한 사람과 나눌 사람을 고르세요</span></div>
+    <ul class="items" id="itemList"></ul>
+    <button class="additem" id="addItemBtn" type="button"><span>+</span> 항목 추가</button>
+  </section>
+
+  <section class="blk">
+    <div class="blk-head"><h2>정산</h2><span id="settleHint">가장 적은 송금으로</span></div>
+    <div id="settleBody"></div>
+  </section>
+</main>
+
+<footer class="dock">
+  <button class="primary" id="copyBtn" type="button" disabled>정산 문구 복사</button>
+  <button class="icon" id="addItemBtn2" type="button" aria-label="항목 추가">＋</button>
+</footer>
+
+<div class="sheet-wrap" id="itemSheet" hidden>
+  <div class="scrim" data-close="1"></div>
+  <form class="sheet" id="itemForm" autocomplete="off" novalidate>
+    <div class="grab" aria-hidden="true"></div>
+    <div class="sheet-head"><h2 id="itemSheetTitle">항목 추가</h2><button type="button" class="x" data-close="1" aria-label="닫기">✕</button></div>
+    <label class="fld"><span>어디에 썼나요</span>
+      <input name="label" type="text" maxlength="26" placeholder="예: 회식 1차" aria-label="항목 이름">
+    </label>
+    <label class="fld"><span>얼마</span>
+      <div class="amtwrap"><input name="amount" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" placeholder="0" aria-label="금액"><em>원</em></div>
+    </label>
+    <div class="fld"><span>결제한 사람</span><div class="chips" id="payerChips"></div></div>
+    <div class="fld"><span>나눌 사람<em id="shareCount"></em></span><div class="chips" id="shareChips"></div></div>
+    <div class="sheet-actions">
+      <button type="button" class="danger" id="itemDelete" hidden>삭제</button>
+      <button type="submit" class="primary">저장</button>
+    </div>
+  </form>
+</div>
+
+<div class="sheet-wrap" id="copySheet" hidden>
+  <div class="scrim" data-close="1"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="정산 문구">
+    <div class="grab" aria-hidden="true"></div>
+    <div class="sheet-head"><h2>정산 문구</h2><button type="button" class="x" data-close="1" aria-label="닫기">✕</button></div>
+    <textarea class="copy-area" id="copyArea" readonly aria-label="정산 문구"></textarea>
+    <p class="hintline" id="copyHint">아래 문구를 길게 눌러 복사해 단체방에 붙여넣으세요.</p>
+    <div class="sheet-actions"><button type="button" class="primary" id="copyRetry">다시 복사</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(()=>{
+'use strict';
+const $=(s,r=document)=>r.querySelector(s),
+      $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const KEY='splitpay.v2';
+const won=n=>Number(n||0).toLocaleString('ko-KR');
+
+let S={people:[],items:[],seq:1};
+let editing=null, sheetPayer=null, sheetMembers=[];
+
+/* ── 저장 ── */
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function load(){
+  try{
+    const raw=JSON.parse(localStorage.getItem(KEY)||'null');
+    if(raw && Array.isArray(raw.people) && Array.isArray(raw.items)){
+      S={people:raw.people.filter(p=>p&&p.id&&p.name),items:raw.items.filter(i=>i&&i.id),seq:raw.seq||1};
+      S.people.forEach(p=>{p.name=String(p.name).slice(0,12);});
+    }
+  }catch(e){}
+}
+const pById=id=>S.people.find(p=>p.id===id);
+const pName=id=>{const p=pById(id);return p?p.name:'(삭제됨)';};
+
+/* ── 계산 ── */
+function balances(){
+  const bal=new Map(S.people.map(p=>[p.id,0]));
+  S.items.forEach(it=>{
+    const members=(it.members||[]).filter(id=>bal.has(id));
+    if(!members.length||!(it.amount>0))return;
+    if(bal.has(it.payer)) bal.set(it.payer,bal.get(it.payer)+it.amount);
+    const base=Math.floor(it.amount/members.length);
+    let rest=it.amount-base*members.length;
+    members.forEach((id,i)=>{
+      const share=base+(i<rest?1:0);
+      bal.set(id,bal.get(id)-share);
+    });
+  });
+  return bal;
+}
+function settles(bal){
+  const debt=[],credit=[];
+  bal.forEach((v,id)=>{ if(v<=-1) debt.push({id,amt:-v}); else if(v>=1) credit.push({id,amt:v}); });
+  debt.sort((a,b)=>b.amt-a.amt); credit.sort((a,b)=>b.amt-a.amt);
+  const out=[]; let i=0,j=0;
+  while(i<debt.length&&j<credit.length){
+    const t=Math.min(debt[i].amt,credit[j].amt);
+    if(t>0) out.push({from:debt[i].id,to:credit[j].id,amt:t});
+    debt[i].amt-=t; credit[j].amt-=t;
+    if(debt[i].amt<1)i++;
+    if(credit[j].amt<1)j++;
+  }
+  return out;
+}
+const totalAmount=()=>S.items.reduce((s,i)=>s+(Number(i.amount)||0),0);
+
+/* ── 렌더 ── */
+function renderPeople(){
+  const box=$('#peopleChips');
+  box.innerHTML='';
+  S.people.forEach(p=>{
+    const d=document.createElement('div');
+    d.className='chip';
+    const n=document.createElement('span'); n.textContent=p.name;
+    const x=document.createElement('button');
+    x.type='button'; x.className='x'; x.dataset.del=p.id; x.textContent='✕';
+    x.setAttribute('aria-label',p.name+' 삭제');
+    d.append(n,x); box.append(d);
+  });
+  if(!S.people.length){
+    const s=document.createElement('span');
+    s.className='hintline'; s.style.margin='0'; s.textContent='참여자를 먼저 추가하세요.';
+    box.append(s);
+  }
+  $('#pcHint').textContent = S.people.length ? S.people.length+'명' : '이름만 넣으면 돼요';
+}
+function renderItems(){
+  const list=$('#itemList'); list.innerHTML='';
+  if(!S.items.length){
+    const li=document.createElement('li');
+    li.className='empty';
+    li.innerHTML='<b>아직 항목이 없어요</b>결제한 사람과 금액을 넣으면 바로 정산돼요.';
+    list.append(li);
+  }
+  S.items.forEach(it=>{
+    const li=document.createElement('li');
+    const b=document.createElement('button');
+    b.type='button'; b.className='item'; b.dataset.edit=it.id;
+    const nm=document.createElement('div'); nm.className='nm';
+    const t=document.createElement('b'); t.textContent=it.label||'항목';
+    const sm=document.createElement('small');
+    const ms=(it.members||[]).map(pName);
+    sm.textContent=pName(it.payer)+' 결제 · '+(ms.length>3?ms.length+'명이 나눔':ms.join(', '));
+    nm.append(t,sm);
+    const amt=document.createElement('div'); amt.className='amt'; amt.textContent=won(it.amount)+'원';
+    b.append(nm,amt); li.append(b); list.append(li);
+  });
+  $('#itemHint').textContent = S.items.length ? S.items.length+'개 · 눌러서 수정' : '결제한 사람과 나눌 사람을 고르세요';
+}
+function renderSettle(){
+  const body=$('#settleBody');
+  const bal=balances(), tx=settles(bal);
+  const ready = S.people.length>=2 && S.items.length>0;
+  $('#copyBtn').disabled=!ready;
+  $('#totalAmt').textContent=won(totalAmount());
+  $('#sumMeta').textContent=`참여자 ${S.people.length}명 · 항목 ${S.items.length}개`;
+  body.innerHTML='';
+  if(!S.people.length){
+    body.innerHTML='<p class="empty"><b>정산할 사람이 없어요</b>참여자를 추가하고 항목을 넣어 주세요.</p>';
+    return;
+  }
+  const ul=document.createElement('ul'); ul.className='bal';
+  S.people.forEach(p=>{
+    const v=Math.round(bal.get(p.id)||0);
+    const li=document.createElement('li');
+    const n=document.createElement('span'); n.className='nm'; n.textContent=p.name;
+    const tag=document.createElement('span');
+    tag.className='tag'+(v>0?' give':v<0?' take':'');
+    tag.textContent = v>0 ? won(v)+'원 받기' : v<0 ? won(-v)+'원 내기' : '정산 끝';
+    li.append(n,tag); ul.append(li);
+  });
+  body.append(ul);
+  if(!tx.length){
+    const p=document.createElement('p'); p.className='empty';
+    p.innerHTML = ready ? '<b>주고받을 게 없어요</b>이미 딱 맞게 나뉘었습니다.' : '<b>아직 정산할 항목이 없어요</b>항목을 추가하면 송금 목록이 나옵니다.';
+    body.append(p);
+    $('#settleHint').textContent='가장 적은 송금으로';
+    return;
+  }
+  const sub=document.createElement('h3'); sub.className='sub-title';
+  sub.innerHTML='최소 송금 <em>'+tx.length+'번</em>';
+  const tl=document.createElement('ul'); tl.className='tx';
+  tx.forEach(t=>{
+    const li=document.createElement('li');
+    const f=document.createElement('span'); f.className='from'; f.textContent=pName(t.from);
+    const a=document.createElement('span'); a.className='arrow'; a.textContent='→';
+    const o=document.createElement('span'); o.className='to'; o.textContent=pName(t.to);
+    const v=document.createElement('span'); v.className='val'; v.textContent=won(t.amt)+'원';
+    li.append(f,a,o,v); tl.append(li);
+  });
+  body.append(sub,tl);
+  $('#settleHint').textContent='가장 적은 송금으로';
+}
+function renderAll(){ renderPeople(); renderItems(); renderSettle(); save(); }
+
+/* ── 인원 ── */
+$('#addPersonForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const input=$('#personName');
+  const name=input.value.trim().replace(/\s+/g,' ');
+  if(!name)return;
+  if(S.people.some(p=>p.name===name)){ toast('같은 이름이 이미 있어요'); input.select(); return; }
+  S.people.push({id:'p'+(S.seq++),name});
+  input.value=''; input.focus();
+  renderAll();
+});
+$('#peopleChips').addEventListener('click',e=>{
+  const b=e.target.closest('[data-del]'); if(!b)return;
+  const id=b.dataset.del;
+  S.people=S.people.filter(p=>p.id!==id);
+  S.items=S.items.filter(it=>!(it.payer===id && (it.members||[]).filter(m=>m!==id).length===0));
+  S.items.forEach(it=>{
+    it.members=(it.members||[]).filter(m=>m!==id);
+    if(it.payer===id) it.payer=S.people[0]?.id||'';
+  });
+  renderAll();
+});
+
+/* ── 항목 시트 ── */
+function openItemSheet(id){
+  if(!S.people.length){ toast('참여자를 먼저 추가하세요'); $('#personName').focus(); return; }
+  const it=id?S.items.find(i=>i.id===id):null;
+  editing=it?it.id:null;
+  $('#itemSheetTitle').textContent=it?'항목 수정':'항목 추가';
+  $('#itemDelete').hidden=!it;
+  const f=$('#itemForm');
+  f.label.value=it&&it.label?it.label:'';
+  f.amount.value=it&&it.amount?won(it.amount):'';
+  sheetPayer=it&&pById(it.payer)?it.payer:S.people[0].id;
+  sheetMembers=it&&Array.isArray(it.members)?it.members.filter(m=>pById(m)).slice():[];
+  if(!sheetMembers.length) sheetMembers=S.people.map(p=>p.id);
+  $('#itemSheet').hidden=false;
+  drawSheetChips();
+  $('#scroll').style.overflow='hidden';
+  setTimeout(()=>{ if(!it) f.label.focus(); },260);
+}
+function drawSheetChips(){
+  const pc=$('#payerChips'), mc=$('#shareChips');
+  pc.innerHTML=''; mc.innerHTML='';
+  S.people.forEach(p=>{
+    const b=document.createElement('button');
+    b.type='button'; b.className='chip'+(sheetPayer===p.id?' sel':'');
+    b.textContent=p.name; b.dataset.payer=p.id; b.setAttribute('aria-pressed',String(sheetPayer===p.id));
+    pc.append(b);
+    const on=sheetMembers.includes(p.id);
+    const m=document.createElement('button');
+    m.type='button'; m.className='chip'+(on?' sel':'');
+    m.dataset.member=p.id; m.setAttribute('aria-pressed',String(on));
+    m.textContent=p.name;
+    mc.append(m);
+  });
+  $('#shareCount').textContent=' · '+sheetMembers.length+'/'+S.people.length+'명';
+}
+$('#payerChips').addEventListener('click',e=>{
+  const b=e.target.closest('[data-payer]'); if(!b)return;
+  sheetPayer=b.dataset.payer; drawSheetChips();
+});
+$('#shareChips').addEventListener('click',e=>{
+  const b=e.target.closest('[data-member]'); if(!b)return;
+  const id=b.dataset.member;
+  if(sheetMembers.includes(id)) sheetMembers=sheetMembers.filter(m=>m!==id);
+  else sheetMembers.push(id);
+  drawSheetChips();
+});
+$('#itemForm').elements.amount.addEventListener('input',e=>{
+  const el=e.target;
+  const digits=el.value.replace(/[^0-9]/g,'').slice(0,8);
+  el.value = digits ? Number(digits).toLocaleString('ko-KR') : '';
+});
+$('#itemForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const f=e.target;
+  const label=(f.label.value||'').trim()||'항목';
+  const amount=Math.max(0,Math.min(99999999,parseInt(String(f.amount.value).replace(/[^0-9]/g,''),10)||0));
+  if(!amount){ toast('금액을 넣어 주세요'); f.amount.focus(); return; }
+  if(!sheetMembers.length){ toast('나눌 사람을 한 명 이상 골라 주세요'); return; }
+  if(!sheetPayer){ toast('결제한 사람을 골라 주세요'); return; }
+  if(editing){
+    const it=S.items.find(i=>i.id===editing);
+    Object.assign(it,{label,amount,payer:sheetPayer,members:sheetMembers.slice()});
+  }else{
+    S.items.push({id:'i'+(S.seq++),label,amount,payer:sheetPayer,members:sheetMembers.slice()});
+  }
+  const wasEditing=!!editing;
+  editing=null;
+  closeSheets(); renderAll(); toast(wasEditing?'수정했어요':'항목을 추가했어요');
+});
+$('#itemDelete').addEventListener('click',()=>{
+  if(!editing)return;
+  S.items=S.items.filter(i=>i.id!==editing);
+  editing=null; closeSheets(); renderAll(); toast('항목을 삭제했어요');
+});
+function closeSheets(){ $('#itemSheet').hidden=true; $('#copySheet').hidden=true; $('#scroll').style.overflow=''; }
+$$('[data-close]').forEach(el=>el.addEventListener('click',closeSheets));
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeSheets(); });
+
+$('#addItemBtn').addEventListener('click',()=>openItemSheet(null));
+$('#addItemBtn2').addEventListener('click',()=>openItemSheet(null));
+$('#itemList').addEventListener('click',e=>{
+  const b=e.target.closest('[data-edit]'); if(b) openItemSheet(b.dataset.edit);
+});
+
+/* ── 복사 ── */
+function shareText(){
+  const bal=balances(), tx=settles(bal);
+  const d=new Date();
+  const head=`[${d.getMonth()+1}/${d.getDate()} 정산] 총 ${won(totalAmount())}원 · ${S.people.length}명`;
+  const lines=tx.map(t=>`${pName(t.from)} → ${pName(t.to)} ${won(t.amt)}원`);
+  const each=S.people.map(p=>`${p.name} ${won(Math.round(-(bal.get(p.id)||0)))}원`).join(' · ');
+  return head+'\n\n'+lines.join('\n')+'\n\n1인 부담\n'+each;
+}
+async function copyText(text){
+  try{
+    if(navigator.clipboard && window.isSecureContext){
+      await navigator.clipboard.writeText(text); return true;
+    }
+  }catch(e){}
+  try{
+    const ta=document.createElement('textarea');
+    ta.value=text; ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;left:-9999px;top:0';
+    document.body.append(ta); ta.select(); ta.setSelectionRange(0,text.length);
+    const ok=document.execCommand('copy'); ta.remove(); return ok;
+  }catch(e){ return false; }
+}
+$('#copyBtn').addEventListener('click',async()=>{
+  const text=shareText();
+  const ok=await copyText(text);
+  if(ok){ toast('정산 문구를 복사했어요'); return; }
+  $('#copyArea').value=text;
+  $('#copySheet').hidden=false;
+  const ta=$('#copyArea');
+  setTimeout(()=>{ ta.focus(); ta.select(); },260);
+});
+$('#copyRetry').addEventListener('click',async()=>{
+  const ok=await copyText($('#copyArea').value||shareText());
+  toast(ok?'복사했어요':'길게 눌러 직접 복사해 주세요');
+});
+
+/* ── 초기화 ── */
+$('#resetBtn').addEventListener('click',()=>{
+  if(!S.people.length&&!S.items.length)return;
+  if(!confirm('참여자와 항목을 모두 지울까요?'))return;
+  S={people:[],items:[],seq:1};
+  renderAll(); toast('비웠어요');
+});
+
+/* ── 토스트 ── */
+let toastTimer=0;
+function toast(msg){
+  const t=$('#toast');
+  t.textContent=msg; t.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('on'),1900);
+}
+
+/* ── 확대·더블탭 방지 ── */
+document.addEventListener('gesturestart',e=>e.preventDefault());
+document.addEventListener('dblclick',e=>{ if(!e.target.closest('input,textarea')) e.preventDefault(); },{passive:false});
+document.addEventListener('touchmove',e=>{ if(e.touches.length>1) e.preventDefault(); },{passive:false});
+
+load();
+renderAll();
+})();
+</script>
+</body>
+</html>

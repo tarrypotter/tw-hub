@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>TW HUB · 태웅의 웹앱·게임</title>
-<meta name="description" content="알바로그·DRAFT XI·오늘도 버거집까지, 직접 만든 웹앱과 게임 38개. 검색과 랭킹은 Rust WASM 엔진이 처리합니다.">
+<meta name="description" content="알바로그·DRAFT XI·오늘도 버거집까지, 직접 만든 웹앱과 게임 23개. 로그인하면 레벨·퀘스트·랭킹이 이어집니다.">
 <meta name="theme-color" content="#0a0b0d" id="metaTheme">
 <meta name="color-scheme" content="dark light">
 <meta name="format-detection" content="telephone=no">
@@ -19,22 +19,26 @@
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="preload" href="./wasm/twhub_engine.wasm" as="fetch" type="application/wasm" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css">
 <link rel="stylesheet" href="./assets/app.css">
 </head>
 <body>
+<a class="skip-link" href="#main">본문으로 바로가기</a>
 <div class="grain" aria-hidden="true"></div>
 
 <header class="hdr" id="hdr">
   <div class="hdr-in">
-    <a class="brand" href="./" aria-label="TW HUB 홈">
+    <a class="brand" href="#/home" aria-label="TW HUB 홈">
       <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 5h14M12 5v14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span>
       <span class="brand-txt">TW<em>HUB</em></span>
     </a>
-    <nav class="hdr-nav" aria-label="섹션">
-      <a href="#browse" class="hdr-link">작업</a>
-      <a href="#lab" class="hdr-link">랩</a>
-      <a href="#about" class="hdr-link">소개</a>
+    <nav class="hdr-nav" aria-label="메뉴">
+      <a href="#/home" class="hdr-link" data-nav="home">홈</a>
+      <a href="#/works" class="hdr-link" data-nav="works">작업</a>
+      <a href="#/ranking" class="hdr-link" data-nav="ranking">랭킹</a>
+      <a href="#/quests" class="hdr-link" data-nav="quests">퀘스트</a>
+      <a href="#/about" class="hdr-link" data-nav="about">소개</a>
     </nav>
     <div class="hdr-tools">
       <button type="button" class="search-trigger" id="searchTrigger" aria-label="검색 열기">
@@ -46,56 +50,47 @@
         <svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 019.5 4a8.5 8.5 0 1010.5 10.5z"/></svg>
         <svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.3 4.3l1.6 1.6M18.1 18.1l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.3 19.7l1.6-1.6M18.1 5.9l1.6-1.6"/></svg>
       </button>
+      <button type="button" class="icon-btn help-btn" id="helpBtn" aria-label="도움말">?</button>
+      <button type="button" class="acct-chip" id="acctChip" aria-label="내 정보">
+        <span class="acct-ava" id="acctAva">?</span>
+        <span class="acct-txt"><b id="acctName">로그인</b><small id="acctLv">게스트</small></span>
+      </button>
     </div>
   </div>
 </header>
 
 <main id="main">
-  <section class="hero">
-    <div class="hero-in">
-      <div class="hero-copy">
-        <p class="tag"><span class="tag-line"></span>TAEWOONG · WEB WORKS</p>
-        <h1>직접 쓰려고<br>만든 것들<span class="dot-accent">.</span></h1>
-        <p class="lede">알바 급여 계산부터 카드 듀얼, 교회 카페 주문까지. 웹앱·게임·실험 <b id="heroCount">38</b>개를 한곳에 모았습니다. 검색과 랭킹은 이 페이지에 실린 Rust WASM 엔진이 처리합니다.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#browse">전체 보기</a>
-          <button class="btn btn-ghost" type="button" id="randomBtn">랜덤으로 열기</button>
-        </div>
-        <div class="live-badge" id="liveBadge" role="status">
-          <span class="live-dot" aria-hidden="true"></span>
-          <span>Rust WASM</span>
-          <b id="liveMs">엔진 로딩 중</b>
-        </div>
-      </div>
-      <aside class="hero-panel" aria-hidden="true">
-        <div class="hp-row"><span>프로젝트</span><b id="statAll">38</b></div>
-        <div class="hp-row"><span>웹앱</span><b id="statWeb">16</b></div>
-        <div class="hp-row"><span>게임</span><b id="statGame">10</b></div>
-        <div class="hp-row"><span>랩</span><b id="statLab">9</b></div>
-        <div class="hp-foot">
-          <span class="hp-fav">즐겨찾기 <b id="statFav">0</b></span>
-          <span class="hp-time" id="statTime">최근 업데이트 2026.12</span>
-        </div>
-      </aside>
+  <!-- 홈 -->
+  <section class="screen" id="screen-home" data-screen="home">
+    <div class="home-hello">
+      <p class="home-hi" id="homeHi">무엇을 열까요?</p>
+      <p class="home-sub" id="homeSub">직접 만든 앱과 게임을 한곳에 모았습니다.</p>
     </div>
+    <form class="home-search" id="homeSearchForm" role="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <input id="homeQ" type="search" placeholder="앱 이름·태그·초성으로 찾기" autocomplete="off" enterkeyhint="search" aria-label="앱 검색">
+      <button type="submit" class="home-go">찾기</button>
+    </form>
+    <div class="home-results" id="homeResults" hidden></div>
+    <div class="home-searches" id="homeSearches" hidden></div>
+    <div class="home-grid" id="homeShortcuts"></div>
+    <section class="home-block" id="homeChecklist" hidden></section>
+    <section class="home-block" id="homeRecentBlock" hidden>
+      <div class="block-head"><h2>최근 연 앱</h2><button type="button" class="block-more" data-nav="works">전체</button></div>
+      <div class="recent-strip" id="homeRecent"></div>
+    </section>
+    <section class="home-block" id="homeMeBlock">
+      <div class="block-head"><h2>내 기록</h2><button type="button" class="block-more" data-nav="me" id="homeMeMore">내정보</button></div>
+      <div id="homeMe"></div>
+    </section>
   </section>
 
-  <section class="sec" id="featured">
-    <div class="sec-head">
-      <div>
-        <p class="tag"><span class="tag-line"></span>PICKED</p>
-        <h2>먼저 볼 것</h2>
-      </div>
-      <p class="sec-note">칸을 누르면 설명이 열립니다. <span class="hint-key">⌘K</span> 로 바로 찾아도 됩니다.</p>
-    </div>
-    <div class="bento" id="bento"></div>
-  </section>
-
-  <section class="sec" id="browse">
-    <div class="sec-head">
+  <!-- 작업 -->
+  <section class="screen" id="screen-works" data-screen="works">
+    <div class="screen-head">
       <div>
         <p class="tag"><span class="tag-line"></span>ALL WORKS</p>
-        <h2>작업 전체</h2>
+        <h1 class="screen-title">작업 전체</h1>
       </div>
       <div class="tools">
         <label class="field" for="q">
@@ -134,7 +129,7 @@
     </div>
 
     <div class="count-line">
-      <span id="count">38개</span>
+      <span id="count">0개</span>
       <span class="engine" id="engineLine"><span class="e-dot"></span>Rust WASM <b>—</b></span>
     </div>
 
@@ -147,76 +142,87 @@
     </div>
   </section>
 
-  <section class="sec lab" id="lab">
-    <div class="sec-head">
+  <!-- 랭킹 -->
+  <section class="screen" id="screen-ranking" data-screen="ranking">
+    <div class="screen-head">
       <div>
-        <p class="tag"><span class="tag-line"></span>LAB</p>
-        <h2>Rust WASM 랩</h2>
+        <p class="tag"><span class="tag-line"></span>RANKING</p>
+        <h1 class="screen-title">랭킹</h1>
       </div>
-      <p class="sec-note">이 페이지의 검색은 자바스크립트가 아니라 아래 엔진이 돌립니다. 직접 확인해 보세요.</p>
-    </div>
-    <div class="lab-grid">
-      <div class="panel panel-stats">
-        <div class="stat"><span>카탈로그</span><b id="labItems">—</b><em>개 항목</em></div>
-        <div class="stat"><span>초성 인덱스</span><b id="labChars">—</b><em>자</em></div>
-        <div class="stat"><span>엔진 크기</span><b id="labSize">—</b><em>KB</em></div>
-        <div class="stat"><span>최근 검색</span><b id="labLast">—</b><em>ms</em></div>
-      </div>
-
-      <div class="panel panel-chosung">
-        <div class="panel-head"><h3>초성 변환기</h3><span class="panel-tag">to_chosung()</span></div>
-        <div class="ch-row">
-          <input id="choIn" type="text" value="알바로그" maxlength="40" autocomplete="off" aria-label="초성으로 바꿀 낱말">
-          <button type="button" class="btn btn-mini" id="choBtn">변환</button>
-        </div>
-        <div class="ch-out" id="choOut" aria-live="polite">—</div>
-        <p class="panel-note">검색창에 이 초성을 넣으면 같은 앱이 나옵니다.</p>
-      </div>
-
-      <div class="panel panel-bench">
-        <div class="panel-head"><h3>해시 벤치마크</h3><span class="panel-tag">bench()</span></div>
-        <p class="panel-note">카탈로그 문자열을 wasm 안에서 20만 번 해시하고 시간을 잽니다.</p>
-        <button type="button" class="btn btn-mini" id="benchBtn">20만 회 돌리기</button>
-        <div class="bench-out"><b id="benchMs">—</b><span>ms</span><em id="benchOps"></em></div>
-      </div>
-
-      <div class="panel panel-console">
-        <div class="panel-head"><h3>검색 콘솔</h3><span class="panel-tag">search()</span></div>
-        <div class="ch-row">
-          <input id="labQ" type="text" value="ㅂㄱㅈ" maxlength="40" autocomplete="off" aria-label="엔진에 직접 보낼 검색어">
-          <button type="button" class="btn btn-mini" id="labBtn">호출</button>
-        </div>
-        <div class="console-rows" id="labRows"></div>
-        <p class="panel-note" id="labMeta">점수와 걸린 시간을 그대로 보여줍니다.</p>
+      <div class="seg seg-wide" role="tablist" aria-label="랭킹 기간">
+        <button type="button" class="seg-btn is-on" data-rank="week" role="tab" aria-selected="true">주간</button>
+        <button type="button" class="seg-btn" data-rank="all" role="tab" aria-selected="false">전체</button>
       </div>
     </div>
+    <div id="rankingBody"></div>
   </section>
 
-  <section class="sec about" id="about">
+  <!-- 퀘스트 -->
+  <section class="screen" id="screen-quests" data-screen="quests">
+    <div class="screen-head">
+      <div>
+        <p class="tag"><span class="tag-line"></span>QUEST · KST</p>
+        <h1 class="screen-title">퀘스트</h1>
+      </div>
+      <span class="head-note" id="questMode">로컬 기록</span>
+    </div>
+    <div id="questBody"></div>
+  </section>
+
+  <!-- 소개 -->
+  <section class="screen" id="screen-about" data-screen="about">
     <div class="about-in">
       <div>
         <p class="tag"><span class="tag-line"></span>ABOUT</p>
         <h2>이 페이지</h2>
-        <p>세종월드교회 카페 주문부터 알바 급여 장부, 축구 드래프트 게임까지. 필요해서 직접 만들고 실제로 쓰는 것들을 한데 모았습니다. 이전에 따로 있던 두 허브(TWP·APPVERSE)를 하나로 합쳤고, 앱마다 들어 있던 파일은 이 저장소 안으로 그대로 옮겨 왔습니다.</p>
-        <p>검색 엔진은 Rust로 짜서 WebAssembly로 굽고, 페이지는 정적 파일과 서비스 워커만으로 돌아갑니다. 로그인도 서버도 없고, 앱 데이터는 쓰는 기기 브라우저에만 남습니다.</p>
+        <p>세종월드교회 카페 주문부터 알바 급여 장부, 축구 드래프트 게임까지. 필요해서 직접 만들고 실제로 쓰는 것들을 한데 모았습니다. 이전에 따로 있던 두 허브를 하나로 합쳤고, 앱마다 들어 있던 파일은 이 저장소 안으로 그대로 옮겨 왔습니다.</p>
+        <p>검색은 Rust로 짜서 WebAssembly로 구운 엔진이 처리하고, 페이지는 정적 파일과 서비스 워커만으로 돌아갑니다. 즐겨찾기·최근 기록·레벨·퀘스트는 로그인 없이도 이 기기에 쌓이고, 로그인하면 같은 기록이 계정으로 이어져 랭킹에 참여합니다.</p>
+        <p>계정은 Firebase 인증과 Firestore로 동작합니다. 비밀번호는 Firebase가 보관하며 이 저장소에는 남지 않습니다.</p>
       </div>
       <div class="about-facts">
         <div class="fact"><span>엔진</span><b>Rust · wasm32-unknown-unknown</b></div>
         <div class="fact"><span>배포</span><b>GitHub Pages · PWA</b></div>
-        <div class="fact"><span>저장</span><b>localStorage · IndexedDB</b></div>
+        <div class="fact"><span>저장</span><b>localStorage · Cloud Firestore</b></div>
         <div class="fact"><span>계정</span><b><a href="https://github.com/tarrypotter" target="_blank" rel="noopener">github.com/tarrypotter ↗</a></b></div>
       </div>
     </div>
   </section>
 
-  <footer class="foot">
-    <div class="foot-in">
-      <span class="foot-brand">TW HUB</span>
-      <span class="foot-note">이태웅 · <span id="year">2026</span> · 직접 만든 것들</span>
-      <button type="button" class="foot-top" id="topBtn">맨 위로 ↑</button>
+  <!-- 내정보 -->
+  <section class="screen" id="screen-me" data-screen="me">
+    <div class="screen-head">
+      <div>
+        <p class="tag"><span class="tag-line"></span>MY PAGE</p>
+        <h1 class="screen-title">내정보</h1>
+      </div>
+      <span class="head-note" id="meMode">로컬 기록</span>
     </div>
-  </footer>
+    <div id="meBody"></div>
+  </section>
 </main>
+
+<nav class="tabbar" id="tabbar" aria-label="하단 메뉴">
+  <a href="#/home" class="tab" data-tab="home" aria-label="홈">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5L12 4l8 6.5V20a1 1 0 01-1 1h-5v-6H10v6H5a1 1 0 01-1-1z"/></svg>
+    <span>홈</span>
+  </a>
+  <a href="#/works" class="tab" data-tab="works" aria-label="작업">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg>
+    <span>작업</span>
+  </a>
+  <a href="#/ranking" class="tab" data-tab="ranking" aria-label="랭킹">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20h10M12 16v4M8 4h8v4a4 4 0 01-8 0zM8 5H5v2a3 3 0 003 3M16 5h3v2a3 3 0 01-3 3"/></svg>
+    <span>랭킹</span>
+  </a>
+  <a href="#/quests" class="tab" data-tab="quests" aria-label="퀘스트">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v3H9zM7 7h10v13H7zM10 11h4M10 14h4M10 17h2"/></svg>
+    <span>퀘스트</span>
+  </a>
+  <a href="#/me" class="tab" data-tab="me" aria-label="내정보">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.6-4 3.6-6 7-6s6.4 2 7 6"/></svg>
+    <span>내정보</span>
+  </a>
+</nav>
 
 <!-- command palette -->
 <div class="palette" id="palette" hidden>
@@ -236,7 +242,7 @@
   </div>
 </div>
 
-<!-- detail sheet / drawer -->
+<!-- detail drawer -->
 <div class="drawer" id="drawer" hidden>
   <div class="drawer-scrim" data-close-drawer></div>
   <aside class="drawer-panel" id="drawerPanel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
@@ -245,8 +251,29 @@
   </aside>
 </div>
 
+<!-- generic sheet (auth / profile / backup / migrate) -->
+<div class="sheet-host" id="sheetHost" hidden>
+  <div class="sheet-scrim" data-close-sheet></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+</div>
+
+<div class="onboard" id="onboard" hidden role="dialog" aria-modal="true" aria-label="처음 둘러보기">
+  <div class="onboard-inner">
+    <button type="button" class="onboard-skip" data-onboard-skip>건너뛰기</button>
+    <div class="onboard-art" id="onboardArt">🧩</div>
+    <p class="onboard-step" id="onboardStep">1 / 3</p>
+    <h2 id="onboardTitle">여기는 TW HUB</h2>
+    <p id="onboardBody">직접 만든 웹앱과 게임을 모아 둔 곳입니다.</p>
+    <div class="onboard-dots" id="onboardDots"><i class="on"></i><i></i><i></i></div>
+    <div class="onboard-actions">
+      <button type="button" class="btn-wide ghost" data-onboard-skip>그냥 둘러보기</button>
+      <button type="button" class="btn-wide primary" data-onboard-next>다음</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast-stack" id="toastStack" aria-live="polite"></div>
 
-<script src="./assets/app.js" defer></script>
+<script type="module" src="./assets/app.js"></script>
 </body>
 </html>

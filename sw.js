@@ -1,10 +1,11 @@
 /* TW HUB service worker — shell + wasm + catalog, nothing else */
-const VERSION = 'twhub-v1.0.0';
+const VERSION = 'twhub-v2.1.0';
 const SHELL = [
   './',
   './index.html',
   './assets/app.css',
   './assets/app.js',
+  './assets/firebase.js',
   './catalog.json',
   './wasm/twhub_engine.wasm',
   './manifest.json',

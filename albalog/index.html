@@ -3206,7 +3206,7 @@ document.addEventListener('gesturestart', function(e){ e.preventDefault(); }, {p
 document.addEventListener('dblclick', function(e){ e.preventDefault(); }, {passive:false});
 document.addEventListener('touchmove', function(e){ if(e.touches&&e.touches.length>1) e.preventDefault(); }, {passive:false});
 
-/* PWA: 알바로그 전용 서비스워커 (스코프 /TWP/albalog/, 루트 SW와 캐시 분리) */
+/* PWA: 알바로그 전용 서비스워커 (스코프 /tw-hub/albalog/, 루트 SW와 캐시 분리) */
 if('serviceWorker' in navigator && location.protocol!=='file:'){
   window.addEventListener('load', function(){
     navigator.serviceWorker.register('./sw.js', {scope:'./'}).catch(function(){});

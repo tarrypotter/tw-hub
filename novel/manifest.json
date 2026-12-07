@@ -3,7 +3,7 @@
   "short_name": "ABYSSAL",
   "description": "봉인된 단편 아카이브 · 세상에 없는 단편을 읽고 형광펜과 별점을 남기는 로컬 소설 플랫폼",
   "lang": "ko",
-  "id": "/TWP/novel/",
+  "id": "/tw-hub/novel/",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

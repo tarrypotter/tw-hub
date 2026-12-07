@@ -234,6 +234,10 @@ fn run(q: &str, favs: &[&str], recents: &[&str], sort: u32, cat: &str, fav_only:
                 .then(ITEMS[a.idx].name.cmp(ITEMS[b.idx].name))
         }),
     }
+    // pinned apps (the church set) always sit at the bottom, keeping the
+    // order the sort above gave them. Rust's sort is stable, so this second
+    // pass only moves them.
+    hits.sort_by_key(|h| u8::from(ITEMS[h.idx].pin));
     hits
 }
 

@@ -1,0 +1,26 @@
+{
+  "name": "ORBIT ONE · 오빗·포켓·가계부·더치페이·수면",
+  "short_name": "ORBIT ONE",
+  "description": "습관·목표·집중, 캘린더·메모·타이머, 월 가계부, 더치페이, 수면 주기까지 다섯 앱을 하나로 합친 개인 앱.",
+  "lang": "ko",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#0b0e18",
+  "theme_color": "#0b0e18",
+  "categories": ["productivity", "lifestyle", "utilities"],
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "오빗", "short_name": "오빗", "url": "./#/orbit", "description": "습관·목표·집중" },
+    { "name": "포켓", "short_name": "포켓", "url": "./#/pocket", "description": "캘린더·메모·타이머" },
+    { "name": "가계부", "short_name": "가계부", "url": "./#/budget", "description": "월 예산·고정지출" },
+    { "name": "더치페이", "short_name": "더치페이", "url": "./#/split", "description": "최소 송금 정산" }
+  ]
+}

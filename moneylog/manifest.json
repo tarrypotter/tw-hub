@@ -3,7 +3,7 @@
   "short_name": "머니로그",
   "description": "수입과 지출을 적고 월 예산·분류별 비중·고정지출 납부까지 한 화면에서 보는 로컬 전용 가계부",
   "lang": "ko",
-  "id": "/TWP/moneylog/",
+  "id": "/tw-hub/moneylog/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -9,7 +9,7 @@ Firebase 서비스 계정 키로 OAuth2 토큰을 만들어 FCM v1 `messages:sen
 ## 요청
 
 ```json
-{ "tokens": ["<FCM 등록 토큰>"], "title": "☕ 음료 나왔습니다", "body": "아메리카노 ×1 나왔습니다", "url": "https://tarrypotter.github.io/TWP/cafe/?view=orders", "tag": "chat-<orderId>" }
+{ "tokens": ["<FCM 등록 토큰>"], "title": "☕ 음료 나왔습니다", "body": "아메리카노 ×1 나왔습니다", "url": "https://tarrypotter.github.io/tw-hub/cafe/?view=orders", "tag": "chat-<orderId>" }
 ```
 
 헤더 `x-push-key: <PUSH_KEY>` 필요.
