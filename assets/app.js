@@ -2,11 +2,20 @@
    Search runs in the Rust/WASM engine; Firebase handles the account + ranking. */
 import { FIREBASE_CONFIG } from './firebase.js';
 
+/* 화면(index.html)과 스크립트가 같은 빌드인지 확인하는 값. index.html의 tw-build meta와 같아야 한다. */
+const BUILD = '2026-12-07T13:40Z';
+
 /* ---------------------------------------------------------------- utils */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+function fetchWithTimeout(url, opts, ms) {
+  const ctl = typeof AbortController === 'function' ? new AbortController() : null;
+  const t = setTimeout(() => { if (ctl) ctl.abort(); }, ms || 5000);
+  return fetch(url, Object.assign({}, opts, ctl ? { signal: ctl.signal } : {}))
+    .finally(() => clearTimeout(t));
+}
 const fmt = (n) => Math.max(0, Math.round(Number(n) || 0)).toLocaleString('ko-KR');
 function toast(msg, mark) {
   const host = $('#toastStack');
@@ -172,15 +181,17 @@ const CAT_LABEL = { all: '전체', webapp: '웹앱', game: '게임', lab: '랩' 
 const LAB_IDS = new Set(['lab-typerace', 'lab-typetaxi', 'lab-typedefense', 'arcade', 'orbitone']);
 const app = {
   items: [], byId: new Map(), cat: 'all', q: '', sort: 0, view: 'grid',
-  hits: [], ms: 0, engine: false, ready: false
+  hits: [], ms: 0, engine: false, ready: false, loadError: false
 };
 
 /* ---------------------------------------------------------------- wasm search */
 const engine = {
   ex: null, bytes: 0,
   async load() {
-    const res = await fetch('./wasm/twhub_engine.wasm', { cache: 'force-cache' });
+    const res = await fetchWithTimeout('./wasm/twhub_engine.wasm', { cache: 'force-cache' }, 5000);
+    if (!res || !res.ok) throw new Error('wasm HTTP ' + (res ? res.status : 'fail'));
     const buf = await res.arrayBuffer();
+    if (!buf || buf.byteLength < 8) throw new Error('wasm empty');
     const mod = await WebAssembly.instantiate(buf, {});
     this.ex = mod.instance.exports;
     this.bytes = buf.byteLength;
@@ -436,6 +447,18 @@ async function loadFirebase() {
 function profileRef() { return AC.api.doc(AC.db, 'hub_profiles', AC.user.uid); }
 function dailyRef(day) { return AC.api.doc(AC.db, 'hub_profiles', AC.user.uid, 'daily', day || kstDay()); }
 
+/* 가입 조건을 못 채운 Google 계정은 프로필·Auth 계정을 남기지 않고 정리한다 */
+async function discardFreshAccount(u) {
+  try { await AC.api.deleteDoc(AC.api.doc(AC.db, 'hub_profiles', u.uid)); } catch (e) {}
+  let removed = true;
+  try { await AC.api.deleteUser(u); } catch (e) { removed = false; console.warn('auth delete failed', e); }
+  try { await AC.api.signOut(AC.auth); } catch (e) {}
+  AC.on = false; AC.user = null; AC.profile = null; AC.q = freshQ(); AC.ready = false;
+  renderAll();
+  if (!removed) toast('임시 계정 정리에 실패했습니다 · 잠시 뒤 다시 시도해 주세요');
+  return removed;
+}
+
 async function onAuth(u) {
   if (!u) {
     AC.on = false; AC.user = null; AC.profile = null; AC.q = freshQ(); AC.ready = false;
@@ -448,18 +471,54 @@ async function onAuth(u) {
     const snap = await AC.api.getDoc(profileRef());
     let p = snap.exists() ? snap.data() : null;
     if (!p) {
-      const nick = (pendingSignup && pendingSignup.nickname) || (u.displayName || (u.email || 'twhub').split('@')[0]).slice(0, 16);
-      p = {
-        nickname: nick || 'twhub', emoji: (pendingSignup && pendingSignup.emoji) || '🙂', bio: '', xp: 0, xpWeek: 0, weekKey: kstWeekKey(),
-        weekApps: [], weekLab: 0, weekRank: 0, weekClaimed: {}, streak: 0, lastDay: '',
-        coins: Math.max(0, num(S.coins) - (num(S.coins) >= COST.signup ? COST.signup : 0)),
-        owned: Array.isArray(S.owned) ? S.owned.slice() : [],
-        favs: [], recent: [], createdAt: AC.api.serverTimestamp(), updatedAt: AC.api.serverTimestamp(),
-        email: u.email || ''
-      };
-      S.coins = p.coins; S.signupPaid = true; save();
-      await AC.api.setDoc(profileRef(), p);
-      p = await AC.api.getDoc(profileRef()).then((s) => s.data());
+      const isGoogle = (u.providerData || []).some((x) => x.providerId === 'google.com');
+      if (isGoogle) {
+        /* Google 새 계정도 이메일 가입과 같은 50코인 규칙 */
+        const bal = num(S.coins);
+        if (bal < COST.signup) {
+          await discardFreshAccount(u);
+          openSheet(googleNeedCoinsSheet(bal));
+          return;
+        }
+        try {
+          const res = await AC.api.runTransaction(AC.db, async (tx) => {
+            const ref = AC.api.doc(AC.db, 'hub_profiles', u.uid);
+            const s = await tx.get(ref);
+            if (s.exists()) return { doc: s.data(), created: false };
+            const doc = {
+              nickname: (u.displayName || (u.email || 'twhub').split('@')[0] || 'twhub').slice(0, 16),
+              emoji: '🙂', bio: '', xp: 0, xpWeek: 0, weekKey: kstWeekKey(),
+              weekApps: [], weekLab: 0, weekRank: 0, weekClaimed: {}, streak: 0, lastDay: '',
+              coins: bal - COST.signup, owned: Array.isArray(S.owned) ? S.owned.slice() : [],
+              favs: [], recent: [], email: u.email || '',
+              createdAt: AC.api.serverTimestamp(), updatedAt: AC.api.serverTimestamp()
+            };
+            tx.set(ref, doc);
+            return { doc, created: true };
+          });
+          p = res.doc;
+          if (res.created) { S.coins = bal - COST.signup; S.signupPaid = true; save(); }
+          try { const s2 = await AC.api.getDoc(profileRef()); if (s2.exists()) p = s2.data(); } catch (e) {}
+        } catch (e) {
+          console.warn('google signup failed', e);
+          await discardFreshAccount(u);
+          openSheet(googleSignupFailedSheet());
+          return;
+        }
+      } else {
+        const nick = (pendingSignup && pendingSignup.nickname) || (u.displayName || (u.email || 'twhub').split('@')[0]).slice(0, 16);
+        p = {
+          nickname: nick || 'twhub', emoji: (pendingSignup && pendingSignup.emoji) || '🙂', bio: '', xp: 0, xpWeek: 0, weekKey: kstWeekKey(),
+          weekApps: [], weekLab: 0, weekRank: 0, weekClaimed: {}, streak: 0, lastDay: '',
+          coins: Math.max(0, num(S.coins) - (num(S.coins) >= COST.signup ? COST.signup : 0)),
+          owned: Array.isArray(S.owned) ? S.owned.slice() : [],
+          favs: [], recent: [], createdAt: AC.api.serverTimestamp(), updatedAt: AC.api.serverTimestamp(),
+          email: u.email || ''
+        };
+        S.coins = p.coins; S.signupPaid = true; save();
+        await AC.api.setDoc(profileRef(), p);
+        p = await AC.api.getDoc(profileRef()).then((s) => s.data());
+      }
     }
     AC.profile = p;
     const pWeek = p.weekKey === kstWeekKey() ? p : Object.assign({}, p, { weekApps: [], weekLab: 0, weekRank: 0, weekClaimed: {} });
@@ -966,8 +1025,23 @@ function cardHTML(it, i) {
     '<h3 class="card-title">' + esc(it.name) + '</h3><p class="card-sub">' + esc(it.sub) + '</p>' +
     '<div class="card-foot">' + it.tags.slice(0, 2).map((t) => '<span class="tech">' + esc(t) + '</span>').join('') + '</div></div></article>';
 }
+function catalogErrorHTML() {
+  return '<p class="empty-mark">⚡</p><b>앱 목록을 불러오지 못했어요</b>' +
+    '<p>연결이 잠깐 끊겼거나, 저장된 화면이 오래됐을 수 있어요. 다시 시도해 주세요.</p>' +
+    '<div class="empty-actions"><button type="button" class="btn primary" data-reload="retry">다시 시도</button>' +
+    '<button type="button" class="btn" data-reload="hard">새로고침</button></div>';
+}
 function renderWorks() {
   if (!app.ready) {
+    const empty = $('#empty');
+    if (app.loadError) {
+      $('#grid').hidden = true; $('#grid').innerHTML = '';
+      empty.hidden = false; empty.innerHTML = catalogErrorHTML();
+      $('#count').textContent = '불러오지 못함';
+      $('#engineLine').innerHTML = '<span class="e-dot"></span>Rust WASM <b>—</b>';
+      return;
+    }
+    empty.hidden = true; $('#grid').hidden = false;
     $('#grid').innerHTML = skeletonCards(8);
     $('#count').textContent = '불러오는 중';
     return;
@@ -1073,9 +1147,9 @@ function launch(id, href) {
 /* ---------------------------------------------------------------- viewer (#/open/<id>) */
 let VWfrom = 'works';
 const VW = { id: '', timer: 0, loaded: false, fallback: false, src: '' };
-function appURL(it, embed) {
+function appURL(it, embed, keepFrom) {
   const u = new URL(String(it.url), location.href);
-  if (embed) u.searchParams.set('from', 'tw-hub');
+  if (embed || keepFrom) u.searchParams.set('from', 'tw-hub');
   else u.searchParams.delete('from');
   return u.href;
 }
@@ -1103,7 +1177,7 @@ function mountViewer(id) {
   v.hidden = false;
   $('#vwName').textContent = it.name;
   document.title = it.name + ' · TW HUB';
-  const embedSrc = appURL(it, true), real = appURL(it, false);
+  const embedSrc = appURL(it, true), real = appURL(it, false, true);
   $('#vwNew').href = real;
   $('#vwFbOpen').href = real;
   fb.hidden = true;
@@ -1477,10 +1551,21 @@ function priceTableHTML() {
   return '<div class="me-sec"><h3>코인 가격표</h3>' +
     '<div class="price-row"><span>앱 홈 화면에 추가</span><b>🪙 20~40 <small>기본 30</small></b></div>' +
     '<div class="price-row"><span>백업 파일 받기</span><b>🪙 ' + COST.export + '</b></div>' +
-    '<div class="price-row"><span>회원가입 <small>로그인은 무료</small></span><b>🪙 ' + COST.signup + '</b></div>' +
+    '<div class="price-row"><span>회원가입 <small>이메일·Google 모두 · 로그인은 무료</small></span><b>🪙 ' + COST.signup + '</b></div>' +
     '<div class="price-row"><span>백업 파일 불러오기</span><b class="free">무료</b></div>' +
     '<div class="price-row"><span>앱 열어 보기</span><b class="free">무료</b></div>' +
     '<p class="price-note">코인은 퀘스트와 출석 보상으로 모읍니다. 데이터 복구(불러오기)는 막지 않습니다.</p></div>';
+}
+function googleNeedCoinsSheet(bal) {
+  const need = COST.signup;
+  return '<h2>Google로 시작하려면 ' + need + '코인이 필요해요</h2><p class="sh-sub">처음 만드는 계정은 이메일 가입과 똑같이 🪙' + need + '코인이 필요합니다. 이미 있는 계정으로 로그인하는 건 무료입니다.</p>' +
+    '<div class="coin-line"><span>보유</span><b>🪙 ' + fmt(bal) + '</b><span>필요</span><b>🪙 ' + need + '</b></div>' +
+    '<div class="sheet-actions"><button type="button" class="btn-wide primary" data-nav-sheet="quests">퀘스트로 코인 모으기</button>' +
+    '<button type="button" class="btn-wide ghost" data-sheet-act="sheet-close">닫기</button></div>';
+}
+function googleSignupFailedSheet() {
+  return '<h2>Google 가입을 마치지 못했어요</h2><p class="sh-sub">코인은 그대로이고, 방금 만들어진 임시 계정도 정리했습니다. 잠시 뒤 다시 시도해 주세요.</p>' +
+    '<div class="sheet-actions"><button type="button" class="btn-wide ghost" data-sheet-act="sheet-close">닫기</button></div>';
 }
 function needCoinsSheet(title, need) {
   const bal = myCoins();
@@ -1746,7 +1831,7 @@ function paletteMove(dir) {
 /* ---------------------------------------------------------------- render all */
 function renderAll() {
   renderHeader();
-  if (!app.ready) return;
+  if (!app.ready) { if (routeName === 'works') renderWorks(); return; }
   if (routeName === 'home') renderHome();
   if (routeName === 'works') renderWorks();
   if (routeName === 'quests') renderQuests();
@@ -1770,6 +1855,13 @@ function bind() {
     if (e.target.closest('[data-claim-all]')) { claimAll(); return; }
     if (e.target.closest('[data-att]')) { claimAttendance(); return; }
     if (e.target.closest('[data-rank-reload]')) { loadRanking(); return; }
+    const reloadBtn = e.target.closest('[data-reload]');
+    if (reloadBtn) {
+      e.preventDefault();
+      if (reloadBtn.dataset.reload === 'hard') location.reload();
+      else retryCatalog();
+      return;
+    }
     const rankBtn = e.target.closest('[data-rank]');
     if (rankBtn) { rank.tab = rankBtn.dataset.rank; loadRanking(); return; }
     const cat = e.target.closest('[data-cat]');
@@ -2123,7 +2215,79 @@ async function profileSubmit() {
 }
 
 /* ---------------------------------------------------------------- boot */
+function checkShellBuild() {
+  const meta = document.querySelector('meta[name="tw-build"]');
+  const shell = meta ? meta.getAttribute('content') : '';
+  let flag = '';
+  try { flag = sessionStorage.getItem('twhub.shell-reloaded') || ''; } catch (e) {}
+  if (!shell || shell === BUILD) {
+    try { sessionStorage.removeItem('twhub.shell-reloaded'); sessionStorage.removeItem('twhub.sw-reloaded'); } catch (e) {}
+    return true;
+  }
+  if (flag === '1') return true; /* 이미 한 번 새로고침했다 — 무한 루프 방지 */
+  try { sessionStorage.setItem('twhub.shell-reloaded', '1'); } catch (e) { return true; }
+  console.warn('shell build mismatch', shell, BUILD);
+  location.reload();
+  return false;
+}
+function watchServiceWorker() {
+  if (!('serviceWorker' in navigator)) return;
+  navigator.serviceWorker.addEventListener('message', (e) => {
+    if (!e.data || e.data.type !== 'sw-updated') return;
+    let done = false;
+    try { done = sessionStorage.getItem('twhub.sw-reloaded') === '1'; } catch (err) {}
+    if (done) return;
+    try { sessionStorage.setItem('twhub.sw-reloaded', '1'); } catch (err) {}
+    toast('새 버전으로 바꿀게요', '↻');
+    setTimeout(() => location.reload(), 900);
+  });
+}
+function applyCatalog(data) {
+  app.byId = new Map();
+  app.items = (data.items || []).slice().sort((a, b) => (a.ord || 0) - (b.ord || 0));
+  app.items.forEach((it, i) => {
+    app.byId.set(it.id, it);
+    it.ord = it.order || (i + 1);
+    it.no = String(i + 1).padStart(2, '0');
+    if (it.pinBottom) it.pin = true;
+  });
+  app.ready = app.items.length > 0;
+  app.loadError = !app.ready;
+}
+async function loadCatalog() {
+  for (const u of ['./catalog.json', './catalog.json?ts=' + Date.now()]) {
+    try {
+      const res = await fetchWithTimeout(u, { cache: 'no-cache' }, 5000);
+      if (!res || !res.ok) throw new Error('HTTP ' + (res ? res.status : 'fail'));
+      const data = await res.json();
+      if (!data || !Array.isArray(data.items) || !data.items.length) throw new Error('empty catalog');
+      applyCatalog(data);
+      return true;
+    } catch (e) { console.warn('catalog load failed', u, e); }
+  }
+  app.ready = false; app.loadError = true;
+  return false;
+}
+let catalogBusy = false;
+async function retryCatalog() {
+  if (catalogBusy) return;
+  catalogBusy = true;
+  app.loadError = false; app.ready = false;
+  if (routeName === 'works') renderWorks();
+  const ok = await loadCatalog();
+  if (ok) {
+    try {
+      await engine.load();
+      app.engine = Number(engine.stats().items) === app.items.length;
+    } catch (e) { app.engine = false; console.warn('wasm engine unavailable', e); }
+  }
+  catalogBusy = false;
+  renderAll();
+  if (ok) toast('앱 목록을 불러왔습니다', '↻');
+  else toast('아직 불러오지 못했어요 · 잠시 뒤 다시 시도해 주세요');
+}
 async function boot() {
+  if (!checkShellBuild()) return;
   applyTheme(S.settings.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
   app.view = S.settings.view || 'grid';
   app.sort = S.settings.sort || 0;
@@ -2131,35 +2295,11 @@ async function boot() {
   if (S.settings.theme) themeBtn.setAttribute('aria-pressed', String(S.settings.theme === 'light'));
   bind();
   paintRoute();
+  watchServiceWorker();
 
-  try {
-    const res = await fetch('./catalog.json', { cache: 'no-cache' });
-    const data = await res.json();
-    app.items = (data.items || []).slice().sort((a, b) => (a.ord || 0) - (b.ord || 0));
-    app.items.forEach((it, i) => {
-      app.byId.set(it.id, it);
-      it.ord = it.order || (i + 1);
-      it.no = String(i + 1).padStart(2, '0');
-      if (it.pinBottom) it.pin = true;
-    });
-    app.ready = true;
-  } catch (e) {
-    toast('카탈로그를 불러오지 못했습니다');
-  }
+  const catalogTask = loadCatalog();
   $('#sort').value = String(app.sort);
-  app.view = S.settings.view || 'grid';
   $$('.seg-btn[data-view]').forEach((x) => { const on = x.dataset.view === app.view; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', String(on)); });
-
-  try {
-    await engine.load();
-    const st = engine.stats();
-    /* the wasm bundle carries its own catalog copy; use it only when it matches */
-    app.engine = Number(st.items) === app.items.length;
-  } catch (e) {
-    app.engine = false;
-    console.warn('wasm engine unavailable', e);
-  }
-  renderAll();
 
   /* account (works offline: the import just fails and local mode continues) */
   loadFirebase().then((ok) => { if (ok && AC.on) loadRanking(); });
@@ -2170,5 +2310,19 @@ async function boot() {
     const reg = () => navigator.serviceWorker.register('./sw.js').catch(() => {});
     if (document.readyState === 'complete') reg(); else addEventListener('load', reg);
   }
+
+  const ok = await catalogTask;
+  if (ok) {
+    try {
+      await engine.load();
+      const st = engine.stats();
+      /* the wasm bundle carries its own catalog copy; use it only when it matches */
+      app.engine = Number(st.items) === app.items.length;
+    } catch (e) {
+      app.engine = false;
+      console.warn('wasm engine unavailable', e);
+    }
+  }
+  renderAll();
 }
 boot();

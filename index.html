@@ -7,6 +7,7 @@
 <meta name="description" content="알바로그·DRAFT XI·오늘도 버거집까지, 직접 만든 웹앱과 게임 23개. 로그인하면 레벨·퀘스트·랭킹이 이어집니다.">
 <meta name="theme-color" content="#0a0b0d" id="metaTheme">
 <meta name="color-scheme" content="dark light">
+<meta name="tw-build" content="2026-12-07T13:40Z">
 <meta name="format-detection" content="telephone=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -21,7 +22,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css">
-<link rel="stylesheet" href="./assets/app.css">
+<link rel="stylesheet" href="./assets/app.css?v=2026-12-07T13:40Z">
 </head>
 <body>
 <a class="skip-link" href="#main">본문으로 바로가기</a>
@@ -203,15 +204,15 @@
 <!-- 앱 뷰어 (허브 안에서 앱을 열 때: 상단 바 + iframe) -->
 <section class="viewer" id="viewer" hidden aria-label="앱 보기">
   <div class="vw-bar">
-    <button type="button" class="vw-close" data-viewer-close aria-label="닫기">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-    </button>
     <div class="vw-id">
       <b id="vwName">앱</b>
       <span class="vw-dot" id="vwDot" data-s="load" aria-hidden="true"></span>
       <small id="vwState">불러오는 중</small>
     </div>
     <a class="vw-new" id="vwNew" href="#" target="_blank" rel="noopener">새 창에서 열기</a>
+    <button type="button" class="vw-close" data-viewer-close aria-label="닫기">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
   </div>
   <div class="vw-body">
     <iframe id="vwFrame" title="앱" referrerpolicy="no-referrer"></iframe>
@@ -300,6 +301,6 @@
 
 <div class="toast-stack" id="toastStack" aria-live="polite"></div>
 
-<script type="module" src="./assets/app.js"></script>
+<script type="module" src="./assets/app.js?v=2026-12-07T13:40Z"></script>
 </body>
 </html>

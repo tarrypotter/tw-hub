@@ -439,6 +439,9 @@ html[data-theme="dark"] .pill.is-on{color:#fff}
 .empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:6px}
 .empty p{font-size:13px;margin-bottom:16px}
 .empty .btn{margin:0 auto}
+.empty-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.empty-actions .btn{min-width:120px;margin:0;border-color:var(--line-2);background:var(--surface);color:var(--ink)}
+.empty-actions .btn.primary{background:linear-gradient(160deg,#ff8148,var(--accent));border-color:transparent;color:#fff;box-shadow:0 10px 24px rgba(255,106,44,.24)}
 .inline-btn{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 
 /* ---------- lab ---------- */
