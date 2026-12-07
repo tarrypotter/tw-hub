@@ -1,8 +1,16 @@
-/* TYPE ARENA — three typing games and their records */
-const VERSION = 'typearena-v1.0.1';
-const SHELL = ['./', './index.html', './manifest.json',
+/* TYPE ARENA — three typing games, shared packs and their records */
+const VERSION = 'typearena-v1.1.0';
+const SHELL = ['./', './index.html', './packs.js', './manifest.json',
   './games/typerace.html', './games/typetaxi.html', './games/typedefense.html',
   './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon-32.png'];
+
+function put(req, res) {
+  if (!res || !res.ok) return;
+  try {
+    const copy = res.clone();
+    caches.open(VERSION).then((c) => c.put(req, copy)).catch(() => {});
+  } catch (e) {}
+}
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then(async (c) => {
     await Promise.all(SHELL.map((u) => c.add(new Request(u, { cache: 'reload' })).catch(() => {})));
@@ -15,23 +23,31 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
-  const url = new URL(req.url);
+  let url;
+  try { url = new URL(req.url); } catch (err) { return; }
   if (url.origin !== self.location.origin) return;
-  if (!url.pathname.startsWith(new URL(self.registration.scope).pathname)) return;
-  const home = new URL('./index.html', self.registration.scope).href;
+  const scope = new URL(self.registration.scope).pathname;
+  if (!url.pathname.startsWith(scope)) return;
   if (req.mode === 'navigate') {
     e.respondWith(fetch(req).then((res) => {
-      const copy = res.clone();
-      caches.open(VERSION).then((c) => c.put(home, copy)).catch(() => {});
+      /* 셸(index)만 셸 자리에 캐시한다 — 게임 페이지가 셸을 덮어쓰지 않게 */
+      if (/\/$|\/index\.html$/.test(url.pathname)) put(new Request('./index.html'), res);
       return res;
-    }).catch(async () => (await caches.match(home)) || (await caches.match(new URL('./', self.registration.scope).href)) || (await caches.match(req))));
+    }).catch(async () => (await caches.match(req)) || (await caches.match('./index.html')) || (await caches.match('./')) || Response.error()));
     return;
   }
-  e.respondWith(caches.match(req).then((cached) => {
-    const net = fetch(req).then((res) => {
-      if (res && res.ok) { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(req, copy)).catch(() => {}); }
-      return res;
-    }).catch(() => cached);
-    return cached || net;
-  }));
+  e.respondWith((async () => {
+    const cached = await caches.match(req).catch(() => null);
+    if (cached) {
+      fetch(req).then((res) => put(req, res)).catch(() => {});
+      return cached;
+    }
+    try {
+      const res = await fetch(req);
+      put(req, res);
+      return res || Response.error();
+    } catch (err) {
+      return (await caches.match(req).catch(() => null)) || Response.error();
+    }
+  })());
 });

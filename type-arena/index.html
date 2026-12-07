@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>TYPE ARENA · 레이스·택시·디펜스</title>
-<meta name="description" content="TYPE RACER, TYPE TAXI, TYPE DEFENSE 세 가지 타이핑 게임을 한 앱에서. 모드별 최고 기록을 한곳에 모아 보여 주는 설치형 PWA.">
+<meta name="description" content="TYPE RACER, TYPE TAXI, TYPE DEFENSE 세 가지 타이핑 게임. 모드 → 문장팩 → 난이도를 골라 바로 시작하는 모바일 우선 타이핑 아레나.">
 <meta name="theme-color" content="#07130f" id="metaTheme">
 <meta name="color-scheme" content="dark light">
 <meta name="format-detection" content="telephone=no">
@@ -21,76 +21,131 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css">
 <style>
 :root{
-  --bg:#07110d;--surface:#0e1c17;--surface-2:#14261f;--line:rgba(255,255,255,.09);--line-2:rgba(255,255,255,.18);
+  --bg:#07110d;--surface:#0e1c17;--surface-2:#14261f;--surface-3:#1b3229;--line:rgba(255,255,255,.09);--line-2:rgba(255,255,255,.18);
   --ink:#eefaf4;--ink-2:#b8d2c7;--muted:#7f9c90;--accent:#5df2b3;--accent-soft:rgba(93,242,179,.12);
   --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);
   --font:"SUIT Variable","SUIT",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-text-size-adjust:100%}
-body{position:fixed;inset:0;display:flex;flex-direction:column;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-header{flex:none;padding:calc(var(--sat) + 8px) 12px 0}
-.th{display:flex;align-items:center;gap:9px;padding:0 4px 8px}
-.th .mark{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(150deg,#7dffc9,#1fa774);color:#04140d;font-size:14px;font-weight:900;box-shadow:0 4px 14px rgba(40,220,150,.3)}
-.th b{font-size:16px;font-weight:850;letter-spacing:.02em}
-.th button{margin-left:auto;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font-family:inherit;font-size:11px;font-weight:750;padding:6px 10px;border-radius:9px;cursor:pointer}
-.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:3px;border-radius:14px;background:var(--surface);border:1px solid var(--line);margin-bottom:8px}
-.mode{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px 6px;border-radius:10px;border:0;background:none;color:var(--muted);font-family:inherit;font-size:10.5px;font-weight:750;cursor:pointer}
-.mode i{font-style:normal;font-size:15px;line-height:1}
-.mode.on{background:var(--accent-soft);color:var(--accent)}
-main{position:relative;flex:1;min-height:0;padding:0 6px calc(6px + var(--sab))}
-iframe{width:100%;height:100%;border:0;border-radius:16px;background:var(--surface);display:none}
-iframe.on{display:block}
-#toast{position:fixed;left:50%;bottom:calc(26px + var(--sab));transform:translate(-50%,12px);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:999px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:60}
-#toast.on{opacity:1;transform:translate(-50%,0)}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-text-size-adjust:100%}
+body{padding:0 12px calc(20px + var(--sab));touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+header{padding:calc(var(--sat) + 12px) 2px 4px}
+.th{display:flex;align-items:center;gap:9px}
+.th .mark{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(150deg,#7dffc9,#1fa774);color:#04140d;font-size:15px;font-weight:900}
+.th b{font-size:17px;font-weight:850;letter-spacing:.02em}
+.th button{margin-left:auto;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font-family:inherit;font-size:11.5px;font-weight:750;min-height:44px;padding:0 13px;border-radius:11px;cursor:pointer}
+.steps{display:flex;align-items:center;gap:8px;margin:14px 0 4px}
+.steps .dot{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;color:var(--muted)}
+.steps .dot i{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:var(--surface-2);font-style:normal;font-size:10px}
+.steps .dot.on{color:var(--accent)}
+.steps .dot.on i{background:var(--accent);color:#04140d}
+.steps .line{flex:1;height:1px;background:var(--line)}
+.steps .back{margin-left:auto;min-height:36px;padding:0 10px;border-radius:9px;border:1px solid var(--line);background:none;color:var(--ink-2);font-family:inherit;font-size:11.5px;font-weight:750;cursor:pointer}
+h1.title{font-size:24px;letter-spacing:-.03em;margin:10px 0 2px;font-weight:900}
+p.sub{font-size:12.5px;color:var(--muted);margin:0 0 14px;line-height:1.55}
+.step{display:none}
+.step.on{display:block}
+.mode-card{width:100%;display:flex;align-items:center;gap:13px;text-align:left;padding:15px 14px;border-radius:16px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-family:inherit;margin-bottom:9px;cursor:pointer;min-height:74px}
+.mode-card i{font-style:normal;font-size:26px;line-height:1}
+.mode-card .mt{flex:1;min-width:0}
+.mode-card b{display:block;font-size:15.5px;font-weight:850}
+.mode-card small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.45}
+.mode-card .best{font-size:11px;font-weight:800;color:var(--accent);white-space:nowrap}
+.mode-card.on{border-color:var(--accent);background:var(--accent-soft)}
+.chip-list{display:flex;flex-direction:column;gap:8px}
+.chip{width:100%;display:flex;align-items:center;gap:10px;min-height:58px;padding:12px 13px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-family:inherit;text-align:left;cursor:pointer}
+.chip .tt{flex:1;min-width:0}
+.chip b{display:block;font-size:14.5px;font-weight:820}
+.chip small{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+.chip .cnt{font-size:11px;font-weight:800;color:var(--accent);white-space:nowrap}
+.chip.on{border-color:var(--accent);background:var(--accent-soft)}
+.lv-row{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.lv{padding:13px 6px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-family:inherit;cursor:pointer;min-height:64px}
+.lv b{display:block;font-size:14px;font-weight:850}
+.lv small{display:block;font-size:10px;color:var(--muted);margin-top:2px}
+.lv.on{border-color:var(--accent);background:var(--accent-soft)}
+.start{width:100%;min-height:56px;margin-top:16px;border:0;border-radius:16px;background:linear-gradient(150deg,#7dffc9,#25c78b);color:#04140d;font-family:inherit;font-size:16px;font-weight:900;letter-spacing:.01em;cursor:pointer}
+.summary{margin-top:12px;font-size:11.5px;color:var(--muted);text-align:center}
 .sheet{position:fixed;inset:0;z-index:50;display:none;align-items:flex-end;justify-content:center}
 .sheet.open{display:flex}
 .scrim{position:absolute;inset:0;background:rgba(3,10,7,.66);backdrop-filter:blur(6px)}
 .panel{position:relative;width:min(540px,100%);max-height:86dvh;overflow:auto;background:var(--surface);border:1px solid var(--line-2);border-bottom:0;border-radius:20px 20px 0 0;padding:18px 18px calc(20px + var(--sab))}
 .panel .grab{width:36px;height:4px;border-radius:2px;background:var(--line-2);margin:-4px auto 12px}
-.panel h2{font-size:18px;font-weight:850;margin:0 0 4px;letter-spacing:-.03em}
+.panel h2{font-size:18px;font-weight:850;margin:0 0 4px}
 .panel p{font-size:12px;color:var(--muted);line-height:1.6;margin:0 0 12px}
 .rec-group{margin-top:14px}
 .rec-group h3{font-size:11px;font-weight:850;letter-spacing:.14em;color:var(--accent);text-transform:uppercase;margin:0 0 6px}
 .rec{display:flex;align-items:center;justify-content:space-between;padding:9px 11px;border-radius:10px;background:var(--surface-2);font-size:12.5px;margin-bottom:5px}
 .rec b{font-variant-numeric:tabular-nums;font-weight:800}
 .rec span{color:var(--muted);font-weight:650}
-.panel button.close{width:100%;height:44px;margin-top:14px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--ink);font-family:inherit;font-size:13px;font-weight:750;cursor:pointer}
+.panel button.close{width:100%;min-height:46px;margin-top:14px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--ink);font-family:inherit;font-size:13px;font-weight:750;cursor:pointer}
 </style>
 </head>
 <body>
 <header>
   <div class="th"><span class="mark">⌨</span><b>TYPE ARENA</b><button type="button" data-act="records">최고 기록</button></div>
-  <div class="modes" role="tablist" aria-label="모드">
-    <button class="mode on" data-mode="typerace" role="tab" aria-selected="true"><i>🏎️</i>레이스</button>
-    <button class="mode" data-mode="typetaxi" role="tab" aria-selected="false"><i>🚕</i>택시</button>
-    <button class="mode" data-mode="typedefense" role="tab" aria-selected="false"><i>☄️</i>디펜스</button>
+  <div class="steps" id="steps">
+    <span class="dot on" data-step-dot="1"><i>1</i>모드</span><span class="line"></span>
+    <span class="dot" data-step-dot="2"><i>2</i>문장팩</span><span class="line"></span>
+    <span class="dot" data-step-dot="3"><i>3</i>난이도</span>
+    <button class="back" type="button" id="backBtn" hidden>← 이전</button>
   </div>
 </header>
-<main id="stage"></main>
+<main>
+  <h1 class="title" id="stepTitle">어떤 게임으로 놀까요?</h1>
+  <p class="sub" id="stepSub">모드를 고르면 문장팩 → 난이도 순서로 이어집니다.</p>
+
+  <section class="step on" data-step="1">
+    <button class="mode-card" type="button" data-mode="typerace">
+      <i>🏎️</i><span class="mt"><b>TYPE RACER · 레이스</b><small>문장을 정확히 입력해 결승선까지. 콤보·부스터</small></span>
+      <span class="best" data-best="typerace">기록 없음</span>
+    </button>
+    <button class="mode-card" type="button" data-mode="typetaxi">
+      <i>🚕</i><span class="mt"><b>TYPE TAXI · 택시</b><small>손님을 태우고 목적지까지. 신호·급행 미션</small></span>
+      <span class="best" data-best="typetaxi">기록 없음</span>
+    </button>
+    <button class="mode-card" type="button" data-mode="typedefense">
+      <i>☄️</i><span class="mt"><b>TYPE DEFENSE · 디펜스</b><small>떨어지는 단어를 입력해 방어. 웨이브·보스</small></span>
+      <span class="best" data-best="typedefense">기록 없음</span>
+    </button>
+  </section>
+
+  <section class="step" data-step="2">
+    <div class="chip-list" id="packList"></div>
+  </section>
+
+  <section class="step" data-step="3">
+    <div class="lv-row" id="levelRow"></div>
+    <button class="start" type="button" id="startBtn">▶ 시작</button>
+  </section>
+  <p class="summary" id="summary"></p>
+</main>
+
 <div class="sheet" id="sheet" aria-hidden="true"><div class="scrim" data-close></div><div class="panel" id="panel"></div></div>
-<div id="toast" role="status"></div>
+
+<script src="./packs.js"></script>
 <script>
 (function(){
   'use strict';
-  const ONE='typearena.v1', THEME='typearena.theme';
+  const ONE='typearena.v1', SEL='typearena.sel', THEME='typearena.theme';
   const MODES=[
-    {id:'typerace',title:'TYPE RACER',label:'레이스',unit:'초',lower:true,src:'./games/typerace.html',
-     desc:'문장팩 · 콤보·CPM 게이지 · 라이벌 고스트 대결'},
-    {id:'typetaxi',title:'TYPE TAXI',label:'택시',unit:'점',lower:false,src:'./games/typetaxi.html',
-     desc:'연속 미션 · 급행 보너스 · 피버 타임 운행'},
-    {id:'typedefense',title:'TYPE DEFENSE',label:'디펜스',unit:'점',lower:false,src:'./games/typedefense.html',
-     desc:'웨이브 · 보스 단어 · 특수 아이템 단어 방어전'}
+    {id:'typerace',title:'TYPE RACER',label:'레이스',unit:'초',lower:true,file:'typerace'},
+    {id:'typetaxi',title:'TYPE TAXI',label:'택시',unit:'점',lower:false,file:'typetaxi'},
+    {id:'typedefense',title:'TYPE DEFENSE',label:'디펜스',unit:'점',lower:false,file:'typedefense'}
   ];
   const byId={}; MODES.forEach(m=>byId[m.id]=m);
-  const LEVEL_NAME={easy:'초급',normal:'중급',hard:'하드'};
+  const PACK_META=window.TA_PACK_META||[];
+  const LEVEL_META=window.TA_LEVEL_META||[];
+  const PACKS=window.TA_PACKS||{};
+  const LEVEL_NAME={easy:'쉬움',normal:'보통',hard:'어려움'};
   const $=s=>document.querySelector(s);
+  const fromHub=/[?&]from=tw-hub/.test(location.search);
   const read=k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}};
   const write=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}};
-  const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2000)};
+  const toast=m=>{/* 간단 토스트 */let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.style.cssText='position:fixed;left:50%;bottom:calc(26px + var(--sab));transform:translateX(-50%);background:#eefaf4;color:#07110d;padding:9px 16px;border-radius:999px;font-size:12px;font-weight:800;z-index:80';document.body.appendChild(t);}t.textContent=m;t.style.opacity='1';clearTimeout(toast.h);toast.h=setTimeout(()=>{t.style.opacity='0'},1800);};
 
-  /* every best score lives in one file: typearena.v1 */
+  /* ── 최고 기록 ── */
   function collect(){
     const out={};
     try{
@@ -101,22 +156,14 @@ iframe.on{display:block}
     }catch(e){}
     return out;
   }
-  let state=null;
+  let state=load();
   function load(){
     const raw=read(ONE);
     if(raw){ try{ const s=JSON.parse(raw); if(s && s.records) return s; }catch(e){} }
-    return {v:1, records:collect(), createdAt:Date.now()};
+    return {v:1,records:collect(),createdAt:Date.now()};
   }
-  function save(){
-    state.records=collect();
-    state.updatedAt=Date.now();
-    write(ONE, JSON.stringify(state));
-  }
-  /* restore the unified records into the keys the games read (if the game copy is missing) */
-  function restore(){
-    Object.keys(state.records||{}).forEach(k=>{ if(!read(k)) write(k, state.records[k]); });
-  }
-
+  function save(){ state.records=collect(); state.updatedAt=Date.now(); write(ONE,JSON.stringify(state)); }
+  function restore(){ Object.keys(state.records||{}).forEach(k=>{ if(!read(k)) write(k,state.records[k]); }); }
   function keyParts(k){
     const m=/^appverse\.typing\.(race|taxi|defense)\.best\.v2\.(.*)$/.exec(k);
     if(!m) return null;
@@ -129,69 +176,105 @@ iframe.on{display:block}
   function fmtVal(mode,v){
     const n=Number(v);
     if(!Number.isFinite(n)) return String(v);
-    if(mode.lower){
-      const s=n;
-      return (s<60? s.toFixed(1)+'초' : Math.floor(s/60)+'분 '+Math.round(s%60)+'초');
-    }
+    if(mode.lower){ return n<60? n.toFixed(1)+'초' : Math.floor(n/60)+'분 '+Math.round(n%60)+'초'; }
     return n.toLocaleString('ko-KR')+'점';
+  }
+  function bestOf(id){
+    let best=null;
+    Object.keys(state.records).forEach(k=>{
+      const p=keyParts(k); if(!p||p.id!==id) return;
+      const n=Number(state.records[k]); if(!Number.isFinite(n)) return;
+      const m=byId[id];
+      if(!best||(m.lower? n<best.v : n>best.v)) best={v:n,level:p.level,pack:p.pack};
+    });
+    return best;
   }
   function recordsHTML(){
     const groups={};
     Object.keys(state.records).forEach(k=>{
       const p=keyParts(k); if(!p) return;
-      (groups[p.id]=groups[p.id]||[]).push({p, v:state.records[k]});
+      (groups[p.id]=groups[p.id]||[]).push({p,v:state.records[k]});
     });
     const body=MODES.map(m=>{
       const rows=(groups[m.id]||[]).sort((a,b)=>String(a.p.level).localeCompare(String(b.p.level)));
       if(!rows.length) return '<div class="rec-group"><h3>'+m.label+' · '+m.title+'</h3><div class="rec"><span>아직 기록이 없습니다</span><b>—</b></div></div>';
       return '<div class="rec-group"><h3>'+m.label+' · '+m.title+'</h3>'+rows.map(r=>{
         const lv=LEVEL_NAME[r.p.level]||r.p.level;
-        const pack=r.p.pack?' · '+r.p.pack.toUpperCase():'';
-        return '<div class="rec"><span>'+lv+pack+'</span><b>'+fmtVal(m,r.v)+'</b></div>';
+        const pk=(PACK_META.find(x=>x.id===r.p.pack)||{}).name||r.p.pack||'';
+        return '<div class="rec"><span>'+lv+(pk?' · '+pk:'')+'</span><b>'+fmtVal(m,r.v)+'</b></div>';
       }).join('')+'</div>';
     }).join('');
-    return '<h2>최고 기록</h2><p>세 모드의 최고 기록을 한 파일(typearena.v1)에 모아 둡니다. 모드·난이도별로 따로 표시합니다.</p>'+body+
+    return '<h2>최고 기록</h2><p>세 모드의 기록을 한 파일(typearena.v1)에 모읍니다. 문장팩·난이도별로 따로 남습니다.</p>'+body+
       '<button class="close" data-close>닫기</button>';
   }
 
-  const frames={};
-  function show(id){
-    const m=byId[id]||MODES[0];
-    document.querySelectorAll('.mode').forEach(b=>{const on=b.dataset.mode===m.id;b.classList.toggle('on',on);b.setAttribute('aria-selected',String(on));});
-    Object.keys(frames).forEach(k=>frames[k].classList.remove('on'));
-    if(frames[m.id]){ frames[m.id].classList.add('on'); }
-    else{
-      const f=document.createElement('iframe');
-      f.title=m.title; f.src=m.src;
-      $('#stage').appendChild(f);
-      frames[m.id]=f;
-      f.classList.add('on');
-      f.addEventListener('load',()=>{ /* titles stay inside the game */ });
-    }
-    location.hash='#/'+m.id;
-    try{ localStorage.setItem('typearena.last',m.id); }catch(e){}
+  /* ── 선택 상태 ── */
+  let sel={mode:'',pack:'',level:''};
+  try{ const s=JSON.parse(read(SEL)||'{}'); if(s) sel=Object.assign(sel,s); }catch(e){}
+  const hashMode=(location.hash||'').replace(/^#\//,'');
+  if(byId[hashMode]) sel.mode=hashMode;
+  if(!byId[sel.mode]) sel.mode='typerace';
+  if(!PACK_META.some(p=>p.id===sel.pack)) sel.pack=(PACK_META[0]||{}).id||'daily';
+  if(!LEVEL_META.some(l=>l.id===sel.level)) sel.level='easy';
+  let step=1;
+
+  const PACK_COUNT=p=>PACKS[p.id]&&PACKS[p.id][sel.level]?PACKS[p.id][sel.level].length:0;
+
+  function paint(){
+    document.querySelectorAll('[data-step]').forEach(s=>s.classList.toggle('on',Number(s.dataset.step)===step));
+    document.querySelectorAll('[data-step-dot]').forEach(d=>d.classList.toggle('on',Number(d.dataset.stepDot)<=step));
+    $('#backBtn').hidden=step===1;
+    document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===sel.mode));
+    const m=byId[sel.mode];
+    $('#stepTitle').textContent=step===1?'어떤 게임으로 놀까요?':step===2?'문장팩을 골라 주세요':'난이도를 고르고 시작하세요';
+    $('#stepSub').textContent=step===1?'모드를 고르면 문장팩 → 난이도 순서로 이어집니다.'
+      :step===2?(m?m.label+'에서 쓸 문장을 고릅니다. 팩마다 난이도별 문장이 따로 있어요.':'')
+      :'같은 팩이라도 난이도에 따라 문장 길이와 속도가 달라집니다.';
+    /* 팩 목록 */
+    $('#packList').innerHTML=PACK_META.map(p=>'<button class="chip'+(p.id===sel.pack?' on':'')+'" type="button" data-pack="'+p.id+'">'+
+      '<span class="tt"><b>'+p.name+'</b><small>'+p.desc+'</small></span><span class="cnt">'+PACK_COUNT(p)+'문장</span></button>').join('');
+    /* 난이도 */
+    $('#levelRow').innerHTML=LEVEL_META.map(l=>'<button class="lv'+(l.id===sel.level?' on':'')+'" type="button" data-level="'+l.id+'">'+
+      '<b>'+l.name+'</b><small>'+(PACKS[sel.pack]&&PACKS[sel.pack][l.id]?PACKS[sel.pack][l.id].length+'문장':l.desc)+'</small></button>').join('');
+    document.querySelectorAll('[data-best]').forEach(el=>{
+      const b=bestOf(el.dataset.best);
+      el.textContent=b?('최고 '+fmtVal(byId[el.dataset.best],b.v)):'기록 없음';
+    });
+    const pk=(PACK_META.find(x=>x.id===sel.pack)||{}).name||sel.pack;
+    $('#summary').textContent='선택 · '+(m?m.label:'')+' / '+pk+' / '+(LEVEL_NAME[sel.level]||sel.level);
+    write(SEL,JSON.stringify(sel));
+  }
+  function goStep(n){ step=Math.max(1,Math.min(3,n)); paint(); window.scrollTo({top:0}); }
+
+  function startGame(){
+    const m=byId[sel.mode]; if(!m) return;
+    save();
+    const q=new URLSearchParams({pack:sel.pack,level:sel.level,auto:'1'});
+    if(fromHub) q.set('from','tw-hub');
+    location.href='./games/'+m.file+'.html?'+q.toString();
   }
 
   document.addEventListener('click',e=>{
-    const t=e.target.closest('[data-mode]');
-    if(t){ show(t.dataset.mode); return; }
+    const mode=e.target.closest('[data-mode]');
+    if(mode){ sel.mode=mode.dataset.mode; goStep(2); return; }
+    const pack=e.target.closest('[data-pack]');
+    if(pack){ sel.pack=pack.dataset.pack; goStep(3); return; }
+    const lv=e.target.closest('[data-level]');
+    if(lv){ sel.level=lv.dataset.level; paint(); return; }
+    if(e.target.closest('#backBtn')){ goStep(step-1); return; }
+    if(e.target.closest('#startBtn')){ startGame(); return; }
     if(e.target.closest('[data-close]')){ $('#sheet').classList.remove('open'); return; }
     if(e.target.closest('[data-act="records"]')){ save(); $('#panel').innerHTML='<div class="grab"></div>'+recordsHTML(); $('#sheet').classList.add('open'); return; }
   });
-  window.addEventListener('storage',e=>{ if(e.key && e.key.indexOf('appverse.typing.')===0) { save(); } });
-  setInterval(()=>{ if(document.visibilityState==='visible') save(); }, 5000);
-  document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden') save(); });
 
-  state=load();
-  restore(); save();
-  const savedTheme=read(THEME);
-  if(savedTheme==='light'){ document.documentElement.dataset.theme='light'; }
-  const start=(location.hash||'').replace(/^#\//,'');
-  show(byId[start]?start:(byId[read('typearena.last')]?read('typearena.last'):'typerace'));
-  if('serviceWorker' in navigator && location.protocol.startsWith('http')){
-    navigator.serviceWorker.register('./sw.js').catch(()=>{});
-  }
+  state=load(); restore(); save();
+  if(read(THEME)==='light'){ document.documentElement.dataset.theme='light'; }
+  paint();
+  if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
 })();
 </script>
+<!-- TW HUB에서 열었을 때: 허브로 돌아가는 닫기 버튼 (?from=tw-hub) -->
+<style>.twhub-back{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:max(10px,env(safe-area-inset-left,0px));z-index:2147483647;width:44px;height:44px;display:grid;place-items:center;padding:0;margin:0;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(15,17,21,.74);color:#fff;font:700 17px/1 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 6px 18px rgba(0,0,0,.35)}.twhub-back:focus-visible{outline:3px solid #ff6a2c;outline-offset:3px}.twhub-back:active{transform:scale(.94)}</style>
+<script>/* TW HUB ?from=tw-hub → 닫기 (허브 안이면 부모에게 닫기 요청, 새 창이면 허브로 이동) */ (function(){try{ if(!/[?&]from=tw-hub/.test(location.search)) return; if(window.self!==window.top) return; var b=document.createElement('button'); b.type='button'; b.className='twhub-back'; b.textContent='✕'; b.setAttribute('aria-label','닫기'); b.title='TW HUB로 돌아가기'; b.onclick=function(){ try{ if(window.parent&&window.parent!==window){ window.parent.postMessage({type:'twhub-close'},'*'); return; } }catch(e){} location.replace('https://tarrypotter.github.io/tw-hub/'); }; document.body.appendChild(b); }catch(e){}})();</script>
 </body>
 </html>

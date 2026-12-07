@@ -53,7 +53,7 @@ body.taxi-stop .signal{display:flex}
 .prompt .next{background:#ffe8a8;color:#152238;border-radius:3px;box-shadow:0 0 0 1px #ffe8a8}
 .prompt .rest{color:#c9d8ee}
 .prompt.idle{color:#8fa4c2;font-weight:600}
-input.txt{width:100%;height:42px;margin-top:5px;padding:0 12px;border-radius:11px;border:2px solid #2f4a6b;background:#e8f1ff;color:#142033;
+input.txt{width:100%;height:52px;min-height:52px;margin-top:5px;padding:0 12px;border-radius:11px;border:2px solid #2f4a6b;background:#e8f1ff;color:#142033;
   font-size:16px;font-weight:700;outline:none;-webkit-appearance:none;appearance:none}
 input.txt:focus{border-color:#7ef0aa}
 input.txt.bad{border-color:#ff6b85;background:#ffe7ec}
@@ -93,7 +93,11 @@ body.compact input.txt{height:36px;margin-top:3px}
 body.compact .dock{padding-top:4px}
 body.compact .dock-foot{height:18px;margin-top:3px}
 body.compact .dock-foot .hint{font-size:9.5px}
+input.txt.pulse{animation:taPulse 1s ease-in-out 3;border-color:#7ef0aa;box-shadow:0 0 0 3px rgba(126,240,170,.3)}
+@keyframes taPulse{50%{box-shadow:0 0 0 9px rgba(126,240,170,.14)}}
+@media(max-width:430px){.prompt{font-size:19px;line-height:1.32}}
 </style>
+<script src="../packs.js"></script>
 <script>
 /* 실제 보이는 뷰포트 높이에 앱 높이를 맞춘다 (모바일 키보드 대응). */
 (function(){
@@ -147,11 +151,11 @@ body.compact .dock-foot .hint{font-size:9.5px}
 
 <footer class="dock">
   <div class="prompt idle" id="prompt">레이스를 시작하면 문장이 나와요.</div>
-  <input id="typed" class="txt" type="text" disabled inputmode="text" enterkeyhint="next"
-         autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="여기에 입력">
+  <input id="typed" class="txt" type="text" inputmode="text" enterkeyhint="done"
+         autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="여기를 눌러 입력" aria-label="타이핑 입력칸">
   <div class="dock-foot">
     <span class="hint" id="hint">문장을 정확히 입력하면 카트가 달려요</span>
-    <button id="again" type="button">다시</button>
+    <button id="pick" type="button">모드</button><button id="again" type="button">다시</button>
   </div>
 </footer>
 
@@ -162,17 +166,18 @@ body.compact .dock-foot .hint{font-size:9.5px}
     <p>문장을 정확히 입력해서 결승선까지. 콤보를 쌓아 부스터를 터뜨려요.</p>
     <div class="group"><span>문장팩</span>
       <div class="chips" role="group" aria-label="문장팩">
-        <button type="button" data-pack="korean" aria-pressed="true">한국어</button>
-        <button type="button" data-pack="dev" aria-pressed="false">개발자</button>
-        <button type="button" data-pack="daily" aria-pressed="false">일상</button>
-        <button type="button" data-pack="english" aria-pressed="false">English</button>
+        <button type="button" data-pack="daily" aria-pressed="true">일상</button>
+        <button type="button" data-pack="short" aria-pressed="false">단어</button>
+        <button type="button" data-pack="long" aria-pressed="false">긴 문장</button>
+        <button type="button" data-pack="numeric" aria-pressed="false">숫자·기호</button>
+        <button type="button" data-pack="english" aria-pressed="false">영문</button>
       </div>
     </div>
     <div class="group"><span>난이도</span>
       <div class="chips" role="group" aria-label="난이도">
-        <button type="button" data-level="easy" aria-pressed="true">초급</button>
-        <button type="button" data-level="normal" aria-pressed="false">중급</button>
-        <button type="button" data-level="hard" aria-pressed="false">하드</button>
+        <button type="button" data-level="easy" aria-pressed="true">쉬움</button>
+        <button type="button" data-level="normal" aria-pressed="false">보통</button>
+        <button type="button" data-level="hard" aria-pressed="false">어려움</button>
       </div>
     </div>
     <button class="start" id="startBtn" type="button">▶ 레이스 시작</button>
@@ -248,8 +253,11 @@ const PACKS={
     'keep the combo alive as long as you can','the engine hums when the typing flows'
   ]
 };
+/* 문장팩(packs.js)을 우선 사용하고, 없으면 내장 팩으로 돌아간다. */
+const TA_DATA=window.TA_PACKS||{};
+function packPool(p,lv){ const d=TA_DATA[p]; if(d&&d[lv]&&d[lv].length) return d[lv]; return PACKS[p]||[]; }
 
-let pack='korean', level='easy';
+let pack='daily', level='easy';
 let state=null, raf=0, lastT=0, pausedAt=0, pausedMs=0, composing=false;
 
 /* ── 저장 ── */
@@ -363,7 +371,7 @@ function drawTrack(t){
 
 /* ── 게임 ── */
 function pickSentence(seedState){
-  const arr=PACKS[pack];
+  const arr=packPool(pack,level);
   let s=arr[seedState.i%arr.length];
   seedState.i++;
   return s;
@@ -513,7 +521,7 @@ function handleInput(ev){
   if(s.offset>=word.length){
     s.word++;
     s.dist=Math.min(DIST,s.dist+12);
-    if(s.words.length-s.word<3)for(let k=0;k<10;k++)s.words.push(pickSentence({i:Math.floor(Math.random()*PACKS[pack].length)}));
+    if(s.words.length-s.word<3)for(let k=0;k<10;k++)s.words.push(pickSentence({i:Math.floor(Math.random()*packPool(pack,level).length)}));
     if(s.combo>=15)flash('🔥 '+s.combo+' 콤보 · 가속 중');
     setPrompt(s.words[s.word%s.words.length]);
     $('typed').value='';
@@ -597,6 +605,64 @@ document.addEventListener('gesturestart',e=>e.preventDefault());
 
 drawTrack(performance.now());
 $('bestLine').textContent='최고 기록 · '+bestText();
+})();
+</script>
+<script>
+/* 모바일 입력 보강 — 보이는 입력칸 탭으로 키보드 열기 · 자가 진단 · 자동 시작 */
+(function(){
+  'use strict';
+  var qs=new URLSearchParams(location.search);
+  var dbg=qs.get('debug')==='1';
+  var fld=document.getElementById('typed');
+  var stage=document.querySelector('main.stage')||document.getElementById('cv');
+  var n=0,last='',focused=false,badge=null;
+  function paint(){
+    if(!dbg||!badge) return;
+    badge.textContent='입력 이벤트: '+n+'회 · 마지막: "'+(last||'없음')+'" · 포커스: '+(focused?'input':'없음');
+  }
+  if(dbg){
+    badge=document.createElement('div');
+    badge.id='taDebug';
+    badge.style.cssText='position:fixed;left:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:70;background:rgba(4,12,20,.86);color:#9dffd6;font:700 10px/1.4 -apple-system,system-ui,sans-serif;padding:5px 8px;border-radius:8px;border:1px solid rgba(120,255,200,.35);max-width:72vw;pointer-events:none';
+    document.body.appendChild(badge);
+    paint();
+  }
+  if(fld){
+    fld.addEventListener('input',function(){
+      n++; last=(fld.value||'').slice(-1); paint();
+      window.__TA_INPUTS=n; window.__TA_LAST=last;
+    });
+    fld.addEventListener('compositionend',function(){
+      n++; last=(fld.value||'').slice(-1); paint();
+      window.__TA_INPUTS=n; window.__TA_LAST=last;
+    });
+    fld.addEventListener('focus',function(){focused=true;paint();});
+    fld.addEventListener('blur',function(){focused=false;paint();});
+  }
+  function focusField(){ if(!fld) return; try{ fld.focus({preventScroll:true}); }catch(e){ try{fld.focus();}catch(e2){} } }
+  if(stage && stage.addEventListener) stage.addEventListener('pointerdown',function(){ setTimeout(focusField,0); });
+  var pr=document.getElementById('prompt');
+  if(pr) pr.addEventListener('pointerdown',function(){ setTimeout(focusField,0); });
+  document.addEventListener('click',function(e){
+    if(e.target.closest('#startBtn')||e.target.closest('#retryBtn')){
+      setTimeout(function(){
+        if(!fld) return;
+        fld.classList.add('pulse');
+        setTimeout(function(){fld.classList.remove('pulse');},3200);
+        focusField();
+      },80);
+    }
+  });
+  var p=qs.get('pack'), lv=qs.get('level');
+  if(p){ var pb=document.querySelector('[data-pack="'+p+'"]'); if(pb) pb.click(); }
+  if(lv){ var lb=document.querySelector('[data-level="'+lv+'"]'); if(lb) lb.click(); }
+  if(qs.get('auto')==='1'){
+    setTimeout(function(){ var b=document.getElementById('startBtn'); if(b) b.click(); },140);
+  }
+  var pick=document.getElementById('pick');
+  if(pick) pick.addEventListener('click',function(){
+    location.href='../index.html'+(/[?&]from=tw-hub/.test(location.search)?'?from=tw-hub':'');
+  });
 })();
 </script>
 </body>

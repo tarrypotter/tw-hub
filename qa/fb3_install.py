@@ -60,7 +60,7 @@ async def main():
             "sub": (await pg.inner_text("#sheet .sh-sub")).replace("\n", " "),
             "steps": await pg.eval_on_selector_all("#sheet .install-steps li", "e=>e.map(x=>x.textContent)"),
             "buttons": await pg.eval_on_selector_all("#sheet .inst-actions > *", "e=>e.map(x=>x.tagName+':'+x.textContent.trim())"),
-            "newtab_href": await pg.get_attribute("#sheet .inst-newtab", "href"),
+            "newtab_target": await pg.get_attribute("#sheet .inst-newtab", "data-target-open"),
             "has_safari_btn": await pg.is_visible('[data-external="safari"]'),
         }
         await pg.screenshot(path=f"{SHOTS}/10_install_ios_safari_390.png")
@@ -103,7 +103,7 @@ async def main():
             "sub": (await pg.inner_text("#sheet .sh-sub")).replace("\n", " "),
             "buttons": await pg.eval_on_selector_all("#sheet .inst-actions > *", "e=>e.map(x=>x.tagName+':'+x.textContent.trim())"),
             "data_url": await pg.get_attribute('[data-external="chrome"]', "data-url"),
-            "newtab_href": await pg.get_attribute("#sheet .inst-newtab", "href"),
+            "newtab_target": await pg.get_attribute("#sheet .inst-newtab", "data-target-open"),
         }
         await pg.screenshot(path=f"{SHOTS}/14_install_android_390.png")
         await pg.click('[data-external="chrome"]')

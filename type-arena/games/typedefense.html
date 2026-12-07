@@ -46,7 +46,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .prompt .next{background:#ffe8a8;color:#122036;border-radius:3px}
 .prompt .rest{color:#d6e3f7}
 .prompt.idle{color:#8298bb;font-weight:600;font-size:12px}
-input.txt{width:100%;height:40px;margin-top:5px;padding:0 12px;border-radius:11px;border:2px solid #31507a;background:#e9f2ff;color:#101a2e;
+input.txt{width:100%;height:52px;min-height:52px;margin-top:5px;padding:0 12px;border-radius:11px;border:2px solid #31507a;background:#e9f2ff;color:#101a2e;
   font-size:16px;font-weight:700;outline:none;-webkit-appearance:none;appearance:none}
 input.txt:focus{border-color:#76f5ca}
 input.txt.bad{border-color:#ff6b85;background:#ffe7ec}
@@ -84,6 +84,9 @@ body.compact .dock{padding-top:4px}
 body.compact .dock-foot{height:18px;margin-top:3px}
 body.compact .dock-foot .hint{font-size:9.5px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+input.txt.pulse{animation:taPulse 1s ease-in-out 3;border-color:#7ef0aa;box-shadow:0 0 0 3px rgba(126,240,170,.3)}
+@keyframes taPulse{50%{box-shadow:0 0 0 9px rgba(126,240,170,.14)}}
+@media(max-width:430px){.prompt{font-size:19px;line-height:1.32}}
 </style>
 <script>
 (function(){
@@ -133,11 +136,11 @@ body.compact .dock-foot .hint{font-size:9.5px}
 
 <footer class="dock">
   <div class="prompt idle" id="prompt">떨어지는 단어를 입력하면 격추돼요</div>
-  <input id="typed" class="txt" type="text" disabled inputmode="text" enterkeyhint="go"
-         autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="단어 입력">
+  <input id="typed" class="txt" type="text" inputmode="text" enterkeyhint="done"
+         autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="여기를 눌러 입력" aria-label="타이핑 입력칸">
   <div class="dock-foot">
     <span class="hint" id="hint">⏳ 시간 감속 · 💥 전체 폭격 · 🛡 방어선 회복</span>
-    <button id="again" type="button">다시</button>
+    <button id="pick" type="button">모드</button><button id="again" type="button">다시</button>
   </div>
 </footer>
 
@@ -148,16 +151,18 @@ body.compact .dock-foot .hint{font-size:9.5px}
     <p>떨어지는 단어를 입력해 격추하세요. 웨이브마다 강해지고, 세 번째 웨이브마다 보스가 옵니다.</p>
     <div class="group"><span>단어팩</span>
       <div class="chips" role="group" aria-label="단어팩">
-        <button type="button" data-pack="korean" aria-pressed="true">한국어</button>
-        <button type="button" data-pack="dev" aria-pressed="false">개발자</button>
-        <button type="button" data-pack="english" aria-pressed="false">English</button>
+        <button type="button" data-pack="daily" aria-pressed="true">일상</button>
+        <button type="button" data-pack="short" aria-pressed="false">단어</button>
+        <button type="button" data-pack="long" aria-pressed="false">긴 문장</button>
+        <button type="button" data-pack="numeric" aria-pressed="false">숫자·기호</button>
+        <button type="button" data-pack="english" aria-pressed="false">영문</button>
       </div>
     </div>
     <div class="group"><span>난이도</span>
       <div class="chips" role="group" aria-label="난이도">
-        <button type="button" data-level="easy" aria-pressed="true">초급</button>
-        <button type="button" data-level="normal" aria-pressed="false">중급</button>
-        <button type="button" data-level="hard" aria-pressed="false">하드</button>
+        <button type="button" data-level="easy" aria-pressed="true">쉬움</button>
+        <button type="button" data-level="normal" aria-pressed="false">보통</button>
+        <button type="button" data-level="hard" aria-pressed="false">어려움</button>
       </div>
     </div>
     <button class="start" id="startBtn" type="button">▶ 방어 시작</button>
@@ -195,13 +200,29 @@ const PACKS={
   dev:['커밋','배포','빌드','테스트','리팩터','버그','로그','캐시','서버','클라이언트','함수','변수','배열','객체','상태','라우터','컴포넌트','스키마','쿼리','인덱스','토큰','세션','번들','번들러','린트','타입','인터페이스','스레드','큐','스택'],
   english:['orbit','rocket','signal','matrix','pixel','vector','render','buffer','socket','packet','launch','gravity','nebula','quasar','photon','module','thread','cipher','vector','stream','kernel','server','client','engine',' photon']
 };
+/* 문장팩(packs.js)을 우선 사용하고, 없으면 내장 팩으로 돌아간다. */
+const TA_DATA=window.TA_PACKS||{};
+function packPool(p,lv){ const d=TA_DATA[p]; if(d&&d[lv]&&d[lv].length) return d[lv]; return PACKS[p]||[]; }
+let _taWords={};
+function wordPool(){
+  const key=pack+'|'+level;
+  if(_taWords[key]) return _taWords[key];
+  const out=[];
+  (packPool(pack,level)||[]).forEach(function(s){
+    String(s).replace(/[.,!?]/g,'').split(/\s+/).forEach(function(w){
+      if(w && w.length>=2 && w.length<=12 && out.indexOf(w)<0) out.push(w);
+    });
+  });
+  _taWords[key]=out.length?out:['타이핑','방어','연습'];
+  return _taWords[key];
+}
 const SPECIALS=[
   {type:'slow',tag:'⏳',label:'시간 감속'},
   {type:'bomb',tag:'💥',label:'전체 폭격'},
   {type:'shield',tag:'🛡',label:'방어선 회복'}
 ];
 
-let pack='korean', level='easy';
+let pack='daily', level='easy';
 let state=null, raf=0, lastT=0, pausedAt=0, pausedMs=0, composing=false;
 let particles=[];
 let slowUntil=0, shieldFlash=0, shake=0;
@@ -221,13 +242,13 @@ window.addEventListener('avfit',sizeCanvas);
 window.addEventListener('resize',sizeCanvas);
 sizeCanvas();
 
-const bestKey=()=>'appverse.typing.defense.best.v2.'+level;
+const bestKey=()=>'appverse.typing.defense.best.v2.'+pack+'.'+level;
 function best(){const v=Number(localStorage.getItem(bestKey())||0);return Number.isFinite(v)?v:0;}
 function bestText(){const b=best();return b?b.toLocaleString('ko-KR')+'점':'최고 점수 없음';}
 function saveBest(v){try{if(v>best())localStorage.setItem(bestKey(),String(v));}catch(e){}}
 
 function pickWord(used){
-  const pool=PACKS[pack];
+  const pool=wordPool();
   const free=pool.filter(w=>!(used||[]).includes(w));
   const src=free.length?free:pool;
   return src[Math.floor(Math.random()*src.length)];
@@ -315,6 +336,7 @@ function fallSpeed(w){
 }
 
 function view(){
+  try{window.__TA_TARGET=(state&&state.words?state.words.map(function(w){return w.text;}).join('|'):'');}catch(e){}
   if(!state)return;
   const s=state;
   const elapsed=Math.max(0,((s.paused?pausedAt:performance.now())-s.started-pausedMs)/1000);
@@ -653,6 +675,64 @@ document.addEventListener('gesturestart',e=>e.preventDefault());
 
 draw(performance.now());
 $('bestLine').textContent='최고 점수 · '+bestText();
+})();
+</script>
+<script>
+/* 모바일 입력 보강 — 보이는 입력칸 탭으로 키보드 열기 · 자가 진단 · 자동 시작 */
+(function(){
+  'use strict';
+  var qs=new URLSearchParams(location.search);
+  var dbg=qs.get('debug')==='1';
+  var fld=document.getElementById('typed');
+  var stage=document.querySelector('main.stage')||document.getElementById('cv');
+  var n=0,last='',focused=false,badge=null;
+  function paint(){
+    if(!dbg||!badge) return;
+    badge.textContent='입력 이벤트: '+n+'회 · 마지막: "'+(last||'없음')+'" · 포커스: '+(focused?'input':'없음');
+  }
+  if(dbg){
+    badge=document.createElement('div');
+    badge.id='taDebug';
+    badge.style.cssText='position:fixed;left:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:70;background:rgba(4,12,20,.86);color:#9dffd6;font:700 10px/1.4 -apple-system,system-ui,sans-serif;padding:5px 8px;border-radius:8px;border:1px solid rgba(120,255,200,.35);max-width:72vw;pointer-events:none';
+    document.body.appendChild(badge);
+    paint();
+  }
+  if(fld){
+    fld.addEventListener('input',function(){
+      n++; last=(fld.value||'').slice(-1); paint();
+      window.__TA_INPUTS=n; window.__TA_LAST=last;
+    });
+    fld.addEventListener('compositionend',function(){
+      n++; last=(fld.value||'').slice(-1); paint();
+      window.__TA_INPUTS=n; window.__TA_LAST=last;
+    });
+    fld.addEventListener('focus',function(){focused=true;paint();});
+    fld.addEventListener('blur',function(){focused=false;paint();});
+  }
+  function focusField(){ if(!fld) return; try{ fld.focus({preventScroll:true}); }catch(e){ try{fld.focus();}catch(e2){} } }
+  if(stage && stage.addEventListener) stage.addEventListener('pointerdown',function(){ setTimeout(focusField,0); });
+  var pr=document.getElementById('prompt');
+  if(pr) pr.addEventListener('pointerdown',function(){ setTimeout(focusField,0); });
+  document.addEventListener('click',function(e){
+    if(e.target.closest('#startBtn')||e.target.closest('#retryBtn')){
+      setTimeout(function(){
+        if(!fld) return;
+        fld.classList.add('pulse');
+        setTimeout(function(){fld.classList.remove('pulse');},3200);
+        focusField();
+      },80);
+    }
+  });
+  var p=qs.get('pack'), lv=qs.get('level');
+  if(p){ var pb=document.querySelector('[data-pack="'+p+'"]'); if(pb) pb.click(); }
+  if(lv){ var lb=document.querySelector('[data-level="'+lv+'"]'); if(lb) lb.click(); }
+  if(qs.get('auto')==='1'){
+    setTimeout(function(){ var b=document.getElementById('startBtn'); if(b) b.click(); },140);
+  }
+  var pick=document.getElementById('pick');
+  if(pick) pick.addEventListener('click',function(){
+    location.href='../index.html'+(/[?&]from=tw-hub/.test(location.search)?'?from=tw-hub':'');
+  });
 })();
 </script>
 </body>

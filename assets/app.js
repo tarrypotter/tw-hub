@@ -3,7 +3,7 @@
 import { FIREBASE_CONFIG } from './firebase.js';
 
 /* 화면(index.html)과 스크립트가 같은 빌드인지 확인하는 값. index.html의 tw-build meta와 같아야 한다. */
-const BUILD = '2026-12-08T01:50+09:00';
+const BUILD = '2026-12-08T02:40+09:00';
 
 /* ---------------------------------------------------------------- utils */
 const $ = (s, r = document) => r.querySelector(s);
@@ -324,7 +324,7 @@ const UNLOCK_PRICE = {
   draftxi: 40, gag: 40, soccer: 40
 };
 function priceOf(id) { const it = app.byId.get(id); if (it && it.free) return 0; return UNLOCK_PRICE[id] || 30; }
-const COST = { export: 10, signup: 50 };
+const COST = { export: 10 };   /* 코인은 ① 홈 화면에 추가 해금 ② 백업 내보내기에만 */
 function myCoins() { return AC.on && AC.ready ? num(AC.profile && AC.profile.coins) : num(S.coins); }
 function ownedIds() { return new Set(AC.on && AC.ready ? ((AC.profile && Array.isArray(AC.profile.owned)) ? AC.profile.owned : []) : S.owned); }
 function isUnlocked(id) {
@@ -486,13 +486,7 @@ async function onAuth(u) {
     if (!p) {
       const isGoogle = (u.providerData || []).some((x) => x.providerId === 'google.com');
       if (isGoogle) {
-        /* Google 새 계정도 이메일 가입과 같은 50코인 규칙 */
         const bal = num(S.coins);
-        if (bal < COST.signup) {
-          await discardFreshAccount(u);
-          openSheet(googleNeedCoinsSheet(bal));
-          return;
-        }
         try {
           const res = await AC.api.runTransaction(AC.db, async (tx) => {
             const ref = AC.api.doc(AC.db, 'hub_profiles', u.uid);
@@ -502,7 +496,7 @@ async function onAuth(u) {
               nickname: (u.displayName || (u.email || 'twhub').split('@')[0] || 'twhub').slice(0, 16),
               emoji: '🙂', bio: '', xp: 0, xpWeek: 0, weekKey: kstWeekKey(),
               weekApps: [], weekLab: 0, weekRank: 0, weekClaimed: {}, streak: 0, lastDay: '',
-              coins: bal - COST.signup, owned: Array.isArray(S.owned) ? S.owned.slice() : [],
+              coins: bal, owned: Array.isArray(S.owned) ? S.owned.slice() : [],
               favs: [], recent: [], email: u.email || '',
               createdAt: AC.api.serverTimestamp(), updatedAt: AC.api.serverTimestamp()
             };
@@ -510,7 +504,7 @@ async function onAuth(u) {
             return { doc, created: true };
           });
           p = res.doc;
-          if (res.created) { S.coins = bal - COST.signup; S.signupPaid = true; save(); }
+          if (res.created) { S.coins = bal; save(); }
           try { const s2 = await AC.api.getDoc(profileRef()); if (s2.exists()) p = s2.data(); } catch (e) {}
         } catch (e) {
           console.warn('google signup failed', e);
@@ -523,12 +517,12 @@ async function onAuth(u) {
         p = {
           nickname: nick || 'twhub', emoji: (pendingSignup && pendingSignup.emoji) || '🙂', bio: '', xp: 0, xpWeek: 0, weekKey: kstWeekKey(),
           weekApps: [], weekLab: 0, weekRank: 0, weekClaimed: {}, streak: 0, lastDay: '',
-          coins: Math.max(0, num(S.coins) - (num(S.coins) >= COST.signup ? COST.signup : 0)),
+          coins: Math.max(0, num(S.coins)),
           owned: Array.isArray(S.owned) ? S.owned.slice() : [],
           favs: [], recent: [], createdAt: AC.api.serverTimestamp(), updatedAt: AC.api.serverTimestamp(),
           email: u.email || ''
         };
-        S.coins = p.coins; S.signupPaid = true; save();
+        S.coins = p.coins; save();
         await AC.api.setDoc(profileRef(), p);
         p = await AC.api.getDoc(profileRef()).then((s) => s.data());
       }
@@ -678,16 +672,15 @@ async function doSignup(email, pw, nickname, emoji) {
   if (!dup.empty) throw new Error('이미 쓰고 있는 닉네임입니다. 다른 이름을 골라 주세요.');
   pendingSignup = { nickname: nick, emoji: emoji || '🙂' };
   const coinsNow = num(S.coins);
-  const fee = coinsNow >= COST.signup ? COST.signup : 0;
   const cred = await AC.api.createUserWithEmailAndPassword(AC.auth, email.trim(), pw);
   const u = cred.user;
   await AC.api.setDoc(AC.api.doc(AC.db, 'hub_profiles', u.uid), {
     nickname: nick, emoji: emoji || '🙂', bio: '', xp: 0, xpWeek: 0, weekKey: kstWeekKey(),
     weekApps: [], weekLab: 0, weekRank: 0, weekClaimed: {}, streak: 0, lastDay: '',
-    coins: coinsNow - fee, owned: Array.isArray(S.owned) ? S.owned.slice() : [],
+    coins: coinsNow, owned: Array.isArray(S.owned) ? S.owned.slice() : [],
     favs: [], recent: [], email: u.email || '', createdAt: AC.api.serverTimestamp(), updatedAt: AC.api.serverTimestamp()
   }, { merge: true });
-  S.coins = coinsNow - fee; S.signupPaid = true; save();
+  S.coins = coinsNow; save();
   return u;
 }
 async function doLogin(email, pw) {
@@ -876,6 +869,7 @@ function helpSheet() {
     '<div><b>퀘스트</b><span>오늘·이번 주에 하면 좋은 일 목록입니다. 조건을 채우면 보상을 받을 수 있습니다.</span></div>' +
     '<div><b>랭킹</b><span>로그인한 사람들의 XP 순위입니다. 로그인 전에는 내 기록만 보여 줍니다.</span></div>' +
     '<div><b>로컬 기록</b><span>로그인하지 않아도 이 기기에 쌓입니다. 계정을 만들면 그대로 가져갑니다.</span></div>' +
+    '<div><b>코인</b><span>퀘스트·출석 보상으로 모읍니다. 코인은 <b>앱 해금(홈 화면에 추가·링크 복사·새 탭 열기)</b>과 <b>백업 파일 받기</b>에만 씁니다. 회원가입·로그인·앱 열기·백업 불러오기는 무료이고, 교회 앱 3종은 해금까지 무료입니다.</span></div>' +
     '</div>' +
     '<div class="sheet-actions"><button type="button" class="btn-wide primary" data-sheet-act="onboard">소개 다시 보기</button>' +
     '<button type="button" class="btn-wide ghost" data-sheet-act="sheet-close">닫기</button></div>';
@@ -1135,7 +1129,7 @@ function openDetail(id) {
   const fav = S.favs.includes(id);
   const unlocked = isUnlocked(id);
   const price = priceOf(id);
-  const inPage = String(it.url).startsWith('#') || String(it.url).startsWith('./');
+  const inPage = String(it.url).startsWith('#');   /* 허브 안 페이지(#)만 새 탭·복사 대상에서 뺀다 */
   const next = app.items.filter((x) => x.cat === it.cat && x.id !== it.id).slice(0, 3);
   $('#drawerScroll').innerHTML =
     '<div class="d-hero" style="--h:' + (it.hue % 360) + '">' +
@@ -1146,7 +1140,10 @@ function openDetail(id) {
     '<div class="d-actions"><a class="act primary" href="#/open/' + encodeURIComponent(it.id) + '" data-launch="' + it.id + '">열기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>' +
     '<button type="button" class="act' + (unlocked ? ' is-on' : '') + '" data-unlock="' + it.id + '">' + (unlocked ? '✓ 홈 화면에 추가' : (price === 0 ? '무료 · 바로 설치 안내' : '🔒 홈 화면에 추가 · 🪙' + price)) + '</button>' +
     '<button type="button" class="act' + (fav ? ' is-on' : '') + '" data-fav="' + it.id + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9a4.2 4.2 0 017-2.9A4.2 4.2 0 0119 11c0 4.6-7 9-7 9z"/></svg>' + (fav ? '저장됨' : '즐겨찾기') + '</button>' +
-    '<button type="button" class="act" data-copy="' + it.id + '">링크 복사</button></div>' +
+    (inPage ? '' : (unlocked
+      ? '<button type="button" class="act" data-target-open="' + it.id + '">새 탭에서 열기</button>'
+      : '<button type="button" class="act" data-locked-open="' + it.id + '">🔒 새 탭에서 열기 · 🪙' + price + '</button>')) +
+    '<button type="button" class="act' + (unlocked ? '' : ' is-locked') + '" data-copy="' + it.id + '">' + (unlocked ? '링크 복사' : '🔒 링크 복사 · 🪙' + price) + '</button></div>' +
     '<div class="d-sec"><h4>소개</h4><p class="d-desc">' + esc(it.desc) + '</p></div>' +
     (it.feats && it.feats.length ? '<div class="d-sec"><h4>주요 기능</h4><ul class="d-list">' + it.feats.map((f) => '<li>' + esc(f) + '</li>').join('') + '</ul></div>' : '') +
     '<div class="d-sec"><h4>스택</h4><div class="d-tags">' + (it.stack.length ? it.stack : it.tags).map((t) => '<span class="tech">' + esc(t) + '</span>').join('') + '</div></div>' +
@@ -1188,7 +1185,10 @@ function toggleFav(id, ev) {
 }
 async function copyLink(id) {
   const it = app.byId.get(id);
-  const url = String(it.url).startsWith('#') ? location.href.split('#')[0] : new URL(it.url, location.href).href;
+  if (!it) return;
+  /* 앱을 해금해야 링크 복사·새 탭·URL이 열린다(교회 앱 3종은 무료 해금) */
+  if (!isUnlocked(id)) { confirmUnlockSheet(id); return; }
+  const url = String(it.url).startsWith('#') ? location.href.split('#')[0] : appURL(it, false, true);
   try { await navigator.clipboard.writeText(url); toast('링크를 복사했습니다', '⧉'); }
   catch (e) { toast('복사가 막혔습니다'); }
 }
@@ -1232,8 +1232,30 @@ function mountViewer(id) {
   $('#vwName').textContent = it.name;
   document.title = it.name + ' · TW HUB';
   const embedSrc = appURL(it, true), real = appURL(it, false, true);
-  $('#vwNew').href = real;
-  $('#vwFbOpen').href = real;
+  const vwUnlocked = isUnlocked(id);
+  const vwPrice = priceOf(id);
+  [[$('#vwNew'), 'vwNew'], [$('#vwFbOpen'), 'vwFbOpen']].forEach(([el]) => {
+    if (!el) return;
+    if (vwUnlocked) {
+      el.removeAttribute('href');
+      el.removeAttribute('target');
+      el.textContent = '새 탭에서 열기';
+      el.dataset.targetOpen = id;
+      el.removeAttribute('data-locked-open');
+      el.removeAttribute('aria-disabled');
+    } else {
+      el.removeAttribute('href');
+      el.textContent = '🔒 새 탭에서 열기 · 🪙' + vwPrice;
+      el.dataset.lockedOpen = id;
+      el.setAttribute('aria-disabled', 'true');
+    }
+  });
+  const fbNote = $('#vwFallback p:not(.vw-fb-mark)');
+  if (fbNote) {
+    fbNote.textContent = vwUnlocked
+      ? '이 앱이 화면 안에 뜨는 걸 막고 있습니다. 새 탭에서 열면 그대로 쓸 수 있고, 돌아올 때는 탭을 닫으면 됩니다.'
+      : '이 앱이 화면 안에 뜨는 걸 막고 있습니다. 코인으로 해금하면 새 탭에서 열 수 있어요.';
+  }
   fb.hidden = true;
   frame.hidden = false;
   VW.loaded = false; VW.fallback = false;
@@ -1502,20 +1524,17 @@ const meUI = { mode: 'login', err: '', busy: false, emoji: '🙂' };
 const EMOJIS = ['🙂', '😎', '🦊', '🐼', '🌙', '🔥', '🧩', '🎮', '🚀', '🍀', '🐧', '🪐'];
 function meLoginHTML() {
   const login = meUI.mode === 'login';
-  const bal = myCoins(), need = COST.signup, canSignup = bal >= need;
+  const canSignup = true;
   return '<div class="auth-card">' +
     '<div class="auth-seg"><button type="button" class="' + (login ? 'on' : '') + '" data-auth-mode="login">로그인</button>' +
     '<button type="button" class="' + (!login ? 'on' : '') + '" data-auth-mode="signup">회원가입</button></div>' +
-    (login ? '' : '<div class="coin-ask ' + (canSignup ? 'ok' : 'short') + '"><b>' + (canSignup ? '가입 준비 완료 · 🪙' + need + '코인으로 계정 만들기' : '가입에는 🪙' + need + '코인이 필요해요') + '</b>' +
-      '<span>보유 🪙' + fmt(bal) + ' / 필요 🪙' + need + ' · 로그인은 무료</span>' +
-      (canSignup ? '' : '<button type="button" data-nav="quests">퀘스트로 모으기</button>') + '</div>') +
     '<form id="authForm" novalidate>' +
     (login ? '' : '<div class="form-field"><label for="au-nick">닉네임</label><input id="au-nick" autocomplete="nickname" maxlength="16" placeholder="2~16자"><div class="hint">다른 사람과 겹치지 않게 정해 주세요.</div></div>' +
       '<div class="form-field"><label>아바타</label><div class="emoji-grid">' + EMOJIS.map((e) => '<button type="button" class="' + (meUI.emoji === e ? 'on' : '') + '" data-emoji="' + e + '">' + e + '</button>').join('') + '</div></div>') +
     '<div class="form-field"><label for="au-email">이메일</label><input id="au-email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com"></div>' +
     '<div class="form-field"><label for="au-pw">비밀번호</label><input id="au-pw" type="password" autocomplete="' + (login ? 'current-password' : 'new-password') + '" placeholder="' + (login ? '비밀번호' : '6자 이상') + '"></div>' +
     '<div class="form-err" id="authErr">' + esc(meUI.err) + '</div>' +
-    '<button type="submit" class="btn-wide primary" ' + (meUI.busy || (!login && !canSignup) ? 'disabled' : '') + '>' + (login ? '로그인' : '계정 만들기' + (canSignup ? '' : ' · 🪙' + need + ' 필요')) + '</button>' +
+    '<button type="submit" class="btn-wide primary" ' + (meUI.busy ? 'disabled' : '') + '>' + (login ? '로그인' : '계정 만들기') + '</button>' +
     '</form>' +
     '<button type="button" class="btn-wide plain" style="margin-top:8px" data-google>Google로 계속하기</button>' +
     (login ? '<div class="auth-alt"><button type="button" data-reset>비밀번호를 잊었나요?</button> · <button type="button" data-nav="home">가입 없이 체험</button></div>' : '<div class="auth-alt"><button type="button" data-nav="home">가입 없이 체험하기</button></div>') +
@@ -1599,6 +1618,7 @@ function backupSheet() {
   return '<h2>백업 · 불러오기</h2><p class="sh-sub">' +
     (AC.on ? '이 백업은 <b>이 기기의 로컬 사본</b>을 담습니다. 계정 데이터와는 섞이지 않습니다.' : 'XP·레벨 근거·퀘스트 진행/수령·스트릭·즐겨찾기·최근 연 앱·해금한 앱·설정을 JSON 한 파일에 담습니다.') +
     '</p><div class="price-inline"><span>🪙 백업 파일 받기 <b>' + COST.export + '코인</b> · 불러오기는 <b>무료</b></span><span class="bal">보유 🪙 ' + fmt(myCoins()) + '</span></div>' +
+    '<p class="price-note">해금한 앱 ' + backupScope().unlocked + '개의 기록만 담깁니다 · 미해금 앱 ' + backupScope().excluded + '개는 백업에서 빠집니다. 앱 안의 데이터는 각 앱 저장소에 있어 허브 백업에 포함되지 않습니다.</p>' +
     '<div class="sheet-actions">' +
     '<button type="button" class="btn-wide primary" data-sheet-act="backup-ask">백업 파일 받기 (🪙' + COST.export + ')</button>' +
     '<label class="btn-wide plain" for="backupFile" style="cursor:pointer">불러오기 (파일 선택 · 무료)</label>' +
@@ -1607,19 +1627,13 @@ function backupSheet() {
 }
 function priceTableHTML() {
   return '<div class="me-sec"><h3>코인 가격표</h3>' +
-    '<div class="price-row"><span>앱 홈 화면에 추가</span><b>🪙 20~40 <small>기본 30</small></b></div>' +
-    '<div class="price-row"><span>백업 파일 받기</span><b>🪙 ' + COST.export + '</b></div>' +
-    '<div class="price-row"><span>회원가입 <small>이메일·Google 모두 · 로그인은 무료</small></span><b>🪙 ' + COST.signup + '</b></div>' +
-    '<div class="price-row"><span>백업 파일 불러오기</span><b class="free">무료</b></div>' +
+    '<div class="price-row"><span>앱 해금 <small>홈 화면에 추가 · 링크 복사 · 새 탭 열기</small></span><b>🪙 20~40 <small>기본 30</small></b></div>' +
+    '<div class="price-row"><span>백업 파일 받기 <small>불러오기는 무료</small></span><b>🪙 ' + COST.export + '</b></div>' +
+    '<div class="price-row"><span>교회 앱 3종 <small>카페 · 실 예약 · 멀티노트</small></span><b class="free">무료 해금</b></div>' +
+    '<div class="price-row"><span>회원가입·로그인 <small>이메일·Google</small></span><b class="free">무료</b></div>' +
     '<div class="price-row"><span>앱 열어 보기</span><b class="free">무료</b></div>' +
-    '<p class="price-note">코인은 퀘스트와 출석 보상으로 모읍니다. 데이터 복구(불러오기)는 막지 않습니다.</p></div>';
-}
-function googleNeedCoinsSheet(bal) {
-  const need = COST.signup;
-  return '<h2>Google로 시작하려면 ' + need + '코인이 필요해요</h2><p class="sh-sub">처음 만드는 계정은 이메일 가입과 똑같이 🪙' + need + '코인이 필요합니다. 이미 있는 계정으로 로그인하는 건 무료입니다.</p>' +
-    '<div class="coin-line"><span>보유</span><b>🪙 ' + fmt(bal) + '</b><span>필요</span><b>🪙 ' + need + '</b></div>' +
-    '<div class="sheet-actions"><button type="button" class="btn-wide primary" data-nav-sheet="quests">퀘스트로 코인 모으기</button>' +
-    '<button type="button" class="btn-wide ghost" data-sheet-act="sheet-close">닫기</button></div>';
+    '<div class="price-row"><span>백업 파일 불러오기</span><b class="free">무료</b></div>' +
+    '<p class="price-note">코인은 퀘스트와 출석 보상으로 모읍니다. 해금한 앱은 링크 복사·새 탭·홈 화면 추가가 모두 열리고, 백업에도 담깁니다.</p></div>';
 }
 function googleSignupFailedSheet() {
   return '<h2>Google 가입을 마치지 못했어요</h2><p class="sh-sub">코인은 그대로이고, 방금 만들어진 임시 계정도 정리했습니다. 잠시 뒤 다시 시도해 주세요.</p>' +
@@ -1838,7 +1852,7 @@ function installSheetHTML(it) {
   if (d.android && !d.standalone) {
     html += '<button type="button" class="btn-wide' + (d.browser === 'chrome' ? ' plain' : ' primary') + '" data-external="chrome" data-intent="' + esc(chromeIntent(url)) + '" data-url="' + esc(url) + '">Chrome에서 열기</button>';
   }
-  html += '<a class="btn-wide plain inst-newtab" href="' + esc(url) + '" target="_blank" rel="noopener" data-install-newtab="' + it.id + '">' + newTabLabel + '</a>' +
+  html += '<button type="button" class="btn-wide plain inst-newtab" data-target-open="' + it.id + '">' + newTabLabel + '</button>' +
     '<p class="inst-tip">새 탭은 브라우저 탭 닫기나 뒤로가기로 나와요.</p>' +
     '<button type="button" class="btn-wide ghost" data-copy-url="' + esc(url) + '">링크 복사</button>' +
     '<button type="button" class="btn-wide ghost" data-sheet-act="sheet-close">닫기</button>' +
@@ -1852,6 +1866,124 @@ function openInstallSheet(id) {
   const it = app.byId.get(id); if (!it) return;
   openSheet(installSheetHTML(it));
 }
+
+/* ── '새 탭에서 열기' 브라우저 선택 시트 (공유 시트처럼) ── */
+const TARGET_BROWSERS = [
+  { id: 'chrome', name: 'Chrome', icon: '🌐', pkg: 'com.android.chrome', ios: 'googlechrome' },
+  { id: 'edge', name: 'Edge', icon: '🌊', pkg: 'com.microsoft.emmx', ios: 'microsoft-edge' },
+  { id: 'firefox', name: 'Firefox', icon: '🦊', pkg: 'org.mozilla.firefox', ios: 'firefox' },
+  { id: 'samsung', name: '삼성 인터넷', icon: '📱', pkg: 'com.sec.android.app.sbrowser', ios: '' },
+  { id: 'whale', name: '네이버 웨일', icon: '🐳', pkg: 'com.naver.whale', ios: '' }
+];
+const TGT = { id: '', url: '' };
+function currentTarget(d) {
+  if (d.ios) return d.safari ? 'safari' : (d.browser === 'chrome' ? 'chrome' : d.browser === 'edge' ? 'edge' : d.browser === 'firefox' ? 'firefox' : 'safari');
+  if (d.android) return ['chrome', 'edge', 'firefox', 'samsung', 'whale'].indexOf(d.browser) >= 0 ? d.browser : 'chrome';
+  return 'desktop';
+}
+function targetLabel(id, d) {
+  if (id === 'safari') return 'Safari';
+  if (id === 'newwin') return '새 창';
+  if (id === 'desktop') return d.label;
+  const b = TARGET_BROWSERS.filter((x) => x.id === id)[0];
+  return b ? b.name : d.label;
+}
+function setTargetStatus(text, tone) {
+  const el = $('#targetStatus');
+  if (!el) return;
+  el.hidden = !text; el.textContent = text || ''; el.dataset.tone = tone || '';
+}
+function openTargetSheet(id) {
+  const it = app.byId.get(id); if (!it) return;
+  const d = deviceInfo();
+  const price = priceOf(id);
+  if (!isUnlocked(id)) {
+    openSheet('<h2>🔒 링크가 잠겨 있어요</h2><p class="sh-sub"><b>' + esc(it.name) + '</b>는 아직 해금하지 않았어요. 코인으로 해금하면 링크 복사·새 탭 열기·홈 화면 추가가 모두 열립니다.</p>' +
+      '<div class="coin-line"><span>가격</span><b>🪙 ' + price + '</b><span>보유</span><b>🪙 ' + fmt(myCoins()) + '</b></div>' +
+      '<div class="sheet-actions"><button type="button" class="btn-wide primary" data-buy="' + id + '">🪙 ' + price + '코인으로 해금</button>' +
+      '<button type="button" class="btn-wide ghost" data-sheet-act="sheet-close">닫기</button></div>');
+    return;
+  }
+  if (d.standalone) {
+    openSheet('<h2>이미 앱으로 열려 있어요</h2><p class="sh-sub">홈 화면에서 연 앱이라 이미 브라우저 밖에서 돌고 있습니다. 링크가 필요하면 ‘링크 복사’를 쓰세요.</p>' +
+      '<div class="inst-actions"><button type="button" class="btn-wide plain" data-copy-url="' + esc(appURL(it, false, true)) + '">링크 복사</button>' +
+      '<button type="button" class="btn-wide ghost" data-sheet-act="sheet-close">닫기</button></div>');
+    return;
+  }
+  const cur = currentTarget(d);
+  const rows = [{ id: cur, name: targetLabel(cur, d), icon: d.ios ? '🧭' : d.android ? '🌐' : '🖥', state: '지금 브라우저' }];
+  const pool = d.ios ? ['safari', 'chrome', 'edge', 'firefox']
+    : d.android ? ['chrome', 'edge', 'firefox', 'samsung', 'whale']
+      : ['newwin'];
+  pool.forEach((b) => {
+    if (b === cur) return;
+    const meta = TARGET_BROWSERS.filter((x) => x.id === b)[0] || {};
+    rows.push({ id: b, name: targetLabel(b, d), icon: meta.icon || (b === 'newwin' ? '🪟' : '🌐'), state: b === 'newwin' ? '지금 브라우저의 새 창' : '설치돼 있으면 열립니다' });
+  });
+  openSheet('<h2>' + esc(it.name) + ' · 어디서 열까요?</h2><p class="sh-sub">' + (d.ios ? '아이폰은 다른 브라우저를 앱에서 직접 띄울 수 없어 링크를 넘기거나 복사합니다.' : '고른 브라우저로 링크를 넘깁니다.') + '</p>' +
+    '<div class="target-list">' + rows.map((r) =>
+      '<button type="button" class="target" data-target="' + r.id + '"><span class="ti">' + r.icon + '</span>' +
+      '<span class="tt"><b>' + esc(r.name) + '</b><small>' + esc(r.state) + '</small></span><span class="go">열기</span></button>').join('') +
+    '<button type="button" class="target" data-target="copy"><span class="ti">⧉</span><span class="tt"><b>링크 복사</b><small>주소창에 붙여넣어 열기</small></span><span class="go">복사</span></button></div>' +
+    '<p class="inst-status" id="targetStatus" role="status" aria-live="polite" hidden></p>' +
+    '<div class="sheet-actions"><button type="button" class="btn-wide ghost" data-sheet-act="sheet-close">취소</button></div>' +
+    '<p class="auth-note">새 탭·다른 브라우저로 열면 허브 밖입니다. 돌아올 때는 탭을 닫거나 뒤로 가면 됩니다.</p>');
+  TGT.id = id; TGT.url = appURL(it, false, true);
+}
+function chromeIntentFor(url, pkg) {
+  try {
+    const u = new URL(url);
+    const rest = (u.host + u.pathname + u.search).replace(/^\/+/, '');
+    return 'intent://' + rest + '#Intent;scheme=' + u.protocol.replace(':', '') + ';package=' + pkg +
+      ';S.browser_fallback_url=' + encodeURIComponent(url) + ';end';
+  } catch (e) { return url; }
+}
+function openInTarget(target) {
+  const d = deviceInfo();
+  const url = TGT.url;
+  if (!url) return;
+  if (target === 'copy') {
+    copyText(url).then((ok) => {
+      setTargetStatus(ok ? '링크를 복사했어요. 브라우저 주소창에 붙여넣어 열어 주세요.' : '복사가 막혔어요. 주소를 길게 눌러 직접 복사해 주세요.', ok ? '' : 'warn');
+      toast(ok ? '링크를 복사했습니다' : '복사가 막혔습니다', ok ? '⧉' : '');
+    });
+    return;
+  }
+  let left = false;
+  const mark = () => { left = true; };
+  document.addEventListener('visibilitychange', mark, { once: true });
+  window.addEventListener('pagehide', mark, { once: true });
+  const name = targetLabel(target, d);
+  if (!d.ios && !d.android) {
+    setTargetStatus('새 창으로 엽니다.', 'busy');
+    try { window.open(url, '_blank', 'noopener'); } catch (e) {}
+    toast('새 창으로 열었습니다');
+    return;
+  }
+  let href = '';
+  if (d.ios) {
+    const b = TARGET_BROWSERS.filter((x) => x.id === target)[0];
+    if (target === 'safari' || !b || !b.ios) {
+      setTargetStatus('Safari 새 탭으로 엽니다.', 'busy');
+      try { window.open(url, '_blank', 'noopener'); } catch (e) {}
+      toast('Safari 새 탭으로 열었습니다');
+      return;
+    }
+    href = b.ios + '://' + url.replace(/^https?:\/\//i, '');
+  } else {
+    const b = TARGET_BROWSERS.filter((x) => x.id === target)[0];
+    if (!b) { try { window.open(url, '_blank', 'noopener'); } catch (e) {} return; }
+    href = chromeIntentFor(url, b.pkg);
+  }
+  setTargetStatus(name + '을 여는 중… 안 열리면 링크 복사로 주소창에 붙여넣어 주세요.', 'busy');
+  try { location.href = href; } catch (e) {}
+  setTimeout(async () => {
+    if (left || document.visibilityState === 'hidden') { setTargetStatus(name + '으로 넘어갑니다.', 'warn'); return; }
+    const ok = await copyText(url);
+    setTargetStatus('자동으로 열리지 않았어요. ' + (ok ? '주소를 복사했으니 ' : '') + name + ' 주소창에 붙여넣어 열어 주세요.', 'warn');
+    toast(ok ? '링크를 복사했습니다 · ' + name + ' 주소창에 붙여넣어 주세요' : name + ' 주소창에 직접 넣어 주세요', ok ? '⧉' : '');
+  }, 1500);
+}
 function profileSheet(localOnly) {
   const p = localOnly ? S.profile : (AC.profile || {});
   return '<h2>' + (localOnly ? '로컬 프로필' : '프로필 수정') + '</h2><p class="sh-sub">' + (localOnly ? '계정 없이 이 기기에만 저장되는 이름입니다.' : '랭킹과 내정보에 표시됩니다.') + '</p>' +
@@ -1863,13 +1995,25 @@ function profileSheet(localOnly) {
 
 /* ---------------------------------------------------------------- backup json */
 const BACKUP_FORMAT = 'tw-hub-backup';
+function backupScope() {
+  const ids = app.items.map((it) => it.id).filter((id) => isUnlocked(id));
+  return { ids, unlocked: ids.length, excluded: app.items.length - ids.length };
+}
 function backupPayload() {
   const q = normalizeQ(S.q);
+  const scope = backupScope();
+  const keep = (id) => id === 'hub' || scope.ids.indexOf(id) >= 0;
+  const pick = (list) => (list || []).filter(keep);
+  const scopeNote = { onlyUnlocked: true, unlockedApps: scope.unlocked, excludedApps: scope.excluded,
+    note: '허브 백업에는 해금한 앱의 기록만 담깁니다. 각 앱의 내부 데이터는 그 앱 저장소에 있어 허브 백업에 포함되지 않습니다.' };
   return {
     format: BACKUP_FORMAT, schemaVersion: SCHEMA, exportedAt: new Date().toISOString(), app: 'TW HUB',
+    scope: scopeNote,
     local: {
       profile: S.profile, xp: S.xp, level: levelOf(S.xp),
-      favs: S.favs, recent: S.recent, lastOpen: S.lastOpen, ever: S.ever,
+      favs: pick(S.favs), recent: pick(S.recent),
+      lastOpen: Object.fromEntries(Object.entries(S.lastOpen || {}).filter(([id]) => keep(id))),
+      ever: pick(S.ever),
       coins: S.coins, owned: S.owned,
       settings: S.settings,
       quests: { day: q.day, week: q.week, today: q.today, weekC: q.weekC, claimed: q.claimed, login: q.login },
@@ -2081,12 +2225,34 @@ function bind() {
     if (e.target.closest('[data-viewer-close]')) { closeViewer(); return; }
     const navSheet = e.target.closest('[data-nav-sheet]');
     if (navSheet) { closeSheet(); go(navSheet.dataset.navSheet); return; }
+    const targetOpen = e.target.closest('[data-target-open]');
+    if (targetOpen) { e.preventDefault(); openTargetSheet(targetOpen.dataset.targetOpen); return; }
+    const targetBtn = e.target.closest('[data-target]');
+    if (targetBtn) { e.preventDefault(); openInTarget(targetBtn.dataset.target); return; }
+    const lockedOpen = e.target.closest('[data-locked-open]');
+    if (lockedOpen) { e.preventDefault(); confirmUnlockSheet(lockedOpen.dataset.lockedOpen); return; }
     const unlockBtn = e.target.closest('[data-unlock]');
     if (unlockBtn) { e.preventDefault(); const uid = unlockBtn.dataset.unlock; if (isUnlocked(uid)) openInstallSheet(uid); else confirmUnlockSheet(uid); return; }
     const buyBtn = e.target.closest('[data-buy]');
     if (buyBtn) { e.preventDefault(); buyUnlock(buyBtn.dataset.buy); return; }
     if (e.target.closest('[data-install-fire]')) {
-      (async () => { try { if (installPrompt) { installPrompt.prompt(); await installPrompt.userChoice; installPrompt = null; closeSheet(); toast('설치 창을 열었습니다'); } } catch (err) {} })();
+      (async () => {
+        if (!installPrompt) {
+          setInstallStatus('이 브라우저는 설치 창을 직접 열어 주지 않아요. 메뉴의 ‘앱 설치’를 쓰거나 Chrome에서 열어 주세요.', 'warn');
+          toast('이 브라우저는 설치 창을 바로 열 수 없어요');
+          return;
+        }
+        try {
+          installPrompt.prompt();
+          const res = await installPrompt.userChoice;
+          installPrompt = null;
+          const accepted = res && res.outcome === 'accepted';
+          setInstallStatus(accepted ? '설치 창에서 설치를 시작했어요. 잠시 뒤 홈 화면을 확인해 주세요.' : '설치를 취소했어요. 필요할 때 다시 누르면 됩니다.', accepted ? '' : 'warn');
+          toast(accepted ? '설치를 시작했습니다' : '설치를 취소했습니다');
+        } catch (err) {
+          setInstallStatus('설치 창을 여는 데 실패했어요. 브라우저 메뉴의 ‘앱 설치’를 써 주세요.', 'warn');
+        }
+      })();
       return;
     }
     /* 설치 안내 시트: 허브 뷰어로 열기(기본) · 다른 브라우저로 넘기기 · 주소 복사 */
@@ -2301,7 +2467,7 @@ function handleMeAct(act) {
 function exportAskSheet() {
   const bal = myCoins(), cost = COST.export;
   if (bal < cost) { openSheet(needCoinsSheet('백업 파일 받기', cost)); return; }
-  openSheet('<h2>백업 파일 받기</h2><p class="sh-sub">이 기기에 쌓인 기록을 JSON 한 파일로 받습니다. 내보낼 때 🪙' + cost + '코인을 쓰고, 불러오기는 언제나 무료입니다.</p>' +
+  openSheet('<h2>백업 파일 받기</h2><p class="sh-sub">이 기기에 쌓인 기록을 JSON 한 파일로 받습니다. 내보낼 때 🪙' + cost + '코인을 쓰고, 불러오기는 언제나 무료입니다.<br>해금한 앱 ' + backupScope().unlocked + '개 기록만 담기고, 미해금 앱 ' + backupScope().excluded + '개는 빠집니다.</p>' +
     '<div class="coin-line"><span>보유</span><b>🪙 ' + fmt(bal) + '</b><span>사용</span><b>🪙 ' + cost + '</b><span>남는 코인</span><b>🪙 ' + fmt(bal - cost) + '</b></div>' +
     '<div class="sheet-actions"><button type="button" class="btn-wide primary" data-sheet-act="backup-charge">🪙 ' + cost + '코인 쓰고 받기</button>' +
     '<button type="button" class="btn-wide ghost" data-sheet-act="sheet-close">취소</button></div>');
@@ -2353,7 +2519,6 @@ async function authSubmit() {
   try {
     if (!email) { $('#au-email').focus(); throw new Error('이메일을 입력해 주세요.'); }
     if (!pw) { $('#au-pw').focus(); throw new Error('비밀번호를 입력해 주세요.'); }
-    if (meUI.mode === 'signup' && myCoins() < COST.signup) { throw new Error('가입에는 🪙' + COST.signup + '코인이 필요합니다. 퀘스트에서 코인을 모아 주세요.'); }
     if (meUI.mode === 'signup' && String(pw).length < 6) { $('#au-pw').focus(); throw new Error('비밀번호는 6자 이상으로 정해 주세요.'); }
     if (meUI.mode === 'signup') {
     if (nick.length < 2 || nick.length > 16) { $('#au-nick').focus(); throw new Error('닉네임은 2~16자로 정해 주세요.'); }
