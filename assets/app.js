@@ -3,7 +3,7 @@
 import { FIREBASE_CONFIG } from './firebase.js';
 
 /* 화면(index.html)과 스크립트가 같은 빌드인지 확인하는 값. index.html의 tw-build meta와 같아야 한다. */
-const BUILD = '2026-12-08T07:50+09:00';
+const BUILD = '2026-12-08T21:20+09:00';
 
 /* ---------------------------------------------------------------- utils */
 const $ = (s, r = document) => r.querySelector(s);
@@ -1748,13 +1748,13 @@ function deviceInfo() {
    그래서 설치 안내는 언제나 ‘이 앱은 아직 홈 화면에 없다’를 전제로 쓴다. */
 function installTips(d) {
   if (d.standalone) {
-    if (d.ios) return ['‘링크 복사’를 누릅니다', 'Safari 주소창에 붙여넣어 엽니다', 'Safari의 공유(□↑) → ‘홈 화면에 추가’ → ‘추가’'];
+    if (d.ios) return ['‘Safari에서 열기’를 누릅니다', 'Safari의 공유(□↑) → ‘홈 화면에 추가’를 고릅니다', '이름을 확인하고 ‘추가’를 누릅니다'];
     if (d.android) return ['‘링크 복사’를 누릅니다', 'Chrome 주소창에 붙여넣어 엽니다', 'Chrome의 ⋮ → ‘홈 화면에 추가’ → ‘추가’'];
     return ['‘링크 복사’를 누릅니다', '브라우저 주소창에 붙여넣어 엽니다', '주소창 오른쪽 설치 아이콘 또는 메뉴의 ‘앱 설치’'];
   }
   if (d.ios) {
     if (d.safari) return ['아래 공유 버튼(□↑)을 누릅니다', '목록에서 ‘홈 화면에 추가’를 고릅니다', '이름을 확인하고 ‘추가’를 누릅니다'];
-    return ['‘링크 복사’를 눌러 주소를 복사합니다', 'Safari 주소창에 붙여넣어 엽니다', 'Safari의 공유(□↑) → ‘홈 화면에 추가’ → ‘추가’'];
+    return ['‘Safari에서 열기’를 누릅니다', 'Safari의 공유(□↑) → ‘홈 화면에 추가’를 고릅니다', '이름을 확인하고 ‘추가’를 누릅니다'];
   }
   if (d.android) {
     if (d.browser === 'chrome') return ['오른쪽 위 ⋮ 메뉴를 누릅니다', '‘앱 설치’ 또는 ‘홈 화면에 추가’를 고릅니다', '‘설치’를 누릅니다'];
@@ -1764,13 +1764,13 @@ function installTips(d) {
 }
 function installStateLine(d) {
   if (d.standalone) {
-    if (d.ios) return '허브 앱 안에서는 바로 홈 화면에 추가할 수 없어요. ‘링크 복사’로 주소를 복사해 Safari에서 연 뒤 홈 화면에 추가해 주세요.';
+    if (d.ios) return '홈 화면 앱 안에서는 Safari 공유 메뉴가 뜨지 않아요. ‘Safari에서 열기’로 Safari에서 연 뒤 공유(□↑) → ‘홈 화면에 추가’를 눌러 주세요.';
     if (d.android) return '허브 앱 안에서는 설치 메뉴가 뜨지 않아요. ‘링크 복사’로 주소를 복사해 Chrome에서 연 뒤 홈 화면에 추가해 주세요.';
     return '허브 앱 창에서는 설치 메뉴가 뜨지 않아요. ‘링크 복사’로 주소를 복사해 브라우저에서 연 뒤 설치해 주세요.';
   }
   if (d.ios) {
     if (d.safari) return '지금 Safari예요. 아래 순서대로 하면 홈 화면에 추가됩니다.';
-    return '지금 ' + d.label + (d.inApp ? ' 안이에요' : '이에요') + '. 아이폰은 Safari에서만 홈 화면에 추가할 수 있어요. ‘링크 복사’로 주소를 복사해 Safari에서 열어 주세요.';
+    return '지금 ' + d.label + (d.inApp ? ' 안이에요' : '이에요') + '. 아이폰은 Safari에서만 홈 화면에 추가할 수 있어요. ‘Safari에서 열기’를 눌러 Safari에서 열어 주세요.';
   }
   if (d.android) {
     if (d.browser === 'chrome') return '지금 Chrome이에요. 아래 순서대로 하면 홈 화면에 추가됩니다.';
@@ -1798,23 +1798,60 @@ async function copyText(text) {
     return ok;
   } catch (e) { return false; }
 }
+function jumpTo(href, url, onFail) {
+  /* 1.5초 안에 화면을 떠나지 않으면 실패로 보고, 링크를 복사해 onFail(떠났는지, 복사됐는지)로 알린다. */
+  let left = false;
+  const mark = () => { left = true; };
+  document.addEventListener('visibilitychange', mark, { once: true });
+  window.addEventListener('pagehide', mark, { once: true });
+  try { location.href = href; } catch (e) {}
+  setTimeout(async () => {
+    if (left || document.visibilityState === 'hidden') { onFail(true, false); return; }
+    const ok = await copyText(url);
+    onFail(false, ok);
+  }, 1500);
+}
+function safariJump(url, onFail) {
+  /* 홈 화면 PWA(standalone) 안에서는 window.open이 Safari 앱이 아니라 같은 웹뷰에 창을 띄운다.
+     x-safari-<https 주소> 스킴만이 Safari 앱으로 넘긴다. */
+  jumpTo('x-safari-' + url, url, onFail);
+}
+function openSafariFromInstall(url) {
+  setInstallStatus('Safari로 여는 중…', 'busy');
+  safariJump(url, (left, ok) => {
+    if (left) { setInstallStatus('Safari로 넘어갑니다. Safari에서 공유(□↑) → ‘홈 화면에 추가’를 누르세요.', 'warn'); return; }
+    setInstallStatus('자동으로 열리지 않았어요. ' + (ok
+      ? '주소를 복사했으니 Safari 주소창에 붙여넣어 주세요.'
+      : '아래 주소를 길게 눌러 복사한 뒤 Safari 주소창에 붙여넣어 주세요.'), 'warn');
+    toast(ok ? '링크를 복사했어요 · Safari 주소창에 붙여넣어 주세요' : '아래 주소를 길게 눌러 복사해 주세요', ok ? '🔗' : '');
+  });
+}
 function installSheetHTML(it) {
   const d = deviceInfo();
   const url = appURL(it, false, true);   /* ?from=tw-hub 유지 — 우리 앱이면 ✕로 허브 복귀 */
   const np = installPrompt;
-  /* 시트에서 가장 먼저 보이는 두 버튼: 링크 복사(클립보드) / 공유(Web Share) */
+  /* 시트에서 가장 먼저 보이는 버튼: iOS는 Safari로 넘기기, 그 밑에 링크 복사(클립보드) · 공유(Web Share) */
   let html = '<h2>' + esc(it.name) + ' · 홈 화면에 추가</h2>' +
     '<p class="sh-sub">' + esc(installStateLine(d)) + '</p>' +
-    '<div class="inst-core">' +
-    '<button type="button" class="btn-wide primary" data-copy-url="' + esc(url) + '">' +
+    '<div class="inst-core">';
+  if (d.ios) {
+    html += '<button type="button" class="btn-wide primary" data-install-safari="' + esc(url) + '">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><circle cx="12" cy="12" r="8.4" stroke="currentColor" stroke-width="1.9"/><path d="M15.2 8.8l-1.9 4.5-4.5 1.9 1.9-4.5 4.5-1.9z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>' +
+      'Safari에서 열기</button>';
+  }
+  html += '<button type="button" class="btn-wide plain" data-copy-url="' + esc(url) + '">' +
     '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><rect x="9" y="9" width="11" height="11" rx="2.4" stroke="currentColor" stroke-width="1.9"/><path d="M15 6.5V5.4A1.4 1.4 0 0013.6 4H5.4A1.4 1.4 0 004 5.4v8.2A1.4 1.4 0 005.4 15h1.1" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>' +
     '링크 복사</button>' +
     '<button type="button" class="btn-wide share" data-share-app="' + it.id + '">' +
     '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><path d="M12 15V4m0 0L8.4 7.6M12 4l3.6 3.6M5.5 13.2v5.1A1.7 1.7 0 007.2 20h9.6a1.7 1.7 0 001.7-1.7v-5.1" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
     '공유</button>' +
     '</div>' +
-    '<p class="inst-status" id="installStatus" role="status" aria-live="polite" hidden></p>' +
-    '<ol class="install-steps">' + installTips(d).map((t) => '<li>' + esc(t) + '</li>').join('') + '</ol>' +
+    '<p class="inst-status" id="installStatus" role="status" aria-live="polite" hidden></p>';
+  /* 붙여넣기까지 막힌 경우의 마지막 수단: 길게 눌러 직접 선택하는 한 줄 주소 (잠긴 앱은 주소를 보여주지 않는다) */
+  if (isUnlocked(it.id)) {
+    html += '<div class="inst-url"><span class="inst-url-k">주소</span><span class="inst-url-v" tabindex="0" role="textbox" aria-readonly="true" aria-label="앱 주소, 길게 눌러 선택">' + esc(url) + '</span></div>';
+  }
+  html += '<ol class="install-steps">' + installTips(d).map((t) => '<li>' + esc(t) + '</li>').join('') + '</ol>' +
     '<div class="inst-actions">';
   /* Android·데스크톱: 브라우저가 설치 창을 직접 열어 줄 때만 */
   if (!d.ios && np && !d.standalone) {
@@ -1894,27 +1931,34 @@ function openTargetSheet(id) {
       '<button type="button" class="btn-wide ghost" data-sheet-act="sheet-close">닫기</button></div>');
     return;
   }
-  if (d.standalone) {
-    openSheet('<h2>이미 앱으로 열려 있어요</h2><p class="sh-sub">홈 화면에서 연 앱이라 이미 브라우저 밖에서 돌고 있습니다. 링크가 필요하면 ‘링크 복사’를 쓰세요.</p>' +
-      '<div class="inst-actions"><button type="button" class="btn-wide plain" data-copy-url="' + esc(appURL(it, false, true)) + '">링크 복사</button>' +
-      '<button type="button" class="btn-wide ghost" data-sheet-act="sheet-close">닫기</button></div>');
-    return;
-  }
+  /* d.standalone은 ‘허브를 홈 화면 PWA로 열었다’는 뜻일 뿐이다. 브라우저 선택은 그대로 보여 주고,
+     현재 행을 ‘지금 앱’으로 정확히 표시한다. */
   const cur = currentTarget(d);
-  const rows = [{ id: cur, name: targetLabel(cur, d), icon: d.ios ? '🧭' : d.android ? '🌐' : '🖥', state: '지금 브라우저' }];
+  const rows = [];
+  if (d.standalone) {
+    rows.push({ current: true, name: d.ios ? '지금 앱(Safari 엔진)' : '지금 앱', icon: '📱', state: '홈 화면에서 연 허브' });
+  } else {
+    rows.push({ id: cur, name: targetLabel(cur, d), icon: d.ios ? '🧭' : d.android ? '🌐' : '🖥', state: '지금 브라우저' });
+  }
   const pool = d.ios ? ['safari', 'chrome', 'edge', 'firefox']
     : d.android ? ['chrome', 'edge', 'firefox', 'samsung', 'whale']
       : ['newwin'];
   pool.forEach((b) => {
-    if (b === cur) return;
+    if (!d.standalone && b === cur) return;
     const meta = TARGET_BROWSERS.filter((x) => x.id === b)[0] || {};
-    rows.push({ id: b, name: targetLabel(b, d), icon: meta.icon || (b === 'newwin' ? '🪟' : '🌐'), state: b === 'newwin' ? '지금 브라우저의 새 창' : '설치돼 있으면 열립니다' });
+    rows.push({ id: b, name: targetLabel(b, d), icon: meta.icon || (b === 'newwin' ? '🪟' : b === 'safari' ? '🧭' : '🌐'), state: b === 'newwin' ? '지금 브라우저의 새 창' : b === 'safari' ? 'Safari 앱으로 넘깁니다' : '설치돼 있으면 열립니다' });
   });
-  openSheet('<h2>' + esc(it.name) + ' · 어디서 열까요?</h2><p class="sh-sub">' + (d.ios ? '아이폰은 다른 브라우저를 앱에서 직접 띄울 수 없어 링크를 넘기거나 복사합니다.' : '고른 브라우저로 링크를 넘깁니다.') + '</p>' +
-    '<div class="target-list">' + rows.map((r) =>
-      '<button type="button" class="target" data-target="' + r.id + '"><span class="ti">' + r.icon + '</span>' +
-      '<span class="tt"><b>' + esc(r.name) + '</b><small>' + esc(r.state) + '</small></span><span class="go">열기</span></button>').join('') +
-    '<button type="button" class="target" data-target="copy"><span class="ti">⧉</span><span class="tt"><b>링크 복사</b><small>주소창에 붙여넣어 열기</small></span><span class="go">복사</span></button></div>' +
+  const rowHTML = (r) => r.current
+    ? '<div class="target is-cur"><span class="ti">' + r.icon + '</span>' +
+      '<span class="tt"><b>' + esc(r.name) + '</b><small>' + esc(r.state) + '</small></span><span class="go">지금</span></div>'
+    : '<button type="button" class="target" data-target="' + r.id + '"><span class="ti">' + r.icon + '</span>' +
+      '<span class="tt"><b>' + esc(r.name) + '</b><small>' + esc(r.state) + '</small></span><span class="go">열기</span></button>';
+  openSheet('<h2>' + esc(it.name) + ' · 어디서 열까요?</h2><p class="sh-sub">' +
+    (d.ios
+      ? (d.standalone ? '홈 화면 앱 안에서는 Safari로 바로 넘깁니다. 넘어가지 않으면 링크를 복사해 주세요.' : '아이폰은 다른 브라우저를 앱에서 직접 띄울 수 없어 링크를 넘기거나 복사합니다.')
+      : '고른 브라우저로 링크를 넘깁니다.') + '</p>' +
+    '<div class="target-list">' + rows.map(rowHTML).join('') +
+    '<button type="button" class="target" data-target="copy"><span class="ti">🔗</span><span class="tt"><b>링크 복사</b><small>주소창에 붙여넣어 열기</small></span><span class="go">복사</span></button></div>' +
     '<p class="inst-status" id="targetStatus" role="status" aria-live="polite" hidden></p>' +
     '<div class="sheet-actions"><button type="button" class="btn-wide ghost" data-sheet-act="sheet-close">취소</button></div>' +
     '<p class="auth-note">새 탭·다른 브라우저로 열면 허브 밖입니다. 돌아올 때는 탭을 닫거나 뒤로 가면 됩니다.</p>');
@@ -1935,14 +1979,10 @@ function openInTarget(target) {
   if (target === 'copy') {
     copyText(url).then((ok) => {
       setTargetStatus(ok ? '링크를 복사했어요. 브라우저 주소창에 붙여넣어 열어 주세요.' : '복사가 막혔어요. 주소를 길게 눌러 직접 복사해 주세요.', ok ? '' : 'warn');
-      toast(ok ? '링크를 복사했습니다' : '복사가 막혔습니다', ok ? '⧉' : '');
+      toast(ok ? '링크를 복사했습니다' : '복사가 막혔습니다', ok ? '🔗' : '');
     });
     return;
   }
-  let left = false;
-  const mark = () => { left = true; };
-  document.addEventListener('visibilitychange', mark, { once: true });
-  window.addEventListener('pagehide', mark, { once: true });
   const name = targetLabel(target, d);
   if (!d.ios && !d.android) {
     setTargetStatus('새 창으로 엽니다.', 'busy');
@@ -1950,15 +1990,19 @@ function openInTarget(target) {
     toast('새 창으로 열었습니다');
     return;
   }
+  if (d.ios && target === 'safari') {
+    setTargetStatus('Safari로 여는 중… 안 열리면 링크 복사로 주소창에 붙여넣어 주세요.', 'busy');
+    safariJump(url, (left, ok) => {
+      if (left) { setTargetStatus('Safari로 넘어갑니다.', 'warn'); return; }
+      setTargetStatus('자동으로 열리지 않았어요. ' + (ok ? '주소를 복사했으니 Safari 주소창에 붙여넣어 주세요.' : '주소를 길게 눌러 복사한 뒤 Safari 주소창에 붙여넣어 주세요.'), 'warn');
+      toast(ok ? '링크를 복사했습니다 · Safari 주소창에 붙여넣어 주세요' : 'Safari 주소창에 직접 넣어 주세요', ok ? '🔗' : '');
+    });
+    return;
+  }
   let href = '';
   if (d.ios) {
     const b = TARGET_BROWSERS.filter((x) => x.id === target)[0];
-    if (target === 'safari' || !b || !b.ios) {
-      setTargetStatus('Safari 새 탭으로 엽니다.', 'busy');
-      try { window.open(url, '_blank', 'noopener'); } catch (e) {}
-      toast('Safari 새 탭으로 열었습니다');
-      return;
-    }
+    if (!b || !b.ios) { try { window.open(url, '_blank', 'noopener'); } catch (e) {} return; }
     href = b.ios + '://' + url.replace(/^https?:\/\//i, '');
   } else {
     const b = TARGET_BROWSERS.filter((x) => x.id === target)[0];
@@ -1966,13 +2010,13 @@ function openInTarget(target) {
     href = chromeIntentFor(url, b.pkg);
   }
   setTargetStatus(name + '을 여는 중… 안 열리면 링크 복사로 주소창에 붙여넣어 주세요.', 'busy');
-  try { location.href = href; } catch (e) {}
-  setTimeout(async () => {
-    if (left || document.visibilityState === 'hidden') { setTargetStatus(name + '으로 넘어갑니다.', 'warn'); return; }
-    const ok = await copyText(url);
-    setTargetStatus('자동으로 열리지 않았어요. ' + (ok ? '주소를 복사했으니 ' : '') + name + ' 주소창에 붙여넣어 열어 주세요.', 'warn');
-    toast(ok ? '링크를 복사했습니다 · ' + name + ' 주소창에 붙여넣어 주세요' : name + ' 주소창에 직접 넣어 주세요', ok ? '⧉' : '');
-  }, 1500);
+  jumpTo(href, url, (left, ok) => {
+    if (left) { setTargetStatus(name + '으로 넘어갑니다.', 'warn'); return; }
+    setTargetStatus('자동으로 열리지 않았어요. ' + (ok
+      ? '주소를 복사했으니 ' + name + ' 주소창에 붙여넣어 열어 주세요.'
+      : name + ' 주소창에 직접 넣어 주세요.'), 'warn');
+    toast(ok ? '링크를 복사했습니다 · ' + name + ' 주소창에 붙여넣어 주세요' : name + ' 주소창에 직접 넣어 주세요', ok ? '🔗' : '');
+  });
 }
 function profileSheet(localOnly) {
   const p = localOnly ? S.profile : (AC.profile || {});
@@ -2247,6 +2291,8 @@ function bind() {
     }
     const shareAppBtn = e.target.closest('[data-share-app]');
     if (shareAppBtn) { e.preventDefault(); shareAppLink(shareAppBtn.dataset.shareApp); return; }
+    const safariBtn = e.target.closest('[data-install-safari]');
+    if (safariBtn) { e.preventDefault(); openSafariFromInstall(safariBtn.dataset.installSafari); return; }
     const copyUrlBtn = e.target.closest('[data-copy-url]');
     if (copyUrlBtn) {
       e.preventDefault();

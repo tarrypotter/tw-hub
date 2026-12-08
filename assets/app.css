@@ -1174,6 +1174,10 @@ html[data-theme="light"] .price-row b{color:#a8730a}
 .inst-core .btn-wide svg{width:19px;height:19px;flex:0 0 auto}
 .inst-core .btn-wide.share{background:rgba(255,106,44,.1);border:1px solid rgba(255,106,44,.55);color:var(--ink)}
 .inst-core .btn-wide.share:active{background:rgba(255,106,44,.2)}
+/* 붙여넣기까지 막혔을 때의 마지막 수단 — 길게 눌러 선택하는 한 줄 주소 */
+.inst-url{display:flex;gap:8px;align-items:baseline;margin:8px 0 0;padding:8px 10px;border-radius:11px;background:var(--surface-3);border:1px dashed var(--line);font-size:11px;line-height:1.5;color:var(--ink-2)}
+.inst-url-k{flex:none;font-weight:800;color:var(--muted)}
+.inst-url-v{flex:1;min-width:0;word-break:break-all;user-select:text;-webkit-user-select:text;-webkit-touch-callout:default;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink)}
 .inst-actions{display:flex;flex-direction:column;gap:8px;margin-top:14px}
 .inst-actions .btn-wide{min-height:46px;height:auto;padding:11px 14px;text-decoration:none}
 .inst-actions .btn-wide+.btn-wide{margin-top:0}
@@ -1191,6 +1195,9 @@ html[data-theme="light"] .inst-status[data-tone="busy"]{color:#8a5100;border-col
 .target .tt small{display:block;font-size:10.5px;color:var(--muted);margin-top:1px}
 .target .go{font-size:11px;font-weight:850;color:var(--accent);flex:none}
 .target:active{transform:scale(.99)}
+.target.is-cur{cursor:default;border-style:dashed}
+.target.is-cur .go{color:var(--muted)}
+.target.is-cur:active{transform:none}
 .act.is-locked{color:var(--muted)}
 html[data-theme="light"] .target{background:var(--surface-2)}
 .d-actions .act.is-on{color:var(--ok)}
