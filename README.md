@@ -11,7 +11,7 @@
 | 경로 | 내용 |
 | --- | --- |
 | `#/home` | 인사 한 줄, 검색, 바로가기, 최근 연 앱, 내 기록 |
-| `#/works` | 앱 23개 목록 (검색·분류·정렬·그리드/목록·즐겨찾기·상세) |
+| `#/works` | 앱 24개 목록 (검색·분류·정렬·그리드/목록·즐겨찾기·상세) |
 | `#/ranking` | 주간/전체 순위, 게스트는 내 로컬 기록 |
 | `#/quests` | 일일·주간 퀘스트 + 연속 출석 (KST 리셋) |
 | `#/me` | 계정/로컬 프로필, 백업·불러오기, 로그아웃, 계정 삭제 |
@@ -23,7 +23,7 @@
 | --- | --- |
 | `index.html`, `assets/app.css`, `assets/app.js` | 허브 셸·화면·퀘스트·랭킹·계정 |
 | `assets/firebase.js` | Firebase 웹 앱 설정 (프로젝트 `tw-hub-web`) |
-| `catalog.json` | 앱 23개 카탈로그 (단일 원본) |
+| `catalog.json` | 앱 24개 카탈로그 (단일 원본) |
 | `wasm/twhub_engine.wasm` | Rust 검색 엔진 (초성·부분 문자열·태그·즐겨찾기 랭킹) |
 | `rust/` | 엔진 소스 |
 | `orbit/` | ORBIT ONE (오빗·포켓·가계부·더치페이·수면 통합 PWA) — `https://tarrypotter.github.io/orbit/` |
@@ -38,7 +38,7 @@
 `cargo build --target wasm32-unknown-unknown --release` (의존성 없음, `wasm-pack` 불필요)
 
 - `search(q, signals, sort)` — 다중 토큰, 초성(ㅇㅂㄹㄱ → 알바로그), 태그·스택, 즐겨찾기·최근 실행 가중치
-- `pin` 플래그가 있는 항목(교회·암송 5개: `room`·`cafe`·`sermon`·`qt`·`bma`)은 어떤 정렬·검색에서도 목록 맨 아래로 내려갑니다
+- `pin` 플래그가 있는 항목(교회·암송 6개: `recite`·`room`·`cafe`·`sermon`·`qt`·`bma`)은 어떤 정렬·검색에서도 목록 맨 아래로 내려갑니다
 - 카탈로그는 `catalog_gen.rs`로 생성해 바이너리에 들어갑니다 (런타임 JSON 파싱 없음)
 - 화면은 한 번 더 `pinSort()`로 카탈로그의 `pinBottom`을 기준해 하단 고정을 맞춥니다 —
   아래 "다시 빌드"의 wasm을 재생성하지 않은 상태에서도 순서가 카탈로그와 같게 동작합니다
@@ -48,7 +48,7 @@
 1. `catalog.json`에 항목을 넣고 `order`를 **0**으로, `date`는 추가한 날짜로 적습니다.
    기본 정렬은 `order` 오름차순이고 `order`가 같으면 `date`가 최신인 쪽이 먼저라서,
    새 앱은 번호를 다시 매기지 않아도 목록 맨 위에 옵니다.
-2. 목록 하단에 고정할 앱만 `pinBottom: true`를 답니다 (지금은 `room`·`cafe`·`sermon`·`qt`·`bma`, 5개).
+2. 목록 하단에 고정할 앱만 `pinBottom: true`를 답니다 (지금은 `recite`·`room`·`cafe`·`sermon`·`qt`·`bma`, 6개).
    하단 고정 앱은 "오늘의 추천 앱" 후보에서도 빠집니다(`todayPick()`). 직접 열거나
    즐겨찾기하는 참여는 일반 퀘스트 카운트에 그대로 들어갑니다.
 3. `python3 tools/build_fallback.py && python3 tools/gen_catalog_rs.py`

@@ -1,0 +1,19 @@
+{
+  "name": "말씀 암송 · 한영 성경 암송",
+  "short_name": "말씀 암송",
+  "description": "한글·영어 성경 구절을 읽기·듣기, 빈칸 채우기, 문장 배열로 단계별 암송하고 기록을 남기는 앱입니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a1622",
+  "theme_color": "#0b1a2b",
+  "categories": ["education", "lifestyle"],
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
+  ]
+}

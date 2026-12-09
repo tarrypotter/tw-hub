@@ -1,0 +1,56 @@
+{
+  "format": "recite-verses",
+  "version": 1,
+  "updated": "2026-12-10",
+  "note": "주보·설교 본문이 오면 items에 구절을 더해 main에 커밋하면 앱에 자동 반영됩니다. 본문: 개역개정(대한성서공회) / NIV.",
+  "items": [
+    {
+      "id": "2kgs9-7",
+      "title": "갚으시는 하나님 · 죄인들의 운명",
+      "worship": "2026-12-09 수요예배",
+      "ref": "열왕기하 9:7",
+      "koVersion": "개역개정",
+      "enVersion": "NIV",
+      "ko": "너는 네 주 아합의 집을 치라 내가 나의 종 곧 선지자들의 피와 여호와의 종들의 피를 이세벨에게 갚아 주리라",
+      "en": "You are to destroy the house of Ahab your master, and I will avenge the blood of my servants the prophets and the blood of all the Lord’s servants shed by Jezebel.",
+      "order": 1,
+      "source": "죄인들의 운명 (왕하 9:1-10)"
+    },
+    {
+      "id": "2kgs9-10",
+      "title": "이세벨의 마지막 · 죄인들의 운명",
+      "worship": "2026-12-09 수요예배",
+      "ref": "열왕기하 9:10",
+      "koVersion": "개역개정",
+      "enVersion": "NIV",
+      "ko": "이스르엘 지방에서 개들이 이세벨을 먹으리니 그를 장사할 사람이 없으리라",
+      "en": "As for Jezebel, dogs will devour her on the plot of ground at Jezreel, and no one will bury her.",
+      "order": 2,
+      "source": "죄인들의 운명 (왕하 9:1-10)"
+    },
+    {
+      "id": "ps23-1",
+      "title": "여호와는 나의 목자",
+      "worship": "대표 암송",
+      "ref": "시편 23:1",
+      "koVersion": "개역개정",
+      "enVersion": "NIV",
+      "ko": "여호와는 나의 목자시니 내게 부족함이 없으리로다",
+      "en": "The LORD is my shepherd, I lack nothing.",
+      "order": 3,
+      "source": "다윗의 시"
+    },
+    {
+      "id": "jn3-16",
+      "title": "하나님이 세상을 이처럼 사랑하사",
+      "worship": "대표 암송",
+      "ref": "요한복음 3:16",
+      "koVersion": "개역개정",
+      "enVersion": "NIV",
+      "ko": "하나님이 세상을 이처럼 사랑하사 독생자를 주셨으니 이는 그를 믿는 자마다 멸망하지 않고 영생을 얻게 하려 하심이라",
+      "en": "For God so loved the world that he gave his one and only Son, that whoever believes in him shall not perish but have eternal life.",
+      "order": 4,
+      "source": "예수와 니고데모"
+    }
+  ]
+}
