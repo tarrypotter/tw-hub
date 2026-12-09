@@ -24,7 +24,7 @@
 | `index.html`, `assets/app.css`, `assets/app.js` | 허브 셸·화면·퀘스트·랭킹·계정 |
 | `assets/firebase.js` | Firebase 웹 앱 설정 (프로젝트 `tw-hub-web`) |
 | `catalog.json` | 앱 23개 카탈로그 (단일 원본) |
-| `wasm/twhub_engine.wasm` | Rust 검색 엔진 (초성·부분 문자열·태그·즐겨찾기 랭킹, 교회 앱 하단 고정) |
+| `wasm/twhub_engine.wasm` | Rust 검색 엔진 (초성·부분 문자열·태그·즐겨찾기 랭킹) |
 | `rust/` | 엔진 소스 |
 | `orbit/` | ORBIT ONE (오빗·포켓·가계부·더치페이·수면 통합 PWA) — `https://tarrypotter.github.io/orbit/` |
 | `type-arena/` | TYPE ARENA (타이핑 3종 통합 PWA) — `https://tarrypotter.github.io/type-arena/` |
@@ -38,20 +38,39 @@
 `cargo build --target wasm32-unknown-unknown --release` (의존성 없음, `wasm-pack` 불필요)
 
 - `search(q, signals, sort)` — 다중 토큰, 초성(ㅇㅂㄹㄱ → 알바로그), 태그·스택, 즐겨찾기·최근 실행 가중치
-- `pin` 플래그가 있는 항목(교회 앱 3개)은 어떤 정렬·검색에서도 목록 맨 아래로 내려갑니다
+- `pin` 플래그가 있는 항목(교회·QT 4개: `room`·`cafe`·`sermon`·`qt`)은 어떤 정렬·검색에서도 목록 맨 아래로 내려갑니다
 - 카탈로그는 `catalog_gen.rs`로 생성해 바이너리에 들어갑니다 (런타임 JSON 파싱 없음)
+- 화면은 한 번 더 `pinSort()`로 카탈로그의 `pinBottom`을 기준해 하단 고정을 맞춥니다 —
+  아래 "다시 빌드"의 wasm을 재생성하지 않은 상태에서도 순서가 카탈로그와 같게 동작합니다
+
+## 앱 추가
+
+1. `catalog.json`에 항목을 넣고 `order`를 **0**으로, `date`는 추가한 날짜로 적습니다.
+   기본 정렬은 `order` 오름차순이고 `order`가 같으면 `date`가 최신인 쪽이 먼저라서,
+   새 앱은 번호를 다시 매기지 않아도 목록 맨 위에 옵니다.
+2. 목록 하단에 고정할 앱만 `pinBottom: true`를 답니다 (지금은 `room`·`cafe`·`sermon`·`qt`).
+   하단 고정 앱은 "오늘의 추천 앱" 후보에서도 빠집니다(`todayPick()`). 직접 열거나
+   즐겨찾기하는 참여는 일반 퀘스트 카운트에 그대로 들어갑니다.
+3. `python3 tools/build_fallback.py && python3 tools/gen_catalog_rs.py`
+4. wasm까지 다시 구우려면 아래 "다시 빌드"대로.
 
 ## 다시 빌드
 
 ```sh
 python3 tools/gen_catalog_rs.py        # catalog.json → rust/src/catalog_gen.rs
+python3 tools/build_fallback.py        # catalog.json → app.js 내장 폴백
 cd rust && cargo build --target wasm32-unknown-unknown --release
 cp target/wasm32-unknown-unknown/release/twhub_engine.wasm ../wasm/
 ```
 
 ## 데이터
 
-- 로컬: `localStorage['twhub.v1']` 한 객체 (프로필·XP·퀘스트·스트릭·즐겨찾기·최근·설정). JSON 백업/불러오기 지원.
+- 로컬: `localStorage['twhub.v1']` 한 객체 (프로필·XP·퀘스트·스트릭·즐겨찾기·최근·설정·**userCode**). JSON 백업/불러오기 지원.
+- 식별 코드: DRAFT XI와 같은 `#` + 6자리 영숫자 대문자(헷갈리는 O·I·0·1 제외).
+  - 이 기기에 코드가 없으면 앱을 열 때 자동 발급되고, 기존 XP·코인·퀘스트·즐겨찾기·해금 목록은 그대로 남습니다.
+  - 같은 기기에서 발급한 코드는 `localStorage['twhub.codes']`에 기록해 다시 겹치지 않게 합니다.
+  - 백업 JSON의 `userCode` / `local.userCode`에 담기고, 불러올 때 함께 따라옵니다(덮어쓰기는 파일 코드, 병합은 지금 코드 유지).
+  - 계정: `hub_profiles/{uid}.userCode`. 로그인하면 계정 코드가 정본이 되고, 계정에 없으면 이 기기 코드를 계정에 붙입니다.
 - 계정: Firestore `hub_profiles/{uid}` (공개 읽기, 본인만 쓰기) + `hub_profiles/{uid}/daily/{YYYY-MM-DD}` (본인만).
 - 보안 규칙: 프로필 읽기는 공개, 쓰기는 `request.auth.uid == uid`만. 이메일·비밀번호 같은 민감정보는 저장하지 않습니다(이메일은 표시용으로 프로필에 기록).
 

@@ -444,7 +444,9 @@
    "hue": 3898090420,
    "kw": "라이프 GitHub Pages",
    "order": 11,
-   "sortOrder": 11
+   "sortOrder": 11,
+   "pinBottom": true,
+   "group": "교회"
   },
   {
    "id": "bma",

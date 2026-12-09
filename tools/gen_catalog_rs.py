@@ -4,6 +4,11 @@
 The original tools/build_catalog.py scraped the separate TWP/WAH repositories that
 no longer exist in this workspace; catalog.json is now the single source.
 Run: python3 tools/gen_catalog_rs.py && cargo build --release --target wasm32-unknown-unknown
+
+속성 규칙
+- order: 기본 목록 순서. 작을수록 앞. 새 앱은 0(가장 앞)이고, 0끼리는 date가
+  최신인 쪽이 먼저다. 그래서 새 앱을 추가할 때 번호를 다시 매기지 않는다.
+- pinBottom: true면 어떤 정렬·검색에서도 목록 맨 아래 (교회·QT 4개).
 """
 import json
 import os
@@ -65,7 +70,7 @@ for n, it in enumerate(data["items"], 1):
         '        glyph: "{}",'.format(rs(it.get("glyph"))),
         '        kw: "{}",'.format(rs(it.get("kw"), 1200)),
         "        pin: {},".format("true" if it.get("pinBottom") else "false"),
-        "        ord: {},".format(it.get("order") or n),
+        "        ord: {},".format(it["order"] if "order" in it else n),
         "    },",
     ]
 lines += ["];", ""]
