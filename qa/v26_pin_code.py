@@ -6,8 +6,8 @@ import json, asyncio, os, re, sys
 from playwright.async_api import async_playwright
 
 BASE = os.environ.get("BASE", "http://localhost:8899/")
-SHOTS = "qa/shots/v26"
-PINNED = ["room", "cafe", "sermon", "qt", "bma"]
+SHOTS = os.environ.get("SHOTS", "qa/shots/v26")
+PINNED = ["recite", "room", "cafe", "sermon", "qt", "bma"]
 LEGACY = {
     "v": 1,
     "profile": {"nickname": "레거시", "emoji": "🙂", "bio": "예전 기록"},
@@ -77,6 +77,10 @@ async def main():
         # 1) 하단 고정 — 정렬 3종 + 검색
         await page.evaluate("location.hash='#/works'")
         await page.wait_for_timeout(900)
+        try:
+            await page.wait_for_function("document.querySelectorAll('#grid .card').length>=20", timeout=20000)
+        except Exception:
+            pass
         out["engine"] = (await page.text_content("#engineLine") or "").strip()
         orders = {}
         for sort in ["0", "1", "3"]:
@@ -144,6 +148,11 @@ async def main():
         await page.evaluate("location.hash='#/me'")
         await page.wait_for_timeout(900)
         shown = (await page.text_content(".me-code .code-row b") or "").strip()
+        try:
+            await page.wait_for_selector(".me-code .code-row b", timeout=15000)
+            shown = (await page.text_content(".me-code .code-row b") or "").strip()
+        except Exception:
+            pass
         out["me_code_shown"] = shown
         out["me_code_matches"] = shown == "#" + code
         await page.screenshot(path=f"{SHOTS}/05_me_code_guest_390.png")
