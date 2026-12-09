@@ -234,7 +234,7 @@ h1,h2,h3,p{margin:0}
   color:var(--dim);font-size:10.5px;font-weight:700;letter-spacing:.1px}
 .tab svg{width:21px;height:21px}
 .tab[aria-selected="true"]{color:var(--gold2);background:rgba(216,176,99,.1)}
-.tab[aria-selected="true"] .dotmark{opacity:1}
+.tab[aria-selected="true"] .dotmark{opacity:0}
 .tab .dotmark{width:4px;height:4px;border-radius:50%;background:var(--gold);opacity:0}
 
 /* 시트 */
@@ -276,6 +276,124 @@ h1,h2,h3,p{margin:0}
   padding:11px 16px;border-radius:13px;font-size:13.5px;font-weight:600;opacity:0;pointer-events:none;
   transition:opacity .2s,transform .2s;box-shadow:0 12px 30px rgba(0,0,0,.45);max-width:86%;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ============ 480 UI/UX 보강 ============ */
+/* 활동 링 (099) */
+.ring{width:60px;height:60px;flex:0 0 auto;position:relative;display:grid;place-items:center}
+.ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.ring .track{stroke:rgba(255,255,255,.10)}
+.ring .bar{stroke-linecap:round;transition:stroke-dashoffset .9s cubic-bezier(.22,.8,.2,1)}
+.ring .val{font-size:13px;font-weight:800;color:var(--gold2);letter-spacing:-.3px}
+.ring.done .val{color:#8fe3b4}
+
+/* 오늘 카드 */
+.today{display:flex;align-items:center;gap:14px;padding:16px 16px;margin-top:2px}
+.today .mid{flex:1;min-width:0}
+.today .bigtxt{display:block;font-size:17px;font-weight:800;letter-spacing:-.3px;margin-top:3px;line-height:1.35}
+.today .sub{font-size:12px;color:var(--muted);margin-top:2px}
+.flame{display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 10px;border-radius:14px;
+  background:rgba(255,143,79,.10);border:1px solid rgba(255,143,79,.22);min-width:62px}
+.flame b{font-size:15px;font-weight:900;color:#ffb37a;letter-spacing:-.4px;line-height:1}
+.flame span{font-size:10px;color:#e8a279;font-weight:700}
+.flame .ico{font-size:17px;line-height:1;filter:grayscale(.15)}
+.card.big .flame{flex-direction:row;gap:5px;align-items:center;padding:5px 10px;min-width:auto;border-radius:999px}
+.card.big .flame .ico{font-size:13px}
+.card.big .flame b{font-size:13px}
+.card.big .flame span{font-size:10.5px}
+.flame.s1 .ico{transform:scale(.9)}
+.flame.s2 .ico{transform:scale(1.05)}
+.flame.s3 .ico{transform:scale(1.18);filter:drop-shadow(0 0 8px rgba(255,143,79,.65))}
+
+/* 말씀 종이 카드 (참고: YouVersion·Bible App 류의 말씀 카드 타이포) */
+.paper{position:relative;overflow:hidden;border-radius:22px;padding:22px 20px 18px;
+  background:linear-gradient(175deg,#fbf6ec 0%,#f4ecdc 55%,#efe4d0 100%);
+  color:#2a2113;box-shadow:0 18px 42px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.75),
+    inset 0 0 0 1px rgba(120,96,52,.10)}
+.paper:before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 70% at 108% -10%, rgba(216,176,99,.22), transparent 62%),
+             radial-gradient(90% 60% at -10% 110%, rgba(120,96,52,.10), transparent 60%)}
+.paper:after{content:"”";position:absolute;right:14px;top:-6px;font-family:Georgia,serif;font-size:74px;
+  line-height:1;color:rgba(160,124,60,.16);pointer-events:none}
+.paper .pref{font-size:11.5px;font-weight:800;letter-spacing:.10em;color:#9a7736;text-transform:uppercase}
+.paper .pko{font-size:21px;line-height:1.86;font-weight:700;letter-spacing:-.35px;color:#241c10;
+  word-break:keep-all;margin-top:10px}
+.paper .pen{margin-top:12px;padding-top:12px;border-top:1px solid rgba(120,96,52,.16);
+  font-family:Georgia,"Times New Roman",serif;font-size:15px;line-height:1.72;color:#4b4030}
+.paper .pmeta{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.paper .pmeta span{font-size:10.5px;font-weight:700;color:#7d6432;background:rgba(160,124,60,.10);
+  border:1px solid rgba(160,124,60,.18);padding:2px 7px;border-radius:6px}
+.paper .pacts{display:flex;gap:8px;margin-top:16px}
+.paper .pacts .btn{min-height:44px;font-size:14px}
+.paper .btn.p-on-paper{background:#241c10;color:#f7efdf;border-color:#241c10}
+.paper .btn.p-ghost{background:rgba(36,28,16,.06);border-color:rgba(36,28,16,.14);color:#4b4030}
+
+/* 이어서 / 목록 카드 */
+.cont{display:flex;align-items:center;gap:12px;padding:13px 14px;margin-top:12px;width:100%;text-align:left}
+.cont .mini-ring{width:38px;height:38px;flex:0 0 auto}
+.cont .mini-ring .val{font-size:10px}
+.vsteps{display:flex;gap:4px;align-items:center}
+.vsteps i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.14);display:block}
+.vsteps i.on{background:var(--gold);box-shadow:0 0 6px rgba(216,176,99,.5)}
+.vsteps i.done{background:var(--ok);box-shadow:0 0 6px rgba(127,216,168,.5)}
+.vcard .bar-row{display:flex;align-items:center;gap:8px;margin-top:8px;width:100%}
+.vcard .bar-row .done-badge{margin-left:auto}
+.vbar{height:3px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:9px;width:100%;align-self:stretch}
+.vbar span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#d8b063,#f0d9a1);
+  transition:width .5s ease}
+
+/* 미끄러지는 알약 탭 (039) */
+.tabbar .in{position:relative}
+.tabbar .pill{position:absolute;top:4px;bottom:4px;border-radius:14px;background:rgba(216,176,99,.14);
+  border:1px solid var(--line);transition:left .28s cubic-bezier(.3,.8,.2,1),width .28s cubic-bezier(.3,.8,.2,1);
+  pointer-events:none;opacity:0}
+.tabbar.ready .pill{opacity:1}
+.tab[aria-selected="true"]{background:none}
+
+/* 집중 모드 — 스크롤하면 접히는 헤더 (212·466) */
+.study-head{transition:padding .2s ease}
+.study-head.compact h1{font-size:14px;opacity:.85}
+.study-head.compact .meta{display:none}
+.study-head.compact .back{width:36px;height:36px;border-radius:11px}
+.study-head.compact{padding-bottom:6px}
+
+/* 읽어 주기 버튼 (476) */
+.playrow{display:flex;gap:9px;margin-top:14px}
+.play{flex:1;display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:16px;
+  background:rgba(255,255,255,.05);border:1px solid var(--line2);text-align:left}
+.play .circ{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;
+  background:linear-gradient(160deg,#f0d9a1,#d3a24f);color:#241a08;box-shadow:0 6px 16px rgba(216,176,99,.3)}
+.play .circ svg{width:16px;height:16px}
+.play .txt b{display:block;font-size:13px;font-weight:800}
+.play .txt span{font-size:11px;color:var(--muted)}
+.play.on{border-color:rgba(216,176,99,.5);background:rgba(216,176,99,.10)}
+.wave{display:flex;gap:2px;align-items:flex-end;height:14px}
+.wave i{width:2.5px;background:currentColor;border-radius:2px;opacity:.85;animation:wv .9s infinite ease-in-out}
+.wave i:nth-child(2){animation-delay:.15s}.wave i:nth-child(3){animation-delay:.3s}
+.wave i:nth-child(4){animation-delay:.45s}.wave i:nth-child(5){animation-delay:.6s}
+@keyframes wv{0%,100%{height:4px}50%{height:14px}}
+
+/* 따라 읽기 하이라이트 (368) */
+.paper .s{transition:background-color .25s, color .25s;border-radius:5px;padding:1px 2px;margin:0 -2px}
+.paper .s.on{background:rgba(216,176,99,.30);color:#1b1408}
+
+/* 빈칸 — 종이 위 버전 */
+.paper .blank{background:transparent;border-radius:0;border-bottom:2.5px solid rgba(146,108,42,.5);color:#9a7736}
+.paper .blank.open{background:rgba(70,130,95,.13);border-radius:6px;border-bottom-color:rgba(70,130,95,.55);color:#1d3b2a}
+.blurbar{display:flex;align-items:center;gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid rgba(120,96,52,.16)}
+.blurbar .pg{font-size:11.5px;font-weight:700;color:#8a6a2f}
+.blurbar .btn{background:rgba(120,96,52,.08);border-color:rgba(120,96,52,.22);color:#5a4a2c}
+.blurbar .track{flex:1;height:4px;border-radius:99px;background:rgba(120,96,52,.16);overflow:hidden}
+.blurbar .track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#c79a4a,#d8b063)}
+
+/* 단계 칩 */
+.steps{display:flex;gap:6px;margin-bottom:12px}
+.steps button{flex:1;min-height:40px;border-radius:12px;font-size:12.5px;font-weight:800;
+  background:rgba(255,255,255,.045);border:1px solid var(--line2);color:var(--muted)}
+.steps button[aria-pressed="true"]{background:rgba(216,176,99,.14);border-color:var(--line);color:var(--gold2)}
+.steps button b{font-size:13px}
+
+/* 축하 */
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:90}
 </style>
 </head>
 <body>
@@ -294,8 +412,9 @@ h1,h2,h3,p{margin:0}
       </button>
     </header>
 
-    <div class="card hero" id="hero"></div>
-    <div class="stats" id="stats"></div>
+    <div class="card today" id="today"></div>
+    <div id="hero" style="margin-top:12px"></div>
+    <div id="continueCard"></div>
 
     <div class="sec">
       <div class="sec-head"><p class="h2">암송 구절 <span class="cnt" id="listCount"></span></p></div>
@@ -348,6 +467,7 @@ h1,h2,h3,p{margin:0}
 <!-- 학습 모드 탭바 -->
 <nav class="tabbar" id="tabbar" hidden aria-label="암송 모드">
   <div class="in" role="tablist">
+    <span class="pill" aria-hidden="true"></span>
     <button class="tab" data-mode="read" role="tab" aria-selected="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5C6 4.7 8.4 4.6 10.5 5.4c.9.3 1.2.9 1.2 1.8v11c0-.9-.3-1.5-1.2-1.8C8.4 15.6 6 15.7 4 16.5v-11ZM20 5.5c-2-.8-4.4-.9-6.5-.1-.9.3-1.2.9-1.2 1.8v11c0-.9.3-1.5 1.2-1.8 2.1-.8 4.5-.7 6.5.1v-11Z"/></svg>
       <span>읽기</span><i class="dotmark"></i>
@@ -402,7 +522,7 @@ h1,h2,h3,p{margin:0}
   'use strict';
 
   var LS = 'recite.v1';
-  var DEFAULT = { lang: 'both', level: 1, mode: 'read', lastId: null, rate: 1, records: {}, hide: {}, edits: {}, custom: [] };
+  var DEFAULT = { lang: 'both', level: 1, mode: 'read', lastId: null, rate: 1, records: {}, steps: {}, hide: {}, edits: {}, custom: [] };
 
   var S = load();
   var base = [];        /* verses.json 원본 */
@@ -421,6 +541,7 @@ h1,h2,h3,p{margin:0}
       if (typeof v.lastId === 'string') out.lastId = v.lastId;
       if (v.records && typeof v.records === 'object') out.records = v.records;
       if (v.hide && typeof v.hide === 'object') out.hide = v.hide;
+      if (v.steps && typeof v.steps === 'object') out.steps = v.steps;
       if (v.edits && typeof v.edits === 'object') out.edits = v.edits;
       if (Array.isArray(v.custom)) out.custom = v.custom;
       return out;
@@ -541,33 +662,90 @@ h1,h2,h3,p{margin:0}
   function langLabel(l) { return l === 'ko' ? '한글' : l === 'en' ? 'English' : '한·영'; }
 
   /* ---------------- 화면: 홈 ---------------- */
+  /* ---------------- 진행도 (배움 → 채움 → 확인 → 완료) ---------------- */
+  function stepsOf(id) { return (S.steps && S.steps[id]) || {}; }
+  function markStep(id, key) {
+    S.steps = S.steps || {};
+    S.steps[id] = S.steps[id] || {};
+    if (!S.steps[id][key]) { S.steps[id][key] = 1; save(); }
+  }
+  function stepCount(id) {
+    var st = stepsOf(id);
+    return (st.read ? 1 : 0) + (st.blank ? 1 : 0) + (st.order ? 1 : 0);
+  }
+  var gradSeq = 0;
+  function ring(pct, o) {
+    o = o || {};
+    pct = Math.max(0, Math.min(100, Number(pct) || 0));
+    var size = o.size || 60, sw = o.sw || 5, r = (size - sw) / 2, c = 2 * Math.PI * r;
+    var off = c * (1 - pct / 100);
+    var gid = 'g' + (++gradSeq);
+    return '<div class="ring' + (pct >= 99.5 ? ' done' : '') + '" style="width:' + size + 'px;height:' + size + 'px">' +
+      '<svg viewBox="0 0 ' + size + ' ' + size + '">' +
+      '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0" stop-color="#f0d9a1"/><stop offset="1" stop-color="#c4963f"/></linearGradient></defs>' +
+      '<circle class="track" cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" fill="none" stroke-width="' + sw + '"/>' +
+      '<circle class="bar" cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" fill="none" stroke="url(#' + gid + ')" ' +
+      'stroke-width="' + sw + '" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '"/></svg>' +
+      '<span class="val">' + (o.label || '') + '</span></div>';
+  }
+  function todayVerseCount() {
+    var t = today(), n = 0;
+    Object.keys(S.records).forEach(function (id) {
+      var d = S.records[id] && S.records[id].days;
+      if (d && d[t]) n++;
+    });
+    return n;
+  }
+  function flameHTML(st) {
+    var cls = st >= 7 ? 's3' : st >= 3 ? 's2' : 's1';
+    return '<div class="flame ' + cls + '" aria-label="연속 ' + st + '일"><span class="ico">🔥</span>' +
+      '<b>' + st + '</b><span>일 연속</span></div>';
+  }
+
   function renderHome() {
     var list = verses;
     $('listCount').textContent = list.length ? list.length + '개' : '';
 
-    /* 오늘의 구절 — 날짜로 고정 선택 */
+    /* 오늘 */
+    var doneToday = todayVerseCount(), goal = 3, st = streak();
+    $('today').innerHTML =
+      ring(Math.round(Math.min(1, doneToday / goal) * 100), { label: doneToday + '/' + goal, size: 62, sw: 5 }) +
+      '<div class="mid"><p class="eyebrow">오늘의 암송</p>' +
+      '<p class="bigtxt">' + (doneToday >= goal ? '오늘 몫을 다 채웠어요' : (goal - doneToday) + '구절만 더') + '</p>' +
+      '<p class="sub">' + (doneToday ? '오늘 ' + doneToday + '구절 완료' : '한 구절로 시작해 보세요') + ' · 총 ' + totalDone() + '회</p></div>' +
+      flameHTML(st);
+
+    /* 오늘의 말씀 — 말씀 카드 */
     var pick = list.length ? list[hash(today()) % list.length] : null;
-    var hero = $('hero');
     if (!pick) {
-      hero.innerHTML = '<p class="eyebrow">오늘의 말씀</p><p class="line">구절을 불러오지 못했어요</p>' +
-        '<p class="small muted" style="margin-top:8px">전에 저장한 구절이 없어요. 직접 구절을 추가하거나 잠시 뒤 다시 열어 주세요.</p>' +
-        '<div class="acts"><button class="btn primary" id="btnManage2">구절 추가하기</button></div>';
+      $('hero').innerHTML = '<div class="card panel"><p class="eyebrow">오늘의 말씀</p>' +
+        '<p class="t" style="font-size:17px;font-weight:800;margin-top:8px">구절을 불러오지 못했어요</p>' +
+        '<p class="small muted" style="margin-top:6px">전에 저장한 구절이 없어요. 직접 추가하거나 잠시 뒤 다시 열어 주세요.</p>' +
+        '<div class="acts" style="margin-top:14px"><button class="btn primary" id="btnManage2">구절 추가하기</button></div></div>';
     } else {
-      var h = '<p class="eyebrow">오늘의 말씀</p>';
-      h += '<p class="ref">' + esc(pick.ref) + (pick.title ? ' · ' + esc(pick.title) : '') + '</p>';
-      h += pick.ko ? '<p class="line">' + esc(shorten(pick.ko, 96)) + '</p>' : '';
-      if (S.lang !== 'ko' && pick.en) h += '<p class="line en">' + esc(shorten(pick.en, 110)) + '</p>';
-      h += '<div class="acts"><button class="btn primary" data-open="' + esc(pick.id) + '">암송 시작</button>';
-      h += '<button class="btn soft" data-listen="' + esc(pick.id) + '">한 번 듣기</button></div>';
-      hero.innerHTML = h;
+      var h = '<div class="paper"><p class="pref">오늘의 말씀 · ' + esc(pick.ref) + '</p>';
+      h += '<p class="pko">' + esc(pick.ko || '') + '</p>';
+      if (pick.en) h += '<p class="pen">' + esc(pick.en) + '</p>';
+      h += '<div class="pmeta">' + (pick.worship ? '<span>' + esc(shortWorship(pick.worship)) + '</span>' : '') +
+        (pick.koVersion ? '<span>' + esc(pick.koVersion) + '</span>' : '') +
+        (pick.enVersion ? '<span>' + esc(pick.enVersion) + '</span>' : '') + '</div>';
+      h += '<div class="pacts"><button class="btn p-on-paper" data-open="' + esc(pick.id) + '">암송 시작</button>' +
+        '<button class="btn p-ghost" data-listen="' + esc(pick.id) + '">듣기</button></div></div>';
+      $('hero').innerHTML = h;
     }
 
-    /* 통계 */
-    var st = streak();
-    $('stats').innerHTML =
-      '<div class="stat"><b>' + list.length + '</b><span>암송 구절</span></div>' +
-      '<div class="stat"><b class="gold">' + (st ? st + '일' : '0일') + '</b><span>연속 암송</span></div>' +
-      '<div class="stat"><b>' + totalDone() + '</b><span>총 암송</span></div>';
+    /* 이어서 */
+    var cont = S.lastId ? findVerse(S.lastId) : null;
+    if (cont && (!pick || cont.id !== pick.id)) {
+      $('continueCard').innerHTML = '<button class="card cont" data-open="' + esc(cont.id) + '">' +
+        ring(Math.round(stepCount(cont.id) / 3 * 100), { label: stepCount(cont.id) + '/3', size: 38, sw: 3.5 }) +
+        '<span class="grow" style="min-width:0"><span class="small muted" style="display:block">이어서 암송</span>' +
+        '<b style="display:block;font-size:14px;font-weight:800;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' +
+        esc(cont.title || cont.ref) + '</b>' +
+        '<span class="small muted" style="font-size:11.5px">' + esc(cont.ref) + '</span></span>' +
+        '<svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>';
+    } else { $('continueCard').innerHTML = ''; }
 
     /* 목록 */
     if (!list.length) {
@@ -576,19 +754,24 @@ h1,h2,h3,p{margin:0}
     }
     $('list').innerHTML = list.map(function (v) {
       var r = S.records[v.id] || { n: 0, last: '' };
-      var done = Number(r.n || 0);
-      var badge = done ? '<span class="done-badge">' + done + '회</span>' : '<span class="done-badge none">미암송</span>';
+      var done = Number(r.n || 0), sts = stepsOf(v.id);
+      var pct = Math.round(stepCount(v.id) / 3 * 100);
       var tag = v.mine ? '<span class="tag mine">내 구절</span>' : (v.worship ? '<span class="tag">' + esc(shortWorship(v.worship)) + '</span>' : '');
       var preview = S.lang === 'en' ? (v.en || v.ko) : v.ko;
+      var dots = '<span class="vsteps" aria-hidden="true">' +
+        '<i class="' + (sts.read ? 'on' : '') + '"></i>' +
+        '<i class="' + (sts.blank ? 'on' : '') + '"></i>' +
+        '<i class="' + (sts.order ? 'on' : '') + '"></i>' +
+        (done ? '<i class="done"></i>' : '') + '</span>';
       return '<button class="vcard" data-open="' + esc(v.id) + '">' +
         '<span class="mid">' + tag +
           '<span class="t">' + esc(v.title || v.ref) + '</span>' +
           '<span class="r">' + esc(v.ref) + '</span>' +
-          '<span class="p">' + esc(shorten(preview || '', 54)) + '</span>' +
+          '<span class="p">' + esc(shorten(preview || '', 52)) + '</span>' +
+          '<span class="bar-row">' + dots + (done ? '<span class="done-badge">' + done + '회</span>' : '') + '</span>' +
+          '<span class="vbar"><span style="width:' + pct + '%"></span></span>' +
         '</span>' +
-        '<span class="side">' + badge +
-          '<svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>' +
-        '</span></button>';
+        '<span class="side"><svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span></button>';
     }).join('');
   }
   function shortWorship(w) {
@@ -625,6 +808,7 @@ h1,h2,h3,p{margin:0}
     else body.innerHTML = logHTML();
 
     if (S.mode === 'read') syncSpeakButtons();
+    movePill();
     if (S.mode === 'blank') bindBlanks();
     if (S.mode === 'order') bindOrder();
   }
@@ -649,23 +833,40 @@ h1,h2,h3,p{margin:0}
   }
 
   /* --- 읽기 · 듣기 --- */
+  function sentenceSpans(text, tag) {
+    var parts = splitSentences(text);
+    return parts.map(function (t, i) {
+      return '<span class="s" data-s="' + i + '">' + esc(t) + '</span>' + (i < parts.length - 1 ? ' ' : '');
+    }).join('');
+  }
   function readHTML() {
     var v = current;
-    var h = '<div class="card panel">' + verseBlocks(v) + '</div>';
-    h += '<div class="speak-row">' +
-      '<button class="btn" data-speak="ko">' +
-        '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3l4-3.5v12l-4-3.5H4z"/><path d="M16 8.5a4.5 4.5 0 0 1 0 7"/></svg> 한글로 듣기</button>' +
-      '<button class="btn" data-speak="en">' +
-        '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3l4-3.5v12l-4-3.5H4z"/><path d="M16 8.5a4.5 4.5 0 0 1 0 7"/></svg> English</button>' +
-      '</div>';
+    markStep(v.id, 'read');
+    var h = '<div class="paper" data-lang="ko" data-role="read">';
+    h += '<p class="pref">' + esc(v.ref) + (v.worship ? ' · ' + esc(shortWorship(v.worship)) : '') + '</p>';
+    if (S.lang !== 'en') h += '<p class="pko" data-text="ko">' + sentenceSpans(v.ko, 's') + '</p>';
+    if ((S.lang === 'en' || S.lang === 'both') && v.en) {
+      h += '<p class="pen" data-text="en">' + sentenceSpans(v.en, 's') + '</p>';
+    }
+    h += '<div class="pmeta">' + (v.koVersion && S.lang !== 'en' ? '<span>' + esc(v.koVersion) + '</span>' : '') +
+      (v.enVersion && S.lang !== 'ko' ? '<span>' + esc(v.enVersion) + '</span>' : '') + '</div>';
+    h += '</div>';
+
+    h += '<div class="playrow">' +
+      '<button class="play" data-speak="ko"><span class="circ"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>' +
+      '<span class="txt"><b>한글로 듣기</b><span>개역개정 · 따라 읽기</span></span></button>' +
+      '<button class="play" data-speak="en"><span class="circ"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>' +
+      '<span class="txt"><b>English</b><span>NIV · listen along</span></span></button></div>';
+
     h += '<div class="rate-row"><span>속도</span><div class="seg small" id="segRate">' +
       '<button data-rate="0.75" aria-pressed="' + (S.rate === 0.75) + '">느리게</button>' +
       '<button data-rate="1" aria-pressed="' + (S.rate === 1) + '">보통</button></div>' +
       '<span class="grow"></span><button class="btn ghost sm" data-stop' + (speaking ? '' : ' hidden') + '>■ 멈춤</button></div>';
+
     if (!speechOK()) {
       h += '<p class="speak-note">이 브라우저에서는 읽어주기를 지원하지 않아요. 소리 내어 직접 읽어 보세요.</p>';
     }
-    h += '<button class="btn soft wide" style="margin-top:18px" data-goto="blank">다 외웠으면 빈칸으로 확인하기 →</button>';
+    h += '<button class="btn soft wide" style="margin-top:16px" data-goto="blank">다 외웠으면 빈칸으로 확인하기 →</button>';
     return h;
   }
 
@@ -709,9 +910,15 @@ h1,h2,h3,p{margin:0}
     if (!text) return '<div class="card panel"><p class="muted">이 언어 본문이 없어요.</p></div>';
     var toks = tokensOf(text);
     var hide = hideSetFor(v, S.level);
+    var total = Object.keys(hide).length;
+    var opened = 0;
+    Object.keys(hide).forEach(function (k) { if (ui.revealed.has(Number(k)) || ui.showAll) opened++; });
+    var pct = total ? Math.round(opened / total * 100) : 0;
+
     var lvl = [1, 2, 3].map(function (n) {
       return '<button data-level="' + n + '" aria-pressed="' + (S.level === n) + '">' + n + '단계</button>';
     }).join('');
+
     var out = [];
     toks.forEach(function (t, i) {
       if (!hide[i]) { out.push('<span class="tok">' + esc(t) + '</span>'); return; }
@@ -721,12 +928,15 @@ h1,h2,h3,p{margin:0}
       var label = open ? esc(t) : (S.level === 3 ? hintFor(t) : dots);
       out.push('<button class="blank' + (open ? ' open' : '') + '" data-i="' + i + '" aria-label="빈칸 ' + (i + 1) + '">' + label + '</button>');
     });
-    var h = '<div class="lvl-row"><div class="seg small" id="segLevel">' + lvl + '</div></div>';
-    h += '<div class="card panel"><p class="blankline' + (isEn ? ' en' : '') + '">' + out.join(' ') + '</p>';
-    h += '<div class="blankbar"><span class="prog" id="blankProg"></span>' +
-      '<button class="btn sm soft" id="btnToggleAll">' + (ui.showAll ? '다시 가리기' : '전체 보기') + '</button></div></div>';
+
+    var h = '<div class="steps" id="segLevel">' + lvl + '</div>';
+    h += '<div class="paper"><p class="pref">' + esc(v.ref) + ' · ' + S.level + '단계</p>';
+    h += '<p class="pko blankline' + (isEn ? ' en' : '') + '">' + out.join(' ') + '</p>';
+    h += '<div class="blurbar"><span class="pg" id="blankProg">' + opened + '/' + total + '</span>' +
+      '<span class="track"><i style="width:' + pct + '%"></i></span>' +
+      '<button class="btn sm p-ghost" id="btnToggleAll" style="min-height:34px">' + (ui.showAll ? '다시 가리기' : '전체 보기') + '</button></div></div>';
     h += '<button class="btn soft wide" style="margin-top:14px" data-goto="order">문장 배열로 마무리하기 →</button>';
-    h += '<p class="notice" style="margin-top:12px">가려진 빈칸을 탭하면 그 단어가 열려요. 3단계는 첫 글자(초성)만 보여 줍니다.' +
+    h += '<p class="notice" style="margin-top:10px">가려진 빈칸을 탭하면 그 단어가 열려요. 3단계는 첫 글자(초성)만 보여 줍니다.' +
       (S.lang === 'both' ? ' 한·영 모드에서는 한글 본문으로 연습해요.' : '') + '</p>';
     return h;
   }
@@ -738,7 +948,11 @@ h1,h2,h3,p{margin:0}
     function prog() {
       var opened = 0;
       Object.keys(hide).forEach(function (k) { if (ui.revealed.has(Number(k)) || ui.showAll) opened++; });
-      var el = $('blankProg'); if (el) el.textContent = '가린 단어 ' + total + '개 · 연 ' + opened + '/' + total;
+      var el = $('blankProg');
+      if (el) el.textContent = opened + '/' + total;
+      var bar = document.querySelector('.blurbar .track i');
+      if (bar) bar.style.width = (total ? Math.round(opened / total * 100) : 0) + '%';
+      if (total && opened >= total) markStep(v.id, 'blank');   /* 빈칸을 끝까지 열어 봤다 = 채움 단계 */
     }
     prog();
     var bl = $('modeBody').querySelectorAll('.blank');
@@ -748,7 +962,6 @@ h1,h2,h3,p{margin:0}
         if (ui.showAll) return;
         ui.revealed.add(idx);
         this.classList.add('open');
-        this.style.textDecoration = 'none';
         this.textContent = toks[idx];
         prog();
       });
@@ -808,8 +1021,10 @@ h1,h2,h3,p{margin:0}
     }).join('');
     var h = '<p class="order-help">' + (isEn ? 'Tap the words in order to build the verse.' :
       '섞인 말씀 조각을 순서대로 탭해 문장을 완성해 보세요.') + (S.lang === 'both' ? ' (한글 본문으로 연습)' : '') + '</p>';
-    h += '<div class="card panel"><div class="answer" id="answer">' +
-      (placed || '<span class="ph">여기에 차례대로 쌓여요</span>') + '</div>';
+    h += '<div class="card panel"><div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">' +
+      '<p class="eyebrow grow">' + esc(v.ref) + '</p>' +
+      '<span class="small" style="color:var(--gold2);font-weight:800">' + o.placed.length + ' / ' + o.parts.length + '</span></div>' +
+      '<div class="answer" id="answer">' + (placed || '<span class="ph">여기에 차례대로 쌓여요</span>') + '</div>';
     h += o.done ? '' : '<div class="pool" id="pool">' + pool + '</div>';
     h += '<div class="order-acts"><button class="btn sm" data-undo>되돌리기</button>' +
       '<button class="btn sm" data-shuffle>다시 섞기</button>' +
@@ -846,17 +1061,19 @@ h1,h2,h3,p{margin:0}
     });
     if (o.placed.length === o.parts.length && !o.done) {
       o.done = true;
+      markStep(current.id, 'order');
       setTimeout(function () {
         renderStudy();
         var box = document.querySelector('.done-box');
         if (box && box.scrollIntoView) box.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        if (!o.cheat) confetti();
       }, 60);
     }
   }
 
   /* --- 기록 --- */
   function logHTML() {
-    var v = current, r = rec(v.id), st = streak();
+    var v = current, r = rec(v.id), st = streak(), sc = stepCount(v.id);
     var days = r.days || {};
     var week = '';
     for (var i = 6; i >= 0; i--) {
@@ -869,20 +1086,82 @@ h1,h2,h3,p{margin:0}
     }
     var dates = Object.keys(days).sort().reverse().slice(0, 8)
       .map(function (d) { return '<span>' + prettyDate(d) + '</span>'; }).join('');
-    var h = '<div class="card big"><div><div class="num">' + st + '<small>일</small></div>' +
+    var sts = stepsOf(v.id);
+    var stepsRow = '<div class="today" style="padding:0;background:none;border:0;margin-top:6px">' +
+      ring(Math.round(sc / 3 * 100), { label: sc + '/3', size: 54, sw: 4.5 }) +
+      '<div class="mid" style="margin-left:12px"><p class="eyebrow">이 구절 숙달</p>' +
+      '<p class="small" style="margin-top:4px;color:var(--ink2)">' +
+      ['배움', '채움', '확인'].map(function (t, i) {
+        var k = ['read', 'blank', 'order'][i];
+        return '<span style="color:' + (sts[k] ? 'var(--gold2)' : 'var(--dim)') + '">' + (sts[k] ? '● ' : '○ ') + t + '</span>';
+      }).join(' &nbsp; ') + '</p></div></div>';
+
+    var h = '<div class="card big"><div><div style="display:flex;align-items:center;gap:8px">' +
+      '<div class="num">' + st + '<small>일</small></div>' + flameHTML(st) + '</div>' +
       '<p class="lbl">연속 암송</p></div><div class="grow"></div>' +
       '<div style="text-align:right"><div class="num">' + totalDone() + '<small>회</small></div>' +
       '<p class="lbl">전체 암송</p></div></div>';
-    h += '<div class="card panel" style="margin-top:12px"><p class="h2">이번 주</p><div class="week">' + week + '</div></div>';
+    h += '<div class="card panel" style="margin-top:12px"><div style="display:flex;align-items:center;gap:10px">' +
+      '<p class="h2 grow">이번 주</p>' +
+      '<span class="small" style="color:var(--dim)">' + Object.keys(days).length + '일 암송</span></div>' +
+      '<div class="week">' + week + '</div></div>';
     h += '<div class="card panel" style="margin-top:12px"><p class="h2">이 구절</p>' +
       '<div class="kv"><span>암송 완료</span><b>' + Number(r.n || 0) + '회</b></div>' +
       '<div class="kv"><span>최근 암송일</span><b>' + prettyDate(r.last) + '</b></div>' +
       '<div class="kv"><span>암송한 날</span><b>' + Object.keys(days).length + '일</b></div>' +
       (dates ? '<div class="dates">' + dates + '</div>' : '<p class="small muted" style="margin-top:10px">아직 기록이 없어요. 외운 뒤 아래 버튼을 눌러 주세요.</p>') +
+      stepsRow +
       '<div class="row" style="gap:8px;margin-top:14px"><button class="btn primary grow" data-mark>오늘 암송 완료</button>' +
       '<button class="btn sm" data-reset>기록 지우기</button></div></div>';
     return h;
   }
+
+  /* ---------------- 축하 (093) ---------------- */
+  function confetti() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var cv = document.createElement('canvas');
+    cv.className = 'confetti';
+    document.body.appendChild(cv);
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = window.innerWidth * dpr; cv.height = window.innerHeight * dpr;
+    cv.style.width = window.innerWidth + 'px'; cv.style.height = window.innerHeight + 'px';
+    var ctx = cv.getContext('2d');
+    ctx.scale(dpr, dpr);
+    var colors = ['#f0d9a1', '#d3a24f', '#7fd8a8', '#e8c987', '#ffffff'];
+    var parts = [];
+    for (var i = 0; i < 70; i++) {
+      parts.push({
+        x: window.innerWidth / 2 + (Math.random() - .5) * 120,
+        y: window.innerHeight * 0.42 + (Math.random() - .5) * 40,
+        vx: (Math.random() - .5) * 7, vy: -Math.random() * 9 - 2,
+        s: 3 + Math.random() * 4, c: colors[i % colors.length],
+        rot: Math.random() * 6.28, vr: (Math.random() - .5) * .35, life: 1
+      });
+    }
+    var t0 = performance.now();
+    function frame(t) {
+      var dt = Math.min(32, t - t0) / 16.6; t0 = t;
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      var alive = false;
+      parts.forEach(function (p) {
+        p.vy += 0.34 * dt; p.vx *= 0.995;
+        p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
+        p.life -= 0.007 * dt;
+        if (p.life > 0 && p.y < window.innerHeight + 30) {
+          alive = true;
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.fillStyle = p.c;
+          ctx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * 0.6);
+          ctx.restore();
+        }
+      });
+      if (alive) requestAnimationFrame(frame); else cv.remove();
+    }
+    requestAnimationFrame(frame);
+    setTimeout(function () { if (cv.parentNode) cv.remove(); }, 3200);
+  }
+
   /* ---------------- 읽어주기 ---------------- */
   function speechOK() {
     return typeof window.speechSynthesis !== 'undefined' && typeof window.SpeechSynthesisUtterance !== 'undefined';
@@ -911,14 +1190,23 @@ h1,h2,h3,p{margin:0}
     });
     return out.length ? out : [String(text || '')];
   }
-  var speaking = null;   /* 재생 중 언어 */
+  var speaking = null;   /* 재생 중 언어 ('ko-KR' | 'en-US') */
+  function clearHighlight() {
+    var on = document.querySelectorAll('.paper .s.on');
+    for (var i = 0; i < on.length; i++) on[i].classList.remove('on');
+  }
+  function highlightSentence(lang, idx) {
+    var sel = lang === 'ko-KR' ? '[data-text="ko"] .s' : '[data-text="en"] .s';
+    var spans = document.querySelectorAll(sel);
+    for (var i = 0; i < spans.length; i++) spans[i].classList.toggle('on', i === idx);
+  }
   function stopSpeak() {
     if (!speechOK()) return;
     try { window.speechSynthesis.cancel(); } catch (e) {}
-    speaking = null;
+    speaking = null; clearHighlight();
     syncSpeakButtons();
   }
-  function speak(text, lang, label) {
+  function speak(text, lang) {
     if (!speechOK()) { toast('이 브라우저는 읽어주기를 지원하지 않아요'); return; }
     stopSpeak();
     var chunks = splitSentences(text);
@@ -930,12 +1218,12 @@ h1,h2,h3,p{margin:0}
       var u = new window.SpeechSynthesisUtterance(c);
       u.lang = lang; u.rate = Number(S.rate) || 1; u.pitch = 1;
       var v = pickVoice(lang); if (v) u.voice = v;
-      if (i === 0) u.onstart = function () { started = true; };
+      u.onstart = function () { started = true; highlightSentence(lang, i); };
       if (i === chunks.length - 1) {
-        u.onend = function () { speaking = null; syncSpeakButtons(); };
+        u.onend = function () { speaking = null; clearHighlight(); syncSpeakButtons(); };
         u.onerror = function (ev) {
           var code = ev && ev.error;
-          speaking = null; syncSpeakButtons();
+          speaking = null; clearHighlight(); syncSpeakButtons();
           if (code && code !== 'interrupted' && code !== 'canceled') {
             toast('읽어주기를 시작하지 못했어요 · 기기 음성 설정을 확인해 주세요');
           }
@@ -957,14 +1245,32 @@ h1,h2,h3,p{margin:0}
     var btns = document.querySelectorAll('[data-speak]');
     for (var i = 0; i < btns.length; i++) {
       var l = btns[i].getAttribute('data-speak');
-      var on = speaking === l;
-      btns[i].classList.toggle('soft', on);
-      btns[i].classList.toggle('spinning', on);
-      var txt = l === 'ko' ? '한글로 듣기' : 'English';
-      if (!btns[i].dataset.idle) btns[i].dataset.idle = btns[i].innerHTML;
-      btns[i].innerHTML = on ? '■ 읽는 중…' : btns[i].dataset.idle;
+      var code = l === 'ko' ? 'ko-KR' : 'en-US';
+      var on = speaking === code;
+      btns[i].classList.toggle('on', on);
+      var circ = btns[i].querySelector('.circ');
+      if (circ) {
+        if (!circ.dataset.play) circ.dataset.play = circ.innerHTML;
+        circ.innerHTML = on
+          ? '<span class="wave"><i></i><i></i><i></i><i></i><i></i></span>'
+          : circ.dataset.play;
+      }
     }
   }
+  function movePill() {
+    var bar = document.querySelector('.tabbar');
+    if (!bar || bar.hidden) return;
+    var box = bar.querySelector('.in');
+    var active = box && box.querySelector('.tab[aria-selected="true"]');
+    var pill = box && box.querySelector('.pill');
+    if (!active || !pill) return;
+    var r = active.getBoundingClientRect(), pr = box.getBoundingClientRect();
+    pill.style.left = (r.left - pr.left) + 'px';
+    pill.style.width = r.width + 'px';
+    bar.classList.add('ready');
+  }
+  window.addEventListener('resize', function () { setTimeout(movePill, 60); }, { passive: true });
+
   if (speechOK()) {
     try { window.speechSynthesis.onvoiceschanged = function () { /* 음성 목록 갱신 */ }; } catch (e) {}
   }
@@ -1121,6 +1427,7 @@ h1,h2,h3,p{margin:0}
       if (e.target.closest('[data-done]')) { markDone(current.id); toast('암송 완료로 기록했어요'); renderStudy(); renderHome(); return; }
       if (e.target.closest('[data-mark]')) {
         markDone(current.id);
+        confetti();
         toast('오늘 암송 완료 · 연속 ' + streak() + '일');
         if (navigator.vibrate) { try { navigator.vibrate([12, 40, 12]); } catch (err) {} }
         renderStudy(); renderHome(); return;
@@ -1153,6 +1460,11 @@ h1,h2,h3,p{margin:0}
     $('verseForm').addEventListener('submit', saveVerse);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSheet(); });
     window.addEventListener('hashchange', route);
+    window.addEventListener('scroll', function () {
+      var head = document.querySelector('#screen-study .study-head');
+      if (!head || $('screen-study').hidden) return;
+      head.classList.toggle('compact', window.scrollY > 36);
+    }, { passive: true });
     window.addEventListener('pagehide', function () { if (speechOK()) { try { window.speechSynthesis.cancel(); } catch (e) {} } });
   }
 
