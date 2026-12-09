@@ -1,6 +1,6 @@
 /* TW HUB service worker — shell + wasm + catalog, nothing else */
-const VERSION = 'twhub-v2.6.1';
-const BUILD = '2026-12-10T08:10+09:00';
+const VERSION = 'twhub-v2.6.2';
+const BUILD = '2026-12-10T08:22+09:00';
 const SHELL = [
   './',
   './index.html',

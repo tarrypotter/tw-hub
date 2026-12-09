@@ -412,8 +412,8 @@
   },
   {
    "id": "qt",
-   "name": "QT 노트",
-   "sub": "기록에서 적용까지 이어지는 큐티 노트",
+   "name": "세종월드교회 로컬큐티노트",
+   "sub": "기기 저장 큐티·설교 스크립트 · JSON 백업 · PDF/Word/이미지 공유",
    "desc": "성경 본문과 느낀 점, 적용, 기도를 정리하고 발표문과 실천을 연결하는 기록 앱입니다.",
    "cat": "webapp",
    "kind": "WEB APP",
@@ -446,7 +446,8 @@
    "order": 11,
    "sortOrder": 11,
    "pinBottom": true,
-   "group": "교회"
+   "group": "교회",
+   "free": true
   },
   {
    "id": "bma",
