@@ -7,7 +7,7 @@ from playwright.async_api import async_playwright
 
 BASE = os.environ.get("BASE", "http://localhost:8899/")
 SHOTS = "qa/shots/v26"
-PINNED = ["room", "cafe", "sermon", "qt"]
+PINNED = ["room", "cafe", "sermon", "qt", "bma"]
 LEGACY = {
     "v": 1,
     "profile": {"nickname": "레거시", "emoji": "🙂", "bio": "예전 기록"},

@@ -8,7 +8,8 @@ Run: python3 tools/gen_catalog_rs.py && cargo build --release --target wasm32-un
 속성 규칙
 - order: 기본 목록 순서. 작을수록 앞. 새 앱은 0(가장 앞)이고, 0끼리는 date가
   최신인 쪽이 먼저다. 그래서 새 앱을 추가할 때 번호를 다시 매기지 않는다.
-- pinBottom: true면 어떤 정렬·검색에서도 목록 맨 아래 (교회·QT 4개).
+- pinBottom: true면 어떤 정렬·검색에서도 목록 맨 아래이고 오늘의 추천에서도 빠진다
+  (교회·QT·암송 5개).
 """
 import json
 import os

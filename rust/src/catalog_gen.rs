@@ -220,7 +220,7 @@ pub static ITEMS: &[Item] = &[
         date: "2026-12-03",
         glyph: "✦",
         kw: "교육 GitHub Pages",
-        pin: false,
+        pin: true,
         ord: 12,
     },
     Item {
