@@ -1,5 +1,5 @@
 /* 말씀 암송 PWA — 셸은 캐시 우선, verses.json은 네트워크 우선(새 구절 커밋이 바로 반영) */
-const VERSION = 'recite-v1.1.0';
+const VERSION = 'recite-v1.2.0';
 const SHELL = [
   './',
   './index.html',

@@ -326,6 +326,10 @@ h1,h2,h3,p{margin:0}
 .paper .pacts .btn{min-height:44px;font-size:14px}
 .paper .btn.p-on-paper{background:#241c10;color:#f7efdf;border-color:#241c10}
 .paper .btn.p-ghost{background:rgba(36,28,16,.06);border-color:rgba(36,28,16,.14);color:#4b4030}
+.grp{display:flex;align-items:baseline;gap:7px;margin:18px 2px 2px;font-size:12px;font-weight:800;
+  letter-spacing:.3px;color:var(--gold2)}
+.grp:first-child{margin-top:0}
+.grp span{font-size:10.5px;font-weight:700;color:var(--dim);letter-spacing:0}
 
 /* 이어서 / 목록 카드 */
 .cont{display:flex;align-items:center;gap:12px;padding:13px 14px;margin-top:12px;width:100%;text-align:left}
@@ -421,7 +425,7 @@ h1,h2,h3,p{margin:0}
       <div class="list" id="list"></div>
     </div>
 
-    <p class="notice">주보나 다음 주 설교 본문이 오면 <b>verses.json</b>에 구절을 더해 두는 것만으로 앱에 반영돼요. 여기서 직접 추가·수정한 구절은 이 기기에만 저장됩니다.</p>
+    <p class="notice">세종월드교회 설교 본문(개역개정 · NIV)을 설교 순서대로 담았어요. 새 설교가 올라오면 <b>verses.json</b>에 본문을 더해 두는 것만으로 앱에 반영됩니다. 여기서 직접 추가·수정한 구절은 이 기기에만 저장돼요.</p>
   </section>
 
   <!-- ============ 학습 ============ -->
@@ -752,7 +756,16 @@ h1,h2,h3,p{margin:0}
       $('list').innerHTML = '<div class="notice">아직 구절이 없어요. 구절 관리에서 추가하거나 verses.json을 확인해 주세요.</div>';
       return;
     }
-    $('list').innerHTML = list.map(function (v) {
+    var groups = [], cur = null;
+    list.forEach(function (v) {
+      var g = groupOf(v);
+      if (!cur || cur.g !== g) { cur = { g: g, items: [] }; groups.push(cur); }
+      cur.items.push(v);
+    });
+    var drawn = '';
+    groups.forEach(function (grp) {
+      drawn += '<div class="grp">' + esc(grp.g) + '<span>' + grp.items.length + '편</span></div>';
+      grp.items.forEach(function (v) {
       var r = S.records[v.id] || { n: 0, last: '' };
       var done = Number(r.n || 0), sts = stepsOf(v.id);
       var pct = Math.round(stepCount(v.id) / 3 * 100);
@@ -763,7 +776,7 @@ h1,h2,h3,p{margin:0}
         '<i class="' + (sts.blank ? 'on' : '') + '"></i>' +
         '<i class="' + (sts.order ? 'on' : '') + '"></i>' +
         (done ? '<i class="done"></i>' : '') + '</span>';
-      return '<button class="vcard" data-open="' + esc(v.id) + '">' +
+      drawn += '<button class="vcard" data-open="' + esc(v.id) + '">' +
         '<span class="mid">' + tag +
           '<span class="t">' + esc(v.title || v.ref) + '</span>' +
           '<span class="r">' + esc(v.ref) + '</span>' +
@@ -772,7 +785,14 @@ h1,h2,h3,p{margin:0}
           '<span class="vbar"><span style="width:' + pct + '%"></span></span>' +
         '</span>' +
         '<span class="side"><svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span></button>';
-    }).join('');
+      });
+    });
+    $('list').innerHTML = drawn;
+  }
+  function groupOf(v) {
+    if (v.mine && !v.worship) return '내가 추가한 구절';
+    var m = String(v.worship || '').match(/^(\d{4})-(\d{2})/);
+    return m ? m[1] + '년 ' + Number(m[2]) + '월' : '그 밖의 구절';
   }
   function shortWorship(w) {
     var m = String(w || '').match(/^\d{4}-(\d{2})-(\d{2})\s*(.*)$/);
@@ -984,6 +1004,24 @@ h1,h2,h3,p{margin:0}
   function chunksOf(text, max) {
     var toks = tokensOf(text);
     if (toks.length <= max) return toks.slice();
+    /* 긴 본문(설교 본문 전체)은 문장 단위로 끊어 한 조각이 한 호흡에 들어오게 한다 */
+    if (toks.length > 24) {
+      var sents = (String(text || '').match(/[^.!?。]+[.!?。]+[”’"')]*|[^.!?。]+$/g) || [String(text || '')])
+        .map(function (s) { return s.trim(); }).filter(function (s) { return s.length; });
+      var per = Math.max(8, Math.min(18, Math.round(toks.length / 12)));
+      var parts = [];
+      sents.forEach(function (s) {
+        var t = tokensOf(s);
+        if (t.length <= per * 1.7) { parts.push(s); return; }
+        for (var i = 0; i < t.length; i += per) parts.push(t.slice(i, i + per).join(' '));
+      });
+      while (parts.length > 48) {
+        var merged = [];
+        for (var k = 0; k < parts.length; k += 2) merged.push(parts.slice(k, k + 2).join(' '));
+        parts = merged;
+      }
+      if (parts.length > 1) return parts;
+    }
     var size = Math.ceil(toks.length / max);
     var out = [];
     for (var i = 0; i < toks.length; i += size) out.push(toks.slice(i, i + size).join(' '));

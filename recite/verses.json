@@ -1,56 +1,2911 @@
 {
-  "format": "recite-verses",
-  "version": 1,
-  "updated": "2026-12-10",
-  "note": "주보·설교 본문이 오면 items에 구절을 더해 main에 커밋하면 앱에 자동 반영됩니다. 본문: 개역개정(대한성서공회) / NIV.",
-  "items": [
+ "format": "recite-verses",
+ "version": 2,
+ "updated": "2026-12-10",
+ "source": "tarrypotter/qt-multinote captions/index.json + tarrypotter/QT captions/index.json",
+ "note": "세종월드교회 설교 본문 — 2026-10-11~2026-12-09 설교 28편(같은 본문은 최신 설교로 묶어 24개). 본문: 개역개정(대한성서공회) / NIV. 새 설교가 올라오면 index.json의 passage를 그대로 items에 더하면 앱에 반영됩니다.",
+ "items": [
+  {
+   "id": "2ki9-1-10",
+   "title": "죄인들의 운명",
+   "date": "2026-12-09",
+   "speaker": "임헌규 담임목사",
+   "worship": "2026-12-09 수요예배",
+   "ref": "열왕기하 9:1-10",
+   "koVersion": "개역개정",
+   "enVersion": "NIV",
+   "ko": "선지자 엘리사가 선지자의 제자 중 하나를 불러 이르되 너는 허리를 동이고 이 기름병을 손에 가지고 길르앗 라못으로 가라 거기에 이르거든 님시의 손자 여호사밧의 아들 예후를 찾아 들어가서 그의 형제 중에서 일어나게 하고 그를 데리고 골방으로 들어가 기름병을 가지고 그의 머리에 부으며 이르기를 여호와의 말씀이 내가 네게 기름을 부어 이스라엘 왕으로 삼노라 하셨느니라 하고 곧 문을 열고 도망하되 지체하지 말지니라 하니 그 청년 곧 그 선지자의 청년이 길르앗 라못으로 가니라 그가 이르러 보니 군대 장관들이 앉아 있는지라 소년이 이르되 장관이여 내가 당신에게 할 말이 있나이다 예후가 이르되 우리 모든 사람 중에 누구에게 하려느냐 하니 이르되 장관이여 당신에게니이다 하는지라 예후가 일어나 집으로 들어가니 청년이 그의 머리에 기름을 부으며 그에게 이르되 이스라엘 하나님 여호와의 말씀이 내가 네게 기름을 부어 여호와의 백성 곧 이스라엘의 왕으로 삼노니 너는 네 주 아합의 집을 치라 내가 나의 종 곧 선지자들의 피와 여호와의 종들의 피를 이세벨에게 갚아 주리라 아합의 온 집이 멸망하리니 이스라엘 중에 매인자나 놓인 자나 아합에게 속한 모든 남자는 내가 다 멸절하되 아합의 집을 느밧의 아들 여로보암의 집과 같게 하며 또 아히야의 아들 바아사의 집과 같게 할지라 이스르엘 지방에서 개들이 이세벨을 먹으리니 그를 장사할 사람이 없으리라 하셨느니라 하고 곧 문을 열고 도망하니라",
+   "en": "The prophet Elisha summoned a man from the company of the prophets and said to him, “Tuck your cloak into your belt, take this flask of olive oil with you and go to Ramoth Gilead. When you get there, look for Jehu son of Jehoshaphat, the son of Nimshi. Go to him, get him away from his companions and take him into an inner room. Then take the flask and pour the oil on his head and declare, ‘This is what the Lord says: I anoint you king over Israel.’ Then open the door and run; don’t delay!” So the young prophet went to Ramoth Gilead. When he arrived, he found the army officers sitting together. “I have a message for you, commander,” he said. “For which of us?” asked Jehu. “For you, commander,” he replied. Jehu got up and went into the house. Then the prophet poured the oil on Jehu’s head and declared, “This is what the Lord, the God of Israel, says: ‘I anoint you king over the Lord’s people Israel. You are to destroy the house of Ahab your master, and I will avenge the blood of my servants the prophets and the blood of all the Lord’s servants shed by Jezebel. The whole house of Ahab will perish. I will cut off from Ahab every last male in Israel—slave or free. I will make the house of Ahab like the house of Jeroboam son of Nebat and like the house of Baasha son of Ahijah. As for Jezebel, dogs will devour her on the plot of ground at Jezreel, and no one will bury her.’” Then he opened the door and ran.",
+   "koVerses": [
     {
-      "id": "2kgs9-7",
-      "title": "갚으시는 하나님 · 죄인들의 운명",
-      "worship": "2026-12-09 수요예배",
-      "ref": "열왕기하 9:7",
-      "koVersion": "개역개정",
-      "enVersion": "NIV",
-      "ko": "너는 네 주 아합의 집을 치라 내가 나의 종 곧 선지자들의 피와 여호와의 종들의 피를 이세벨에게 갚아 주리라",
-      "en": "You are to destroy the house of Ahab your master, and I will avenge the blood of my servants the prophets and the blood of all the Lord’s servants shed by Jezebel.",
-      "order": 1,
-      "source": "죄인들의 운명 (왕하 9:1-10)"
+     "c": 9,
+     "v": 1,
+     "t": "선지자 엘리사가 선지자의 제자 중 하나를 불러 이르되 너는 허리를 동이고 이 기름병을 손에 가지고 길르앗 라못으로 가라"
     },
     {
-      "id": "2kgs9-10",
-      "title": "이세벨의 마지막 · 죄인들의 운명",
-      "worship": "2026-12-09 수요예배",
-      "ref": "열왕기하 9:10",
-      "koVersion": "개역개정",
-      "enVersion": "NIV",
-      "ko": "이스르엘 지방에서 개들이 이세벨을 먹으리니 그를 장사할 사람이 없으리라",
-      "en": "As for Jezebel, dogs will devour her on the plot of ground at Jezreel, and no one will bury her.",
-      "order": 2,
-      "source": "죄인들의 운명 (왕하 9:1-10)"
+     "c": 9,
+     "v": 2,
+     "t": "거기에 이르거든 님시의 손자 여호사밧의 아들 예후를 찾아 들어가서 그의 형제 중에서 일어나게 하고 그를 데리고 골방으로 들어가"
     },
     {
-      "id": "ps23-1",
-      "title": "여호와는 나의 목자",
-      "worship": "대표 암송",
-      "ref": "시편 23:1",
-      "koVersion": "개역개정",
-      "enVersion": "NIV",
-      "ko": "여호와는 나의 목자시니 내게 부족함이 없으리로다",
-      "en": "The LORD is my shepherd, I lack nothing.",
-      "order": 3,
-      "source": "다윗의 시"
+     "c": 9,
+     "v": 3,
+     "t": "기름병을 가지고 그의 머리에 부으며 이르기를 여호와의 말씀이 내가 네게 기름을 부어 이스라엘 왕으로 삼노라 하셨느니라 하고 곧 문을 열고 도망하되 지체하지 말지니라 하니"
     },
     {
-      "id": "jn3-16",
-      "title": "하나님이 세상을 이처럼 사랑하사",
-      "worship": "대표 암송",
-      "ref": "요한복음 3:16",
-      "koVersion": "개역개정",
-      "enVersion": "NIV",
-      "ko": "하나님이 세상을 이처럼 사랑하사 독생자를 주셨으니 이는 그를 믿는 자마다 멸망하지 않고 영생을 얻게 하려 하심이라",
-      "en": "For God so loved the world that he gave his one and only Son, that whoever believes in him shall not perish but have eternal life.",
-      "order": 4,
-      "source": "예수와 니고데모"
+     "c": 9,
+     "v": 4,
+     "t": "그 청년 곧 그 선지자의 청년이 길르앗 라못으로 가니라"
+    },
+    {
+     "c": 9,
+     "v": 5,
+     "t": "그가 이르러 보니 군대 장관들이 앉아 있는지라 소년이 이르되 장관이여 내가 당신에게 할 말이 있나이다 예후가 이르되 우리 모든 사람 중에 누구에게 하려느냐 하니 이르되 장관이여 당신에게니이다 하는지라"
+    },
+    {
+     "c": 9,
+     "v": 6,
+     "t": "예후가 일어나 집으로 들어가니 청년이 그의 머리에 기름을 부으며 그에게 이르되 이스라엘 하나님 여호와의 말씀이 내가 네게 기름을 부어 여호와의 백성 곧 이스라엘의 왕으로 삼노니"
+    },
+    {
+     "c": 9,
+     "v": 7,
+     "t": "너는 네 주 아합의 집을 치라 내가 나의 종 곧 선지자들의 피와 여호와의 종들의 피를 이세벨에게 갚아 주리라"
+    },
+    {
+     "c": 9,
+     "v": 8,
+     "t": "아합의 온 집이 멸망하리니 이스라엘 중에 매인자나 놓인 자나 아합에게 속한 모든 남자는 내가 다 멸절하되"
+    },
+    {
+     "c": 9,
+     "v": 9,
+     "t": "아합의 집을 느밧의 아들 여로보암의 집과 같게 하며 또 아히야의 아들 바아사의 집과 같게 할지라"
+    },
+    {
+     "c": 9,
+     "v": 10,
+     "t": "이스르엘 지방에서 개들이 이세벨을 먹으리니 그를 장사할 사람이 없으리라 하셨느니라 하고 곧 문을 열고 도망하니라"
     }
-  ]
+   ],
+   "enVerses": [
+    {
+     "c": 9,
+     "v": 1,
+     "t": "The prophet Elisha summoned a man from the company of the prophets and said to him, “Tuck your cloak into your belt, take this flask of olive oil with you and go to Ramoth Gilead."
+    },
+    {
+     "c": 9,
+     "v": 2,
+     "t": "When you get there, look for Jehu son of Jehoshaphat, the son of Nimshi. Go to him, get him away from his companions and take him into an inner room."
+    },
+    {
+     "c": 9,
+     "v": 3,
+     "t": "Then take the flask and pour the oil on his head and declare, ‘This is what the Lord says: I anoint you king over Israel.’ Then open the door and run; don’t delay!”"
+    },
+    {
+     "c": 9,
+     "v": 4,
+     "t": "So the young prophet went to Ramoth Gilead."
+    },
+    {
+     "c": 9,
+     "v": 5,
+     "t": "When he arrived, he found the army officers sitting together. “I have a message for you, commander,” he said. “For which of us?” asked Jehu. “For you, commander,” he replied."
+    },
+    {
+     "c": 9,
+     "v": 6,
+     "t": "Jehu got up and went into the house. Then the prophet poured the oil on Jehu’s head and declared, “This is what the Lord, the God of Israel, says: ‘I anoint you king over the Lord’s people Israel."
+    },
+    {
+     "c": 9,
+     "v": 7,
+     "t": "You are to destroy the house of Ahab your master, and I will avenge the blood of my servants the prophets and the blood of all the Lord’s servants shed by Jezebel."
+    },
+    {
+     "c": 9,
+     "v": 8,
+     "t": "The whole house of Ahab will perish. I will cut off from Ahab every last male in Israel—slave or free."
+    },
+    {
+     "c": 9,
+     "v": 9,
+     "t": "I will make the house of Ahab like the house of Jeroboam son of Nebat and like the house of Baasha son of Ahijah."
+    },
+    {
+     "c": 9,
+     "v": 10,
+     "t": "As for Jezebel, dogs will devour her on the plot of ground at Jezreel, and no one will bury her.’” Then he opened the door and ran."
+    }
+   ],
+   "order": 1,
+   "source": "죄인들의 운명 (2026-12-09)"
+  },
+  {
+   "id": "mat6-25-32",
+   "title": "염려하지 마라",
+   "date": "2026-12-06",
+   "speaker": "임헌규 담임목사",
+   "worship": "2026-12-06 주일예배",
+   "ref": "마태복음 6:25-32",
+   "koVersion": "개역개정",
+   "enVersion": "NIV",
+   "ko": "그러므로 내가 너희에게 이르노니 목숨을 위하여 무엇을 먹을까 무엇을 마실까 몸을 위하여 무엇을 입을까 염려하지 말라 목숨이 음식보다 중하지 아니하며 몸이 의복보다 중하지 아니하냐 공중의 새를 보라 심지도 않고 거두지도 않고 창고에 모아들이지도 아니하되 너희 하늘 아버지께서 기르시나니 너희는 이것들보다 귀하지 아니하냐 너희 중에 누가 염려함으로 그 키를 한 자라도 더할 수 있겠느냐 또 너희가 어찌 의복을 위하여 염려하느냐 들의 백합화가 어떻게 자라는가 생각하여 보라 수고도 아니하고 길쌈도 아니하느니라 그러나 내가 너희에게 말하노니 솔로몬의 모든 영광으로도 입은 것이 이 꽃 하나만 같지 못하였느니라 오늘 있다가 내일 아궁이에 던져지는 들풀도 하나님이 이렇게 입히시거든 하물며 너희일까보냐 믿음이 작은 자들아 그러므로 염려하여 이르기를 무엇을 먹을까 무엇을 마실까 무엇을 입을까 하지 말라 이는 다 이방인들이 구하는 것이라 너희 하늘 아버지께서 이 모든 것이 너희에게 있어야 할 줄을 아시느니라",
+   "en": "“Therefore I tell you, do not worry about your life, what you will eat or drink; or about your body, what you will wear. Is not life more than food, and the body more than clothes? Look at the birds of the air; they do not sow or reap or store away in barns, and yet your heavenly Father feeds them. Are you not much more valuable than they? Can any one of you by worrying add a single hour to your life? “And why do you worry about clothes? See how the flowers of the field grow. They do not labor or spin. Yet I tell you that not even Solomon in all his splendor was dressed like one of these. If that is how God clothes the grass of the field, which is here today and tomorrow is thrown into the fire, will he not much more clothe you—you of little faith? So do not worry, saying, ‘What shall we eat?’ or ‘What shall we drink?’ or ‘What shall we wear?’ For the pagans run after all these things, and your heavenly Father knows that you need them.",
+   "koVerses": [
+    {
+     "c": 6,
+     "v": 25,
+     "t": "그러므로 내가 너희에게 이르노니 목숨을 위하여 무엇을 먹을까 무엇을 마실까 몸을 위하여 무엇을 입을까 염려하지 말라 목숨이 음식보다 중하지 아니하며 몸이 의복보다 중하지 아니하냐"
+    },
+    {
+     "c": 6,
+     "v": 26,
+     "t": "공중의 새를 보라 심지도 않고 거두지도 않고 창고에 모아들이지도 아니하되 너희 하늘 아버지께서 기르시나니 너희는 이것들보다 귀하지 아니하냐"
+    },
+    {
+     "c": 6,
+     "v": 27,
+     "t": "너희 중에 누가 염려함으로 그 키를 한 자라도 더할 수 있겠느냐"
+    },
+    {
+     "c": 6,
+     "v": 28,
+     "t": "또 너희가 어찌 의복을 위하여 염려하느냐 들의 백합화가 어떻게 자라는가 생각하여 보라 수고도 아니하고 길쌈도 아니하느니라"
+    },
+    {
+     "c": 6,
+     "v": 29,
+     "t": "그러나 내가 너희에게 말하노니 솔로몬의 모든 영광으로도 입은 것이 이 꽃 하나만 같지 못하였느니라"
+    },
+    {
+     "c": 6,
+     "v": 30,
+     "t": "오늘 있다가 내일 아궁이에 던져지는 들풀도 하나님이 이렇게 입히시거든 하물며 너희일까보냐 믿음이 작은 자들아"
+    },
+    {
+     "c": 6,
+     "v": 31,
+     "t": "그러므로 염려하여 이르기를 무엇을 먹을까 무엇을 마실까 무엇을 입을까 하지 말라"
+    },
+    {
+     "c": 6,
+     "v": 32,
+     "t": "이는 다 이방인들이 구하는 것이라 너희 하늘 아버지께서 이 모든 것이 너희에게 있어야 할 줄을 아시느니라"
+    }
+   ],
+   "enVerses": [
+    {
+     "c": 6,
+     "v": 25,
+     "t": "“Therefore I tell you, do not worry about your life, what you will eat or drink; or about your body, what you will wear. Is not life more than food, and the body more than clothes?"
+    },
+    {
+     "c": 6,
+     "v": 26,
+     "t": "Look at the birds of the air; they do not sow or reap or store away in barns, and yet your heavenly Father feeds them. Are you not much more valuable than they?"
+    },
+    {
+     "c": 6,
+     "v": 27,
+     "t": "Can any one of you by worrying add a single hour to your life?"
+    },
+    {
+     "c": 6,
+     "v": 28,
+     "t": "“And why do you worry about clothes? See how the flowers of the field grow. They do not labor or spin."
+    },
+    {
+     "c": 6,
+     "v": 29,
+     "t": "Yet I tell you that not even Solomon in all his splendor was dressed like one of these."
+    },
+    {
+     "c": 6,
+     "v": 30,
+     "t": "If that is how God clothes the grass of the field, which is here today and tomorrow is thrown into the fire, will he not much more clothe you—you of little faith?"
+    },
+    {
+     "c": 6,
+     "v": 31,
+     "t": "So do not worry, saying, ‘What shall we eat?’ or ‘What shall we drink?’ or ‘What shall we wear?’"
+    },
+    {
+     "c": 6,
+     "v": 32,
+     "t": "For the pagans run after all these things, and your heavenly Father knows that you need them."
+    }
+   ],
+   "order": 2,
+   "source": "염려하지 마라 (2026-12-06)"
+  },
+  {
+   "id": "dan5-17-31",
+   "title": "신비한 글자",
+   "date": "2026-12-05",
+   "speaker": "임헌규 담임목사",
+   "worship": "2026-12-05 토요예배",
+   "ref": "다니엘 5:17-31",
+   "koVersion": "개역개정",
+   "enVersion": "NIV",
+   "ko": "다니엘이 왕에게 대답하여 이르되 왕의 예물은 왕이 친히 가지시며 왕의 상급은 다른 사람에게 주옵소서 그럴지라도 내가 왕을 위하여 이 글을 읽으며 그 해석을 아뢰리이다 왕이여 지극히 높으신 하나님이 왕의 부친 느부갓네살에게 나라와 큰 권세와 영광과 위엄을 주셨고 그에게 큰 권세를 주셨으므로 백성들과 나라들과 언어가 다른 모든 사람들이 그의 앞에서 떨며 두려워하였으며 그는 임의로 죽이며 임의로 살리며 임의로 높이며 임의로 낮추었더니 그가 마음이 높아지며 뜻이 완악하여 교만을 행하므로 그의 왕위가 폐한 바 되며 그의 영광을 빼앗기고 사람 중에서 쫓겨나서 그의 마음이 들짐승의 마음과 같았고 또 들나귀와 함께 살며 또 소처럼 풀을 먹으며 그의 몸이 하늘 이슬에 젖었으며 지극히 높으신 하나님이 사람 나라를 다스리시며 자기의 뜻대로 누구든지 그 자리에 세우시는 줄을 알기에 이르렀나이다 벨사살이여 왕은 그의 아들이 되어서 이것을 다 알고도 아직도 마음을 낮추지 아니하고 도리어 자신을 하늘의 주재보다 높이며 그의 성전 그릇을 왕 앞으로 가져다가 왕과 귀족들과 왕후들과 후궁들이 다 그것으로 술을 마시고 왕이 또 보지도 듣지도 알지도 못하는 금, 은, 구리, 쇠와 나무, 돌로 만든 신상들을 찬양하고 도리어 왕의 호흡을 주장하시고 왕의 모든 길을 작정하시는 하나님께는 영광을 돌리지 아니한지라 이러므로 그의 앞에서 이 손가락이 나와서 이 글을 기록하였나이다 기록된 글자는 이것이니 곧 메네 메네 데겔 우바르신이라 그 글을 해석하건대 메네는 하나님이 이미 왕의 나라의 시대를 세어서 그것을 끝나게 하셨다 함이요 데겔은 왕을 저울에 달아 보니 부족함이 보였다 함이요 베레스는 왕의 나라가 나뉘어서 메대와 바사 사람에게 준 바 되었다 함이니이다 하니 이에 벨사살이 명하여 그들이 다니엘에게 자주색 옷을 입히게 하며 금 사슬을 그의 목에 걸어 주고 그를 위하여 조서를 내려 나라의 셋째 통치자로 삼으니라 그 날 밤에 갈대아 왕 벨사살이 죽임을 당하였고 메대 사람 다리오가 나라를 얻었는데 그 때에 다리오는 육십이 세였더라",
+   "en": "Then Daniel answered the king, “You may keep your gifts for yourself and give your rewards to someone else. Nevertheless, I will read the writing for the king and tell him what it means. “Your Majesty, the Most High God gave your father Nebuchadnezzar sovereignty and greatness and glory and splendor. Because of the high position he gave him, all the nations and peoples of every language dreaded and feared him. Those the king wanted to put to death, he put to death; those he wanted to spare, he spared; those he wanted to promote, he promoted; and those he wanted to humble, he humbled. But when his heart became arrogant and hardened with pride, he was deposed from his royal throne and stripped of his glory. He was driven away from people and given the mind of an animal; he lived with the wild donkeys and ate grass like the ox; and his body was drenched with the dew of heaven, until he acknowledged that the Most High God is sovereign over all kingdoms on earth and sets over them anyone he wishes. “But you, Belshazzar, his son, have not humbled yourself, though you knew all this. Instead, you have set yourself up against the Lord of heaven. You had the goblets from his temple brought to you, and you and your nobles, your wives and your concubines drank wine from them. You praised the gods of silver and gold, of bronze, iron, wood and stone, which cannot see or hear or understand. But you did not honor the God who holds in his hand your life and all your ways. Therefore he sent the hand that wrote the inscription. “This is the inscription that was written: mene, mene, tekel, parsin “Here is what these words mean: Mene: God has numbered the days of your reign and brought it to an end. Tekel: You have been weighed on the scales and found wanting. Peres: Your kingdom is divided and given to the Medes and Persians.” Then at Belshazzar’s command, Daniel was clothed in purple, a gold chain was placed around his neck, and he was proclaimed the third highest ruler in the kingdom. That very night Belshazzar, king of the Babylonians, was slain, and Darius the Mede took over the kingdom, at the age of sixty-two.",
+   "koVerses": [
+    {
+     "c": 5,
+     "v": 17,
+     "t": "다니엘이 왕에게 대답하여 이르되 왕의 예물은 왕이 친히 가지시며 왕의 상급은 다른 사람에게 주옵소서 그럴지라도 내가 왕을 위하여 이 글을 읽으며 그 해석을 아뢰리이다"
+    },
+    {
+     "c": 5,
+     "v": 18,
+     "t": "왕이여 지극히 높으신 하나님이 왕의 부친 느부갓네살에게 나라와 큰 권세와 영광과 위엄을 주셨고"
+    },
+    {
+     "c": 5,
+     "v": 19,
+     "t": "그에게 큰 권세를 주셨으므로 백성들과 나라들과 언어가 다른 모든 사람들이 그의 앞에서 떨며 두려워하였으며 그는 임의로 죽이며 임의로 살리며 임의로 높이며 임의로 낮추었더니"
+    },
+    {
+     "c": 5,
+     "v": 20,
+     "t": "그가 마음이 높아지며 뜻이 완악하여 교만을 행하므로 그의 왕위가 폐한 바 되며 그의 영광을 빼앗기고"
+    },
+    {
+     "c": 5,
+     "v": 21,
+     "t": "사람 중에서 쫓겨나서 그의 마음이 들짐승의 마음과 같았고 또 들나귀와 함께 살며 또 소처럼 풀을 먹으며 그의 몸이 하늘 이슬에 젖었으며 지극히 높으신 하나님이 사람 나라를 다스리시며 자기의 뜻대로 누구든지 그 자리에 세우시는 줄을 알기에 이르렀나이다"
+    },
+    {
+     "c": 5,
+     "v": 22,
+     "t": "벨사살이여 왕은 그의 아들이 되어서 이것을 다 알고도 아직도 마음을 낮추지 아니하고"
+    },
+    {
+     "c": 5,
+     "v": 23,
+     "t": "도리어 자신을 하늘의 주재보다 높이며 그의 성전 그릇을 왕 앞으로 가져다가 왕과 귀족들과 왕후들과 후궁들이 다 그것으로 술을 마시고 왕이 또 보지도 듣지도 알지도 못하는 금, 은, 구리, 쇠와 나무, 돌로 만든 신상들을 찬양하고 도리어 왕의 호흡을 주장하시고 왕의 모든 길을 작정하시는 하나님께는 영광을 돌리지 아니한지라"
+    },
+    {
+     "c": 5,
+     "v": 24,
+     "t": "이러므로 그의 앞에서 이 손가락이 나와서 이 글을 기록하였나이다"
+    },
+    {
+     "c": 5,
+     "v": 25,
+     "t": "기록된 글자는 이것이니 곧 메네 메네 데겔 우바르신이라"
+    },
+    {
+     "c": 5,
+     "v": 26,
+     "t": "그 글을 해석하건대 메네는 하나님이 이미 왕의 나라의 시대를 세어서 그것을 끝나게 하셨다 함이요"
+    },
+    {
+     "c": 5,
+     "v": 27,
+     "t": "데겔은 왕을 저울에 달아 보니 부족함이 보였다 함이요"
+    },
+    {
+     "c": 5,
+     "v": 28,
+     "t": "베레스는 왕의 나라가 나뉘어서 메대와 바사 사람에게 준 바 되었다 함이니이다 하니"
+    },
+    {
+     "c": 5,
+     "v": 29,
+     "t": "이에 벨사살이 명하여 그들이 다니엘에게 자주색 옷을 입히게 하며 금 사슬을 그의 목에 걸어 주고 그를 위하여 조서를 내려 나라의 셋째 통치자로 삼으니라"
+    },
+    {
+     "c": 5,
+     "v": 30,
+     "t": "그 날 밤에 갈대아 왕 벨사살이 죽임을 당하였고"
+    },
+    {
+     "c": 5,
+     "v": 31,
+     "t": "메대 사람 다리오가 나라를 얻었는데 그 때에 다리오는 육십이 세였더라"
+    }
+   ],
+   "enVerses": [
+    {
+     "c": 5,
+     "v": 17,
+     "t": "Then Daniel answered the king, “You may keep your gifts for yourself and give your rewards to someone else. Nevertheless, I will read the writing for the king and tell him what it means."
+    },
+    {
+     "c": 5,
+     "v": 18,
+     "t": "“Your Majesty, the Most High God gave your father Nebuchadnezzar sovereignty and greatness and glory and splendor."
+    },
+    {
+     "c": 5,
+     "v": 19,
+     "t": "Because of the high position he gave him, all the nations and peoples of every language dreaded and feared him. Those the king wanted to put to death, he put to death; those he wanted to spare, he spared; those he wanted to promote, he promoted; and those he wanted to humble, he humbled."
+    },
+    {
+     "c": 5,
+     "v": 20,
+     "t": "But when his heart became arrogant and hardened with pride, he was deposed from his royal throne and stripped of his glory."
+    },
+    {
+     "c": 5,
+     "v": 21,
+     "t": "He was driven away from people and given the mind of an animal; he lived with the wild donkeys and ate grass like the ox; and his body was drenched with the dew of heaven, until he acknowledged that the Most High God is sovereign over all kingdoms on earth and sets over them anyone he wishes."
+    },
+    {
+     "c": 5,
+     "v": 22,
+     "t": "“But you, Belshazzar, his son, have not humbled yourself, though you knew all this."
+    },
+    {
+     "c": 5,
+     "v": 23,
+     "t": "Instead, you have set yourself up against the Lord of heaven. You had the goblets from his temple brought to you, and you and your nobles, your wives and your concubines drank wine from them. You praised the gods of silver and gold, of bronze, iron, wood and stone, which cannot see or hear or understand. But you did not honor the God who holds in his hand your life and all your ways."
+    },
+    {
+     "c": 5,
+     "v": 24,
+     "t": "Therefore he sent the hand that wrote the inscription."
+    },
+    {
+     "c": 5,
+     "v": 25,
+     "t": "“This is the inscription that was written: mene, mene, tekel, parsin"
+    },
+    {
+     "c": 5,
+     "v": 26,
+     "t": "“Here is what these words mean: Mene: God has numbered the days of your reign and brought it to an end."
+    },
+    {
+     "c": 5,
+     "v": 27,
+     "t": "Tekel: You have been weighed on the scales and found wanting."
+    },
+    {
+     "c": 5,
+     "v": 28,
+     "t": "Peres: Your kingdom is divided and given to the Medes and Persians.”"
+    },
+    {
+     "c": 5,
+     "v": 29,
+     "t": "Then at Belshazzar’s command, Daniel was clothed in purple, a gold chain was placed around his neck, and he was proclaimed the third highest ruler in the kingdom."
+    },
+    {
+     "c": 5,
+     "v": 30,
+     "t": "That very night Belshazzar, king of the Babylonians, was slain,"
+    },
+    {
+     "c": 5,
+     "v": 31,
+     "t": "and Darius the Mede took over the kingdom, at the age of sixty-two."
+    }
+   ],
+   "order": 3,
+   "source": "신비한 글자 (2026-12-05)"
+  },
+  {
+   "id": "jdg19-27-30",
+   "title": "영향력 없는 공동체",
+   "date": "2026-12-04",
+   "speaker": "임헌규 담임목사",
+   "worship": "2026-12-04 금요예배",
+   "ref": "사사기 19:27-30",
+   "koVersion": "개역개정",
+   "enVersion": "NIV",
+   "ko": "그의 주인이 일찍이 일어나 집 문을 열고 떠나고자 하더니 그 여인이 집 문에 엎드러져 있고 그의 두 손이 문지방에 있는 것을 보고 그에게 이르되 일어나라 우리가 떠나가자 하나 아무 대답이 없는지라 이에 그의 시체를 나귀에 싣고 행하여 자기 곳에 돌아가서 그 집에 이르러서는 칼을 가지고 자기 첩의 시체를 거두어 그 마디를 찍어 열두 덩이에 나누고 그것을 이스라엘 사방에 두루 보내매 그것을 보는 자가 다 이르되 이스라엘 자손이 애굽 땅에서 올라온 날부터 오늘까지 이런 일은 일어나지도 아니하였고 보지도 못하였도다 이 일을 생각하고 상의한 후에 말하자 하니라",
+   "en": "When her master got up in the morning and opened the door of the house and stepped out to continue on his way, there lay his concubine, fallen in the doorway of the house, with her hands on the threshold. He said to her, “Get up; let’s go.” But there was no answer. Then the man put her on his donkey and set out for home. When he reached home, he took a knife and cut up his concubine, limb by limb, into twelve parts and sent them into all the areas of Israel. Everyone who saw it was saying to one another, “Such a thing has never been seen or done, not since the day the Israelites came up out of Egypt. Just imagine! We must do something! So speak up!”",
+   "koVerses": [
+    {
+     "c": 19,
+     "v": 27,
+     "t": "그의 주인이 일찍이 일어나 집 문을 열고 떠나고자 하더니 그 여인이 집 문에 엎드러져 있고 그의 두 손이 문지방에 있는 것을 보고"
+    },
+    {
+     "c": 19,
+     "v": 28,
+     "t": "그에게 이르되 일어나라 우리가 떠나가자 하나 아무 대답이 없는지라 이에 그의 시체를 나귀에 싣고 행하여 자기 곳에 돌아가서"
+    },
+    {
+     "c": 19,
+     "v": 29,
+     "t": "그 집에 이르러서는 칼을 가지고 자기 첩의 시체를 거두어 그 마디를 찍어 열두 덩이에 나누고 그것을 이스라엘 사방에 두루 보내매"
+    },
+    {
+     "c": 19,
+     "v": 30,
+     "t": "그것을 보는 자가 다 이르되 이스라엘 자손이 애굽 땅에서 올라온 날부터 오늘까지 이런 일은 일어나지도 아니하였고 보지도 못하였도다 이 일을 생각하고 상의한 후에 말하자 하니라"
+    }
+   ],
+   "enVerses": [
+    {
+     "c": 19,
+     "v": 27,
+     "t": "When her master got up in the morning and opened the door of the house and stepped out to continue on his way, there lay his concubine, fallen in the doorway of the house, with her hands on the threshold."
+    },
+    {
+     "c": 19,
+     "v": 28,
+     "t": "He said to her, “Get up; let’s go.” But there was no answer. Then the man put her on his donkey and set out for home."
+    },
+    {
+     "c": 19,
+     "v": 29,
+     "t": "When he reached home, he took a knife and cut up his concubine, limb by limb, into twelve parts and sent them into all the areas of Israel."
+    },
+    {
+     "c": 19,
+     "v": 30,
+     "t": "Everyone who saw it was saying to one another, “Such a thing has never been seen or done, not since the day the Israelites came up out of Egypt. Just imagine! We must do something! So speak up!”"
+    }
+   ],
+   "order": 4,
+   "source": "영향력 없는 공동체 (2026-12-04)"
+  },
+  {
+   "id": "mat4-1-11",
+   "title": "대가를 지불하라",
+   "date": "2026-12-03",
+   "speaker": "임헌규 담임목사",
+   "worship": "2026-12-03 목요예배",
+   "ref": "마태복음 4:1-11",
+   "koVersion": "개역개정",
+   "enVersion": "NIV",
+   "ko": "그 때에 예수께서 성령에게 이끌리어 마귀에게 시험을 받으러 광야로 가사 사십 일을 밤낮으로 금식하신 후에 주리신지라 시험하는 자가 예수께 나아와서 이르되 네가 만일 하나님의 아들이어든 명하여 이 돌들로 떡덩이가 되게 하라 예수께서 대답하여 이르시되 기록되었으되 사람이 떡으로만 살 것이 아니요 하나님의 입으로부터 나오는 모든 말씀으로 살 것이라 하였느니라 하시니 이에 마귀가 예수를 거룩한 성으로 데려다가 성전 꼭대기에 세우고 이르되 네가 만일 하나님의 아들이어든 뛰어내리라 기록되었으되 그가 너를 위하여 그의 사자들을 명하시리니 그들이 손으로 너를 받들어 발이 돌에 부딪치지 않게 하리로다 하였느니라 예수께서 이르시되 또 기록되었으되 주 너의 하나님을 시험하지 말라 하였느니라 하시니 마귀가 또 그를 데리고 지극히 높은 산으로 가서 천하 만국과 그 영광을 보여 이르되 만일 내게 엎드려 경배하면 이 모든 것을 네게 주리라 이에 예수께서 말씀하시되 사탄아 물러가라 기록되었으되 주 너의 하나님께 경배하고 다만 그를 섬기라 하였느니라 이에 마귀는 예수를 떠나고 천사들이 나아와서 수종드니라",
+   "en": "Then Jesus was led by the Spirit into the wilderness to be tempted by the devil. After fasting forty days and forty nights, he was hungry. The tempter came to him and said, “If you are the Son of God, tell these stones to become bread.” Jesus answered, “It is written: ‘Man shall not live on bread alone, but on every word that comes from the mouth of God.’” Then the devil took him to the holy city and had him stand on the highest point of the temple. “If you are the Son of God,” he said, “throw yourself down. For it is written: “‘He will command his angels concerning you, and they will lift you up in their hands, so that you will not strike your foot against a stone.’” Jesus answered him, “It is also written: ‘Do not put the Lord your God to the test.’” Again, the devil took him to a very high mountain and showed him all the kingdoms of the world and their splendor. “All this I will give you,” he said, “if you will bow down and worship me.” Jesus said to him, “Away from me, Satan! For it is written: ‘Worship the Lord your God, and serve him only.’” Then the devil left him, and angels came and attended him.",
+   "koVerses": [
+    {
+     "c": 4,
+     "v": 1,
+     "t": "그 때에 예수께서 성령에게 이끌리어 마귀에게 시험을 받으러 광야로 가사"
+    },
+    {
+     "c": 4,
+     "v": 2,
+     "t": "사십 일을 밤낮으로 금식하신 후에 주리신지라"
+    },
+    {
+     "c": 4,
+     "v": 3,
+     "t": "시험하는 자가 예수께 나아와서 이르되 네가 만일 하나님의 아들이어든 명하여 이 돌들로 떡덩이가 되게 하라"
+    },
+    {
+     "c": 4,
+     "v": 4,
+     "t": "예수께서 대답하여 이르시되 기록되었으되 사람이 떡으로만 살 것이 아니요 하나님의 입으로부터 나오는 모든 말씀으로 살 것이라 하였느니라 하시니"
+    },
+    {
+     "c": 4,
+     "v": 5,
+     "t": "이에 마귀가 예수를 거룩한 성으로 데려다가 성전 꼭대기에 세우고"
+    },
+    {
+     "c": 4,
+     "v": 6,
+     "t": "이르되 네가 만일 하나님의 아들이어든 뛰어내리라 기록되었으되 그가 너를 위하여 그의 사자들을 명하시리니 그들이 손으로 너를 받들어 발이 돌에 부딪치지 않게 하리로다 하였느니라"
+    },
+    {
+     "c": 4,
+     "v": 7,
+     "t": "예수께서 이르시되 또 기록되었으되 주 너의 하나님을 시험하지 말라 하였느니라 하시니"
+    },
+    {
+     "c": 4,
+     "v": 8,
+     "t": "마귀가 또 그를 데리고 지극히 높은 산으로 가서 천하 만국과 그 영광을 보여"
+    },
+    {
+     "c": 4,
+     "v": 9,
+     "t": "이르되 만일 내게 엎드려 경배하면 이 모든 것을 네게 주리라"
+    },
+    {
+     "c": 4,
+     "v": 10,
+     "t": "이에 예수께서 말씀하시되 사탄아 물러가라 기록되었으되 주 너의 하나님께 경배하고 다만 그를 섬기라 하였느니라"
+    },
+    {
+     "c": 4,
+     "v": 11,
+     "t": "이에 마귀는 예수를 떠나고 천사들이 나아와서 수종드니라"
+    }
+   ],
+   "enVerses": [
+    {
+     "c": 4,
+     "v": 1,
+     "t": "Then Jesus was led by the Spirit into the wilderness to be tempted by the devil."
+    },
+    {
+     "c": 4,
+     "v": 2,
+     "t": "After fasting forty days and forty nights, he was hungry."
+    },
+    {
+     "c": 4,
+     "v": 3,
+     "t": "The tempter came to him and said, “If you are the Son of God, tell these stones to become bread.”"
+    },
+    {
+     "c": 4,
+     "v": 4,
+     "t": "Jesus answered, “It is written: ‘Man shall not live on bread alone, but on every word that comes from the mouth of God.’”"
+    },
+    {
+     "c": 4,
+     "v": 5,
+     "t": "Then the devil took him to the holy city and had him stand on the highest point of the temple."
+    },
+    {
+     "c": 4,
+     "v": 6,
+     "t": "“If you are the Son of God,” he said, “throw yourself down. For it is written: “‘He will command his angels concerning you, and they will lift you up in their hands, so that you will not strike your foot against a stone.’”"
+    },
+    {
+     "c": 4,
+     "v": 7,
+     "t": "Jesus answered him, “It is also written: ‘Do not put the Lord your God to the test.’”"
+    },
+    {
+     "c": 4,
+     "v": 8,
+     "t": "Again, the devil took him to a very high mountain and showed him all the kingdoms of the world and their splendor."
+    },
+    {
+     "c": 4,
+     "v": 9,
+     "t": "“All this I will give you,” he said, “if you will bow down and worship me.”"
+    },
+    {
+     "c": 4,
+     "v": 10,
+     "t": "Jesus said to him, “Away from me, Satan! For it is written: ‘Worship the Lord your God, and serve him only.’”"
+    },
+    {
+     "c": 4,
+     "v": 11,
+     "t": "Then the devil left him, and angels came and attended him."
+    }
+   ],
+   "order": 5,
+   "source": "대가를 지불하라 (2026-12-03) · 낮아짐이 이긴다 (2026-11-26) · 시험을 이겨라 (2026-11-19)"
+  },
+  {
+   "id": "2ki8-7-15",
+   "title": "세상 방법으로도 일하시다",
+   "date": "2026-12-02",
+   "speaker": "임헌규 담임목사",
+   "worship": "2026-12-02 수요예배",
+   "ref": "열왕기하 8:7-15",
+   "koVersion": "개역개정",
+   "enVersion": "NIV",
+   "ko": "엘리사가 다메섹에 갔을 때에 아람 왕 벤하닷이 병들었더니 왕에게 들리기를 이르되 하나님의 사람이 여기 이르렀나이다 하니 왕이 하사엘에게 이르되 너는 손에 예물을 가지고 가서 하나님의 사람을 맞이하고 내가 이 병에서 살아나겠는지 그를 통하여 여호와께 물으라 하사엘이 그를 맞이하러 갈새 다메섹의 모든 좋은 물품으로 예물을 삼아 가지고 낙타 사십 마리에 싣고 나아가서 그의 앞에 서서 이르되 당신의 아들 아람 왕 벤하닷이 나를 당신에게 보내 이르되 나의 이 병이 낫겠나이까 하더이다 하니 엘리사가 이르되 너는 가서 그에게 말하기를 왕이 반드시 나으리라 하라 그러나 여호와께서 그가 반드시 죽으리라고 내게 알게 하셨느니라 하고 하나님의 사람이 그가 부끄러워하기까지 그의 얼굴을 쏘아보다가 우니 하사엘이 이르되 내 주여 어찌하여 우시나이까 하는지라 대답하되 네가 이스라엘 자손에게 행할 모든 악을 내가 앎이라 네가 그들의 성에 불을 지르며 장정을 칼로 죽이며 어린 아이를 메치며 아이 밴 부녀를 가르리라 하니 하사엘이 이르되 당신의 개 같은 종이 무엇이기에 이런 큰일을 행하오리이까 하더라 엘리사가 대답하되 여호와께서 네가 아람 왕이 될 것을 내게 알게 하셨느니라 하더라 그가 엘리사를 떠나가서 그의 주인에게 나아가니 왕이 그에게 묻되 엘리사가 네게 무슨 말을 하더냐 하니 대답하되 그가 내게 이르기를 왕이 반드시 살아나시리이다 하더이다 하더라 그 이튿날에 하사엘이 이불을 물에 적시어 왕의 얼굴에 덮으매 왕이 죽은지라 그가 대신하여 왕이 되니라",
+   "en": "Elisha went to Damascus, and Ben-Hadad king of Aram was ill. When the king was told, “The man of God has come all the way up here,” he said to Hazael, “Take a gift with you and go to meet the man of God. Consult the Lord through him; ask him, ‘Will I recover from this illness?’” Hazael went to meet Elisha, taking with him as a gift forty camel-loads of all the finest wares of Damascus. He went in and stood before him, and said, “Your son Ben-Hadad king of Aram has sent me to ask, ‘Will I recover from this illness?’” Elisha answered, “Go and say to him, ‘You will certainly recover.’ Nevertheless, the Lord has revealed to me that he will in fact die.” He stared at him with a fixed gaze until Hazael was embarrassed. Then the man of God began to weep. “Why is my lord weeping?” asked Hazael. “Because I know the harm you will do to the Israelites,” he answered. “You will set fire to their fortified places, kill their young men with the sword, dash their little children to the ground, and rip open their pregnant women.” Hazael said, “How could your servant, a mere dog, accomplish such a feat?” “The Lord has shown me that you will become king of Aram,” answered Elisha. Then Hazael left Elisha and returned to his master. When Ben-Hadad asked, “What did Elisha say to you?” Hazael replied, “He told me that you would certainly recover.” But the next day he took a thick cloth, soaked it in water and spread it over the king’s face, so that he died. Then Hazael succeeded him as king.",
+   "koVerses": [
+    {
+     "c": 8,
+     "v": 7,
+     "t": "엘리사가 다메섹에 갔을 때에 아람 왕 벤하닷이 병들었더니 왕에게 들리기를 이르되 하나님의 사람이 여기 이르렀나이다 하니"
+    },
+    {
+     "c": 8,
+     "v": 8,
+     "t": "왕이 하사엘에게 이르되 너는 손에 예물을 가지고 가서 하나님의 사람을 맞이하고 내가 이 병에서 살아나겠는지 그를 통하여 여호와께 물으라"
+    },
+    {
+     "c": 8,
+     "v": 9,
+     "t": "하사엘이 그를 맞이하러 갈새 다메섹의 모든 좋은 물품으로 예물을 삼아 가지고 낙타 사십 마리에 싣고 나아가서 그의 앞에 서서 이르되 당신의 아들 아람 왕 벤하닷이 나를 당신에게 보내 이르되 나의 이 병이 낫겠나이까 하더이다 하니"
+    },
+    {
+     "c": 8,
+     "v": 10,
+     "t": "엘리사가 이르되 너는 가서 그에게 말하기를 왕이 반드시 나으리라 하라 그러나 여호와께서 그가 반드시 죽으리라고 내게 알게 하셨느니라 하고"
+    },
+    {
+     "c": 8,
+     "v": 11,
+     "t": "하나님의 사람이 그가 부끄러워하기까지 그의 얼굴을 쏘아보다가 우니"
+    },
+    {
+     "c": 8,
+     "v": 12,
+     "t": "하사엘이 이르되 내 주여 어찌하여 우시나이까 하는지라 대답하되 네가 이스라엘 자손에게 행할 모든 악을 내가 앎이라 네가 그들의 성에 불을 지르며 장정을 칼로 죽이며 어린 아이를 메치며 아이 밴 부녀를 가르리라 하니"
+    },
+    {
+     "c": 8,
+     "v": 13,
+     "t": "하사엘이 이르되 당신의 개 같은 종이 무엇이기에 이런 큰일을 행하오리이까 하더라 엘리사가 대답하되 여호와께서 네가 아람 왕이 될 것을 내게 알게 하셨느니라 하더라"
+    },
+    {
+     "c": 8,
+     "v": 14,
+     "t": "그가 엘리사를 떠나가서 그의 주인에게 나아가니 왕이 그에게 묻되 엘리사가 네게 무슨 말을 하더냐 하니 대답하되 그가 내게 이르기를 왕이 반드시 살아나시리이다 하더이다 하더라"
+    },
+    {
+     "c": 8,
+     "v": 15,
+     "t": "그 이튿날에 하사엘이 이불을 물에 적시어 왕의 얼굴에 덮으매 왕이 죽은지라 그가 대신하여 왕이 되니라"
+    }
+   ],
+   "enVerses": [
+    {
+     "c": 8,
+     "v": 7,
+     "t": "Elisha went to Damascus, and Ben-Hadad king of Aram was ill. When the king was told, “The man of God has come all the way up here,”"
+    },
+    {
+     "c": 8,
+     "v": 8,
+     "t": "he said to Hazael, “Take a gift with you and go to meet the man of God. Consult the Lord through him; ask him, ‘Will I recover from this illness?’”"
+    },
+    {
+     "c": 8,
+     "v": 9,
+     "t": "Hazael went to meet Elisha, taking with him as a gift forty camel-loads of all the finest wares of Damascus. He went in and stood before him, and said, “Your son Ben-Hadad king of Aram has sent me to ask, ‘Will I recover from this illness?’”"
+    },
+    {
+     "c": 8,
+     "v": 10,
+     "t": "Elisha answered, “Go and say to him, ‘You will certainly recover.’ Nevertheless, the Lord has revealed to me that he will in fact die.”"
+    },
+    {
+     "c": 8,
+     "v": 11,
+     "t": "He stared at him with a fixed gaze until Hazael was embarrassed. Then the man of God began to weep."
+    },
+    {
+     "c": 8,
+     "v": 12,
+     "t": "“Why is my lord weeping?” asked Hazael. “Because I know the harm you will do to the Israelites,” he answered. “You will set fire to their fortified places, kill their young men with the sword, dash their little children to the ground, and rip open their pregnant women.”"
+    },
+    {
+     "c": 8,
+     "v": 13,
+     "t": "Hazael said, “How could your servant, a mere dog, accomplish such a feat?” “The Lord has shown me that you will become king of Aram,” answered Elisha."
+    },
+    {
+     "c": 8,
+     "v": 14,
+     "t": "Then Hazael left Elisha and returned to his master. When Ben-Hadad asked, “What did Elisha say to you?” Hazael replied, “He told me that you would certainly recover.”"
+    },
+    {
+     "c": 8,
+     "v": 15,
+     "t": "But the next day he took a thick cloth, soaked it in water and spread it over the king’s face, so that he died. Then Hazael succeeded him as king."
+    }
+   ],
+   "order": 6,
+   "source": "세상 방법으로도 일하시다 (2026-12-02)"
+  },
+  {
+   "id": "mat6-21-24",
+   "title": "하나에 집중하라",
+   "date": "2026-11-29",
+   "speaker": "임헌규 담임목사",
+   "worship": "2026-11-29 주일예배",
+   "ref": "마태복음 6:21-24",
+   "koVersion": "개역개정",
+   "enVersion": "NIV",
+   "ko": "네 보물 있는 그 곳에는 네 마음도 있느니라 눈은 몸의 등불이니 그러므로 네 눈이 성하면 온 몸이 밝을 것이요 눈이 나쁘면 온 몸이 어두울 것이니 그러므로 네게 있는 빛이 어두우면 그 어둠이 얼마나 더하겠느냐 한 사람이 두 주인을 섬기지 못할 것이니 혹 이를 미워하고 저를 사랑하거나 혹 이를 중히 여기고 저를 경히 여김이라 너희가 하나님과 재물을 겸하여 섬기지 못하느니라",
+   "en": "For where your treasure is, there your heart will be also. “The eye is the lamp of the body. If your eyes are healthy, your whole body will be full of light. But if your eyes are unhealthy, your whole body will be full of darkness. If then the light within you is darkness, how great is that darkness! “No one can serve two masters. Either you will hate the one and love the other, or you will be devoted to the one and despise the other. You cannot serve both God and money.",
+   "koVerses": [
+    {
+     "c": 6,
+     "v": 21,
+     "t": "네 보물 있는 그 곳에는 네 마음도 있느니라"
+    },
+    {
+     "c": 6,
+     "v": 22,
+     "t": "눈은 몸의 등불이니 그러므로 네 눈이 성하면 온 몸이 밝을 것이요"
+    },
+    {
+     "c": 6,
+     "v": 23,
+     "t": "눈이 나쁘면 온 몸이 어두울 것이니 그러므로 네게 있는 빛이 어두우면 그 어둠이 얼마나 더하겠느냐"
+    },
+    {
+     "c": 6,
+     "v": 24,
+     "t": "한 사람이 두 주인을 섬기지 못할 것이니 혹 이를 미워하고 저를 사랑하거나 혹 이를 중히 여기고 저를 경히 여김이라 너희가 하나님과 재물을 겸하여 섬기지 못하느니라"
+    }
+   ],
+   "enVerses": [
+    {
+     "c": 6,
+     "v": 21,
+     "t": "For where your treasure is, there your heart will be also."
+    },
+    {
+     "c": 6,
+     "v": 22,
+     "t": "“The eye is the lamp of the body. If your eyes are healthy, your whole body will be full of light."
+    },
+    {
+     "c": 6,
+     "v": 23,
+     "t": "But if your eyes are unhealthy, your whole body will be full of darkness. If then the light within you is darkness, how great is that darkness!"
+    },
+    {
+     "c": 6,
+     "v": 24,
+     "t": "“No one can serve two masters. Either you will hate the one and love the other, or you will be devoted to the one and despise the other. You cannot serve both God and money."
+    }
+   ],
+   "order": 7,
+   "source": "하나에 집중하라 (2026-11-29)"
+  },
+  {
+   "id": "dan4-19-37",
+   "title": "이기시는 하나님",
+   "date": "2026-11-28",
+   "speaker": "임헌규 담임목사",
+   "worship": "2026-11-28 토요예배",
+   "ref": "다니엘 4:19-37",
+   "koVersion": "개역개정",
+   "enVersion": "NIV",
+   "ko": "벨드사살이라 이름한 다니엘이 한동안 놀라며 마음으로 번민하는지라 왕이 그에게 말하여 이르기를 벨드사살아 너는 이 꿈과 그 해석으로 말미암아 번민할 것이 아니니라 벨드사살이 대답하여 이르되 내 주여 그 꿈은 왕을 미워하는 자에게 응하며 그 해석은 왕의 대적에게 응하기를 원하나이다 왕께서 보신 그 나무가 자라서 견고하여지고 그 높이는 하늘에 닿았으니 땅 끝에서도 보이겠고 그 잎사귀는 아름답고 그 열매는 많아서 만민의 먹을 것이 될 만하고 들짐승은 그 아래에 살며 공중에 나는 새는 그 가지에 깃들었나이다 왕이여 이 나무는 곧 왕이시라 이는 왕이 자라서 견고하여지고 창대하사 하늘에 닿으시며 권세는 땅 끝까지 미치심이니이다 왕이 보신즉 한 순찰자, 한 거룩한 자가 하늘에서 내려와서 이르기를 그 나무를 베어 없애라 그러나 그 뿌리의 그루터기는 땅에 남겨 두고 쇠와 놋줄로 동이고 그것을 들 풀 가운데에 두라 그것이 하늘 이슬에 젖고 또 들짐승들과 더불어 제 몫을 얻으며 일곱 때를 지내리라 하였나이다 왕이여 그 해석은 이러하니이다 곧 지극히 높으신 이가 명령하신 것이 내 주 왕에게 미칠 것이라 왕이 사람에게서 쫓겨나서 들짐승과 함께 살며 소처럼 풀을 먹으며 하늘 이슬에 젖을 것이요 이와 같이 일곱 때를 지낼 것이라 그 때에 지극히 높으신 이가 사람의 나라를 다스리시며 자기의 뜻대로 그것을 누구에게든지 주시는 줄을 아시리이다 또 그들이 그 나무뿌리의 그루터기를 남겨 두라 하였은즉 하나님이 다스리시는 줄을 왕이 깨달은 후에야 왕의 나라가 견고하리이다 그런즉 왕이여 내가 아뢰는 것을 받으시고 공의를 행함으로 죄를 사하고 가난한 자를 긍휼히 여김으로 죄악을 사하소서 그리하시면 왕의 평안함이 혹시 장구하리이다 하니라 이 모든 일이 다 나 느부갓네살 왕에게 임하였느니라 열두 달이 지난 후에 내가 바벨론 왕궁 지붕에서 거닐새 나 왕이 말하여 이르되 이 큰 바벨론은 내가 능력과 권세로 건설하여 나의 도성으로 삼고 이것으로 내 위엄의 영광을 나타낸 것이 아니냐 하였더니 이 말이 아직도 나 왕의 입에 있을 때에 하늘에서 소리가 내려 이르되 느부갓네살 왕아 네게 말하노니 나라의 왕위가 네게서 떠났느니라 네가 사람에게서 쫓겨나서 들짐승과 함께 살면서 소처럼 풀을 먹을 것이요 이와 같이 일곱 때를 지내서 지극히 높으신 이가 사람의 나라를 다스리시며 자기의 뜻대로 그것을 누구에게든지 주시는 줄을 알기까지 이르리라 하더라 바로 그 때에 이 일이 나 느부갓네살에게 응하므로 내가 사람에게 쫓겨나서 소처럼 풀을 먹으며 몸이 하늘 이슬에 젖고 머리털이 독수리 털과 같이 자랐고 손톱은 새 발톱과 같이 되었더라 그 기한이 차매 나 느부갓네살이 하늘을 우러러 보았더니 내 총명이 다시 내게로 돌아온지라 이에 내가 지극히 높으신 이에게 감사하며 영생하시는 이를 찬양하고 경배하였나니 그 권세는 영원한 권세요 그 나라는 대대에 이르리로다 땅의 모든 사람들을 없는 것 같이 여기시며 하늘의 군대에게든지 땅의 사람에게든지 그는 자기 뜻대로 행하시나니 그의 손을 금하든지 혹시 이르기를 네가 무엇을 하느냐고 할 자가 아무도 없도다 그 때에 내 총명이 내게로 돌아왔고 또 내 나라의 영광에 대하여도 내 위엄과 광명이 내게로 돌아왔고 또 나의 모사들과 관원들이 내게 찾아오니 내가 내 나라에서 다시 세움을 받고 또 지극한 위세가 내게 더하였느니라 그러므로 지금 나 느부갓네살은 하늘의 왕을 찬양하며 칭송하며 경배하노니 그의 일이 다 진실하고 그의 행하심이 의로우시므로 교만하게 행하는 자를 그가 능히 낮추심이라",
+   "en": "Then Daniel (also called Belteshazzar) was greatly perplexed for a time, and his thoughts terrified him. So the king said, “Belteshazzar, do not let the dream or its meaning alarm you.” Belteshazzar answered, “My lord, if only the dream applied to your enemies and its meaning to your adversaries! The tree you saw, which grew large and strong, with its top touching the sky, visible to the whole earth, with beautiful leaves and abundant fruit, providing food for all, giving shelter to the wild animals, and having nesting places in its branches for the birds— Your Majesty, you are that tree! You have become great and strong; your greatness has grown until it reaches the sky, and your dominion extends to distant parts of the earth. “Your Majesty saw a holy one, a messenger, coming down from heaven and saying, ‘Cut down the tree and destroy it, but leave the stump, bound with iron and bronze, in the grass of the field, while its roots remain in the ground. Let him be drenched with the dew of heaven; let him live with the wild animals, until seven times pass by for him.’ “This is the interpretation, Your Majesty, and this is the decree the Most High has issued against my lord the king: You will be driven away from people and will live with the wild animals; you will eat grass like the ox and be drenched with the dew of heaven. Seven times will pass by for you until you acknowledge that the Most High is sovereign over all kingdoms on earth and gives them to anyone he wishes. The command to leave the stump of the tree with its roots means that your kingdom will be restored to you when you acknowledge that Heaven rules. Therefore, Your Majesty, be pleased to accept my advice: Renounce your sins by doing what is right, and your wickedness by being kind to the oppressed. It may be that then your prosperity will continue.” All this happened to King Nebuchadnezzar. Twelve months later, as the king was walking on the roof of the royal palace of Babylon, he said, “Is not this the great Babylon I have built as the royal residence, by my mighty power and for the glory of my majesty?” Even as the words were on his lips, a voice came from heaven, “This is what is decreed for you, King Nebuchadnezzar: Your royal authority has been taken from you. You will be driven away from people and will live with the wild animals; you will eat grass like the ox. Seven times will pass by for you until you acknowledge that the Most High is sovereign over all kingdoms on earth and gives them to anyone he wishes.” Immediately what had been said about Nebuchadnezzar was fulfilled. He was driven away from people and ate grass like the ox. His body was drenched with the dew of heaven until his hair grew like the feathers of an eagle and his nails like the claws of a bird. At the end of that time, I, Nebuchadnezzar, raised my eyes toward heaven, and my sanity was restored. Then I praised the Most High; I honored and glorified him who lives forever. His dominion is an eternal dominion; his kingdom endures from generation to generation. All the peoples of the earth are regarded as nothing. He does as he pleases with the powers of heaven and the peoples of the earth. No one can hold back his hand or say to him: “What have you done?” At the same time that my sanity was restored, my honor and splendor were returned to me for the glory of my kingdom. My advisers and nobles sought me out, and I was restored to my throne and became even greater than before. Now I, Nebuchadnezzar, praise and exalt and glorify the King of heaven, because everything he does is right and all his ways are just. And those who walk in pride he is able to humble.",
+   "koVerses": [
+    {
+     "c": 4,
+     "v": 19,
+     "t": "벨드사살이라 이름한 다니엘이 한동안 놀라며 마음으로 번민하는지라 왕이 그에게 말하여 이르기를 벨드사살아 너는 이 꿈과 그 해석으로 말미암아 번민할 것이 아니니라 벨드사살이 대답하여 이르되 내 주여 그 꿈은 왕을 미워하는 자에게 응하며 그 해석은 왕의 대적에게 응하기를 원하나이다"
+    },
+    {
+     "c": 4,
+     "v": 20,
+     "t": "왕께서 보신 그 나무가 자라서 견고하여지고 그 높이는 하늘에 닿았으니 땅 끝에서도 보이겠고"
+    },
+    {
+     "c": 4,
+     "v": 21,
+     "t": "그 잎사귀는 아름답고 그 열매는 많아서 만민의 먹을 것이 될 만하고 들짐승은 그 아래에 살며 공중에 나는 새는 그 가지에 깃들었나이다"
+    },
+    {
+     "c": 4,
+     "v": 22,
+     "t": "왕이여 이 나무는 곧 왕이시라 이는 왕이 자라서 견고하여지고 창대하사 하늘에 닿으시며 권세는 땅 끝까지 미치심이니이다"
+    },
+    {
+     "c": 4,
+     "v": 23,
+     "t": "왕이 보신즉 한 순찰자, 한 거룩한 자가 하늘에서 내려와서 이르기를 그 나무를 베어 없애라 그러나 그 뿌리의 그루터기는 땅에 남겨 두고 쇠와 놋줄로 동이고 그것을 들 풀 가운데에 두라 그것이 하늘 이슬에 젖고 또 들짐승들과 더불어 제 몫을 얻으며 일곱 때를 지내리라 하였나이다"
+    },
+    {
+     "c": 4,
+     "v": 24,
+     "t": "왕이여 그 해석은 이러하니이다 곧 지극히 높으신 이가 명령하신 것이 내 주 왕에게 미칠 것이라"
+    },
+    {
+     "c": 4,
+     "v": 25,
+     "t": "왕이 사람에게서 쫓겨나서 들짐승과 함께 살며 소처럼 풀을 먹으며 하늘 이슬에 젖을 것이요 이와 같이 일곱 때를 지낼 것이라 그 때에 지극히 높으신 이가 사람의 나라를 다스리시며 자기의 뜻대로 그것을 누구에게든지 주시는 줄을 아시리이다"
+    },
+    {
+     "c": 4,
+     "v": 26,
+     "t": "또 그들이 그 나무뿌리의 그루터기를 남겨 두라 하였은즉 하나님이 다스리시는 줄을 왕이 깨달은 후에야 왕의 나라가 견고하리이다"
+    },
+    {
+     "c": 4,
+     "v": 27,
+     "t": "그런즉 왕이여 내가 아뢰는 것을 받으시고 공의를 행함으로 죄를 사하고 가난한 자를 긍휼히 여김으로 죄악을 사하소서 그리하시면 왕의 평안함이 혹시 장구하리이다 하니라"
+    },
+    {
+     "c": 4,
+     "v": 28,
+     "t": "이 모든 일이 다 나 느부갓네살 왕에게 임하였느니라"
+    },
+    {
+     "c": 4,
+     "v": 29,
+     "t": "열두 달이 지난 후에 내가 바벨론 왕궁 지붕에서 거닐새"
+    },
+    {
+     "c": 4,
+     "v": 30,
+     "t": "나 왕이 말하여 이르되 이 큰 바벨론은 내가 능력과 권세로 건설하여 나의 도성으로 삼고 이것으로 내 위엄의 영광을 나타낸 것이 아니냐 하였더니"
+    },
+    {
+     "c": 4,
+     "v": 31,
+     "t": "이 말이 아직도 나 왕의 입에 있을 때에 하늘에서 소리가 내려 이르되 느부갓네살 왕아 네게 말하노니 나라의 왕위가 네게서 떠났느니라"
+    },
+    {
+     "c": 4,
+     "v": 32,
+     "t": "네가 사람에게서 쫓겨나서 들짐승과 함께 살면서 소처럼 풀을 먹을 것이요 이와 같이 일곱 때를 지내서 지극히 높으신 이가 사람의 나라를 다스리시며 자기의 뜻대로 그것을 누구에게든지 주시는 줄을 알기까지 이르리라 하더라"
+    },
+    {
+     "c": 4,
+     "v": 33,
+     "t": "바로 그 때에 이 일이 나 느부갓네살에게 응하므로 내가 사람에게 쫓겨나서 소처럼 풀을 먹으며 몸이 하늘 이슬에 젖고 머리털이 독수리 털과 같이 자랐고 손톱은 새 발톱과 같이 되었더라"
+    },
+    {
+     "c": 4,
+     "v": 34,
+     "t": "그 기한이 차매 나 느부갓네살이 하늘을 우러러 보았더니 내 총명이 다시 내게로 돌아온지라 이에 내가 지극히 높으신 이에게 감사하며 영생하시는 이를 찬양하고 경배하였나니 그 권세는 영원한 권세요 그 나라는 대대에 이르리로다"
+    },
+    {
+     "c": 4,
+     "v": 35,
+     "t": "땅의 모든 사람들을 없는 것 같이 여기시며 하늘의 군대에게든지 땅의 사람에게든지 그는 자기 뜻대로 행하시나니 그의 손을 금하든지 혹시 이르기를 네가 무엇을 하느냐고 할 자가 아무도 없도다"
+    },
+    {
+     "c": 4,
+     "v": 36,
+     "t": "그 때에 내 총명이 내게로 돌아왔고 또 내 나라의 영광에 대하여도 내 위엄과 광명이 내게로 돌아왔고 또 나의 모사들과 관원들이 내게 찾아오니 내가 내 나라에서 다시 세움을 받고 또 지극한 위세가 내게 더하였느니라"
+    },
+    {
+     "c": 4,
+     "v": 37,
+     "t": "그러므로 지금 나 느부갓네살은 하늘의 왕을 찬양하며 칭송하며 경배하노니 그의 일이 다 진실하고 그의 행하심이 의로우시므로 교만하게 행하는 자를 그가 능히 낮추심이라"
+    }
+   ],
+   "enVerses": [
+    {
+     "c": 4,
+     "v": 19,
+     "t": "Then Daniel (also called Belteshazzar) was greatly perplexed for a time, and his thoughts terrified him. So the king said, “Belteshazzar, do not let the dream or its meaning alarm you.” Belteshazzar answered, “My lord, if only the dream applied to your enemies and its meaning to your adversaries!"
+    },
+    {
+     "c": 4,
+     "v": 20,
+     "t": "The tree you saw, which grew large and strong, with its top touching the sky, visible to the whole earth,"
+    },
+    {
+     "c": 4,
+     "v": 21,
+     "t": "with beautiful leaves and abundant fruit, providing food for all, giving shelter to the wild animals, and having nesting places in its branches for the birds—"
+    },
+    {
+     "c": 4,
+     "v": 22,
+     "t": "Your Majesty, you are that tree! You have become great and strong; your greatness has grown until it reaches the sky, and your dominion extends to distant parts of the earth."
+    },
+    {
+     "c": 4,
+     "v": 23,
+     "t": "“Your Majesty saw a holy one, a messenger, coming down from heaven and saying, ‘Cut down the tree and destroy it, but leave the stump, bound with iron and bronze, in the grass of the field, while its roots remain in the ground. Let him be drenched with the dew of heaven; let him live with the wild animals, until seven times pass by for him.’"
+    },
+    {
+     "c": 4,
+     "v": 24,
+     "t": "“This is the interpretation, Your Majesty, and this is the decree the Most High has issued against my lord the king:"
+    },
+    {
+     "c": 4,
+     "v": 25,
+     "t": "You will be driven away from people and will live with the wild animals; you will eat grass like the ox and be drenched with the dew of heaven. Seven times will pass by for you until you acknowledge that the Most High is sovereign over all kingdoms on earth and gives them to anyone he wishes."
+    },
+    {
+     "c": 4,
+     "v": 26,
+     "t": "The command to leave the stump of the tree with its roots means that your kingdom will be restored to you when you acknowledge that Heaven rules."
+    },
+    {
+     "c": 4,
+     "v": 27,
+     "t": "Therefore, Your Majesty, be pleased to accept my advice: Renounce your sins by doing what is right, and your wickedness by being kind to the oppressed. It may be that then your prosperity will continue.”"
+    },
+    {
+     "c": 4,
+     "v": 28,
+     "t": "All this happened to King Nebuchadnezzar."
+    },
+    {
+     "c": 4,
+     "v": 29,
+     "t": "Twelve months later, as the king was walking on the roof of the royal palace of Babylon,"
+    },
+    {
+     "c": 4,
+     "v": 30,
+     "t": "he said, “Is not this the great Babylon I have built as the royal residence, by my mighty power and for the glory of my majesty?”"
+    },
+    {
+     "c": 4,
+     "v": 31,
+     "t": "Even as the words were on his lips, a voice came from heaven, “This is what is decreed for you, King Nebuchadnezzar: Your royal authority has been taken from you."
+    },
+    {
+     "c": 4,
+     "v": 32,
+     "t": "You will be driven away from people and will live with the wild animals; you will eat grass like the ox. Seven times will pass by for you until you acknowledge that the Most High is sovereign over all kingdoms on earth and gives them to anyone he wishes.”"
+    },
+    {
+     "c": 4,
+     "v": 33,
+     "t": "Immediately what had been said about Nebuchadnezzar was fulfilled. He was driven away from people and ate grass like the ox. His body was drenched with the dew of heaven until his hair grew like the feathers of an eagle and his nails like the claws of a bird."
+    },
+    {
+     "c": 4,
+     "v": 34,
+     "t": "At the end of that time, I, Nebuchadnezzar, raised my eyes toward heaven, and my sanity was restored. Then I praised the Most High; I honored and glorified him who lives forever. His dominion is an eternal dominion; his kingdom endures from generation to generation."
+    },
+    {
+     "c": 4,
+     "v": 35,
+     "t": "All the peoples of the earth are regarded as nothing. He does as he pleases with the powers of heaven and the peoples of the earth. No one can hold back his hand or say to him: “What have you done?”"
+    },
+    {
+     "c": 4,
+     "v": 36,
+     "t": "At the same time that my sanity was restored, my honor and splendor were returned to me for the glory of my kingdom. My advisers and nobles sought me out, and I was restored to my throne and became even greater than before."
+    },
+    {
+     "c": 4,
+     "v": 37,
+     "t": "Now I, Nebuchadnezzar, praise and exalt and glorify the King of heaven, because everything he does is right and all his ways are just. And those who walk in pride he is able to humble."
+    }
+   ],
+   "order": 8,
+   "source": "이기시는 하나님 (2026-11-28)"
+  },
+  {
+   "id": "jdg18-1-10",
+   "title": "단지파가 망한 이유",
+   "date": "2026-11-27",
+   "speaker": "임헌규 담임목사",
+   "worship": "2026-11-27 금요예배",
+   "ref": "사사기 18:1-10",
+   "koVersion": "개역개정",
+   "enVersion": "NIV",
+   "ko": "그 때에 이스라엘에 왕이 없었고 단 지파는 그 때에 거주할 기업의 땅을 구하는 중이었으니 이는 그들이 이스라엘 지파 중에서 그 때까지 기업을 분배 받지 못하였음이라 단 자손이 소라와 에스다올에서부터 그들의 가족 가운데 용맹스런 다섯 사람을 보내어 땅을 정탐하고 살피게 하며 그들에게 이르되 너희는 가서 땅을 살펴보라 하매 그들이 에브라임 산지에 가서 미가의 집에 이르러 거기서 유숙하니라 그들이 미가의 집에 있을 때에 그 레위 청년의 음성을 알아듣고 그리로 돌아가서 그에게 이르되 누가 너를 이리로 인도하였으며 네가 여기서 무엇을 하며 여기서 무엇을 얻었느냐 하니 그가 그들에게 이르되 미가가 이러이러하게 나를 대접하고 나를 고용하여 나를 자기의 제사장으로 삼았느니라 하니라 그들이 그에게 이르되 청하건대 우리를 위하여 하나님께 물어 보아서 우리가 가는 길이 형통할는지 우리에게 알게 하라 하니 그 제사장이 그들에게 이르되 평안히 가라 너희가 가는 길은 여호와 앞에 있느니라 하니라 이에 다섯 사람이 떠나 라이스에 이르러 거기 있는 백성을 본즉 염려 없이 거주하며 시돈 사람들이 사는 것처럼 평온하며 안전하니 그 땅에는 부족한 것이 없으며 부를 누리며 시돈 사람들과 거리가 멀고 어떤 사람과도 상종하지 아니함이라 그들이 소라와 에스다올에 돌아가서 그들의 형제들에게 이르매 형제들이 그들에게 묻되 너희가 보기에 어떠하더냐 하니 이르되 일어나 그들을 치러 올라가자 우리가 그 땅을 본즉 매우 좋더라 너희는 가만히 있느냐 나아가서 그 땅 얻기를 게을리 하지 말라 너희가 가면 평화로운 백성을 만날 것이요 그 땅은 넓고 그 곳에는 세상에 있는 것이 하나도 부족함이 없느니라 하나님이 그 땅을 너희 손에 넘겨 주셨느니라 하는지라",
+   "en": "In those days Israel had no king. And in those days the tribe of the Danites was seeking a place of their own where they might settle, because they had not yet come into an inheritance among the tribes of Israel. So the Danites sent five of their leading men from Zorah and Eshtaol to spy out the land and explore it. These men represented all the Danites. They told them, “Go, explore the land.” So they entered the hill country of Ephraim and came to the house of Micah, where they spent the night. When they were near Micah’s house, they recognized the voice of the young Levite; so they turned in there and asked him, “Who brought you here? What are you doing in this place? Why are you here?” He told them what Micah had done for him, and said, “He has hired me and I am his priest.” Then they said to him, “Please inquire of God to learn whether our journey will be successful.” The priest answered them, “Go in peace. Your journey has the Lord’s approval.” So the five men left and came to Laish, where they saw that the people were living in safety, like the Sidonians, at peace and secure. And since their land lacked nothing, they were prosperous. Also, they lived a long way from the Sidonians and had no relationship with anyone else. When they returned to Zorah and Eshtaol, their fellow Danites asked them, “How did you find things?” They answered, “Come on, let’s attack them! We have seen the land, and it is very good. Aren’t you going to do something? Don’t hesitate to go there and take it over. When you get there, you will find an unsuspecting people and a spacious land that God has put into your hands, a land that lacks nothing whatever.”",
+   "koVerses": [
+    {
+     "c": 18,
+     "v": 1,
+     "t": "그 때에 이스라엘에 왕이 없었고 단 지파는 그 때에 거주할 기업의 땅을 구하는 중이었으니 이는 그들이 이스라엘 지파 중에서 그 때까지 기업을 분배 받지 못하였음이라"
+    },
+    {
+     "c": 18,
+     "v": 2,
+     "t": "단 자손이 소라와 에스다올에서부터 그들의 가족 가운데 용맹스런 다섯 사람을 보내어 땅을 정탐하고 살피게 하며 그들에게 이르되 너희는 가서 땅을 살펴보라 하매 그들이 에브라임 산지에 가서 미가의 집에 이르러 거기서 유숙하니라"
+    },
+    {
+     "c": 18,
+     "v": 3,
+     "t": "그들이 미가의 집에 있을 때에 그 레위 청년의 음성을 알아듣고 그리로 돌아가서 그에게 이르되 누가 너를 이리로 인도하였으며 네가 여기서 무엇을 하며 여기서 무엇을 얻었느냐 하니"
+    },
+    {
+     "c": 18,
+     "v": 4,
+     "t": "그가 그들에게 이르되 미가가 이러이러하게 나를 대접하고 나를 고용하여 나를 자기의 제사장으로 삼았느니라 하니라"
+    },
+    {
+     "c": 18,
+     "v": 5,
+     "t": "그들이 그에게 이르되 청하건대 우리를 위하여 하나님께 물어 보아서 우리가 가는 길이 형통할는지 우리에게 알게 하라 하니"
+    },
+    {
+     "c": 18,
+     "v": 6,
+     "t": "그 제사장이 그들에게 이르되 평안히 가라 너희가 가는 길은 여호와 앞에 있느니라 하니라"
+    },
+    {
+     "c": 18,
+     "v": 7,
+     "t": "이에 다섯 사람이 떠나 라이스에 이르러 거기 있는 백성을 본즉 염려 없이 거주하며 시돈 사람들이 사는 것처럼 평온하며 안전하니 그 땅에는 부족한 것이 없으며 부를 누리며 시돈 사람들과 거리가 멀고 어떤 사람과도 상종하지 아니함이라"
+    },
+    {
+     "c": 18,
+     "v": 8,
+     "t": "그들이 소라와 에스다올에 돌아가서 그들의 형제들에게 이르매 형제들이 그들에게 묻되 너희가 보기에 어떠하더냐 하니"
+    },
+    {
+     "c": 18,
+     "v": 9,
+     "t": "이르되 일어나 그들을 치러 올라가자 우리가 그 땅을 본즉 매우 좋더라 너희는 가만히 있느냐 나아가서 그 땅 얻기를 게을리 하지 말라"
+    },
+    {
+     "c": 18,
+     "v": 10,
+     "t": "너희가 가면 평화로운 백성을 만날 것이요 그 땅은 넓고 그 곳에는 세상에 있는 것이 하나도 부족함이 없느니라 하나님이 그 땅을 너희 손에 넘겨 주셨느니라 하는지라"
+    }
+   ],
+   "enVerses": [
+    {
+     "c": 18,
+     "v": 1,
+     "t": "In those days Israel had no king. And in those days the tribe of the Danites was seeking a place of their own where they might settle, because they had not yet come into an inheritance among the tribes of Israel."
+    },
+    {
+     "c": 18,
+     "v": 2,
+     "t": "So the Danites sent five of their leading men from Zorah and Eshtaol to spy out the land and explore it. These men represented all the Danites. They told them, “Go, explore the land.” So they entered the hill country of Ephraim and came to the house of Micah, where they spent the night."
+    },
+    {
+     "c": 18,
+     "v": 3,
+     "t": "When they were near Micah’s house, they recognized the voice of the young Levite; so they turned in there and asked him, “Who brought you here? What are you doing in this place? Why are you here?”"
+    },
+    {
+     "c": 18,
+     "v": 4,
+     "t": "He told them what Micah had done for him, and said, “He has hired me and I am his priest.”"
+    },
+    {
+     "c": 18,
+     "v": 5,
+     "t": "Then they said to him, “Please inquire of God to learn whether our journey will be successful.”"
+    },
+    {
+     "c": 18,
+     "v": 6,
+     "t": "The priest answered them, “Go in peace. Your journey has the Lord’s approval.”"
+    },
+    {
+     "c": 18,
+     "v": 7,
+     "t": "So the five men left and came to Laish, where they saw that the people were living in safety, like the Sidonians, at peace and secure. And since their land lacked nothing, they were prosperous. Also, they lived a long way from the Sidonians and had no relationship with anyone else."
+    },
+    {
+     "c": 18,
+     "v": 8,
+     "t": "When they returned to Zorah and Eshtaol, their fellow Danites asked them, “How did you find things?”"
+    },
+    {
+     "c": 18,
+     "v": 9,
+     "t": "They answered, “Come on, let’s attack them! We have seen the land, and it is very good. Aren’t you going to do something? Don’t hesitate to go there and take it over."
+    },
+    {
+     "c": 18,
+     "v": 10,
+     "t": "When you get there, you will find an unsuspecting people and a spacious land that God has put into your hands, a land that lacks nothing whatever.”"
+    }
+   ],
+   "order": 9,
+   "source": "단지파가 망한 이유 (2026-11-27)"
+  },
+  {
+   "id": "2ki6-24-7-2",
+   "title": "비극의 역사",
+   "date": "2026-11-25",
+   "speaker": "임헌규 담임목사",
+   "worship": "2026-11-25 수요예배",
+   "ref": "열왕기하 6:24-7:2",
+   "koVersion": "개역개정",
+   "enVersion": "NIV",
+   "ko": "이 후에 아람 왕 벤하닷이 그의 온 군대를 모아 올라와서 사마리아를 에워싸니 아람 사람이 사마리아를 에워싸므로 성중이 크게 주려서 나귀 머리 하나에 은 팔십 세겔이요 비둘기 똥 사분의 일 갑에 은 다섯 세겔이라 하니 이스라엘 왕이 성 위로 지나갈 때에 한 여인이 외쳐 이르되 나의 주 왕이여 도우소서 왕이 이르되 여호와께서 너를 돕지 아니하시면 내가 무엇으로 너를 도우랴 타작 마당으로 말미암아 하겠느냐 포도주 틀로 말미암아 하겠느냐 하니라 또 이르되 무슨 일이냐 하니 여인이 대답하되 이 여인이 내게 이르기를 네 아들을 내놓아라 우리가 오늘 먹고 내일은 내 아들을 먹자 하매 우리가 드디어 내 아들을 삶아 먹었더니 이튿날에 내가 그 여인에게 이르되 네 아들을 내놓아라 우리가 먹으리라 하나 그가 그의 아들을 숨겼나이다 하는지라 왕이 그 여인의 말을 듣고 자기 옷을 찢으니라 그가 성 위로 지나갈 때에 백성이 본즉 그의 속살에 굵은 베를 입었더라 왕이 이르되 사밧의 아들 엘리사의 머리가 오늘 그 몸에 붙어 있으면 하나님이 내게 벌 위에 벌을 내리실지로다 하니라 그 때에 엘리사가 그의 집에 앉아 있고 장로들이 그와 함께 앉아 있는데 왕이 자기 처소에서 사람을 보냈더니 그 사자가 이르기 전에 엘리사가 장로들에게 이르되 너희는 이 살인한 자의 아들이 내 머리를 베려고 사람을 보내는 것을 보느냐 너희는 보다가 사자가 오거든 문을 닫고 문 안에 들이지 말라 그의 주인의 발소리가 그의 뒤에서 나지 아니하느냐 하고 무리와 말을 할 때에 그 사자가 그에게 이르니라 왕이 이르되 이 재앙이 여호와께로부터 나왔으니 어찌 더 여호와를 기다리리요 엘리사가 이르되 여호와의 말씀을 들을지어다 여호와께서 이르시되 내일 이맘때에 사마리아 성문에서 고운 밀가루 한 스아를 한 세겔로 매매하고 보리 두 스아를 한 세겔로 매매하리라 하셨느니라 그 때에 왕이 그의 손에 의지하는 자 곧 한 장관이 하나님의 사람에게 대답하여 이르되 여호와께서 하늘에 창을 내신들 어찌 이런 일이 있으리요 하더라 엘리사가 이르되 네가 네 눈으로 보리라 그러나 그것을 먹지는 못하리라 하니라",
+   "en": "Some time later, Ben-Hadad king of Aram mobilized his entire army and marched up and laid siege to Samaria. There was a great famine in the city; the siege lasted so long that a donkey’s head sold for eighty shekels of silver, and a quarter of a cab of seed pods for five shekels. As the king of Israel was passing by on the wall, a woman cried to him, “Help me, my lord the king!” The king replied, “If the Lord does not help you, where can I get help for you? From the threshing floor? From the winepress?” Then he asked her, “What’s the matter?” She answered, “This woman said to me, ‘Give up your son so we may eat him today, and tomorrow we’ll eat my son.’ So we cooked my son and ate him. The next day I said to her, ‘Give up your son so we may eat him,’ but she had hidden him.” When the king heard the woman’s words, he tore his robes. As he went along the wall, the people looked, and they saw that, under his robes, he had sackcloth on his body. He said, “May God deal with me, be it ever so severely, if the head of Elisha son of Shaphat remains on his shoulders today!” Now Elisha was sitting in his house, and the elders were sitting with him. The king sent a messenger ahead, but before he arrived, Elisha said to the elders, “Don’t you see how this murderer is sending someone to cut off my head? Look, when the messenger comes, shut the door and hold it shut against him. Is not the sound of his master’s footsteps behind him?” While he was still talking to them, the messenger came down to him. The king said, “This disaster is from the Lord. Why should I wait for the Lord any longer?” Elisha replied, “Hear the word of the Lord. This is what the Lord says: About this time tomorrow, a seah of the finest flour will sell for a shekel and two seahs of barley for a shekel at the gate of Samaria.” The officer on whose arm the king was leaning said to the man of God, “Look, even if the Lord should open the floodgates of the heavens, could this happen?” “You will see it with your own eyes,” answered Elisha, “but you will not eat any of it!”",
+   "koVerses": [
+    {
+     "c": 6,
+     "v": 24,
+     "t": "이 후에 아람 왕 벤하닷이 그의 온 군대를 모아 올라와서 사마리아를 에워싸니"
+    },
+    {
+     "c": 6,
+     "v": 25,
+     "t": "아람 사람이 사마리아를 에워싸므로 성중이 크게 주려서 나귀 머리 하나에 은 팔십 세겔이요 비둘기 똥 사분의 일 갑에 은 다섯 세겔이라 하니"
+    },
+    {
+     "c": 6,
+     "v": 26,
+     "t": "이스라엘 왕이 성 위로 지나갈 때에 한 여인이 외쳐 이르되 나의 주 왕이여 도우소서"
+    },
+    {
+     "c": 6,
+     "v": 27,
+     "t": "왕이 이르되 여호와께서 너를 돕지 아니하시면 내가 무엇으로 너를 도우랴 타작 마당으로 말미암아 하겠느냐 포도주 틀로 말미암아 하겠느냐 하니라"
+    },
+    {
+     "c": 6,
+     "v": 28,
+     "t": "또 이르되 무슨 일이냐 하니 여인이 대답하되 이 여인이 내게 이르기를 네 아들을 내놓아라 우리가 오늘 먹고 내일은 내 아들을 먹자 하매"
+    },
+    {
+     "c": 6,
+     "v": 29,
+     "t": "우리가 드디어 내 아들을 삶아 먹었더니 이튿날에 내가 그 여인에게 이르되 네 아들을 내놓아라 우리가 먹으리라 하나 그가 그의 아들을 숨겼나이다 하는지라"
+    },
+    {
+     "c": 6,
+     "v": 30,
+     "t": "왕이 그 여인의 말을 듣고 자기 옷을 찢으니라 그가 성 위로 지나갈 때에 백성이 본즉 그의 속살에 굵은 베를 입었더라"
+    },
+    {
+     "c": 6,
+     "v": 31,
+     "t": "왕이 이르되 사밧의 아들 엘리사의 머리가 오늘 그 몸에 붙어 있으면 하나님이 내게 벌 위에 벌을 내리실지로다 하니라"
+    },
+    {
+     "c": 6,
+     "v": 32,
+     "t": "그 때에 엘리사가 그의 집에 앉아 있고 장로들이 그와 함께 앉아 있는데 왕이 자기 처소에서 사람을 보냈더니 그 사자가 이르기 전에 엘리사가 장로들에게 이르되 너희는 이 살인한 자의 아들이 내 머리를 베려고 사람을 보내는 것을 보느냐 너희는 보다가 사자가 오거든 문을 닫고 문 안에 들이지 말라 그의 주인의 발소리가 그의 뒤에서 나지 아니하느냐 하고"
+    },
+    {
+     "c": 6,
+     "v": 33,
+     "t": "무리와 말을 할 때에 그 사자가 그에게 이르니라 왕이 이르되 이 재앙이 여호와께로부터 나왔으니 어찌 더 여호와를 기다리리요"
+    },
+    {
+     "c": 7,
+     "v": 1,
+     "t": "엘리사가 이르되 여호와의 말씀을 들을지어다 여호와께서 이르시되 내일 이맘때에 사마리아 성문에서 고운 밀가루 한 스아를 한 세겔로 매매하고 보리 두 스아를 한 세겔로 매매하리라 하셨느니라"
+    },
+    {
+     "c": 7,
+     "v": 2,
+     "t": "그 때에 왕이 그의 손에 의지하는 자 곧 한 장관이 하나님의 사람에게 대답하여 이르되 여호와께서 하늘에 창을 내신들 어찌 이런 일이 있으리요 하더라 엘리사가 이르되 네가 네 눈으로 보리라 그러나 그것을 먹지는 못하리라 하니라"
+    }
+   ],
+   "enVerses": [
+    {
+     "c": 6,
+     "v": 24,
+     "t": "Some time later, Ben-Hadad king of Aram mobilized his entire army and marched up and laid siege to Samaria."
+    },
+    {
+     "c": 6,
+     "v": 25,
+     "t": "There was a great famine in the city; the siege lasted so long that a donkey’s head sold for eighty shekels of silver, and a quarter of a cab of seed pods for five shekels."
+    },
+    {
+     "c": 6,
+     "v": 26,
+     "t": "As the king of Israel was passing by on the wall, a woman cried to him, “Help me, my lord the king!”"
+    },
+    {
+     "c": 6,
+     "v": 27,
+     "t": "The king replied, “If the Lord does not help you, where can I get help for you? From the threshing floor? From the winepress?”"
+    },
+    {
+     "c": 6,
+     "v": 28,
+     "t": "Then he asked her, “What’s the matter?” She answered, “This woman said to me, ‘Give up your son so we may eat him today, and tomorrow we’ll eat my son.’"
+    },
+    {
+     "c": 6,
+     "v": 29,
+     "t": "So we cooked my son and ate him. The next day I said to her, ‘Give up your son so we may eat him,’ but she had hidden him.”"
+    },
+    {
+     "c": 6,
+     "v": 30,
+     "t": "When the king heard the woman’s words, he tore his robes. As he went along the wall, the people looked, and they saw that, under his robes, he had sackcloth on his body."
+    },
+    {
+     "c": 6,
+     "v": 31,
+     "t": "He said, “May God deal with me, be it ever so severely, if the head of Elisha son of Shaphat remains on his shoulders today!”"
+    },
+    {
+     "c": 6,
+     "v": 32,
+     "t": "Now Elisha was sitting in his house, and the elders were sitting with him. The king sent a messenger ahead, but before he arrived, Elisha said to the elders, “Don’t you see how this murderer is sending someone to cut off my head? Look, when the messenger comes, shut the door and hold it shut against him. Is not the sound of his master’s footsteps behind him?”"
+    },
+    {
+     "c": 6,
+     "v": 33,
+     "t": "While he was still talking to them, the messenger came down to him. The king said, “This disaster is from the Lord. Why should I wait for the Lord any longer?”"
+    },
+    {
+     "c": 7,
+     "v": 1,
+     "t": "Elisha replied, “Hear the word of the Lord. This is what the Lord says: About this time tomorrow, a seah of the finest flour will sell for a shekel and two seahs of barley for a shekel at the gate of Samaria.”"
+    },
+    {
+     "c": 7,
+     "v": 2,
+     "t": "The officer on whose arm the king was leaning said to the man of God, “Look, even if the Lord should open the floodgates of the heavens, could this happen?” “You will see it with your own eyes,” answered Elisha, “but you will not eat any of it!”"
+    }
+   ],
+   "order": 10,
+   "source": "비극의 역사 (2026-11-25)"
+  },
+  {
+   "id": "mat6-19-21",
+   "title": "이익이 되는 쪽을 선택하라",
+   "date": "2026-11-22",
+   "speaker": "임헌규 담임목사",
+   "worship": "2026-11-22 주일예배",
+   "ref": "마태복음 6:19-21",
+   "koVersion": "개역개정",
+   "enVersion": "NIV",
+   "ko": "너희를 위하여 보물을 땅에 쌓아 두지 말라 거기는 좀과 동록이 해하며 도둑이 구멍을 뚫고 도둑질하느니라 오직 너희를 위하여 보물을 하늘에 쌓아 두라 거기는 좀이나 동록이 해하지 못하며 도둑이 구멍을 뚫지도 못하고 도둑질도 못하느니라 네 보물 있는 그 곳에는 네 마음도 있느니라",
+   "en": "“Do not store up for yourselves treasures on earth, where moths and vermin destroy, and where thieves break in and steal. But store up for yourselves treasures in heaven, where moths and vermin do not destroy, and where thieves do not break in and steal. For where your treasure is, there your heart will be also.",
+   "koVerses": [
+    {
+     "c": 6,
+     "v": 19,
+     "t": "너희를 위하여 보물을 땅에 쌓아 두지 말라 거기는 좀과 동록이 해하며 도둑이 구멍을 뚫고 도둑질하느니라"
+    },
+    {
+     "c": 6,
+     "v": 20,
+     "t": "오직 너희를 위하여 보물을 하늘에 쌓아 두라 거기는 좀이나 동록이 해하지 못하며 도둑이 구멍을 뚫지도 못하고 도둑질도 못하느니라"
+    },
+    {
+     "c": 6,
+     "v": 21,
+     "t": "네 보물 있는 그 곳에는 네 마음도 있느니라"
+    }
+   ],
+   "enVerses": [
+    {
+     "c": 6,
+     "v": 19,
+     "t": "“Do not store up for yourselves treasures on earth, where moths and vermin destroy, and where thieves break in and steal."
+    },
+    {
+     "c": 6,
+     "v": 20,
+     "t": "But store up for yourselves treasures in heaven, where moths and vermin do not destroy, and where thieves do not break in and steal."
+    },
+    {
+     "c": 6,
+     "v": 21,
+     "t": "For where your treasure is, there your heart will be also."
+    }
+   ],
+   "order": 11,
+   "source": "이익이 되는 쪽을 선택하라 (2026-11-22)"
+  },
+  {
+   "id": "dan4-1-18",
+   "title": "느부갓네살의 두번 째 꿈",
+   "date": "2026-11-21",
+   "speaker": "임헌규 담임목사",
+   "worship": "2026-11-21 토요예배",
+   "ref": "다니엘 4:1-18",
+   "koVersion": "개역개정",
+   "enVersion": "NIV",
+   "ko": "느부갓네살 왕은 천하에 거주하는 모든 백성들과 나라들과 각 언어를 말하는 자들에게 조서를 내리노라 원하노니 너희에게 큰 평강이 있을지어다 지극히 높으신 하나님이 내게 행하신 이적과 놀라운 일을 내가 알게 하기를 즐겨 하노라 참으로 크도다 그의 이적이여, 참으로 능하도다 그의 놀라운 일이여, 그의 나라는 영원한 나라요 그의 통치는 대대에 이르리로다 나 느부갓네살이 내 집에 편히 있으며 내 궁에서 평강할 때에 한 꿈을 꾸고 그로 말미암아 두려워하였으니 곧 내 침상에서 생각하는 것과 머리 속으로 받은 환상으로 말미암아 번민하였었노라 이러므로 내가 명령을 내려 바벨론의 모든 지혜자들을 내 앞으로 불러다가 그 꿈의 해석을 내게 알게 하라 하였더라 그 때에 박수와 술객과 갈대아 술사와 점쟁이가 들어왔으므로 내가 그 꿈을 그들에게 말하였으나 그들이 그 해석을 내게 알려 주지 못하였느니라 그 후에 다니엘이 내 앞에 들어왔으니 그는 내 신의 이름을 따라 벨드사살이라 이름한 자요 그의 안에는 거룩한 신들의 영이 있는 자라 내가 그에게 꿈을 말하여 이르되 박수장 벨드사살아 네 안에는 거룩한 신들의 영이 있은즉 어떤 은밀한 것이라도 네게는 어려울 것이 없는 줄을 내가 아노니 내 꿈에 본 환상의 해석을 내게 말하라 내가 침상에서 나의 머리 속으로 받은 환상이 이러하니라 내가 본즉 땅의 중앙에 한 나무가 있는 것을 보았는데 높이가 높더니 그 나무가 자라서 견고하여지고 그 높이는 하늘에 닿았으니 그 모양이 땅 끝에서도 보이겠고 그 잎사귀는 아름답고 그 열매는 많아서 만민의 먹을 것이 될 만하고 들짐승이 그 그늘에 있으며 공중에 나는 새는 그 가지에 깃들이고 육체를 가진 모든 것이 거기에서 먹을 것을 얻더라 내가 침상에서 머리 속으로 받은 환상 가운데에 또 본즉 한 순찰자, 한 거룩한 자가 하늘에서 내려왔는데 그가 소리 질러 이처럼 이르기를 그 나무를 베고 그 가지를 자르고 그 잎사귀를 떨고 그 열매를 헤치고 짐승들을 그 아래에서 떠나게 하고 새들을 그 가지에서 쫓아내라 그러나 그 뿌리의 그루터기를 땅에 남겨 두고 쇠와 놋줄로 동이고 그것을 들 풀 가운데에 두어라 그것이 하늘 이슬에 젖고 땅의 풀 가운데에서 짐승과 더불어 제 몫을 얻으리라 또 그 마음은 변하여 사람의 마음 같지 아니하고 짐승의 마음을 받아 일곱 때를 지내리라 이는 순찰자들의 명령대로요 거룩한 자들의 말대로이니 지극히 높으신 이가 사람의 나라를 다스리시며 자기의 뜻대로 그것을 누구에게든지 주시며 또 지극히 천한 자를 그 위에 세우시는 줄을 사람들이 알게 하려 함이라 하였느니라 나 느부갓네살 왕이 이 꿈을 꾸었나니 너 벨드사살아 그 해석을 밝히 말하라 내 나라 모든 지혜자가 능히 내게 그 해석을 알게 하지 못하였으나 오직 너는 능히 하리니 이는 거룩한 신들의 영이 네 안에 있음이라",
+   "en": "King Nebuchadnezzar, To the nations and peoples of every language, who live in all the earth: May you prosper greatly! It is my pleasure to tell you about the miraculous signs and wonders that the Most High God has performed for me. How great are his signs, how mighty his wonders! His kingdom is an eternal kingdom; his dominion endures from generation to generation. I, Nebuchadnezzar, was at home in my palace, contented and prosperous. I had a dream that made me afraid. As I was lying in bed, the images and visions that passed through my mind terrified me. So I commanded that all the wise men of Babylon be brought before me to interpret the dream for me. When the magicians, enchanters, astrologers and diviners came, I told them the dream, but they could not interpret it for me. Finally, Daniel came into my presence and I told him the dream. (He is called Belteshazzar, after the name of my god, and the spirit of the holy gods is in him.) I said, “Belteshazzar, chief of the magicians, I know that the spirit of the holy gods is in you, and no mystery is too difficult for you. Here is my dream; interpret it for me. These are the visions I saw while lying in bed: I looked, and there before me stood a tree in the middle of the land. Its height was enormous. The tree grew large and strong and its top touched the sky; it was visible to the ends of the earth. Its leaves were beautiful, its fruit abundant, and on it was food for all. Under it the wild animals found shelter, and the birds lived in its branches; from it every creature was fed. “In the visions I saw while lying in bed, I looked, and there before me was a holy one, a messenger, coming down from heaven. He called in a loud voice: ‘Cut down the tree and trim off its branches; strip off its leaves and scatter its fruit. Let the animals flee from under it and the birds from its branches. But let the stump and its roots, bound with iron and bronze, remain in the ground, in the grass of the field. “‘Let him be drenched with the dew of heaven, and let him live with the animals among the plants of the earth. Let his mind be changed from that of a man and let him be given the mind of an animal, till seven times pass by for him. “‘The decision is announced by messengers, the holy ones declare the verdict, so that the living may know that the Most High is sovereign over all kingdoms on earth and gives them to anyone he wishes and sets over them the lowliest of people.’ “This is the dream that I, King Nebuchadnezzar, had. Now, Belteshazzar, tell me what it means, for none of the wise men in my kingdom can interpret it for me. But you can, because the spirit of the holy gods is in you.”",
+   "koVerses": [
+    {
+     "c": 4,
+     "v": 1,
+     "t": "느부갓네살 왕은 천하에 거주하는 모든 백성들과 나라들과 각 언어를 말하는 자들에게 조서를 내리노라 원하노니 너희에게 큰 평강이 있을지어다"
+    },
+    {
+     "c": 4,
+     "v": 2,
+     "t": "지극히 높으신 하나님이 내게 행하신 이적과 놀라운 일을 내가 알게 하기를 즐겨 하노라"
+    },
+    {
+     "c": 4,
+     "v": 3,
+     "t": "참으로 크도다 그의 이적이여, 참으로 능하도다 그의 놀라운 일이여, 그의 나라는 영원한 나라요 그의 통치는 대대에 이르리로다"
+    },
+    {
+     "c": 4,
+     "v": 4,
+     "t": "나 느부갓네살이 내 집에 편히 있으며 내 궁에서 평강할 때에"
+    },
+    {
+     "c": 4,
+     "v": 5,
+     "t": "한 꿈을 꾸고 그로 말미암아 두려워하였으니 곧 내 침상에서 생각하는 것과 머리 속으로 받은 환상으로 말미암아 번민하였었노라"
+    },
+    {
+     "c": 4,
+     "v": 6,
+     "t": "이러므로 내가 명령을 내려 바벨론의 모든 지혜자들을 내 앞으로 불러다가 그 꿈의 해석을 내게 알게 하라 하였더라"
+    },
+    {
+     "c": 4,
+     "v": 7,
+     "t": "그 때에 박수와 술객과 갈대아 술사와 점쟁이가 들어왔으므로 내가 그 꿈을 그들에게 말하였으나 그들이 그 해석을 내게 알려 주지 못하였느니라"
+    },
+    {
+     "c": 4,
+     "v": 8,
+     "t": "그 후에 다니엘이 내 앞에 들어왔으니 그는 내 신의 이름을 따라 벨드사살이라 이름한 자요 그의 안에는 거룩한 신들의 영이 있는 자라 내가 그에게 꿈을 말하여 이르되"
+    },
+    {
+     "c": 4,
+     "v": 9,
+     "t": "박수장 벨드사살아 네 안에는 거룩한 신들의 영이 있은즉 어떤 은밀한 것이라도 네게는 어려울 것이 없는 줄을 내가 아노니 내 꿈에 본 환상의 해석을 내게 말하라"
+    },
+    {
+     "c": 4,
+     "v": 10,
+     "t": "내가 침상에서 나의 머리 속으로 받은 환상이 이러하니라 내가 본즉 땅의 중앙에 한 나무가 있는 것을 보았는데 높이가 높더니"
+    },
+    {
+     "c": 4,
+     "v": 11,
+     "t": "그 나무가 자라서 견고하여지고 그 높이는 하늘에 닿았으니 그 모양이 땅 끝에서도 보이겠고"
+    },
+    {
+     "c": 4,
+     "v": 12,
+     "t": "그 잎사귀는 아름답고 그 열매는 많아서 만민의 먹을 것이 될 만하고 들짐승이 그 그늘에 있으며 공중에 나는 새는 그 가지에 깃들이고 육체를 가진 모든 것이 거기에서 먹을 것을 얻더라"
+    },
+    {
+     "c": 4,
+     "v": 13,
+     "t": "내가 침상에서 머리 속으로 받은 환상 가운데에 또 본즉 한 순찰자, 한 거룩한 자가 하늘에서 내려왔는데"
+    },
+    {
+     "c": 4,
+     "v": 14,
+     "t": "그가 소리 질러 이처럼 이르기를 그 나무를 베고 그 가지를 자르고 그 잎사귀를 떨고 그 열매를 헤치고 짐승들을 그 아래에서 떠나게 하고 새들을 그 가지에서 쫓아내라"
+    },
+    {
+     "c": 4,
+     "v": 15,
+     "t": "그러나 그 뿌리의 그루터기를 땅에 남겨 두고 쇠와 놋줄로 동이고 그것을 들 풀 가운데에 두어라 그것이 하늘 이슬에 젖고 땅의 풀 가운데에서 짐승과 더불어 제 몫을 얻으리라"
+    },
+    {
+     "c": 4,
+     "v": 16,
+     "t": "또 그 마음은 변하여 사람의 마음 같지 아니하고 짐승의 마음을 받아 일곱 때를 지내리라"
+    },
+    {
+     "c": 4,
+     "v": 17,
+     "t": "이는 순찰자들의 명령대로요 거룩한 자들의 말대로이니 지극히 높으신 이가 사람의 나라를 다스리시며 자기의 뜻대로 그것을 누구에게든지 주시며 또 지극히 천한 자를 그 위에 세우시는 줄을 사람들이 알게 하려 함이라 하였느니라"
+    },
+    {
+     "c": 4,
+     "v": 18,
+     "t": "나 느부갓네살 왕이 이 꿈을 꾸었나니 너 벨드사살아 그 해석을 밝히 말하라 내 나라 모든 지혜자가 능히 내게 그 해석을 알게 하지 못하였으나 오직 너는 능히 하리니 이는 거룩한 신들의 영이 네 안에 있음이라"
+    }
+   ],
+   "enVerses": [
+    {
+     "c": 4,
+     "v": 1,
+     "t": "King Nebuchadnezzar, To the nations and peoples of every language, who live in all the earth: May you prosper greatly!"
+    },
+    {
+     "c": 4,
+     "v": 2,
+     "t": "It is my pleasure to tell you about the miraculous signs and wonders that the Most High God has performed for me."
+    },
+    {
+     "c": 4,
+     "v": 3,
+     "t": "How great are his signs, how mighty his wonders! His kingdom is an eternal kingdom; his dominion endures from generation to generation."
+    },
+    {
+     "c": 4,
+     "v": 4,
+     "t": "I, Nebuchadnezzar, was at home in my palace, contented and prosperous."
+    },
+    {
+     "c": 4,
+     "v": 5,
+     "t": "I had a dream that made me afraid. As I was lying in bed, the images and visions that passed through my mind terrified me."
+    },
+    {
+     "c": 4,
+     "v": 6,
+     "t": "So I commanded that all the wise men of Babylon be brought before me to interpret the dream for me."
+    },
+    {
+     "c": 4,
+     "v": 7,
+     "t": "When the magicians, enchanters, astrologers and diviners came, I told them the dream, but they could not interpret it for me."
+    },
+    {
+     "c": 4,
+     "v": 8,
+     "t": "Finally, Daniel came into my presence and I told him the dream. (He is called Belteshazzar, after the name of my god, and the spirit of the holy gods is in him.)"
+    },
+    {
+     "c": 4,
+     "v": 9,
+     "t": "I said, “Belteshazzar, chief of the magicians, I know that the spirit of the holy gods is in you, and no mystery is too difficult for you. Here is my dream; interpret it for me."
+    },
+    {
+     "c": 4,
+     "v": 10,
+     "t": "These are the visions I saw while lying in bed: I looked, and there before me stood a tree in the middle of the land. Its height was enormous."
+    },
+    {
+     "c": 4,
+     "v": 11,
+     "t": "The tree grew large and strong and its top touched the sky; it was visible to the ends of the earth."
+    },
+    {
+     "c": 4,
+     "v": 12,
+     "t": "Its leaves were beautiful, its fruit abundant, and on it was food for all. Under it the wild animals found shelter, and the birds lived in its branches; from it every creature was fed."
+    },
+    {
+     "c": 4,
+     "v": 13,
+     "t": "“In the visions I saw while lying in bed, I looked, and there before me was a holy one, a messenger, coming down from heaven."
+    },
+    {
+     "c": 4,
+     "v": 14,
+     "t": "He called in a loud voice: ‘Cut down the tree and trim off its branches; strip off its leaves and scatter its fruit. Let the animals flee from under it and the birds from its branches."
+    },
+    {
+     "c": 4,
+     "v": 15,
+     "t": "But let the stump and its roots, bound with iron and bronze, remain in the ground, in the grass of the field. “‘Let him be drenched with the dew of heaven, and let him live with the animals among the plants of the earth."
+    },
+    {
+     "c": 4,
+     "v": 16,
+     "t": "Let his mind be changed from that of a man and let him be given the mind of an animal, till seven times pass by for him."
+    },
+    {
+     "c": 4,
+     "v": 17,
+     "t": "“‘The decision is announced by messengers, the holy ones declare the verdict, so that the living may know that the Most High is sovereign over all kingdoms on earth and gives them to anyone he wishes and sets over them the lowliest of people.’"
+    },
+    {
+     "c": 4,
+     "v": 18,
+     "t": "“This is the dream that I, King Nebuchadnezzar, had. Now, Belteshazzar, tell me what it means, for none of the wise men in my kingdom can interpret it for me. But you can, because the spirit of the holy gods is in you.”"
+    }
+   ],
+   "order": 12,
+   "source": "느부갓네살의 두번 째 꿈 (2026-11-21)"
+  },
+  {
+   "id": "jdg17-1-13",
+   "title": "당신은 종교인인가?",
+   "date": "2026-11-20",
+   "speaker": "임헌규 담임목사",
+   "worship": "2026-11-20 금요예배",
+   "ref": "사사기 17:1-13",
+   "koVersion": "개역개정",
+   "enVersion": "NIV",
+   "ko": "에브라임 산지에 미가라 이름하는 사람이 있더니 그의 어머니에게 이르되 어머니께서 은 천백을 잃어버리셨으므로 저주하시고 내 귀에도 말씀하셨더니 보소서 그 은이 내게 있나이다 내가 그것을 가졌나이다 하니 그의 어머니가 이르되 내 아들이 여호와께 복 받기를 원하노라 하니라 미가가 은 천백을 그의 어머니에게 도로 주매 그의 어머니가 이르되 내가 내 아들을 위하여 한 신상을 새기며 한 신상을 부어 만들기 위해 내 손에서 이 은을 여호와께 거룩히 드리노라 그러므로 내가 이제 이 은을 네게 도로 주리라 미가가 그 은을 그의 어머니에게 도로 주었으므로 어머니가 그 은 이백을 가져다 은장색에게 주어 한 신상을 새기고 한 신상을 부어 만들었더니 그 신상이 미가의 집에 있더라 그 사람 미가에게 신당이 있으므로 그가 에봇과 드라빔을 만들고 한 아들을 세워 그의 제사장으로 삼았더라 그 때에는 이스라엘에 왕이 없었으므로 사람마다 자기 소견에 옳은 대로 행하였더라 유다 가족에 속한 유다 베들레헴에 한 청년이 있었으니 그는 레위인으로서 거기서 거류하였더라 그 사람이 거주할 곳을 찾고자 하여 그 성읍 유다 베들레헴을 떠나 가다가 에브라임 산지로 가서 미가의 집에 이르매 미가가 그에게 묻되 너는 어디서부터 오느냐 하니 그가 이르되 나는 유다 베들레헴의 레위인으로서 거류할 곳을 찾으러 가노라 하는지라 미가가 그에게 이르되 네가 나와 함께 거주하며 나를 위하여 아버지와 제사장이 되라 내가 해마다 은 열과 의복 한 벌과 먹을 것을 주리라 하므로 그 레위인이 들어갔더라 그 레위인이 그 사람과 함께 거주하기를 만족하게 생각했으니 이는 그 청년이 미가의 아들 중 하나 같이 됨이라 미가가 그 레위인을 거룩하게 구별하매 그 청년이 미가의 제사장이 되어 그 집에 있었더라 이에 미가가 이르되 레위인이 내 제사장이 되었으니 이제 여호와께서 내게 복 주실 줄을 아노라 하니라",
+   "en": "Now a man named Micah from the hill country of Ephraim said to his mother, “The eleven hundred shekels of silver that were taken from you and about which I heard you utter a curse—I have that silver with me; I took it.” Then his mother said, “The Lord bless you, my son!” When he returned the eleven hundred shekels of silver to his mother, she said, “I solemnly consecrate my silver to the Lord for my son to make an image overlaid with silver. I will give it back to you.” So after he returned the silver to his mother, she took two hundred shekels of silver and gave them to a silversmith, who used them to make the idol. And it was put in Micah’s house. Now this man Micah had a shrine, and he made an ephod and some household gods and installed one of his sons as his priest. In those days Israel had no king; everyone did as they saw fit. A young Levite from Bethlehem in Judah, who had been living within the clan of Judah, left that town in search of some other place to stay. On his way he came to Micah’s house in the hill country of Ephraim. Micah asked him, “Where are you from?” “I’m a Levite from Bethlehem in Judah,” he said, “and I’m looking for a place to stay.” Then Micah said to him, “Live with me and be my father and priest, and I’ll give you ten shekels of silver a year, your clothes and your food.” So the Levite agreed to live with him, and the young man became like one of his sons to him. Then Micah installed the Levite, and the young man became his priest and lived in his house. And Micah said, “Now I know that the Lord will be good to me, since this Levite has become my priest.”",
+   "koVerses": [
+    {
+     "c": 17,
+     "v": 1,
+     "t": "에브라임 산지에 미가라 이름하는 사람이 있더니"
+    },
+    {
+     "c": 17,
+     "v": 2,
+     "t": "그의 어머니에게 이르되 어머니께서 은 천백을 잃어버리셨으므로 저주하시고 내 귀에도 말씀하셨더니 보소서 그 은이 내게 있나이다 내가 그것을 가졌나이다 하니 그의 어머니가 이르되 내 아들이 여호와께 복 받기를 원하노라 하니라"
+    },
+    {
+     "c": 17,
+     "v": 3,
+     "t": "미가가 은 천백을 그의 어머니에게 도로 주매 그의 어머니가 이르되 내가 내 아들을 위하여 한 신상을 새기며 한 신상을 부어 만들기 위해 내 손에서 이 은을 여호와께 거룩히 드리노라 그러므로 내가 이제 이 은을 네게 도로 주리라"
+    },
+    {
+     "c": 17,
+     "v": 4,
+     "t": "미가가 그 은을 그의 어머니에게 도로 주었으므로 어머니가 그 은 이백을 가져다 은장색에게 주어 한 신상을 새기고 한 신상을 부어 만들었더니 그 신상이 미가의 집에 있더라"
+    },
+    {
+     "c": 17,
+     "v": 5,
+     "t": "그 사람 미가에게 신당이 있으므로 그가 에봇과 드라빔을 만들고 한 아들을 세워 그의 제사장으로 삼았더라"
+    },
+    {
+     "c": 17,
+     "v": 6,
+     "t": "그 때에는 이스라엘에 왕이 없었으므로 사람마다 자기 소견에 옳은 대로 행하였더라"
+    },
+    {
+     "c": 17,
+     "v": 7,
+     "t": "유다 가족에 속한 유다 베들레헴에 한 청년이 있었으니 그는 레위인으로서 거기서 거류하였더라"
+    },
+    {
+     "c": 17,
+     "v": 8,
+     "t": "그 사람이 거주할 곳을 찾고자 하여 그 성읍 유다 베들레헴을 떠나 가다가 에브라임 산지로 가서 미가의 집에 이르매"
+    },
+    {
+     "c": 17,
+     "v": 9,
+     "t": "미가가 그에게 묻되 너는 어디서부터 오느냐 하니 그가 이르되 나는 유다 베들레헴의 레위인으로서 거류할 곳을 찾으러 가노라 하는지라"
+    },
+    {
+     "c": 17,
+     "v": 10,
+     "t": "미가가 그에게 이르되 네가 나와 함께 거주하며 나를 위하여 아버지와 제사장이 되라 내가 해마다 은 열과 의복 한 벌과 먹을 것을 주리라 하므로 그 레위인이 들어갔더라"
+    },
+    {
+     "c": 17,
+     "v": 11,
+     "t": "그 레위인이 그 사람과 함께 거주하기를 만족하게 생각했으니 이는 그 청년이 미가의 아들 중 하나 같이 됨이라"
+    },
+    {
+     "c": 17,
+     "v": 12,
+     "t": "미가가 그 레위인을 거룩하게 구별하매 그 청년이 미가의 제사장이 되어 그 집에 있었더라"
+    },
+    {
+     "c": 17,
+     "v": 13,
+     "t": "이에 미가가 이르되 레위인이 내 제사장이 되었으니 이제 여호와께서 내게 복 주실 줄을 아노라 하니라"
+    }
+   ],
+   "enVerses": [
+    {
+     "c": 17,
+     "v": 1,
+     "t": "Now a man named Micah from the hill country of Ephraim"
+    },
+    {
+     "c": 17,
+     "v": 2,
+     "t": "said to his mother, “The eleven hundred shekels of silver that were taken from you and about which I heard you utter a curse—I have that silver with me; I took it.” Then his mother said, “The Lord bless you, my son!”"
+    },
+    {
+     "c": 17,
+     "v": 3,
+     "t": "When he returned the eleven hundred shekels of silver to his mother, she said, “I solemnly consecrate my silver to the Lord for my son to make an image overlaid with silver. I will give it back to you.”"
+    },
+    {
+     "c": 17,
+     "v": 4,
+     "t": "So after he returned the silver to his mother, she took two hundred shekels of silver and gave them to a silversmith, who used them to make the idol. And it was put in Micah’s house."
+    },
+    {
+     "c": 17,
+     "v": 5,
+     "t": "Now this man Micah had a shrine, and he made an ephod and some household gods and installed one of his sons as his priest."
+    },
+    {
+     "c": 17,
+     "v": 6,
+     "t": "In those days Israel had no king; everyone did as they saw fit."
+    },
+    {
+     "c": 17,
+     "v": 7,
+     "t": "A young Levite from Bethlehem in Judah, who had been living within the clan of Judah,"
+    },
+    {
+     "c": 17,
+     "v": 8,
+     "t": "left that town in search of some other place to stay. On his way he came to Micah’s house in the hill country of Ephraim."
+    },
+    {
+     "c": 17,
+     "v": 9,
+     "t": "Micah asked him, “Where are you from?” “I’m a Levite from Bethlehem in Judah,” he said, “and I’m looking for a place to stay.”"
+    },
+    {
+     "c": 17,
+     "v": 10,
+     "t": "Then Micah said to him, “Live with me and be my father and priest, and I’ll give you ten shekels of silver a year, your clothes and your food.”"
+    },
+    {
+     "c": 17,
+     "v": 11,
+     "t": "So the Levite agreed to live with him, and the young man became like one of his sons to him."
+    },
+    {
+     "c": 17,
+     "v": 12,
+     "t": "Then Micah installed the Levite, and the young man became his priest and lived in his house."
+    },
+    {
+     "c": 17,
+     "v": 13,
+     "t": "And Micah said, “Now I know that the Lord will be good to me, since this Levite has become my priest.”"
+    }
+   ],
+   "order": 13,
+   "source": "당신은 종교인인가? (2026-11-20)"
+  },
+  {
+   "id": "2ki5-20-27",
+   "title": "게하시의 태도",
+   "date": "2026-11-18",
+   "speaker": "임헌규 담임목사",
+   "worship": "2026-11-18 수요예배",
+   "ref": "열왕기하 5:20-27",
+   "koVersion": "개역개정",
+   "enVersion": "NIV",
+   "ko": "하나님의 사람 엘리사의 사환 게하시가 스스로 이르되 내 주인이 이 아람 사람 나아만에게 면하여 주고 그가 가지고 온 것을 그의 손에서 받지 아니하였도다 여호와께서 살아 계심을 두고 맹세하노니 내가 그를 쫓아가서 무엇이든지 그에게서 받으리라 하고 나아만의 뒤를 쫓아가니 나아만이 자기 뒤에 달려옴을 보고 수레에서 내려 맞이하여 이르되 평안이냐 하니 그가 이르되 평안하나이다 우리 주인께서 나를 보내시며 말씀하시기를 지금 선지자의 제자 중에 두 청년이 에브라임 산지에서부터 내게로 왔으니 청하건대 당신은 그들에게 은 한 달란트와 옷 두 벌을 주라 하시더이다 나아만이 이르되 바라건대 두 달란트를 받으라 하고 그를 강권하여 은 두 달란트를 두 전대에 넣어 매고 옷 두 벌을 아울러 두 사환에게 지우매 그들이 게하시 앞에서 지고 가니라 언덕에 이르러서는 게하시가 그 물건을 두 사환의 손에서 받아 집에 감추고 그들을 보내 가게 한 후 들어가 그의 주인 앞에 서니 엘리사가 이르되 게하시야 네가 어디서 오느냐 하니 대답하되 당신의 종이 아무데도 가지 아니하였나이다 하니라 엘리사가 이르되 한 사람이 수레에서 내려 너를 맞이할 때에 내 마음이 함께 가지 아니하였느냐 지금이 어찌 은을 받으며 옷을 받으며 감람원이나 포도원이나 양이나 소나 남종이나 여종을 받을 때이냐 그러므로 나아만의 나병이 네게 들어 네 자손에게 미쳐 영원토록 이르리라 하니 게하시가 그 앞에서 물러나오매 나병이 발하여 눈같이 되었더라",
+   "en": "Gehazi, the servant of Elisha the man of God, said to himself, “My master was too easy on Naaman, this Aramean, by not accepting from him what he brought. As surely as the Lord lives, I will run after him and get something from him.” So Gehazi hurried after Naaman. When Naaman saw him running toward him, he got down from the chariot to meet him. “Is everything all right?” he asked. “Everything is all right,” Gehazi answered. “My master sent me to say, ‘Two young men from the company of the prophets have just come to me from the hill country of Ephraim. Please give them a talent of silver and two sets of clothing.’” “By all means, take two talents,” said Naaman. He urged Gehazi to accept them, and then tied up the two talents of silver in two bags, with two sets of clothing. He gave them to two of his servants, and they carried them ahead of Gehazi. When Gehazi came to the hill, he took the things from the servants and put them away in the house. He sent the men away and they left. When he went in and stood before his master, Elisha asked him, “Where have you been, Gehazi?” “Your servant didn’t go anywhere,” Gehazi answered. But Elisha said to him, “Was not my spirit with you when the man got down from his chariot to meet you? Is this the time to take money or to accept clothes—or olive groves and vineyards, or flocks and herds, or male and female slaves? Naaman’s leprosy will cling to you and to your descendants forever.” Then Gehazi went from Elisha’s presence and his skin was leprous—it had become as white as snow.",
+   "koVerses": [
+    {
+     "c": 5,
+     "v": 20,
+     "t": "하나님의 사람 엘리사의 사환 게하시가 스스로 이르되 내 주인이 이 아람 사람 나아만에게 면하여 주고 그가 가지고 온 것을 그의 손에서 받지 아니하였도다 여호와께서 살아 계심을 두고 맹세하노니 내가 그를 쫓아가서 무엇이든지 그에게서 받으리라 하고"
+    },
+    {
+     "c": 5,
+     "v": 21,
+     "t": "나아만의 뒤를 쫓아가니 나아만이 자기 뒤에 달려옴을 보고 수레에서 내려 맞이하여 이르되 평안이냐 하니"
+    },
+    {
+     "c": 5,
+     "v": 22,
+     "t": "그가 이르되 평안하나이다 우리 주인께서 나를 보내시며 말씀하시기를 지금 선지자의 제자 중에 두 청년이 에브라임 산지에서부터 내게로 왔으니 청하건대 당신은 그들에게 은 한 달란트와 옷 두 벌을 주라 하시더이다"
+    },
+    {
+     "c": 5,
+     "v": 23,
+     "t": "나아만이 이르되 바라건대 두 달란트를 받으라 하고 그를 강권하여 은 두 달란트를 두 전대에 넣어 매고 옷 두 벌을 아울러 두 사환에게 지우매 그들이 게하시 앞에서 지고 가니라"
+    },
+    {
+     "c": 5,
+     "v": 24,
+     "t": "언덕에 이르러서는 게하시가 그 물건을 두 사환의 손에서 받아 집에 감추고 그들을 보내 가게 한 후"
+    },
+    {
+     "c": 5,
+     "v": 25,
+     "t": "들어가 그의 주인 앞에 서니 엘리사가 이르되 게하시야 네가 어디서 오느냐 하니 대답하되 당신의 종이 아무데도 가지 아니하였나이다 하니라"
+    },
+    {
+     "c": 5,
+     "v": 26,
+     "t": "엘리사가 이르되 한 사람이 수레에서 내려 너를 맞이할 때에 내 마음이 함께 가지 아니하였느냐 지금이 어찌 은을 받으며 옷을 받으며 감람원이나 포도원이나 양이나 소나 남종이나 여종을 받을 때이냐"
+    },
+    {
+     "c": 5,
+     "v": 27,
+     "t": "그러므로 나아만의 나병이 네게 들어 네 자손에게 미쳐 영원토록 이르리라 하니 게하시가 그 앞에서 물러나오매 나병이 발하여 눈같이 되었더라"
+    }
+   ],
+   "enVerses": [
+    {
+     "c": 5,
+     "v": 20,
+     "t": "Gehazi, the servant of Elisha the man of God, said to himself, “My master was too easy on Naaman, this Aramean, by not accepting from him what he brought. As surely as the Lord lives, I will run after him and get something from him.”"
+    },
+    {
+     "c": 5,
+     "v": 21,
+     "t": "So Gehazi hurried after Naaman. When Naaman saw him running toward him, he got down from the chariot to meet him. “Is everything all right?” he asked."
+    },
+    {
+     "c": 5,
+     "v": 22,
+     "t": "“Everything is all right,” Gehazi answered. “My master sent me to say, ‘Two young men from the company of the prophets have just come to me from the hill country of Ephraim. Please give them a talent of silver and two sets of clothing.’”"
+    },
+    {
+     "c": 5,
+     "v": 23,
+     "t": "“By all means, take two talents,” said Naaman. He urged Gehazi to accept them, and then tied up the two talents of silver in two bags, with two sets of clothing. He gave them to two of his servants, and they carried them ahead of Gehazi."
+    },
+    {
+     "c": 5,
+     "v": 24,
+     "t": "When Gehazi came to the hill, he took the things from the servants and put them away in the house. He sent the men away and they left."
+    },
+    {
+     "c": 5,
+     "v": 25,
+     "t": "When he went in and stood before his master, Elisha asked him, “Where have you been, Gehazi?” “Your servant didn’t go anywhere,” Gehazi answered."
+    },
+    {
+     "c": 5,
+     "v": 26,
+     "t": "But Elisha said to him, “Was not my spirit with you when the man got down from his chariot to meet you? Is this the time to take money or to accept clothes—or olive groves and vineyards, or flocks and herds, or male and female slaves?"
+    },
+    {
+     "c": 5,
+     "v": 27,
+     "t": "Naaman’s leprosy will cling to you and to your descendants forever.” Then Gehazi went from Elisha’s presence and his skin was leprous—it had become as white as snow."
+    }
+   ],
+   "order": 14,
+   "source": "게하시의 태도 (2026-11-18)"
+  },
+  {
+   "id": "mat6-16-18",
+   "title": "금식할때",
+   "date": "2026-11-15",
+   "speaker": "임헌규 담임목사",
+   "worship": "2026-11-15 주일예배",
+   "ref": "마태복음 6:16-18",
+   "koVersion": "개역개정",
+   "enVersion": "NIV",
+   "ko": "금식할 때에 너희는 외식하는 자들과 같이 슬픈 기색을 보이지 말라 그들은 금식하는 것을 사람에게 보이려고 얼굴을 흉하게 하느니라 내가 진실로 너희에게 이르노니 그들은 자기 상을 이미 받았느니라 너는 금식할 때에 머리에 기름을 바르고 얼굴을 씻으라 이는 금식하는 자로 사람에게 보이지 않고 오직 은밀한 중에 계신 네 아버지께 보이게 하려 함이라 은밀한 중에 보시는 네 아버지께서 갚으시리라",
+   "en": "“When you fast, do not look somber as the hypocrites do, for they disfigure their faces to show others they are fasting. Truly I tell you, they have received their reward in full. But when you fast, put oil on your head and wash your face, so that it will not be obvious to others that you are fasting, but only to your Father, who is unseen; and your Father, who sees what is done in secret, will reward you.",
+   "koVerses": [
+    {
+     "c": 6,
+     "v": 16,
+     "t": "금식할 때에 너희는 외식하는 자들과 같이 슬픈 기색을 보이지 말라 그들은 금식하는 것을 사람에게 보이려고 얼굴을 흉하게 하느니라 내가 진실로 너희에게 이르노니 그들은 자기 상을 이미 받았느니라"
+    },
+    {
+     "c": 6,
+     "v": 17,
+     "t": "너는 금식할 때에 머리에 기름을 바르고 얼굴을 씻으라"
+    },
+    {
+     "c": 6,
+     "v": 18,
+     "t": "이는 금식하는 자로 사람에게 보이지 않고 오직 은밀한 중에 계신 네 아버지께 보이게 하려 함이라 은밀한 중에 보시는 네 아버지께서 갚으시리라"
+    }
+   ],
+   "enVerses": [
+    {
+     "c": 6,
+     "v": 16,
+     "t": "“When you fast, do not look somber as the hypocrites do, for they disfigure their faces to show others they are fasting. Truly I tell you, they have received their reward in full."
+    },
+    {
+     "c": 6,
+     "v": 17,
+     "t": "But when you fast, put oil on your head and wash your face,"
+    },
+    {
+     "c": 6,
+     "v": 18,
+     "t": "so that it will not be obvious to others that you are fasting, but only to your Father, who is unseen; and your Father, who sees what is done in secret, will reward you."
+    }
+   ],
+   "order": 15,
+   "source": "금식할때 (2026-11-15)"
+  },
+  {
+   "id": "dan3-19-30",
+   "title": "맹렬히 타는 풀무불",
+   "date": "2026-11-14",
+   "speaker": "임헌규 담임목사",
+   "worship": "2026-11-14 토요예배",
+   "ref": "다니엘 3:19-30",
+   "koVersion": "개역개정",
+   "enVersion": "NIV",
+   "ko": "느부갓네살이 분이 가득하여 사드락과 메삭과 아벳느고를 향하여 얼굴빛을 바꾸고 명령하여 이르되 그 풀무불을 뜨겁게 하기를 평소보다 칠 배나 뜨겁게 하라 하고 군대 중 용사 몇 사람에게 명령하여 사드락과 메삭과 아벳느고를 결박하여 극렬히 타는 풀무불 가운데에 던지라 하니라 그러자 그 사람들을 겉옷과 속옷과 모자와 다른 옷을 입은 채 결박하여 맹렬히 타는 풀무불 가운데에 던졌더라 왕의 명령이 엄하고 풀무불이 심히 뜨거우므로 불꽃이 사드락과 메삭과 아벳느고를 붙든 사람을 태워 죽였고 이 세 사람 사드락과 메삭과 아벳느고는 결박된 채 맹렬히 타는 풀무불 가운데에 떨어졌더라 그 때에 느부갓네살 왕이 놀라 급히 일어나서 모사들에게 물어 이르되 우리가 결박하여 불 가운데에 던진 자는 세 사람이 아니었느냐 하니 그들이 왕에게 대답하여 이르되 왕이여 옳소이다 하더라 왕이 또 말하여 이르되 내가 보니 결박되지 아니한 네 사람이 불 가운데로 다니는데 상하지도 아니하였고 그 넷째의 모양은 신들의 아들과 같도다 하고 느부갓네살이 맹렬히 타는 풀무불 아귀 가까이 가서 불러 이르되 지극히 높으신 하나님의 종 사드락, 메삭, 아벳느고야 나와서 이리로 오라 하매 사드락과 메삭과 아벳느고가 불 가운데에서 나온지라 총독과 지사와 행정관과 왕의 모사들이 모여 이 사람들을 본즉 불이 능히 그들의 몸을 해하지 못하였고 머리털도 그을리지 아니하였고 겉옷 빛도 변하지 아니하였고 불 탄 냄새도 없었더라 느부갓네살이 말하여 이르되 사드락과 메삭과 아벳느고의 하나님을 찬송할지로다 그가 그의 천사를 보내사 자기를 의뢰하고 그들의 몸을 바쳐 왕의 명령을 거역하고 그 하나님 밖에는 다른 신을 섬기지 아니하며 그에게 절하지 아니한 종들을 구원하셨도다 그러므로 내가 이제 조서를 내리노니 각 백성과 각 나라와 각 언어를 말하는 자가 모두 사드락과 메삭과 아벳느고의 하나님께 경솔히 말하거든 그 몸을 쪼개고 그 집을 거름터로 삼을지니 이는 이같이 사람을 구원할 다른 신이 없음이니라 하더라 왕이 드디어 사드락과 메삭과 아벳느고를 바벨론 지방에서 더욱 높이니라",
+   "en": "Then Nebuchadnezzar was furious with Shadrach, Meshach and Abednego, and his attitude toward them changed. He ordered the furnace heated seven times hotter than usual and commanded some of the strongest soldiers in his army to tie up Shadrach, Meshach and Abednego and throw them into the blazing furnace. So these men, wearing their robes, trousers, turbans and other clothes, were bound and thrown into the blazing furnace. The king’s command was so urgent and the furnace so hot that the flames of the fire killed the soldiers who took up Shadrach, Meshach and Abednego, and these three men, firmly tied, fell into the blazing furnace. Then King Nebuchadnezzar leaped to his feet in amazement and asked his advisers, “Weren’t there three men that we tied up and threw into the fire?” They replied, “Certainly, Your Majesty.” He said, “Look! I see four men walking around in the fire, unbound and unharmed, and the fourth looks like a son of the gods.” Nebuchadnezzar then approached the opening of the blazing furnace and shouted, “Shadrach, Meshach and Abednego, servants of the Most High God, come out! Come here!” So Shadrach, Meshach and Abednego came out of the fire, and the satraps, prefects, governors and royal advisers crowded around them. They saw that the fire had not harmed their bodies, nor was a hair of their heads singed; their robes were not scorched, and there was no smell of fire on them. Then Nebuchadnezzar said, “Praise be to the God of Shadrach, Meshach and Abednego, who has sent his angel and rescued his servants! They trusted in him and defied the king’s command and were willing to give up their lives rather than serve or worship any god except their own God. Therefore I decree that the people of any nation or language who say anything against the God of Shadrach, Meshach and Abednego be cut into pieces and their houses be turned into piles of rubble, for no other god can save in this way.” Then the king promoted Shadrach, Meshach and Abednego in the province of Babylon.",
+   "koVerses": [
+    {
+     "c": 3,
+     "v": 19,
+     "t": "느부갓네살이 분이 가득하여 사드락과 메삭과 아벳느고를 향하여 얼굴빛을 바꾸고 명령하여 이르되 그 풀무불을 뜨겁게 하기를 평소보다 칠 배나 뜨겁게 하라 하고"
+    },
+    {
+     "c": 3,
+     "v": 20,
+     "t": "군대 중 용사 몇 사람에게 명령하여 사드락과 메삭과 아벳느고를 결박하여 극렬히 타는 풀무불 가운데에 던지라 하니라"
+    },
+    {
+     "c": 3,
+     "v": 21,
+     "t": "그러자 그 사람들을 겉옷과 속옷과 모자와 다른 옷을 입은 채 결박하여 맹렬히 타는 풀무불 가운데에 던졌더라"
+    },
+    {
+     "c": 3,
+     "v": 22,
+     "t": "왕의 명령이 엄하고 풀무불이 심히 뜨거우므로 불꽃이 사드락과 메삭과 아벳느고를 붙든 사람을 태워 죽였고"
+    },
+    {
+     "c": 3,
+     "v": 23,
+     "t": "이 세 사람 사드락과 메삭과 아벳느고는 결박된 채 맹렬히 타는 풀무불 가운데에 떨어졌더라"
+    },
+    {
+     "c": 3,
+     "v": 24,
+     "t": "그 때에 느부갓네살 왕이 놀라 급히 일어나서 모사들에게 물어 이르되 우리가 결박하여 불 가운데에 던진 자는 세 사람이 아니었느냐 하니 그들이 왕에게 대답하여 이르되 왕이여 옳소이다 하더라"
+    },
+    {
+     "c": 3,
+     "v": 25,
+     "t": "왕이 또 말하여 이르되 내가 보니 결박되지 아니한 네 사람이 불 가운데로 다니는데 상하지도 아니하였고 그 넷째의 모양은 신들의 아들과 같도다 하고"
+    },
+    {
+     "c": 3,
+     "v": 26,
+     "t": "느부갓네살이 맹렬히 타는 풀무불 아귀 가까이 가서 불러 이르되 지극히 높으신 하나님의 종 사드락, 메삭, 아벳느고야 나와서 이리로 오라 하매 사드락과 메삭과 아벳느고가 불 가운데에서 나온지라"
+    },
+    {
+     "c": 3,
+     "v": 27,
+     "t": "총독과 지사와 행정관과 왕의 모사들이 모여 이 사람들을 본즉 불이 능히 그들의 몸을 해하지 못하였고 머리털도 그을리지 아니하였고 겉옷 빛도 변하지 아니하였고 불 탄 냄새도 없었더라"
+    },
+    {
+     "c": 3,
+     "v": 28,
+     "t": "느부갓네살이 말하여 이르되 사드락과 메삭과 아벳느고의 하나님을 찬송할지로다 그가 그의 천사를 보내사 자기를 의뢰하고 그들의 몸을 바쳐 왕의 명령을 거역하고 그 하나님 밖에는 다른 신을 섬기지 아니하며 그에게 절하지 아니한 종들을 구원하셨도다"
+    },
+    {
+     "c": 3,
+     "v": 29,
+     "t": "그러므로 내가 이제 조서를 내리노니 각 백성과 각 나라와 각 언어를 말하는 자가 모두 사드락과 메삭과 아벳느고의 하나님께 경솔히 말하거든 그 몸을 쪼개고 그 집을 거름터로 삼을지니 이는 이같이 사람을 구원할 다른 신이 없음이니라 하더라"
+    },
+    {
+     "c": 3,
+     "v": 30,
+     "t": "왕이 드디어 사드락과 메삭과 아벳느고를 바벨론 지방에서 더욱 높이니라"
+    }
+   ],
+   "enVerses": [
+    {
+     "c": 3,
+     "v": 19,
+     "t": "Then Nebuchadnezzar was furious with Shadrach, Meshach and Abednego, and his attitude toward them changed. He ordered the furnace heated seven times hotter than usual"
+    },
+    {
+     "c": 3,
+     "v": 20,
+     "t": "and commanded some of the strongest soldiers in his army to tie up Shadrach, Meshach and Abednego and throw them into the blazing furnace."
+    },
+    {
+     "c": 3,
+     "v": 21,
+     "t": "So these men, wearing their robes, trousers, turbans and other clothes, were bound and thrown into the blazing furnace."
+    },
+    {
+     "c": 3,
+     "v": 22,
+     "t": "The king’s command was so urgent and the furnace so hot that the flames of the fire killed the soldiers who took up Shadrach, Meshach and Abednego,"
+    },
+    {
+     "c": 3,
+     "v": 23,
+     "t": "and these three men, firmly tied, fell into the blazing furnace."
+    },
+    {
+     "c": 3,
+     "v": 24,
+     "t": "Then King Nebuchadnezzar leaped to his feet in amazement and asked his advisers, “Weren’t there three men that we tied up and threw into the fire?” They replied, “Certainly, Your Majesty.”"
+    },
+    {
+     "c": 3,
+     "v": 25,
+     "t": "He said, “Look! I see four men walking around in the fire, unbound and unharmed, and the fourth looks like a son of the gods.”"
+    },
+    {
+     "c": 3,
+     "v": 26,
+     "t": "Nebuchadnezzar then approached the opening of the blazing furnace and shouted, “Shadrach, Meshach and Abednego, servants of the Most High God, come out! Come here!” So Shadrach, Meshach and Abednego came out of the fire,"
+    },
+    {
+     "c": 3,
+     "v": 27,
+     "t": "and the satraps, prefects, governors and royal advisers crowded around them. They saw that the fire had not harmed their bodies, nor was a hair of their heads singed; their robes were not scorched, and there was no smell of fire on them."
+    },
+    {
+     "c": 3,
+     "v": 28,
+     "t": "Then Nebuchadnezzar said, “Praise be to the God of Shadrach, Meshach and Abednego, who has sent his angel and rescued his servants! They trusted in him and defied the king’s command and were willing to give up their lives rather than serve or worship any god except their own God."
+    },
+    {
+     "c": 3,
+     "v": 29,
+     "t": "Therefore I decree that the people of any nation or language who say anything against the God of Shadrach, Meshach and Abednego be cut into pieces and their houses be turned into piles of rubble, for no other god can save in this way.”"
+    },
+    {
+     "c": 3,
+     "v": 30,
+     "t": "Then the king promoted Shadrach, Meshach and Abednego in the province of Babylon."
+    }
+   ],
+   "order": 16,
+   "source": "맹렬히 타는 풀무불 (2026-11-14)"
+  },
+  {
+   "id": "jdg16-1-31",
+   "title": "결국 이렇게 될줄 알았다",
+   "date": "2026-11-13",
+   "speaker": "임헌규 담임목사",
+   "worship": "2026-11-13 금요예배",
+   "ref": "사사기 16:1-31",
+   "koVersion": "개역개정",
+   "enVersion": "NIV",
+   "ko": "삼손이 가사에 가서 거기서 한 기생을 보고 그에게로 들어갔더니 가사 사람들에게 삼손이 왔다고 알려지매 그들이 곧 그를 에워싸고 밤새도록 성문에 매복하고 밤새도록 조용히 하며 이르기를 새벽이 되거든 그를 죽이리라 하였더라 삼손이 밤중까지 누워 있다가 그 밤중에 일어나 성 문짝들과 두 문설주와 문빗장을 빼어 가지고 그것을 모두 어깨에 메고 헤브론 앞산 꼭대기로 가니라 이 후에 삼손이 소렉 골짜기의 들릴라라 이름하는 여인을 사랑하매 블레셋 사람의 방백들이 그 여인에게로 올라가서 그에게 이르되 삼손을 꾀어서 무엇으로 말미암아 그 큰 힘이 생기는지 그리고 우리가 어떻게 하면 능히 그를 결박하여 굴복하게 할 수 있을는지 알아보라 그리하면 우리가 각각 은 천백 개씩을 네게 주리라 하니 들릴라가 삼손에게 말하되 청하건대 당신의 큰 힘이 무엇으로 말미암아 생기며 어떻게 하면 능히 당신을 결박하여 굴복하게 할 수 있을는지 내게 말하라 하니 삼손이 그에게 이르되 만일 마르지 아니한 새 활줄 일곱으로 나를 결박하면 내가 약해져서 다른 사람과 같으리라 블레셋 사람의 방백들이 마르지 아니한 새 활줄 일곱을 여인에게로 가져오매 그가 그것으로 삼손을 결박하고 이미 사람을 방 안에 매복시켰으므로 삼손에게 말하되 삼손이여 블레셋 사람들이 당신에게 들이닥쳤느니라 하니 삼손이 그 줄들을 끊기를 불탄 삼실을 끊음 같이 하였고 그의 힘의 근원은 알아내지 못하니라 들릴라가 삼손에게 이르되 보라 당신이 나를 희롱하여 내게 거짓말을 하였도다 청하건대 무엇으로 당신을 결박할 수 있을는지 이제는 내게 말하라 하니 삼손이 그에게 이르되 만일 쓰지 아니한 새 밧줄들로 나를 결박하면 내가 약해져서 다른 사람과 같으리라 하니라 들릴라가 새 밧줄들을 가져다가 그것들로 그를 결박하고 그에게 이르되 삼손이여 블레셋 사람이 당신에게 들이닥쳤느니라 하니 삼손이 팔 위의 줄 끊기를 실을 끊음 같이 하였고 그 때에도 사람이 방 안에 매복하였더라 들릴라가 삼손에게 이르되 당신이 이 때까지 나를 희롱하여 내게 거짓말을 하였도다 내가 무엇으로 당신을 결박할 수 있을는지 내게 말하라 하니 삼손이 그에게 이르되 그대가 만일 나의 머리털 일곱 가닥을 베틀의 날실에 섞어 짜면 되리라 하는지라 들릴라가 바디로 그 머리털을 단단히 짜고 그에게 이르되 삼손이여 블레셋 사람들이 당신에게 들이닥쳤느니라 하니 삼손이 잠을 깨어 베틀의 바디와 날실을 다 빼내니라 들릴라가 삼손에게 이르되 당신의 마음이 내게 있지 아니하면서 당신이 어찌 나를 사랑한다 하느냐 당신이 이로써 세 번이나 나를 희롱하고 당신의 큰 힘이 무엇으로 말미암아 생기는지를 내게 말하지 아니하였도다 하며 날마다 그 말로 그를 재촉하여 조르매 삼손의 마음이 번뇌하여 죽을 지경이라 삼손이 진심을 드러내어 그에게 이르되 내 머리 위에는 삭도를 대지 아니하였나니 이는 내가 모태에서부터 하나님의 나실인이 되었음이라 만일 내 머리가 밀리면 내 힘이 내게서 떠나고 나는 약해져서 다른 사람과 같으리라 하니라 들릴라가 삼손이 진심을 다 알려 주므로 사람을 보내어 블레셋 사람들의 방백들을 불러 이르되 삼손이 내게 진심을 알려 주었으니 이제 한 번만 올라오라 하니 블레셋 방백들이 손에 은을 가지고 그 여인에게로 올라오니라 들릴라가 삼손에게 자기 무릎을 베고 자게 하고 사람을 불러 그의 머리털 일곱 가닥을 밀고 괴롭게 하여 본즉 그의 힘이 없어졌더라 들릴라가 이르되 삼손이여 블레셋 사람이 당신에게 들이닥쳤느니라 하니 삼손이 잠을 깨며 이르기를 내가 전과 같이 나가서 몸을 떨치리라 하였으나 여호와께서 이미 자기를 떠나신 줄을 깨닫지 못하였더라 블레셋 사람들이 그를 붙잡아 그의 눈을 빼고 끌고 가사에 내려가 놋 줄로 매고 그에게 옥에서 맷돌을 돌리게 하였더라 그의 머리털이 밀린 후에 다시 자라기 시작하니라 블레셋 사람의 방백들이 이르되 우리의 신이 우리 원수 삼손을 우리 손에 넘겨 주었다 하고 다 모여 그들의 신 다곤에게 큰 제사를 드리고 즐거워하고 백성들도 삼손을 보았으므로 이르되 우리의 땅을 망쳐 놓고 우리의 많은 사람을 죽인 원수를 우리의 신이 우리 손에 넘겨 주었다 하고 자기들의 신을 찬양하며 그들의 마음이 즐거울 때에 이르되 삼손을 불러다가 우리를 위하여 재주를 부리게 하자 하고 옥에서 삼손을 불러내매 삼손이 그들을 위하여 재주를 부리니라 그들이 삼손을 두 기둥 사이에 세웠더니 삼손이 자기 손을 붙든 소년에게 이르되 나에게 이 집을 버틴 기둥을 찾아 그것을 의지하게 하라 하니라 그 집에는 남녀가 가득하니 블레셋 모든 방백들도 거기에 있고 지붕에 있는 남녀도 삼천 명 가량이라 다 삼손이 재주 부리는 것을 보더라 삼손이 여호와께 부르짖어 이르되 주 여호와여 구하옵나니 나를 생각하옵소서 하나님이여 구하옵나니 이번만 나를 강하게 하사 나의 두 눈을 뺀 블레셋 사람에게 원수를 단번에 갚게 하옵소서 하고 삼손이 집을 버틴 두 기둥 가운데 하나는 왼손으로 하나는 오른손으로 껴 의지하고 삼손이 이르되 블레셋 사람과 함께 죽기를 원하노라 하고 힘을 다하여 몸을 굽히매 그 집이 곧 무너져 그 안에 있는 모든 방백들과 온 백성에게 덮이니 삼손이 죽을 때에 죽인 자가 살았을 때에 죽인 자보다 더욱 많았더라 그의 형제와 아버지의 온 집이 다 내려가서 그의 시체를 가지고 올라가서 소라와 에스다올 사이 그의 아버지 마노아의 장지에 장사하니라 삼손이 이스라엘의 사사로 이십 년 동안 지냈더라",
+   "en": "One day Samson went to Gaza, where he saw a prostitute. He went in to spend the night with her. The people of Gaza were told, “Samson is here!” So they surrounded the place and lay in wait for him all night at the city gate. They made no move during the night, saying, “At dawn we’ll kill him.” But Samson lay there only until the middle of the night. Then he got up and took hold of the doors of the city gate, together with the two posts, and tore them loose, bar and all. He lifted them to his shoulders and carried them to the top of the hill that faces Hebron. Some time later, he fell in love with a woman in the Valley of Sorek whose name was Delilah. The rulers of the Philistines went to her and said, “See if you can lure him into showing you the secret of his great strength and how we can overpower him so we may tie him up and subdue him. Each one of us will give you eleven hundred shekels of silver.” So Delilah said to Samson, “Tell me the secret of your great strength and how you can be tied up and subdued.” Samson answered her, “If anyone ties me with seven fresh bowstrings that have not been dried, I’ll become as weak as any other man.” Then the rulers of the Philistines brought her seven fresh bowstrings that had not been dried, and she tied him with them. With men hidden in the room, she called to him, “Samson, the Philistines are upon you!” But he snapped the bowstrings as easily as a piece of string snaps when it comes close to a flame. So the secret of his strength was not discovered. Then Delilah said to Samson, “You have made a fool of me; you lied to me. Come now, tell me how you can be tied.” He said, “If anyone ties me securely with new ropes that have never been used, I’ll become as weak as any other man.” So Delilah took new ropes and tied him with them. Then, with men hidden in the room, she called to him, “Samson, the Philistines are upon you!” But he snapped the ropes off his arms as if they were threads. Delilah then said to Samson, “All this time you have been making a fool of me and lying to me. Tell me how you can be tied.” He replied, “If you weave the seven braids of my head into the fabric on the loom and tighten it with the pin, I’ll become as weak as any other man.” So while he was sleeping, Delilah took the seven braids of his head, wove them into the fabric and tightened it with the pin. Again she called to him, “Samson, the Philistines are upon you!” He awoke from his sleep and pulled up the pin and the loom, with the fabric. Then she said to him, “How can you say, ‘I love you,’ when you won’t confide in me? This is the third time you have made a fool of me and haven’t told me the secret of your great strength.” With such nagging she prodded him day after day until he was sick to death of it. So he told her everything. “No razor has ever been used on my head,” he said, “because I have been a Nazirite dedicated to God from my mother’s womb. If my head were shaved, my strength would leave me, and I would become as weak as any other man.” When Delilah saw that he had told her everything, she sent word to the rulers of the Philistines, “Come back once more; he has told me everything.” So the rulers of the Philistines returned with the silver in their hands. After putting him to sleep on her lap, she called for someone to shave off the seven braids of his hair, and so began to subdue him. And his strength left him. Then she called, “Samson, the Philistines are upon you!” He awoke from his sleep and thought, “I’ll go out as before and shake myself free.” But he did not know that the Lord had left him. Then the Philistines seized him, gouged out his eyes and took him down to Gaza. Binding him with bronze shackles, they set him to grinding grain in the prison. But the hair on his head began to grow again after it had been shaved. Now the rulers of the Philistines assembled to offer a great sacrifice to Dagon their god and to celebrate, saying, “Our god has delivered Samson, our enemy, into our hands.” When the people saw him, they praised their god, saying, “Our god has delivered our enemy into our hands, the one who laid waste our land and multiplied our slain.” While they were in high spirits, they shouted, “Bring out Samson to entertain us.” So they called Samson out of the prison, and he performed for them. When they stood him among the pillars, Samson said to the servant who held his hand, “Put me where I can feel the pillars that support the temple, so that I may lean against them.” Now the temple was crowded with men and women; all the rulers of the Philistines were there, and on the roof were about three thousand men and women watching Samson perform. Then Samson prayed to the Lord, “Sovereign Lord, remember me. Please, God, strengthen me just once more, and let me with one blow get revenge on the Philistines for my two eyes.” Then Samson reached toward the two central pillars on which the temple stood. Bracing himself against them, his right hand on the one and his left hand on the other, Samson said, “Let me die with the Philistines!” Then he pushed with all his might, and down came the temple on the rulers and all the people in it. Thus he killed many more when he died than while he lived. Then his brothers and his father’s whole family went down to get him. They brought him back and buried him between Zorah and Eshtaol in the tomb of Manoah his father. He had led Israel twenty years.",
+   "koVerses": [
+    {
+     "c": 16,
+     "v": 1,
+     "t": "삼손이 가사에 가서 거기서 한 기생을 보고 그에게로 들어갔더니"
+    },
+    {
+     "c": 16,
+     "v": 2,
+     "t": "가사 사람들에게 삼손이 왔다고 알려지매 그들이 곧 그를 에워싸고 밤새도록 성문에 매복하고 밤새도록 조용히 하며 이르기를 새벽이 되거든 그를 죽이리라 하였더라"
+    },
+    {
+     "c": 16,
+     "v": 3,
+     "t": "삼손이 밤중까지 누워 있다가 그 밤중에 일어나 성 문짝들과 두 문설주와 문빗장을 빼어 가지고 그것을 모두 어깨에 메고 헤브론 앞산 꼭대기로 가니라"
+    },
+    {
+     "c": 16,
+     "v": 4,
+     "t": "이 후에 삼손이 소렉 골짜기의 들릴라라 이름하는 여인을 사랑하매"
+    },
+    {
+     "c": 16,
+     "v": 5,
+     "t": "블레셋 사람의 방백들이 그 여인에게로 올라가서 그에게 이르되 삼손을 꾀어서 무엇으로 말미암아 그 큰 힘이 생기는지 그리고 우리가 어떻게 하면 능히 그를 결박하여 굴복하게 할 수 있을는지 알아보라 그리하면 우리가 각각 은 천백 개씩을 네게 주리라 하니"
+    },
+    {
+     "c": 16,
+     "v": 6,
+     "t": "들릴라가 삼손에게 말하되 청하건대 당신의 큰 힘이 무엇으로 말미암아 생기며 어떻게 하면 능히 당신을 결박하여 굴복하게 할 수 있을는지 내게 말하라 하니"
+    },
+    {
+     "c": 16,
+     "v": 7,
+     "t": "삼손이 그에게 이르되 만일 마르지 아니한 새 활줄 일곱으로 나를 결박하면 내가 약해져서 다른 사람과 같으리라"
+    },
+    {
+     "c": 16,
+     "v": 8,
+     "t": "블레셋 사람의 방백들이 마르지 아니한 새 활줄 일곱을 여인에게로 가져오매 그가 그것으로 삼손을 결박하고"
+    },
+    {
+     "c": 16,
+     "v": 9,
+     "t": "이미 사람을 방 안에 매복시켰으므로 삼손에게 말하되 삼손이여 블레셋 사람들이 당신에게 들이닥쳤느니라 하니 삼손이 그 줄들을 끊기를 불탄 삼실을 끊음 같이 하였고 그의 힘의 근원은 알아내지 못하니라"
+    },
+    {
+     "c": 16,
+     "v": 10,
+     "t": "들릴라가 삼손에게 이르되 보라 당신이 나를 희롱하여 내게 거짓말을 하였도다 청하건대 무엇으로 당신을 결박할 수 있을는지 이제는 내게 말하라 하니"
+    },
+    {
+     "c": 16,
+     "v": 11,
+     "t": "삼손이 그에게 이르되 만일 쓰지 아니한 새 밧줄들로 나를 결박하면 내가 약해져서 다른 사람과 같으리라 하니라"
+    },
+    {
+     "c": 16,
+     "v": 12,
+     "t": "들릴라가 새 밧줄들을 가져다가 그것들로 그를 결박하고 그에게 이르되 삼손이여 블레셋 사람이 당신에게 들이닥쳤느니라 하니 삼손이 팔 위의 줄 끊기를 실을 끊음 같이 하였고 그 때에도 사람이 방 안에 매복하였더라"
+    },
+    {
+     "c": 16,
+     "v": 13,
+     "t": "들릴라가 삼손에게 이르되 당신이 이 때까지 나를 희롱하여 내게 거짓말을 하였도다 내가 무엇으로 당신을 결박할 수 있을는지 내게 말하라 하니 삼손이 그에게 이르되 그대가 만일 나의 머리털 일곱 가닥을 베틀의 날실에 섞어 짜면 되리라 하는지라"
+    },
+    {
+     "c": 16,
+     "v": 14,
+     "t": "들릴라가 바디로 그 머리털을 단단히 짜고 그에게 이르되 삼손이여 블레셋 사람들이 당신에게 들이닥쳤느니라 하니 삼손이 잠을 깨어 베틀의 바디와 날실을 다 빼내니라"
+    },
+    {
+     "c": 16,
+     "v": 15,
+     "t": "들릴라가 삼손에게 이르되 당신의 마음이 내게 있지 아니하면서 당신이 어찌 나를 사랑한다 하느냐 당신이 이로써 세 번이나 나를 희롱하고 당신의 큰 힘이 무엇으로 말미암아 생기는지를 내게 말하지 아니하였도다 하며"
+    },
+    {
+     "c": 16,
+     "v": 16,
+     "t": "날마다 그 말로 그를 재촉하여 조르매 삼손의 마음이 번뇌하여 죽을 지경이라"
+    },
+    {
+     "c": 16,
+     "v": 17,
+     "t": "삼손이 진심을 드러내어 그에게 이르되 내 머리 위에는 삭도를 대지 아니하였나니 이는 내가 모태에서부터 하나님의 나실인이 되었음이라 만일 내 머리가 밀리면 내 힘이 내게서 떠나고 나는 약해져서 다른 사람과 같으리라 하니라"
+    },
+    {
+     "c": 16,
+     "v": 18,
+     "t": "들릴라가 삼손이 진심을 다 알려 주므로 사람을 보내어 블레셋 사람들의 방백들을 불러 이르되 삼손이 내게 진심을 알려 주었으니 이제 한 번만 올라오라 하니 블레셋 방백들이 손에 은을 가지고 그 여인에게로 올라오니라"
+    },
+    {
+     "c": 16,
+     "v": 19,
+     "t": "들릴라가 삼손에게 자기 무릎을 베고 자게 하고 사람을 불러 그의 머리털 일곱 가닥을 밀고 괴롭게 하여 본즉 그의 힘이 없어졌더라"
+    },
+    {
+     "c": 16,
+     "v": 20,
+     "t": "들릴라가 이르되 삼손이여 블레셋 사람이 당신에게 들이닥쳤느니라 하니 삼손이 잠을 깨며 이르기를 내가 전과 같이 나가서 몸을 떨치리라 하였으나 여호와께서 이미 자기를 떠나신 줄을 깨닫지 못하였더라"
+    },
+    {
+     "c": 16,
+     "v": 21,
+     "t": "블레셋 사람들이 그를 붙잡아 그의 눈을 빼고 끌고 가사에 내려가 놋 줄로 매고 그에게 옥에서 맷돌을 돌리게 하였더라"
+    },
+    {
+     "c": 16,
+     "v": 22,
+     "t": "그의 머리털이 밀린 후에 다시 자라기 시작하니라"
+    },
+    {
+     "c": 16,
+     "v": 23,
+     "t": "블레셋 사람의 방백들이 이르되 우리의 신이 우리 원수 삼손을 우리 손에 넘겨 주었다 하고 다 모여 그들의 신 다곤에게 큰 제사를 드리고 즐거워하고"
+    },
+    {
+     "c": 16,
+     "v": 24,
+     "t": "백성들도 삼손을 보았으므로 이르되 우리의 땅을 망쳐 놓고 우리의 많은 사람을 죽인 원수를 우리의 신이 우리 손에 넘겨 주었다 하고 자기들의 신을 찬양하며"
+    },
+    {
+     "c": 16,
+     "v": 25,
+     "t": "그들의 마음이 즐거울 때에 이르되 삼손을 불러다가 우리를 위하여 재주를 부리게 하자 하고 옥에서 삼손을 불러내매 삼손이 그들을 위하여 재주를 부리니라 그들이 삼손을 두 기둥 사이에 세웠더니"
+    },
+    {
+     "c": 16,
+     "v": 26,
+     "t": "삼손이 자기 손을 붙든 소년에게 이르되 나에게 이 집을 버틴 기둥을 찾아 그것을 의지하게 하라 하니라"
+    },
+    {
+     "c": 16,
+     "v": 27,
+     "t": "그 집에는 남녀가 가득하니 블레셋 모든 방백들도 거기에 있고 지붕에 있는 남녀도 삼천 명 가량이라 다 삼손이 재주 부리는 것을 보더라"
+    },
+    {
+     "c": 16,
+     "v": 28,
+     "t": "삼손이 여호와께 부르짖어 이르되 주 여호와여 구하옵나니 나를 생각하옵소서 하나님이여 구하옵나니 이번만 나를 강하게 하사 나의 두 눈을 뺀 블레셋 사람에게 원수를 단번에 갚게 하옵소서 하고"
+    },
+    {
+     "c": 16,
+     "v": 29,
+     "t": "삼손이 집을 버틴 두 기둥 가운데 하나는 왼손으로 하나는 오른손으로 껴 의지하고"
+    },
+    {
+     "c": 16,
+     "v": 30,
+     "t": "삼손이 이르되 블레셋 사람과 함께 죽기를 원하노라 하고 힘을 다하여 몸을 굽히매 그 집이 곧 무너져 그 안에 있는 모든 방백들과 온 백성에게 덮이니 삼손이 죽을 때에 죽인 자가 살았을 때에 죽인 자보다 더욱 많았더라"
+    },
+    {
+     "c": 16,
+     "v": 31,
+     "t": "그의 형제와 아버지의 온 집이 다 내려가서 그의 시체를 가지고 올라가서 소라와 에스다올 사이 그의 아버지 마노아의 장지에 장사하니라 삼손이 이스라엘의 사사로 이십 년 동안 지냈더라"
+    }
+   ],
+   "enVerses": [
+    {
+     "c": 16,
+     "v": 1,
+     "t": "One day Samson went to Gaza, where he saw a prostitute. He went in to spend the night with her."
+    },
+    {
+     "c": 16,
+     "v": 2,
+     "t": "The people of Gaza were told, “Samson is here!” So they surrounded the place and lay in wait for him all night at the city gate. They made no move during the night, saying, “At dawn we’ll kill him.”"
+    },
+    {
+     "c": 16,
+     "v": 3,
+     "t": "But Samson lay there only until the middle of the night. Then he got up and took hold of the doors of the city gate, together with the two posts, and tore them loose, bar and all. He lifted them to his shoulders and carried them to the top of the hill that faces Hebron."
+    },
+    {
+     "c": 16,
+     "v": 4,
+     "t": "Some time later, he fell in love with a woman in the Valley of Sorek whose name was Delilah."
+    },
+    {
+     "c": 16,
+     "v": 5,
+     "t": "The rulers of the Philistines went to her and said, “See if you can lure him into showing you the secret of his great strength and how we can overpower him so we may tie him up and subdue him. Each one of us will give you eleven hundred shekels of silver.”"
+    },
+    {
+     "c": 16,
+     "v": 6,
+     "t": "So Delilah said to Samson, “Tell me the secret of your great strength and how you can be tied up and subdued.”"
+    },
+    {
+     "c": 16,
+     "v": 7,
+     "t": "Samson answered her, “If anyone ties me with seven fresh bowstrings that have not been dried, I’ll become as weak as any other man.”"
+    },
+    {
+     "c": 16,
+     "v": 8,
+     "t": "Then the rulers of the Philistines brought her seven fresh bowstrings that had not been dried, and she tied him with them."
+    },
+    {
+     "c": 16,
+     "v": 9,
+     "t": "With men hidden in the room, she called to him, “Samson, the Philistines are upon you!” But he snapped the bowstrings as easily as a piece of string snaps when it comes close to a flame. So the secret of his strength was not discovered."
+    },
+    {
+     "c": 16,
+     "v": 10,
+     "t": "Then Delilah said to Samson, “You have made a fool of me; you lied to me. Come now, tell me how you can be tied.”"
+    },
+    {
+     "c": 16,
+     "v": 11,
+     "t": "He said, “If anyone ties me securely with new ropes that have never been used, I’ll become as weak as any other man.”"
+    },
+    {
+     "c": 16,
+     "v": 12,
+     "t": "So Delilah took new ropes and tied him with them. Then, with men hidden in the room, she called to him, “Samson, the Philistines are upon you!” But he snapped the ropes off his arms as if they were threads."
+    },
+    {
+     "c": 16,
+     "v": 13,
+     "t": "Delilah then said to Samson, “All this time you have been making a fool of me and lying to me. Tell me how you can be tied.” He replied, “If you weave the seven braids of my head into the fabric on the loom and tighten it with the pin, I’ll become as weak as any other man.” So while he was sleeping, Delilah took the seven braids of his head, wove them into the fabric"
+    },
+    {
+     "c": 16,
+     "v": 14,
+     "t": "and tightened it with the pin. Again she called to him, “Samson, the Philistines are upon you!” He awoke from his sleep and pulled up the pin and the loom, with the fabric."
+    },
+    {
+     "c": 16,
+     "v": 15,
+     "t": "Then she said to him, “How can you say, ‘I love you,’ when you won’t confide in me? This is the third time you have made a fool of me and haven’t told me the secret of your great strength.”"
+    },
+    {
+     "c": 16,
+     "v": 16,
+     "t": "With such nagging she prodded him day after day until he was sick to death of it."
+    },
+    {
+     "c": 16,
+     "v": 17,
+     "t": "So he told her everything. “No razor has ever been used on my head,” he said, “because I have been a Nazirite dedicated to God from my mother’s womb. If my head were shaved, my strength would leave me, and I would become as weak as any other man.”"
+    },
+    {
+     "c": 16,
+     "v": 18,
+     "t": "When Delilah saw that he had told her everything, she sent word to the rulers of the Philistines, “Come back once more; he has told me everything.” So the rulers of the Philistines returned with the silver in their hands."
+    },
+    {
+     "c": 16,
+     "v": 19,
+     "t": "After putting him to sleep on her lap, she called for someone to shave off the seven braids of his hair, and so began to subdue him. And his strength left him."
+    },
+    {
+     "c": 16,
+     "v": 20,
+     "t": "Then she called, “Samson, the Philistines are upon you!” He awoke from his sleep and thought, “I’ll go out as before and shake myself free.” But he did not know that the Lord had left him."
+    },
+    {
+     "c": 16,
+     "v": 21,
+     "t": "Then the Philistines seized him, gouged out his eyes and took him down to Gaza. Binding him with bronze shackles, they set him to grinding grain in the prison."
+    },
+    {
+     "c": 16,
+     "v": 22,
+     "t": "But the hair on his head began to grow again after it had been shaved."
+    },
+    {
+     "c": 16,
+     "v": 23,
+     "t": "Now the rulers of the Philistines assembled to offer a great sacrifice to Dagon their god and to celebrate, saying, “Our god has delivered Samson, our enemy, into our hands.”"
+    },
+    {
+     "c": 16,
+     "v": 24,
+     "t": "When the people saw him, they praised their god, saying, “Our god has delivered our enemy into our hands, the one who laid waste our land and multiplied our slain.”"
+    },
+    {
+     "c": 16,
+     "v": 25,
+     "t": "While they were in high spirits, they shouted, “Bring out Samson to entertain us.” So they called Samson out of the prison, and he performed for them. When they stood him among the pillars,"
+    },
+    {
+     "c": 16,
+     "v": 26,
+     "t": "Samson said to the servant who held his hand, “Put me where I can feel the pillars that support the temple, so that I may lean against them.”"
+    },
+    {
+     "c": 16,
+     "v": 27,
+     "t": "Now the temple was crowded with men and women; all the rulers of the Philistines were there, and on the roof were about three thousand men and women watching Samson perform."
+    },
+    {
+     "c": 16,
+     "v": 28,
+     "t": "Then Samson prayed to the Lord, “Sovereign Lord, remember me. Please, God, strengthen me just once more, and let me with one blow get revenge on the Philistines for my two eyes.”"
+    },
+    {
+     "c": 16,
+     "v": 29,
+     "t": "Then Samson reached toward the two central pillars on which the temple stood. Bracing himself against them, his right hand on the one and his left hand on the other,"
+    },
+    {
+     "c": 16,
+     "v": 30,
+     "t": "Samson said, “Let me die with the Philistines!” Then he pushed with all his might, and down came the temple on the rulers and all the people in it. Thus he killed many more when he died than while he lived."
+    },
+    {
+     "c": 16,
+     "v": 31,
+     "t": "Then his brothers and his father’s whole family went down to get him. They brought him back and buried him between Zorah and Eshtaol in the tomb of Manoah his father. He had led Israel twenty years."
+    }
+   ],
+   "order": 17,
+   "source": "결국 이렇게 될줄 알았다 (2026-11-13)"
+  },
+  {
+   "id": "eph6-18",
+   "title": "구하라",
+   "date": "2026-11-12",
+   "speaker": "임헌규 담임목사",
+   "worship": "2026-11-12 목요예배",
+   "ref": "에베소서 6:18",
+   "koVersion": "개역개정",
+   "enVersion": "NIV",
+   "ko": "모든 기도와 간구를 하되 항상 성령 안에서 기도하고 이를 위하여 깨어 구하기를 항상 힘쓰며 여러 성도를 위하여 구하라",
+   "en": "And pray in the Spirit on all occasions with all kinds of prayers and requests. With this in mind, be alert and always keep on praying for all the Lord’s people.",
+   "koVerses": [
+    {
+     "c": 6,
+     "v": 18,
+     "t": "모든 기도와 간구를 하되 항상 성령 안에서 기도하고 이를 위하여 깨어 구하기를 항상 힘쓰며 여러 성도를 위하여 구하라"
+    }
+   ],
+   "enVerses": [
+    {
+     "c": 6,
+     "v": 18,
+     "t": "And pray in the Spirit on all occasions with all kinds of prayers and requests. With this in mind, be alert and always keep on praying for all the Lord’s people."
+    }
+   ],
+   "order": 18,
+   "source": "구하라 (2026-11-12)"
+  },
+  {
+   "id": "2ki5-1-19",
+   "title": "나아만 이야기",
+   "date": "2026-11-11",
+   "speaker": "임헌규 담임목사",
+   "worship": "2026-11-11 수요예배",
+   "ref": "열왕기하 5:1-19",
+   "koVersion": "개역개정",
+   "enVersion": "NIV",
+   "ko": "아람 왕의 군대 장관 나아만은 그의 주인 앞에서 크고 존귀한 자니 이는 여호와께서 전에 그에게 아람을 구원하게 하셨음이라 그는 큰 용사이나 나병환자더라 전에 아람 사람이 떼를 지어 나가서 이스라엘 땅에서 어린 소녀 하나를 사로잡으매 그가 나아만의 아내에게 수종들더니 그의 여주인에게 이르되 우리 주인이 사마리아에 계신 선지자 앞에 계셨으면 좋겠나이다 그가 그 나병을 고치리이다 하는지라 나아만이 들어가서 그의 주인께 아뢰어 이르되 이스라엘 땅에서 온 소녀의 말이 이러이러하더이다 하니 아람 왕이 이르되 갈지어다 이제 내가 이스라엘 왕에게 글을 보내리라 하더라 나아만이 곧 떠날새 은 십 달란트와 금 육천 개와 의복 열 벌을 가지고 가서 이스라엘 왕에게 그 글을 전하니 일렀으되 내가 내 신하 나아만을 당신에게 보내오니 이 글이 당신에게 이르거든 당신은 그의 나병을 고쳐 주소서 하였더라 이스라엘 왕이 그 글을 읽고 자기 옷을 찢으며 이르되 내가 사람을 죽이고 살리는 하나님이냐 그가 어찌하여 사람을 내게로 보내 그의 나병을 고치라 하느냐 너희는 깊이 생각하고 저 왕이 틈을 타서 나와 더불어 시비하려 함인줄 알라 하니라 하나님의 사람 엘리사가 이스라엘 왕이 자기의 옷을 찢었다 함을 듣고 왕에게 보내 이르되 왕이 어찌하여 옷을 찢었나이까 그 사람을 내게로 오게 하소서 그가 이스라엘 중에 선지자가 있는 줄을 알리이다 하니라 나아만이 이에 말들과 병거들을 거느리고 이르러 엘리사의 집 문에 서니 엘리사가 사자를 그에게 보내 이르되 너는 가서 요단 강에 몸을 일곱 번 씻으라 네 살이 회복되어 깨끗하리라 하는지라 나아만이 노하여 물러가며 이르되 내 생각에는 그가 내게로 나와 서서 그의 하나님 여호와의 이름을 부르고 그의 손을 그 부위 위에 흔들어 나병을 고칠까 하였도다 다메섹 강 아바나와 바르발은 이스라엘 모든 강물보다 낫지 아니하냐 내가 거기서 몸을 씻으면 깨끗하게 되지 아니하랴 하고 몸을 돌려 분노하여 떠나니 그의 종들이 나아와서 말하여 이르되 내 아버지여 선지자가 당신에게 큰 일을 행하라 말하였더면 행하지 아니하였으리이까 하물며 당신에게 이르기를 씻어 깨끗하게 하라 함이리이까 하니 나아만이 이에 내려가서 하나님의 사람의 말대로 요단 강에 일곱 번 몸을 잠그니 그의 살이 어린 아이의 살 같이 회복되어 깨끗하게 되었더라 나아만이 모든 군대와 함께 하나님의 사람에게로 도로 와서 그의 앞에 서서 이르되 내가 이제 이스라엘 외에는 온 천하에 신이 없는 줄을 아나이다 청하건대 당신의 종에게서 예물을 받으소서 하니 이르되 내가 섬기는 여호와께서 살아 계심을 두고 맹세하노니 내가 그 앞에서 받지 아니하리라 하였더라 나아만이 받으라고 강권하되 그가 거절하니라 나아만이 이르되 그러면 청하건대 노새 두 마리에 실을 흙을 당신의 종에게 주소서 이제부터는 종이 번제물과 다른 희생제사를 여호와 외 다른 신에게는 드리지 아니하고 다만 여호와께 드리겠나이다 오직 한 가지 일이 있사오니 여호와께서 당신의 종을 용서하시기를 원하나이다 곧 내 주인께서 림몬의 신당에 들어가 거기서 경배하며 그가 내 손을 의지하시매 내가 림몬의 신당에서 몸을 굽히오니 내가 림몬의 신당에서 몸을 굽힐 때에 여호와께서 이 일에 대하여 당신의 종을 용서하시기를 원하나이다 하니 엘리사가 이르되 너는 평안히 가라 하니라 그가 엘리사를 떠나 조금 가니라",
+   "en": "Now Naaman was commander of the army of the king of Aram. He was a great man in the sight of his master and highly regarded, because through him the Lord had given victory to Aram. He was a valiant soldier, but he had leprosy. Now bands of raiders from Aram had gone out and had taken captive a young girl from Israel, and she served Naaman’s wife. She said to her mistress, “If only my master would see the prophet who is in Samaria! He would cure him of his leprosy.” Naaman went to his master and told him what the girl from Israel had said. “By all means, go,” the king of Aram replied. “I will send a letter to the king of Israel.” So Naaman left, taking with him ten talents of silver, six thousand shekels of gold and ten sets of clothing. The letter that he took to the king of Israel read: “With this letter I am sending my servant Naaman to you so that you may cure him of his leprosy.” As soon as the king of Israel read the letter, he tore his robes and said, “Am I God? Can I kill and bring back to life? Why does this fellow send someone to me to be cured of his leprosy? See how he is trying to pick a quarrel with me!” When Elisha the man of God heard that the king of Israel had torn his robes, he sent him this message: “Why have you torn your robes? Have the man come to me and he will know that there is a prophet in Israel.” So Naaman went with his horses and chariots and stopped at the door of Elisha’s house. Elisha sent a messenger to say to him, “Go, wash yourself seven times in the Jordan, and your flesh will be restored and you will be cleansed.” But Naaman went away angry and said, “I thought that he would surely come out to me and stand and call on the name of the Lord his God, wave his hand over the spot and cure me of my leprosy. Are not Abana and Pharpar, the rivers of Damascus, better than all the waters of Israel? Couldn’t I wash in them and be cleansed?” So he turned and went off in a rage. Naaman’s servants went to him and said, “My father, if the prophet had told you to do some great thing, would you not have done it? How much more, then, when he tells you, ‘Wash and be cleansed’!” So he went down and dipped himself in the Jordan seven times, as the man of God had told him, and his flesh was restored and became clean like that of a young boy. Then Naaman and all his attendants went back to the man of God. He stood before him and said, “Now I know that there is no God in all the world except in Israel. So please accept a gift from your servant.” The prophet answered, “As surely as the Lord lives, whom I serve, I will not accept a thing.” And even though Naaman urged him, he refused. “If you will not,” said Naaman, “please let me, your servant, be given as much earth as a pair of mules can carry, for your servant will never again make burnt offerings and sacrifices to any other god but the Lord. But may the Lord forgive your servant for this one thing: When my master enters the temple of Rimmon to bow down and he is leaning on my arm and I have to bow there also—when I bow down in the temple of Rimmon, may the Lord forgive your servant for this.” “Go in peace,” Elisha said. After Naaman had traveled some distance,",
+   "koVerses": [
+    {
+     "c": 5,
+     "v": 1,
+     "t": "아람 왕의 군대 장관 나아만은 그의 주인 앞에서 크고 존귀한 자니 이는 여호와께서 전에 그에게 아람을 구원하게 하셨음이라 그는 큰 용사이나 나병환자더라"
+    },
+    {
+     "c": 5,
+     "v": 2,
+     "t": "전에 아람 사람이 떼를 지어 나가서 이스라엘 땅에서 어린 소녀 하나를 사로잡으매 그가 나아만의 아내에게 수종들더니"
+    },
+    {
+     "c": 5,
+     "v": 3,
+     "t": "그의 여주인에게 이르되 우리 주인이 사마리아에 계신 선지자 앞에 계셨으면 좋겠나이다 그가 그 나병을 고치리이다 하는지라"
+    },
+    {
+     "c": 5,
+     "v": 4,
+     "t": "나아만이 들어가서 그의 주인께 아뢰어 이르되 이스라엘 땅에서 온 소녀의 말이 이러이러하더이다 하니"
+    },
+    {
+     "c": 5,
+     "v": 5,
+     "t": "아람 왕이 이르되 갈지어다 이제 내가 이스라엘 왕에게 글을 보내리라 하더라 나아만이 곧 떠날새 은 십 달란트와 금 육천 개와 의복 열 벌을 가지고 가서"
+    },
+    {
+     "c": 5,
+     "v": 6,
+     "t": "이스라엘 왕에게 그 글을 전하니 일렀으되 내가 내 신하 나아만을 당신에게 보내오니 이 글이 당신에게 이르거든 당신은 그의 나병을 고쳐 주소서 하였더라"
+    },
+    {
+     "c": 5,
+     "v": 7,
+     "t": "이스라엘 왕이 그 글을 읽고 자기 옷을 찢으며 이르되 내가 사람을 죽이고 살리는 하나님이냐 그가 어찌하여 사람을 내게로 보내 그의 나병을 고치라 하느냐 너희는 깊이 생각하고 저 왕이 틈을 타서 나와 더불어 시비하려 함인줄 알라 하니라"
+    },
+    {
+     "c": 5,
+     "v": 8,
+     "t": "하나님의 사람 엘리사가 이스라엘 왕이 자기의 옷을 찢었다 함을 듣고 왕에게 보내 이르되 왕이 어찌하여 옷을 찢었나이까 그 사람을 내게로 오게 하소서 그가 이스라엘 중에 선지자가 있는 줄을 알리이다 하니라"
+    },
+    {
+     "c": 5,
+     "v": 9,
+     "t": "나아만이 이에 말들과 병거들을 거느리고 이르러 엘리사의 집 문에 서니"
+    },
+    {
+     "c": 5,
+     "v": 10,
+     "t": "엘리사가 사자를 그에게 보내 이르되 너는 가서 요단 강에 몸을 일곱 번 씻으라 네 살이 회복되어 깨끗하리라 하는지라"
+    },
+    {
+     "c": 5,
+     "v": 11,
+     "t": "나아만이 노하여 물러가며 이르되 내 생각에는 그가 내게로 나와 서서 그의 하나님 여호와의 이름을 부르고 그의 손을 그 부위 위에 흔들어 나병을 고칠까 하였도다"
+    },
+    {
+     "c": 5,
+     "v": 12,
+     "t": "다메섹 강 아바나와 바르발은 이스라엘 모든 강물보다 낫지 아니하냐 내가 거기서 몸을 씻으면 깨끗하게 되지 아니하랴 하고 몸을 돌려 분노하여 떠나니"
+    },
+    {
+     "c": 5,
+     "v": 13,
+     "t": "그의 종들이 나아와서 말하여 이르되 내 아버지여 선지자가 당신에게 큰 일을 행하라 말하였더면 행하지 아니하였으리이까 하물며 당신에게 이르기를 씻어 깨끗하게 하라 함이리이까 하니"
+    },
+    {
+     "c": 5,
+     "v": 14,
+     "t": "나아만이 이에 내려가서 하나님의 사람의 말대로 요단 강에 일곱 번 몸을 잠그니 그의 살이 어린 아이의 살 같이 회복되어 깨끗하게 되었더라"
+    },
+    {
+     "c": 5,
+     "v": 15,
+     "t": "나아만이 모든 군대와 함께 하나님의 사람에게로 도로 와서 그의 앞에 서서 이르되 내가 이제 이스라엘 외에는 온 천하에 신이 없는 줄을 아나이다 청하건대 당신의 종에게서 예물을 받으소서 하니"
+    },
+    {
+     "c": 5,
+     "v": 16,
+     "t": "이르되 내가 섬기는 여호와께서 살아 계심을 두고 맹세하노니 내가 그 앞에서 받지 아니하리라 하였더라 나아만이 받으라고 강권하되 그가 거절하니라"
+    },
+    {
+     "c": 5,
+     "v": 17,
+     "t": "나아만이 이르되 그러면 청하건대 노새 두 마리에 실을 흙을 당신의 종에게 주소서 이제부터는 종이 번제물과 다른 희생제사를 여호와 외 다른 신에게는 드리지 아니하고 다만 여호와께 드리겠나이다"
+    },
+    {
+     "c": 5,
+     "v": 18,
+     "t": "오직 한 가지 일이 있사오니 여호와께서 당신의 종을 용서하시기를 원하나이다 곧 내 주인께서 림몬의 신당에 들어가 거기서 경배하며 그가 내 손을 의지하시매 내가 림몬의 신당에서 몸을 굽히오니 내가 림몬의 신당에서 몸을 굽힐 때에 여호와께서 이 일에 대하여 당신의 종을 용서하시기를 원하나이다 하니"
+    },
+    {
+     "c": 5,
+     "v": 19,
+     "t": "엘리사가 이르되 너는 평안히 가라 하니라 그가 엘리사를 떠나 조금 가니라"
+    }
+   ],
+   "enVerses": [
+    {
+     "c": 5,
+     "v": 1,
+     "t": "Now Naaman was commander of the army of the king of Aram. He was a great man in the sight of his master and highly regarded, because through him the Lord had given victory to Aram. He was a valiant soldier, but he had leprosy."
+    },
+    {
+     "c": 5,
+     "v": 2,
+     "t": "Now bands of raiders from Aram had gone out and had taken captive a young girl from Israel, and she served Naaman’s wife."
+    },
+    {
+     "c": 5,
+     "v": 3,
+     "t": "She said to her mistress, “If only my master would see the prophet who is in Samaria! He would cure him of his leprosy.”"
+    },
+    {
+     "c": 5,
+     "v": 4,
+     "t": "Naaman went to his master and told him what the girl from Israel had said."
+    },
+    {
+     "c": 5,
+     "v": 5,
+     "t": "“By all means, go,” the king of Aram replied. “I will send a letter to the king of Israel.” So Naaman left, taking with him ten talents of silver, six thousand shekels of gold and ten sets of clothing."
+    },
+    {
+     "c": 5,
+     "v": 6,
+     "t": "The letter that he took to the king of Israel read: “With this letter I am sending my servant Naaman to you so that you may cure him of his leprosy.”"
+    },
+    {
+     "c": 5,
+     "v": 7,
+     "t": "As soon as the king of Israel read the letter, he tore his robes and said, “Am I God? Can I kill and bring back to life? Why does this fellow send someone to me to be cured of his leprosy? See how he is trying to pick a quarrel with me!”"
+    },
+    {
+     "c": 5,
+     "v": 8,
+     "t": "When Elisha the man of God heard that the king of Israel had torn his robes, he sent him this message: “Why have you torn your robes? Have the man come to me and he will know that there is a prophet in Israel.”"
+    },
+    {
+     "c": 5,
+     "v": 9,
+     "t": "So Naaman went with his horses and chariots and stopped at the door of Elisha’s house."
+    },
+    {
+     "c": 5,
+     "v": 10,
+     "t": "Elisha sent a messenger to say to him, “Go, wash yourself seven times in the Jordan, and your flesh will be restored and you will be cleansed.”"
+    },
+    {
+     "c": 5,
+     "v": 11,
+     "t": "But Naaman went away angry and said, “I thought that he would surely come out to me and stand and call on the name of the Lord his God, wave his hand over the spot and cure me of my leprosy."
+    },
+    {
+     "c": 5,
+     "v": 12,
+     "t": "Are not Abana and Pharpar, the rivers of Damascus, better than all the waters of Israel? Couldn’t I wash in them and be cleansed?” So he turned and went off in a rage."
+    },
+    {
+     "c": 5,
+     "v": 13,
+     "t": "Naaman’s servants went to him and said, “My father, if the prophet had told you to do some great thing, would you not have done it? How much more, then, when he tells you, ‘Wash and be cleansed’!”"
+    },
+    {
+     "c": 5,
+     "v": 14,
+     "t": "So he went down and dipped himself in the Jordan seven times, as the man of God had told him, and his flesh was restored and became clean like that of a young boy."
+    },
+    {
+     "c": 5,
+     "v": 15,
+     "t": "Then Naaman and all his attendants went back to the man of God. He stood before him and said, “Now I know that there is no God in all the world except in Israel. So please accept a gift from your servant.”"
+    },
+    {
+     "c": 5,
+     "v": 16,
+     "t": "The prophet answered, “As surely as the Lord lives, whom I serve, I will not accept a thing.” And even though Naaman urged him, he refused."
+    },
+    {
+     "c": 5,
+     "v": 17,
+     "t": "“If you will not,” said Naaman, “please let me, your servant, be given as much earth as a pair of mules can carry, for your servant will never again make burnt offerings and sacrifices to any other god but the Lord."
+    },
+    {
+     "c": 5,
+     "v": 18,
+     "t": "But may the Lord forgive your servant for this one thing: When my master enters the temple of Rimmon to bow down and he is leaning on my arm and I have to bow there also—when I bow down in the temple of Rimmon, may the Lord forgive your servant for this.”"
+    },
+    {
+     "c": 5,
+     "v": 19,
+     "t": "“Go in peace,” Elisha said. After Naaman had traveled some distance,"
+    }
+   ],
+   "order": 19,
+   "source": "나아만 이야기 (2026-11-11)"
+  },
+  {
+   "id": "mat6-14-15",
+   "title": "용서",
+   "date": "2026-11-08",
+   "speaker": "임헌규 목사",
+   "worship": "2026-11-08 주일예배",
+   "ref": "마태복음 6:14-15",
+   "koVersion": "개역개정",
+   "enVersion": "NIV",
+   "ko": "너희가 사람의 잘못을 용서하면 너희 하늘 아버지께서도 너희 잘못을 용서하시려니와 너희가 사람의 잘못을 용서하지 아니하면 너희 아버지께서도 너희 잘못을 용서하지 아니하시리라",
+   "en": "For if you forgive other people when they sin against you, your heavenly Father will also forgive you. But if you do not forgive others their sins, your Father will not forgive your sins.",
+   "koVerses": [
+    {
+     "c": 6,
+     "v": 14,
+     "t": "너희가 사람의 잘못을 용서하면 너희 하늘 아버지께서도 너희 잘못을 용서하시려니와"
+    },
+    {
+     "c": 6,
+     "v": 15,
+     "t": "너희가 사람의 잘못을 용서하지 아니하면 너희 아버지께서도 너희 잘못을 용서하지 아니하시리라"
+    }
+   ],
+   "enVerses": [
+    {
+     "c": 6,
+     "v": 14,
+     "t": "For if you forgive other people when they sin against you, your heavenly Father will also forgive you."
+    },
+    {
+     "c": 6,
+     "v": 15,
+     "t": "But if you do not forgive others their sins, your Father will not forgive your sins."
+    }
+   ],
+   "order": 20,
+   "source": "용서 (2026-11-08)"
+  },
+  {
+   "id": "jdg14-19-15-20",
+   "title": "사명을 잃으면 목적이 흐려진다",
+   "date": "2026-11-06",
+   "speaker": "임헌규 목사",
+   "worship": "2026-11-06 금요예배",
+   "ref": "사사기 14:19-15:20",
+   "koVersion": "개역개정",
+   "enVersion": "NIV",
+   "ko": "여호와의 영이 삼손에게 갑자기 임하시매 삼손이 아스글론에 내려가서 그 곳 사람 삼십 명을 쳐죽이고 노략하여 수수께끼 푼 자들에게 옷을 주고 심히 노하여 그의 아버지의 집으로 올라갔고 삼손의 아내는 삼손의 친구였던 그의 친구에게 준 바 되었더라 얼마 후 밀 거둘 때에 삼손이 염소 새끼를 가지고 그의 아내에게로 찾아 가서 이르되 내가 방에 들어가 내 아내를 보고자 하노라 하니 장인이 들어오지 못하게 하고 이르되 네가 그를 심히 미워하는 줄 알고 그를 네 친구에게 주었노라 그의 동생이 그보다 더 아름답지 아니하냐 청하노니 너는 그를 대신하여 동생을 아내로 맞이하라 하니 삼손이 그들에게 이르되 이번은 내가 블레셋 사람들을 해할지라도 그들에게 대하여 내게 허물이 없을 것이니라 하고 삼손이 가서 여우 삼백 마리를 붙들어서 그 꼬리와 꼬리를 매고 홰를 가지고 그 두 꼬리 사이에 한 홰를 달고 홰에 불을 붙이고 그것을 블레셋 사람들의 곡식 밭으로 몰아 들여서 곡식 단과 아직 베지 아니한 곡식과 포도원과 감람나무들을 사른지라 블레셋 사람들이 이르되 누가 이 일을 행하였느냐 하니 사람들이 대답하되 딤나 사람의 사위 삼손이니 장인이 삼손의 아내를 빼앗아 그의 친구에게 준 까닭이라 하였더라 블레셋 사람들이 올라가서 그 여인과 그의 아버지를 불사르니라 삼손이 그들에게 이르되 너희가 이같이 행하였은즉 내가 너희에게 원수를 갚고야 말리라 하고 블레셋 사람들의 정강이와 넓적다리를 크게 쳐서 죽이고 내려가서 에담 바위 틈에 머물렀더라 이에 블레셋 사람들이 올라와 유다에 진을 치고 레히에 가득한지라 유다 사람들이 이르되 너희가 어찌하여 올라와서 우리를 치느냐 그들이 대답하되 우리가 올라온 것은 삼손을 결박하여 그가 우리에게 행한 대로 그에게 행하려 함이로라 하는지라 유다 사람 삼천 명이 에담 바위 틈에 내려가서 삼손에게 이르되 너는 블레셋 사람이 우리를 다스리는 줄을 알지 못하느냐 네가 어찌하여 우리에게 이같이 행하였느냐 하니 삼손이 그들에게 이르되 그들이 내게 행한 대로 나도 그들에게 행하였노라 하니라 그들이 삼손에게 이르되 우리가 너를 결박하여 블레셋 사람의 손에 넘겨 주려고 내려왔노라 하니 삼손이 그들에게 이르되 너희가 나를 치지 아니하겠다고 내게 맹세하라 하매 그들이 삼손에게 말하여 이르되 아니라 우리가 다만 너를 단단히 결박하여 그들의 손에 넘겨 줄 뿐이요 우리가 결단코 너를 죽이지 아니하리라 하고 새 밧줄 둘로 결박하고 바위 틈에서 그를 끌어내니라 삼손이 레히에 이르매 블레셋 사람들이 그에게로 마주 나가며 소리 지를 때 여호와의 영이 삼손에게 갑자기 임하시매 그의 팔 위의 밧줄이 불탄 삼과 같이 그의 결박되었던 손에서 떨어진지라 삼손이 나귀의 새 턱뼈를 보고 손을 내밀어 집어들고 그것으로 천 명을 죽이고 이르되 나귀의 턱뼈로 한 더미, 두 더미를 쌓았음이여 나귀의 턱뼈로 내가 천 명을 죽였도다 하니라 그가 말을 마치고 턱뼈를 자기 손에서 내던지고 그 곳을 라맛 레히라 이름하였더라 삼손이 심히 목이 말라 여호와께 부르짖어 이르되 주께서 종의 손을 통하여 이 큰 구원을 베푸셨사오나 내가 이제 목말라 죽어서 할례 받지 못한 자들의 손에 떨어지겠나이다 하니 하나님이 레히에서 한 우묵한 곳을 터뜨리시니 거기서 물이 솟아나오는지라 삼손이 그것을 마시고 정신이 회복되어 소생하니 그러므로 그 샘 이름을 엔학고레라 불렀으며 그 샘이 오늘까지 레히에 있더라 블레셋 사람의 때에 삼손이 이스라엘의 사사로 이십 년 동안 지냈더라",
+   "en": "Then the Spirit of the Lord came powerfully upon him. He went down to Ashkelon, struck down thirty of their men, stripped them of everything and gave their clothes to those who had explained the riddle. Burning with anger, he returned to his father’s home. And Samson’s wife was given to one of his companions who had attended him at the feast. Later on, at the time of wheat harvest, Samson took a young goat and went to visit his wife. He said, “I’m going to my wife’s room.” But her father would not let him go in. “I was so sure you hated her,” he said, “that I gave her to your companion. Isn’t her younger sister more attractive? Take her instead.” Samson said to them, “This time I have a right to get even with the Philistines; I will really harm them.” So he went out and caught three hundred foxes and tied them tail to tail in pairs. He then fastened a torch to every pair of tails, lit the torches and let the foxes loose in the standing grain of the Philistines. He burned up the shocks and standing grain, together with the vineyards and olive groves. When the Philistines asked, “Who did this?” they were told, “Samson, the Timnite’s son-in-law, because his wife was given to his companion.” So the Philistines went up and burned her and her father to death. Samson said to them, “Since you’ve acted like this, I swear that I won’t stop until I get my revenge on you.” He attacked them viciously and slaughtered many of them. Then he went down and stayed in a cave in the rock of Etam. The Philistines went up and camped in Judah, spreading out near Lehi. The people of Judah asked, “Why have you come to fight us?” “We have come to take Samson prisoner,” they answered, “to do to him as he did to us.” Then three thousand men from Judah went down to the cave in the rock of Etam and said to Samson, “Don’t you realize that the Philistines are rulers over us? What have you done to us?” He answered, “I merely did to them what they did to me.” They said to him, “We’ve come to tie you up and hand you over to the Philistines.” Samson said, “Swear to me that you won’t kill me yourselves.” “Agreed,” they answered. “We will only tie you up and hand you over to them. We will not kill you.” So they bound him with two new ropes and led him up from the rock. As he approached Lehi, the Philistines came toward him shouting. The Spirit of the Lord came powerfully upon him. The ropes on his arms became like charred flax, and the bindings dropped from his hands. Finding a fresh jawbone of a donkey, he grabbed it and struck down a thousand men. Then Samson said, “With a donkey’s jawbone I have made donkeys of them. With a donkey’s jawbone I have killed a thousand men.” When he finished speaking, he threw away the jawbone; and the place was called Ramath Lehi. Because he was very thirsty, he cried out to the Lord, “You have given your servant this great victory. Must I now die of thirst and fall into the hands of the uncircumcised?” Then God opened up the hollow place in Lehi, and water came out of it. When Samson drank, his strength returned and he revived. So the spring was called En Hakkore, and it is still there in Lehi. Samson led Israel for twenty years in the days of the Philistines.",
+   "koVerses": [
+    {
+     "c": 14,
+     "v": 19,
+     "t": "여호와의 영이 삼손에게 갑자기 임하시매 삼손이 아스글론에 내려가서 그 곳 사람 삼십 명을 쳐죽이고 노략하여 수수께끼 푼 자들에게 옷을 주고 심히 노하여 그의 아버지의 집으로 올라갔고"
+    },
+    {
+     "c": 14,
+     "v": 20,
+     "t": "삼손의 아내는 삼손의 친구였던 그의 친구에게 준 바 되었더라"
+    },
+    {
+     "c": 15,
+     "v": 1,
+     "t": "얼마 후 밀 거둘 때에 삼손이 염소 새끼를 가지고 그의 아내에게로 찾아 가서 이르되 내가 방에 들어가 내 아내를 보고자 하노라 하니 장인이 들어오지 못하게 하고"
+    },
+    {
+     "c": 15,
+     "v": 2,
+     "t": "이르되 네가 그를 심히 미워하는 줄 알고 그를 네 친구에게 주었노라 그의 동생이 그보다 더 아름답지 아니하냐 청하노니 너는 그를 대신하여 동생을 아내로 맞이하라 하니"
+    },
+    {
+     "c": 15,
+     "v": 3,
+     "t": "삼손이 그들에게 이르되 이번은 내가 블레셋 사람들을 해할지라도 그들에게 대하여 내게 허물이 없을 것이니라 하고"
+    },
+    {
+     "c": 15,
+     "v": 4,
+     "t": "삼손이 가서 여우 삼백 마리를 붙들어서 그 꼬리와 꼬리를 매고 홰를 가지고 그 두 꼬리 사이에 한 홰를 달고"
+    },
+    {
+     "c": 15,
+     "v": 5,
+     "t": "홰에 불을 붙이고 그것을 블레셋 사람들의 곡식 밭으로 몰아 들여서 곡식 단과 아직 베지 아니한 곡식과 포도원과 감람나무들을 사른지라"
+    },
+    {
+     "c": 15,
+     "v": 6,
+     "t": "블레셋 사람들이 이르되 누가 이 일을 행하였느냐 하니 사람들이 대답하되 딤나 사람의 사위 삼손이니 장인이 삼손의 아내를 빼앗아 그의 친구에게 준 까닭이라 하였더라 블레셋 사람들이 올라가서 그 여인과 그의 아버지를 불사르니라"
+    },
+    {
+     "c": 15,
+     "v": 7,
+     "t": "삼손이 그들에게 이르되 너희가 이같이 행하였은즉 내가 너희에게 원수를 갚고야 말리라 하고"
+    },
+    {
+     "c": 15,
+     "v": 8,
+     "t": "블레셋 사람들의 정강이와 넓적다리를 크게 쳐서 죽이고 내려가서 에담 바위 틈에 머물렀더라"
+    },
+    {
+     "c": 15,
+     "v": 9,
+     "t": "이에 블레셋 사람들이 올라와 유다에 진을 치고 레히에 가득한지라"
+    },
+    {
+     "c": 15,
+     "v": 10,
+     "t": "유다 사람들이 이르되 너희가 어찌하여 올라와서 우리를 치느냐 그들이 대답하되 우리가 올라온 것은 삼손을 결박하여 그가 우리에게 행한 대로 그에게 행하려 함이로라 하는지라"
+    },
+    {
+     "c": 15,
+     "v": 11,
+     "t": "유다 사람 삼천 명이 에담 바위 틈에 내려가서 삼손에게 이르되 너는 블레셋 사람이 우리를 다스리는 줄을 알지 못하느냐 네가 어찌하여 우리에게 이같이 행하였느냐 하니 삼손이 그들에게 이르되 그들이 내게 행한 대로 나도 그들에게 행하였노라 하니라"
+    },
+    {
+     "c": 15,
+     "v": 12,
+     "t": "그들이 삼손에게 이르되 우리가 너를 결박하여 블레셋 사람의 손에 넘겨 주려고 내려왔노라 하니 삼손이 그들에게 이르되 너희가 나를 치지 아니하겠다고 내게 맹세하라 하매"
+    },
+    {
+     "c": 15,
+     "v": 13,
+     "t": "그들이 삼손에게 말하여 이르되 아니라 우리가 다만 너를 단단히 결박하여 그들의 손에 넘겨 줄 뿐이요 우리가 결단코 너를 죽이지 아니하리라 하고 새 밧줄 둘로 결박하고 바위 틈에서 그를 끌어내니라"
+    },
+    {
+     "c": 15,
+     "v": 14,
+     "t": "삼손이 레히에 이르매 블레셋 사람들이 그에게로 마주 나가며 소리 지를 때 여호와의 영이 삼손에게 갑자기 임하시매 그의 팔 위의 밧줄이 불탄 삼과 같이 그의 결박되었던 손에서 떨어진지라"
+    },
+    {
+     "c": 15,
+     "v": 15,
+     "t": "삼손이 나귀의 새 턱뼈를 보고 손을 내밀어 집어들고 그것으로 천 명을 죽이고"
+    },
+    {
+     "c": 15,
+     "v": 16,
+     "t": "이르되 나귀의 턱뼈로 한 더미, 두 더미를 쌓았음이여 나귀의 턱뼈로 내가 천 명을 죽였도다 하니라"
+    },
+    {
+     "c": 15,
+     "v": 17,
+     "t": "그가 말을 마치고 턱뼈를 자기 손에서 내던지고 그 곳을 라맛 레히라 이름하였더라"
+    },
+    {
+     "c": 15,
+     "v": 18,
+     "t": "삼손이 심히 목이 말라 여호와께 부르짖어 이르되 주께서 종의 손을 통하여 이 큰 구원을 베푸셨사오나 내가 이제 목말라 죽어서 할례 받지 못한 자들의 손에 떨어지겠나이다 하니"
+    },
+    {
+     "c": 15,
+     "v": 19,
+     "t": "하나님이 레히에서 한 우묵한 곳을 터뜨리시니 거기서 물이 솟아나오는지라 삼손이 그것을 마시고 정신이 회복되어 소생하니 그러므로 그 샘 이름을 엔학고레라 불렀으며 그 샘이 오늘까지 레히에 있더라"
+    },
+    {
+     "c": 15,
+     "v": 20,
+     "t": "블레셋 사람의 때에 삼손이 이스라엘의 사사로 이십 년 동안 지냈더라"
+    }
+   ],
+   "enVerses": [
+    {
+     "c": 14,
+     "v": 19,
+     "t": "Then the Spirit of the Lord came powerfully upon him. He went down to Ashkelon, struck down thirty of their men, stripped them of everything and gave their clothes to those who had explained the riddle. Burning with anger, he returned to his father’s home."
+    },
+    {
+     "c": 14,
+     "v": 20,
+     "t": "And Samson’s wife was given to one of his companions who had attended him at the feast."
+    },
+    {
+     "c": 15,
+     "v": 1,
+     "t": "Later on, at the time of wheat harvest, Samson took a young goat and went to visit his wife. He said, “I’m going to my wife’s room.” But her father would not let him go in."
+    },
+    {
+     "c": 15,
+     "v": 2,
+     "t": "“I was so sure you hated her,” he said, “that I gave her to your companion. Isn’t her younger sister more attractive? Take her instead.”"
+    },
+    {
+     "c": 15,
+     "v": 3,
+     "t": "Samson said to them, “This time I have a right to get even with the Philistines; I will really harm them.”"
+    },
+    {
+     "c": 15,
+     "v": 4,
+     "t": "So he went out and caught three hundred foxes and tied them tail to tail in pairs. He then fastened a torch to every pair of tails,"
+    },
+    {
+     "c": 15,
+     "v": 5,
+     "t": "lit the torches and let the foxes loose in the standing grain of the Philistines. He burned up the shocks and standing grain, together with the vineyards and olive groves."
+    },
+    {
+     "c": 15,
+     "v": 6,
+     "t": "When the Philistines asked, “Who did this?” they were told, “Samson, the Timnite’s son-in-law, because his wife was given to his companion.” So the Philistines went up and burned her and her father to death."
+    },
+    {
+     "c": 15,
+     "v": 7,
+     "t": "Samson said to them, “Since you’ve acted like this, I swear that I won’t stop until I get my revenge on you.”"
+    },
+    {
+     "c": 15,
+     "v": 8,
+     "t": "He attacked them viciously and slaughtered many of them. Then he went down and stayed in a cave in the rock of Etam."
+    },
+    {
+     "c": 15,
+     "v": 9,
+     "t": "The Philistines went up and camped in Judah, spreading out near Lehi."
+    },
+    {
+     "c": 15,
+     "v": 10,
+     "t": "The people of Judah asked, “Why have you come to fight us?” “We have come to take Samson prisoner,” they answered, “to do to him as he did to us.”"
+    },
+    {
+     "c": 15,
+     "v": 11,
+     "t": "Then three thousand men from Judah went down to the cave in the rock of Etam and said to Samson, “Don’t you realize that the Philistines are rulers over us? What have you done to us?” He answered, “I merely did to them what they did to me.”"
+    },
+    {
+     "c": 15,
+     "v": 12,
+     "t": "They said to him, “We’ve come to tie you up and hand you over to the Philistines.” Samson said, “Swear to me that you won’t kill me yourselves.”"
+    },
+    {
+     "c": 15,
+     "v": 13,
+     "t": "“Agreed,” they answered. “We will only tie you up and hand you over to them. We will not kill you.” So they bound him with two new ropes and led him up from the rock."
+    },
+    {
+     "c": 15,
+     "v": 14,
+     "t": "As he approached Lehi, the Philistines came toward him shouting. The Spirit of the Lord came powerfully upon him. The ropes on his arms became like charred flax, and the bindings dropped from his hands."
+    },
+    {
+     "c": 15,
+     "v": 15,
+     "t": "Finding a fresh jawbone of a donkey, he grabbed it and struck down a thousand men."
+    },
+    {
+     "c": 15,
+     "v": 16,
+     "t": "Then Samson said, “With a donkey’s jawbone I have made donkeys of them. With a donkey’s jawbone I have killed a thousand men.”"
+    },
+    {
+     "c": 15,
+     "v": 17,
+     "t": "When he finished speaking, he threw away the jawbone; and the place was called Ramath Lehi."
+    },
+    {
+     "c": 15,
+     "v": 18,
+     "t": "Because he was very thirsty, he cried out to the Lord, “You have given your servant this great victory. Must I now die of thirst and fall into the hands of the uncircumcised?”"
+    },
+    {
+     "c": 15,
+     "v": 19,
+     "t": "Then God opened up the hollow place in Lehi, and water came out of it. When Samson drank, his strength returned and he revived. So the spring was called En Hakkore, and it is still there in Lehi."
+    },
+    {
+     "c": 15,
+     "v": 20,
+     "t": "Samson led Israel for twenty years in the days of the Philistines."
+    }
+   ],
+   "order": 21,
+   "source": "사명을 잃으면 목적이 흐려진다 (2026-11-06)"
+  },
+  {
+   "id": "eph6-17",
+   "title": "도움을 받자",
+   "date": "2026-11-05",
+   "speaker": "",
+   "worship": "2026-11-05 목요예배",
+   "ref": "에베소서 6:17",
+   "koVersion": "개역개정",
+   "enVersion": "NIV",
+   "ko": "구원의 투구와 성령의 검 곧 하나님의 말씀을 가지라",
+   "en": "Take the helmet of salvation and the sword of the Spirit, which is the word of God.",
+   "koVerses": [
+    {
+     "c": 6,
+     "v": 17,
+     "t": "구원의 투구와 성령의 검 곧 하나님의 말씀을 가지라"
+    }
+   ],
+   "enVerses": [
+    {
+     "c": 6,
+     "v": 17,
+     "t": "Take the helmet of salvation and the sword of the Spirit, which is the word of God."
+    }
+   ],
+   "order": 22,
+   "source": "도움을 받자 (2026-11-05)"
+  },
+  {
+   "id": "2ki4-1-7",
+   "title": "상식과 기적",
+   "date": "2026-11-04",
+   "speaker": "임헌규 목사",
+   "worship": "2026-11-04 수요예배",
+   "ref": "열왕기하 4:1-7",
+   "koVersion": "개역개정",
+   "enVersion": "NIV",
+   "ko": "선지자의 제자들의 아내 중의 한 여인이 엘리사에게 부르짖어 이르되 당신의 종 나의 남편이 이미 죽었는데 당신의 종이 여호와를 경외한 줄은 당신이 아시는 바니이다 이제 빚 준 사람이 와서 나의 두 아이를 데려가 그의 종을 삼고자 하나이다 하니 엘리사가 그에게 이르되 내가 너를 위하여 어떻게 하랴 네 집에 무엇이 있는지 내게 말하라 그가 이르되 계집종의 집에 기름 한 그릇 외에는 아무것도 없나이다 하니 이르되 너는 밖에 나가서 모든 이웃에게 그릇을 빌리라 빈 그릇을 빌리되 조금 빌리지 말고 너는 네 두 아들과 함께 들어가서 문을 닫고 그 모든 그릇에 기름을 부어서 차는 대로 옮겨 놓으라 하니라 여인이 물러가서 그의 두 아들과 함께 문을 닫은 후에 그들은 그릇을 그에게로 가져오고 그는 부었더니 그릇에 다 찬지라 여인이 아들에게 이르되 또 그릇을 내게로 가져오라 하니 아들이 이르되 다른 그릇이 없나이다 하니 기름이 곧 그쳤더라 그 여인이 하나님의 사람에게 나아가서 말하니 그가 이르되 너는 가서 기름을 팔아 빚을 갚고 남은 것으로 너와 네 두 아들이 생활하라 하였더라",
+   "en": "The wife of a man from the company of the prophets cried out to Elisha, “Your servant my husband is dead, and you know that he revered the Lord. But now his creditor is coming to take my two boys as his slaves.” Elisha replied to her, “How can I help you? Tell me, what do you have in your house?” “Your servant has nothing there at all,” she said, “except a small jar of olive oil.” Elisha said, “Go around and ask all your neighbors for empty jars. Don’t ask for just a few. Then go inside and shut the door behind you and your sons. Pour oil into all the jars, and as each is filled, put it to one side.” She left him and shut the door behind her and her sons. They brought the jars to her and she kept pouring. When all the jars were full, she said to her son, “Bring me another one.” But he replied, “There is not a jar left.” Then the oil stopped flowing. She went and told the man of God, and he said, “Go, sell the oil and pay your debts. You and your sons can live on what is left.”",
+   "koVerses": [
+    {
+     "c": 4,
+     "v": 1,
+     "t": "선지자의 제자들의 아내 중의 한 여인이 엘리사에게 부르짖어 이르되 당신의 종 나의 남편이 이미 죽었는데 당신의 종이 여호와를 경외한 줄은 당신이 아시는 바니이다 이제 빚 준 사람이 와서 나의 두 아이를 데려가 그의 종을 삼고자 하나이다 하니"
+    },
+    {
+     "c": 4,
+     "v": 2,
+     "t": "엘리사가 그에게 이르되 내가 너를 위하여 어떻게 하랴 네 집에 무엇이 있는지 내게 말하라 그가 이르되 계집종의 집에 기름 한 그릇 외에는 아무것도 없나이다 하니"
+    },
+    {
+     "c": 4,
+     "v": 3,
+     "t": "이르되 너는 밖에 나가서 모든 이웃에게 그릇을 빌리라 빈 그릇을 빌리되 조금 빌리지 말고"
+    },
+    {
+     "c": 4,
+     "v": 4,
+     "t": "너는 네 두 아들과 함께 들어가서 문을 닫고 그 모든 그릇에 기름을 부어서 차는 대로 옮겨 놓으라 하니라"
+    },
+    {
+     "c": 4,
+     "v": 5,
+     "t": "여인이 물러가서 그의 두 아들과 함께 문을 닫은 후에 그들은 그릇을 그에게로 가져오고 그는 부었더니"
+    },
+    {
+     "c": 4,
+     "v": 6,
+     "t": "그릇에 다 찬지라 여인이 아들에게 이르되 또 그릇을 내게로 가져오라 하니 아들이 이르되 다른 그릇이 없나이다 하니 기름이 곧 그쳤더라"
+    },
+    {
+     "c": 4,
+     "v": 7,
+     "t": "그 여인이 하나님의 사람에게 나아가서 말하니 그가 이르되 너는 가서 기름을 팔아 빚을 갚고 남은 것으로 너와 네 두 아들이 생활하라 하였더라"
+    }
+   ],
+   "enVerses": [
+    {
+     "c": 4,
+     "v": 1,
+     "t": "The wife of a man from the company of the prophets cried out to Elisha, “Your servant my husband is dead, and you know that he revered the Lord. But now his creditor is coming to take my two boys as his slaves.”"
+    },
+    {
+     "c": 4,
+     "v": 2,
+     "t": "Elisha replied to her, “How can I help you? Tell me, what do you have in your house?” “Your servant has nothing there at all,” she said, “except a small jar of olive oil.”"
+    },
+    {
+     "c": 4,
+     "v": 3,
+     "t": "Elisha said, “Go around and ask all your neighbors for empty jars. Don’t ask for just a few."
+    },
+    {
+     "c": 4,
+     "v": 4,
+     "t": "Then go inside and shut the door behind you and your sons. Pour oil into all the jars, and as each is filled, put it to one side.”"
+    },
+    {
+     "c": 4,
+     "v": 5,
+     "t": "She left him and shut the door behind her and her sons. They brought the jars to her and she kept pouring."
+    },
+    {
+     "c": 4,
+     "v": 6,
+     "t": "When all the jars were full, she said to her son, “Bring me another one.” But he replied, “There is not a jar left.” Then the oil stopped flowing."
+    },
+    {
+     "c": 4,
+     "v": 7,
+     "t": "She went and told the man of God, and he said, “Go, sell the oil and pay your debts. You and your sons can live on what is left.”"
+    }
+   ],
+   "order": 23,
+   "source": "상식과 기적 (2026-11-04)"
+  },
+  {
+   "id": "mat6-9-13",
+   "title": "주기도문(3)",
+   "date": "2026-11-01",
+   "speaker": "임헌규 담임목사",
+   "worship": "2026-11-01 주일예배",
+   "ref": "마태복음 6:9-13",
+   "koVersion": "개역개정",
+   "enVersion": "NIV",
+   "ko": "그러므로 너희는 이렇게 기도하라 하늘에 계신 우리 아버지여 이름이 거룩히 여김을 받으시오며 나라가 임하시오며 뜻이 하늘에서 이루어진 것 같이 땅에서도 이루어지이다 오늘 우리에게 일용할 양식을 주시옵고 우리가 우리에게 죄 지은 자를 사하여 준 것 같이 우리 죄를 사하여 주시옵고 우리를 시험에 들게 하지 마시옵고 다만 악에서 구하시옵소서 (나라와 권세와 영광이 아버지께 영원히 있사옵나이다 아멘)",
+   "en": "“This, then, is how you should pray: “‘Our Father in heaven, hallowed be your name, your kingdom come, your will be done, on earth as it is in heaven. Give us today our daily bread. And forgive us our debts, as we also have forgiven our debtors. And lead us not into temptation, but deliver us from the evil one.’",
+   "koVerses": [
+    {
+     "c": 6,
+     "v": 9,
+     "t": "그러므로 너희는 이렇게 기도하라 하늘에 계신 우리 아버지여 이름이 거룩히 여김을 받으시오며"
+    },
+    {
+     "c": 6,
+     "v": 10,
+     "t": "나라가 임하시오며 뜻이 하늘에서 이루어진 것 같이 땅에서도 이루어지이다"
+    },
+    {
+     "c": 6,
+     "v": 11,
+     "t": "오늘 우리에게 일용할 양식을 주시옵고"
+    },
+    {
+     "c": 6,
+     "v": 12,
+     "t": "우리가 우리에게 죄 지은 자를 사하여 준 것 같이 우리 죄를 사하여 주시옵고"
+    },
+    {
+     "c": 6,
+     "v": 13,
+     "t": "우리를 시험에 들게 하지 마시옵고 다만 악에서 구하시옵소서 (나라와 권세와 영광이 아버지께 영원히 있사옵나이다 아멘)"
+    }
+   ],
+   "enVerses": [
+    {
+     "c": 6,
+     "v": 9,
+     "t": "“This, then, is how you should pray: “‘Our Father in heaven, hallowed be your name,"
+    },
+    {
+     "c": 6,
+     "v": 10,
+     "t": "your kingdom come, your will be done, on earth as it is in heaven."
+    },
+    {
+     "c": 6,
+     "v": 11,
+     "t": "Give us today our daily bread."
+    },
+    {
+     "c": 6,
+     "v": 12,
+     "t": "And forgive us our debts, as we also have forgiven our debtors."
+    },
+    {
+     "c": 6,
+     "v": 13,
+     "t": "And lead us not into temptation, but deliver us from the evil one.’"
+    }
+   ],
+   "order": 24,
+   "source": "주기도문(3) (2026-11-01) · 주기도문 iii (2026-10-18) · 주기도문II (2026-10-11)"
+  }
+ ]
 }
