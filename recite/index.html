@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>말씀 암송 · 한영 성경 암송</title>
-<meta name="description" content="한글·영어 성경 구절을 단계별로 외우는 암송 노트. 읽기·듣기, 빈칸 채우기, 문장 배열, 암송 기록까지 이 기기에 저장됩니다.">
+<meta name="description" content="한글·영어 성경 구절을 단계별로 외우는 암송 노트. 예배별 구절, 누적 암송 현황, 읽기·듣기, 빈칸·타이핑 연습, 타이핑·빈칸 채우기 테스트까지 이 기기에 저장됩니다.">
 <meta name="theme-color" content="#0b1a2b">
 <meta name="color-scheme" content="dark">
 <meta name="format-detection" content="telephone=no">
@@ -229,7 +229,7 @@ h1,h2,h3,p{margin:0}
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:8px 12px calc(8px + var(--sab));
   background:linear-gradient(180deg,rgba(8,17,32,.72),rgba(8,17,32,.97) 45%);
   backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line2)}
-.tabbar .in{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.tabbar .in{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
 .tab{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 4px 6px;border-radius:12px;
   color:var(--dim);font-size:10.5px;font-weight:700;letter-spacing:.1px}
 .tab svg{width:21px;height:21px}
@@ -398,6 +398,88 @@ h1,h2,h3,p{margin:0}
 .steps button[aria-pressed="true"]{background:rgba(216,176,99,.14);border-color:var(--line);color:var(--gold2)}
 .steps button b{font-size:13px}
 
+
+/* ---------- 누적 암송 현황 대시보드 ---------- */
+.dash{padding:18px 16px 16px;margin-top:4px}
+.dash-row{display:flex;align-items:center;gap:12px;margin-top:10px}
+.dash-num{font-size:31px;font-weight:900;letter-spacing:-1.2px;line-height:1;color:var(--ink)}
+.dash-num span{font-size:15px;font-weight:800;color:var(--dim);letter-spacing:0}
+.dash-num em{font-size:12px;font-style:normal;font-weight:800;color:var(--muted);margin-left:2px}
+.dbar{height:7px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:15px}
+.dbar span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#c4963f,#f0d9a1);
+  transition:width .6s cubic-bezier(.22,.8,.2,1)}
+.dash .stats{margin-top:13px;gap:8px}
+.dash .stat{padding:11px 8px}
+.dash .stat b{font-size:18px}
+.dash .stat b small{font-size:11px;font-weight:800;color:var(--dim);margin-left:1px;letter-spacing:0}
+.dash .stat.today-on b{color:var(--ok)}
+
+/* ---------- 예배 구분 필터 칩 ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.fchip{display:inline-flex;align-items:center;gap:5px;min-height:37px;padding:0 11px;border-radius:999px;
+  background:rgba(255,255,255,.045);border:1px solid var(--line2);color:var(--ink2);
+  font-size:12.5px;font-weight:800;letter-spacing:-.2px;white-space:nowrap;transition:transform .12s,background .15s}
+.fchip:active{transform:scale(.96)}
+.fchip b{font-size:10.5px;font-weight:800;color:var(--dim);background:rgba(255,255,255,.07);
+  border-radius:999px;padding:1px 5px;min-width:17px;text-align:center}
+.fchip[aria-pressed="true"]{background:rgba(216,176,99,.16);border-color:rgba(216,176,99,.45);color:var(--gold2)}
+.fchip[aria-pressed="true"] b{color:#2b1e07;background:var(--gold2)}
+
+/* ---------- 타이핑 연습 · 테스트 ---------- */
+.typebar{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.typebar .seg{flex:1}
+.tline{font-size:20px;line-height:1.9;font-weight:600;letter-spacing:-.2px;word-break:keep-all;margin-top:12px}
+.paper .tline{font-size:20px;line-height:1.9;font-weight:700;color:#241c10}
+.tline.en,.paper .tline.en{font-family:Georgia,"Times New Roman",serif;font-size:17px;line-height:1.8;word-break:normal}
+.tline .ch{transition:color .08s,background-color .08s;border-radius:3px}
+.tline .ch.ok{color:#8fe3b4}
+.tline .ch.bad{color:#ffd3cd;background:rgba(239,138,128,.22);text-decoration:line-through}
+.tline .ch.pend{color:rgba(239,231,214,.75)}
+.paper .tline .ch.ok{color:#1f7a4d}
+.paper .tline .ch.bad{color:#a5433a;background:rgba(200,80,70,.13);text-decoration:line-through}
+.paper .tline .ch.pend{color:#463a25}
+.tline.hints{letter-spacing:.02em;color:#7a6437}
+.paper .tline.hints{color:#9a7736}
+.tline.blind{font-size:14px;font-weight:600;line-height:1.6;color:var(--dim)}
+.tinput{width:100%;margin-top:14px;min-height:62px;padding:13px 14px;border-radius:14px;
+  background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--ink);
+  font-size:17px;line-height:1.6;resize:none;font-family:inherit;overflow:hidden}
+.paper .tinput{background:rgba(255,255,255,.6);border:1px solid rgba(120,96,52,.28);color:#241c10}
+.tinput:focus{outline:none;border-color:rgba(216,176,99,.55)}
+.paper .tinput:focus{border-color:#b98f43;background:#fffdf7}
+.tacts{display:flex;gap:8px;margin-top:12px}
+.tacts .btn{flex:1}
+.tprog{display:flex;align-items:center;gap:8px;margin-top:11px;font-size:11.5px;color:#8a6a2f;font-weight:700}
+.tprog .track{flex:1;height:4px;border-radius:99px;background:rgba(120,96,52,.16);overflow:hidden}
+.tprog .track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#c79a4a,#d8b063);transition:width .2s}
+.extra{font-size:11.5px;color:#a5433a;font-weight:800}
+
+/* 점수 · 결과 */
+.score{text-align:center;padding:22px 18px}
+.score .pct{font-size:46px;font-weight:900;letter-spacing:-2px;color:var(--gold2);line-height:1;margin-top:10px}
+.score .pct small{font-size:17px;font-weight:800;margin-left:2px}
+.score .lbl{font-size:12.5px;color:var(--muted);margin-top:9px}
+.linerow{display:flex;gap:8px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line2);font-size:12.5px;text-align:left}
+.linerow:last-child{border-bottom:0}
+.linerow .no{color:var(--gold);font-weight:800;flex:0 0 auto;min-width:34px}
+.linerow .tx{color:var(--ink2);flex:1;min-width:0;word-break:keep-all}
+.linerow .pc{font-weight:800;color:var(--ink2);flex:0 0 auto}
+.linerow .pc.ok{color:var(--ok)}
+.linerow .pc.bad{color:var(--bad)}
+.wrongbox{margin-top:12px;padding:12px 13px;border-radius:13px;background:rgba(239,138,128,.07);
+  border:1px solid rgba(239,138,128,.2);font-size:12.5px;color:var(--ink2);line-height:1.75;text-align:left}
+.wrongbox b{color:#ffc9c2}
+.wrongbox .hit{color:#ffd3cd;font-weight:800;background:rgba(239,138,128,.2);border-radius:4px;padding:0 2px}
+.wrongbox .lbl{color:var(--gold);font-weight:800;font-size:11.5px}
+
+/* 빈칸 테스트 입력 */
+.binput{display:inline-block;margin:0 2px;padding:3px 6px;min-width:30px;border-radius:7px;
+  background:rgba(216,176,99,.10);border:1px solid rgba(160,124,60,.45);border-bottom-width:2px;
+  color:#241c10;font-size:16px;line-height:1.5;text-align:center;font-family:inherit;font-weight:700}
+.binput:focus{outline:none;border-color:#a87f34;background:#fffdf7}
+.binput.ok{background:rgba(70,130,95,.16);border-color:rgba(70,130,95,.6);color:#1d3b2a}
+.binput.bad{background:rgba(200,80,70,.14);border-color:rgba(200,80,70,.55);text-decoration:line-through;color:#8d352c}
+
 /* 축하 */
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:90}
 </style>
@@ -418,16 +500,16 @@ h1,h2,h3,p{margin:0}
       </button>
     </header>
 
-    <div class="card today" id="today"></div>
-    <div id="hero" style="margin-top:12px"></div>
+    <div id="dash"></div>
     <div id="continueCard"></div>
 
     <div class="sec">
       <div class="sec-head"><p class="h2">암송 구절 <span class="cnt" id="listCount"></span></p></div>
+      <div class="filters" id="filters" role="group" aria-label="예배 구분"></div>
       <div class="list" id="list"></div>
     </div>
 
-    <p class="notice">세종월드교회 설교 본문(개역개정 · NIV)을 설교 순서대로 담았어요. 새 설교가 올라오면 <b>verses.json</b>에 본문을 더해 두는 것만으로 앱에 반영됩니다. 여기서 직접 추가·수정한 구절은 이 기기에만 저장돼요.</p>
+    <p class="notice">세종월드교회 설교 본문(개역개정 · NIV)을 설교 순서대로 담았어요. 예배 구분으로 골라 보고, 배움·채움·익힘·확인 네 단계로 익혀 보세요. 새 설교는 <b>verses.json</b>에 본문을 더하면 반영됩니다.</p>
   </section>
 
   <!-- ============ 학습 ============ -->
@@ -482,9 +564,13 @@ h1,h2,h3,p{margin:0}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 8h7M4 12h4M4 16h7M15 8h5M15 12h3M15 16h5"/></svg>
       <span>빈칸</span><i class="dotmark"></i>
     </button>
-    <button class="tab" data-mode="order" role="tab" aria-selected="false">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h6v5H5zM13 13h6v5h-6zM14.5 6h4.5M5 16.5h4.5"/></svg>
-      <span>배열</span><i class="dotmark"></i>
+    <button class="tab" data-mode="type" role="tab" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M5 12h9M5 17h12"/><path d="M18.5 10.5 20 12l-1.5 1.5"/></svg>
+      <span>타이핑</span><i class="dotmark"></i>
+    </button>
+    <button class="tab" data-mode="test" role="tab" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6v3H9zM7 5.5H5.5v15h13v-15H17"/><path d="M9 12.5l2 2 4-4.5"/></svg>
+      <span>테스트</span><i class="dotmark"></i>
     </button>
     <button class="tab" data-mode="log" role="tab" aria-selected="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="8.2"/></svg>
@@ -528,7 +614,9 @@ h1,h2,h3,p{margin:0}
   'use strict';
 
   var LS = 'recite.v1';
-  var DEFAULT = { lang: 'both', level: 1, mode: 'read', lastId: null, rate: 1, records: {}, steps: {}, hide: {}, edits: {}, custom: [] };
+  var DEFAULT = { lang: 'both', level: 1, mode: 'read', lastId: null, rate: 1,
+    typeHint: 'show', testType: 'type', testLevel: 1, filter: 'all',
+    records: {}, steps: {}, hide: {}, edits: {}, custom: [], scores: {} };
 
   var S = load();
   var base = [];        /* verses.json 원본 */
@@ -543,7 +631,9 @@ h1,h2,h3,p{margin:0}
       if (!raw) return JSON.parse(JSON.stringify(DEFAULT));
       var v = JSON.parse(raw) || {};
       var out = JSON.parse(JSON.stringify(DEFAULT));
-      ['lang', 'level', 'mode', 'rate'].forEach(function (k) { if (v[k] !== undefined) out[k] = v[k]; });
+      ['lang', 'level', 'mode', 'rate', 'typeHint', 'testType', 'testLevel', 'filter'].forEach(function (k) { if (v[k] !== undefined) out[k] = v[k]; });
+      if (v.scores && typeof v.scores === 'object') out.scores = v.scores;
+      if (out.mode === 'order') { out.mode = 'test'; out.testType = 'order'; }   /* 예전 '배열' 탭 → 테스트 안의 문장 배열 */
       if (typeof v.lastId === 'string') out.lastId = v.lastId;
       if (v.records && typeof v.records === 'object') out.records = v.records;
       if (v.hide && typeof v.hide === 'object') out.hide = v.hide;
@@ -669,15 +759,23 @@ h1,h2,h3,p{margin:0}
 
   /* ---------------- 화면: 홈 ---------------- */
   /* ---------------- 진행도 (배움 → 채움 → 확인 → 완료) ---------------- */
-  function stepsOf(id) { return (S.steps && S.steps[id]) || {}; }
+  var STEPKEYS = ['read', 'blank', 'type', 'test'];
+  var STEPLABELS = ['배움', '채움', '익힘', '확인'];
+  var STEPS_TOTAL = 4;
+  function stepsOf(id) {
+    var st = (S.steps && S.steps[id]) || {};
+    if (st.order && !st.test) { st = Object.assign({}, st, { test: 1 }); }   /* 예전 '배열' 단계는 확인으로 */
+    return st;
+  }
   function markStep(id, key) {
     S.steps = S.steps || {};
     S.steps[id] = S.steps[id] || {};
     if (!S.steps[id][key]) { S.steps[id][key] = 1; save(); }
   }
   function stepCount(id) {
-    var st = stepsOf(id);
-    return (st.read ? 1 : 0) + (st.blank ? 1 : 0) + (st.order ? 1 : 0);
+    var st = stepsOf(id), n = 0;
+    STEPKEYS.forEach(function (k) { if (st[k]) n++; });
+    return n;
   }
   var gradSeq = 0;
   function ring(pct, o) {
@@ -709,58 +807,79 @@ h1,h2,h3,p{margin:0}
       '<b>' + st + '</b><span>일 연속</span></div>';
   }
 
+  function worshipName(v) {
+    if (v.mine) return '내 구절';
+    var s = String(v.worship || '').replace(/^\d{4}-\d{2}-\d{2}\s*/, '').trim();
+    return s || '그 밖의 구절';
+  }
+  var WORSHIP_ORDER = ['수요예배', '목요예배', '금요예배', '토요예배', '주일예배'];
+  function filterList() {
+    if (!S.filter || S.filter === 'all') return verses;
+    return verses.filter(function (v) { return worshipName(v) === S.filter; });
+  }
+  function doneVerseCount() {
+    var n = 0;
+    verses.forEach(function (v) { var r = S.records[v.id]; if (r && Number(r.n || 0) > 0) n++; });
+    return n;
+  }
+
   function renderHome() {
-    var list = verses;
-    $('listCount').textContent = list.length ? list.length + '개' : '';
+    var list = filterList();
+    $('listCount').textContent = list.length ? list.length + '편' : '';
 
-    /* 오늘 */
-    var doneToday = todayVerseCount(), goal = 3, st = streak();
-    $('today').innerHTML =
-      ring(Math.round(Math.min(1, doneToday / goal) * 100), { label: doneToday + '/' + goal, size: 62, sw: 5 }) +
-      '<div class="mid"><p class="eyebrow">오늘의 암송</p>' +
-      '<p class="bigtxt">' + (doneToday >= goal ? '오늘 몫을 다 채웠어요' : (goal - doneToday) + '구절만 더') + '</p>' +
-      '<p class="sub">' + (doneToday ? '오늘 ' + doneToday + '구절 완료' : '한 구절로 시작해 보세요') + ' · 총 ' + totalDone() + '회</p></div>' +
-      flameHTML(st);
+    /* 누적 암송 현황 */
+    var total = verses.length, doneV = doneVerseCount();
+    var pct = total ? Math.round(doneV / total * 100) : 0;
+    var st = streak(), td = todayVerseCount(), tot = totalDone();
+    var dash = '<div class="card dash"><p class="eyebrow">누적 암송 현황</p>' +
+      '<div class="dash-row"><div class="grow">' +
+        '<p class="dash-num">' + doneV + '<span> / ' + total + '</span> <em>구절</em></p>' +
+        '<p class="small muted" style="margin-top:7px">' +
+          (total ? (doneV ? '전체 ' + total + '편 중 ' + pct + '%를 외웠어요' : '아직 외운 구절이 없어요 · 첫 구절을 시작해 보세요')
+                 : '구절을 불러오는 중이에요') + '</p>' +
+      '</div>' + ring(pct, { label: pct + '%', size: 66, sw: 5.5 }) + '</div>' +
+      '<div class="dbar"><span style="width:' + pct + '%"></span></div>' +
+      '<div class="stats">' +
+        '<div class="stat"><b class="gold">' + tot + '<small>회</small></b><span>누적 암송</span></div>' +
+        '<div class="stat"><b>' + st + '<small>일</small></b><span>연속 암송</span></div>' +
+        '<div class="stat' + (td ? ' today-on' : '') + '"><b>' + (td ? td + '<small>구절</small>' : '—') + '</b><span>오늘 암송</span></div>' +
+      '</div>' +
+      (total ? '' : '<button class="btn soft wide" id="btnManage2" style="margin-top:14px">구절 추가하기</button>') +
+      '</div>';
+    $('dash').innerHTML = dash;
 
-    /* 오늘의 말씀 — 말씀 카드 */
-    var pick = list.length ? list[hash(today()) % list.length] : null;
-    if (!pick) {
-      $('hero').innerHTML = '<div class="card panel"><p class="eyebrow">오늘의 말씀</p>' +
-        '<p class="t" style="font-size:17px;font-weight:800;margin-top:8px">구절을 불러오지 못했어요</p>' +
-        '<p class="small muted" style="margin-top:6px">전에 저장한 구절이 없어요. 직접 추가하거나 잠시 뒤 다시 열어 주세요.</p>' +
-        '<div class="acts" style="margin-top:14px"><button class="btn primary" id="btnManage2">구절 추가하기</button></div></div>';
-    } else {
-      var h = '<div class="paper"><p class="pref">오늘의 말씀 · ' + esc(pick.ref) + '</p>';
-      /* 한 설교 본문이 여러 절이면 카드에는 첫 절만, 나머지는 '전체 N절'로 알린다 */
-      var more = pick.koVerses && pick.koVerses.length > 1;
-      var heroKo = more ? pick.koVerses[0].t : (pick.ko || '');
-      var heroEn = more && pick.enVerses ? pick.enVerses[0].t : pick.en;
-      h += '<p class="pko">' + esc(heroKo) + '</p>';
-      if (heroEn) h += '<p class="pen">' + esc(heroEn) + '</p>';
-      h += '<div class="pmeta">' + (pick.worship ? '<span>' + esc(shortWorship(pick.worship)) + '</span>' : '') +
-        (more ? '<span>본문 ' + pick.koVerses.length + '절</span>' : '') +
-        (pick.koVersion ? '<span>' + esc(pick.koVersion) + '</span>' : '') +
-        (pick.enVersion ? '<span>' + esc(pick.enVersion) + '</span>' : '') + '</div>';
-      h += '<div class="pacts"><button class="btn p-on-paper" data-open="' + esc(pick.id) + '">암송 시작</button>' +
-        '<button class="btn p-ghost" data-listen="' + esc(pick.id) + '">듣기</button></div></div>';
-      $('hero').innerHTML = h;
-    }
-
-    /* 이어서 */
+    /* 이어서 암송 */
     var cont = S.lastId ? findVerse(S.lastId) : null;
-    if (cont && (!pick || cont.id !== pick.id)) {
+    if (cont) {
       $('continueCard').innerHTML = '<button class="card cont" data-open="' + esc(cont.id) + '">' +
-        ring(Math.round(stepCount(cont.id) / 3 * 100), { label: stepCount(cont.id) + '/3', size: 38, sw: 3.5 }) +
+        ring(Math.round(stepCount(cont.id) / STEPS_TOTAL * 100), { label: stepCount(cont.id) + '/' + STEPS_TOTAL, size: 38, sw: 3.5 }) +
         '<span class="grow" style="min-width:0"><span class="small muted" style="display:block">이어서 암송</span>' +
         '<b style="display:block;font-size:14px;font-weight:800;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' +
         esc(cont.title || cont.ref) + '</b>' +
-        '<span class="small muted" style="font-size:11.5px">' + esc(cont.ref) + '</span></span>' +
+        '<span class="small muted" style="font-size:11.5px">' + esc(cont.ref) + ' · ' + esc(shortWorship(cont.worship || '')) + '</span></span>' +
         '<svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>';
     } else { $('continueCard').innerHTML = ''; }
 
+    /* 예배 구분 필터 */
+    var counts = {}, names = [];
+    verses.forEach(function (v) {
+      var n = worshipName(v);
+      if (!counts[n]) { counts[n] = 0; names.push(n); }
+      counts[n]++;
+    });
+    if (verses.length && S.filter !== 'all' && !counts[S.filter]) { S.filter = 'all'; }
+    var order = WORSHIP_ORDER.filter(function (n) { return counts[n]; })
+      .concat(names.filter(function (n) { return WORSHIP_ORDER.indexOf(n) < 0; }));
+    var chips = '<button class="fchip" data-filter="all" aria-pressed="' + (S.filter === 'all') + '">모든 예배 <b>' + verses.length + '</b></button>';
+    order.forEach(function (n) {
+      chips += '<button class="fchip" data-filter="' + esc(n) + '" aria-pressed="' + (S.filter === n) + '">' +
+        esc(n) + ' <b>' + counts[n] + '</b></button>';
+    });
+    $('filters').innerHTML = chips;
+
     /* 목록 */
     if (!list.length) {
-      $('list').innerHTML = '<div class="notice">아직 구절이 없어요. 구절 관리에서 추가하거나 verses.json을 확인해 주세요.</div>';
+      $('list').innerHTML = '<div class="notice">' + (verses.length ? '이 예배 구절이 아직 없어요.' : '아직 구절이 없어요. 구절 관리에서 추가하거나 verses.json을 확인해 주세요.') + '</div>';
       return;
     }
     var groups = [], cur = null;
@@ -775,13 +894,11 @@ h1,h2,h3,p{margin:0}
       grp.items.forEach(function (v) {
       var r = S.records[v.id] || { n: 0, last: '' };
       var done = Number(r.n || 0), sts = stepsOf(v.id);
-      var pct = Math.round(stepCount(v.id) / 3 * 100);
+      var pct2 = Math.round(stepCount(v.id) / STEPS_TOTAL * 100);
       var tag = v.mine ? '<span class="tag mine">내 구절</span>' : (v.worship ? '<span class="tag">' + esc(shortWorship(v.worship)) + '</span>' : '');
       var preview = S.lang === 'en' ? (v.en || v.ko) : v.ko;
       var dots = '<span class="vsteps" aria-hidden="true">' +
-        '<i class="' + (sts.read ? 'on' : '') + '"></i>' +
-        '<i class="' + (sts.blank ? 'on' : '') + '"></i>' +
-        '<i class="' + (sts.order ? 'on' : '') + '"></i>' +
+        STEPKEYS.map(function (k) { return '<i class="' + (sts[k] ? 'on' : '') + '"></i>'; }).join('') +
         (done ? '<i class="done"></i>' : '') + '</span>';
       drawn += '<button class="vcard" data-open="' + esc(v.id) + '">' +
         '<span class="mid">' + tag +
@@ -789,7 +906,7 @@ h1,h2,h3,p{margin:0}
           '<span class="r">' + esc(v.ref) + '</span>' +
           '<span class="p">' + esc(shorten(preview || '', 52)) + '</span>' +
           '<span class="bar-row">' + dots + (done ? '<span class="done-badge">' + done + '회</span>' : '') + '</span>' +
-          '<span class="vbar"><span style="width:' + pct + '%"></span></span>' +
+          '<span class="vbar"><span style="width:' + pct2 + '%"></span></span>' +
         '</span>' +
         '<span class="side"><svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span></button>';
       });
@@ -831,13 +948,15 @@ h1,h2,h3,p{margin:0}
     var body = $('modeBody');
     if (S.mode === 'read') body.innerHTML = readHTML();
     else if (S.mode === 'blank') body.innerHTML = blankHTML();
-    else if (S.mode === 'order') body.innerHTML = orderHTML();
+    else if (S.mode === 'type') body.innerHTML = typeHTML();
+    else if (S.mode === 'test') body.innerHTML = testHTML(S.testType);
     else body.innerHTML = logHTML();
 
     if (S.mode === 'read') syncSpeakButtons();
     movePill();
     if (S.mode === 'blank') bindBlanks();
-    if (S.mode === 'order') bindOrder();
+    if (S.mode === 'test' && S.testType === 'order') bindOrder();
+    if (S.mode === 'type' || (S.mode === 'test' && S.testType === 'type')) bindTypeBox();
   }
 
   function verseBlocks(v, opts) {
@@ -922,7 +1041,7 @@ h1,h2,h3,p{margin:0}
   function tokensOf(text) {
     return String(text || '').split(/\s+/).filter(function (t) { return t.length; });
   }
-  function hideSetFor(v, level) {
+  function hideSetFor(v, level, maxN) {
     /* 가림 단어를 문장 전체에 고르게 흩뿌린다 — 한 줄이 통째로 타일이 되지 않게 */
     var text = (S.lang === 'en') ? (v.en || v.ko) : v.ko;
     var toks = tokensOf(text);
@@ -931,6 +1050,7 @@ h1,h2,h3,p{margin:0}
     var idx = [];
     toks.forEach(function (t, i) { if (/[0-9A-Za-z가-힣]/.test(t)) idx.push(i); });
     var need = Math.max(1, Math.round(idx.length * ratio));
+    if (maxN && need > maxN) need = maxN;   /* 테스트는 빈칸 수를 묶어 한 호흡에 끝낼 수 있게 */
     var set = {};
     if (need >= idx.length) { idx.forEach(function (i) { set[i] = 1; }); return set; }
     for (var k = 0; k < need; k++) {
@@ -942,15 +1062,16 @@ h1,h2,h3,p{margin:0}
     return set;
   }
   var CHOSUNG = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
-  function hintFor(tok) {
+  function hintText(tok) {
     var m = tok.match(/[가-힣]/);
     if (m) {
       var code = tok.charCodeAt(tok.indexOf(m[0])) - 0xAC00;
-      if (code >= 0 && code < 11172) return CHOSUNG[Math.floor(code / 588)] + ' ···';
+      if (code >= 0 && code < 11172) return CHOSUNG[Math.floor(code / 588)] + '···';
     }
     var first = tok.replace(/^[^0-9A-Za-z가-힣]+/, '');
-    return esc(first ? first[0] : tok[0]) + ' ···';
+    return (first ? first[0] : tok[0]) + '···';
   }
+  function hintFor(tok) { return esc(hintText(tok)); }
   function blankHTML() {
     var v = current;
     var isEn = S.lang === 'en';
@@ -983,7 +1104,7 @@ h1,h2,h3,p{margin:0}
     h += '<div class="blurbar"><span class="pg" id="blankProg">' + opened + '/' + total + '</span>' +
       '<span class="track"><i style="width:' + pct + '%"></i></span>' +
       '<button class="btn sm p-ghost" id="btnToggleAll" style="min-height:34px">' + (ui.showAll ? '다시 가리기' : '전체 보기') + '</button></div></div>';
-    h += '<button class="btn soft wide" style="margin-top:14px" data-goto="order">문장 배열로 마무리하기 →</button>';
+    h += '<button class="btn soft wide" style="margin-top:14px" data-goto="type">타이핑으로 한 번 더 익히기 →</button>';
     h += '<p class="notice" style="margin-top:10px">가려진 빈칸을 탭하면 그 단어가 열려요. 3단계는 첫 글자(초성)만 보여 줍니다.' +
       (S.lang === 'both' ? ' 한·영 모드에서는 한글 본문으로 연습해요.' : '') + '</p>';
     return h;
@@ -1127,7 +1248,8 @@ h1,h2,h3,p{margin:0}
     });
     if (o.placed.length === o.parts.length && !o.done) {
       o.done = true;
-      markStep(current.id, 'order');
+      markStep(current.id, 'test');
+      recordTest(Math.max(0, 100 - o.wrong * 8), 'order');
       setTimeout(function () {
         renderStudy();
         var box = document.querySelector('.done-box');
@@ -1154,13 +1276,14 @@ h1,h2,h3,p{margin:0}
       .map(function (d) { return '<span>' + prettyDate(d) + '</span>'; }).join('');
     var sts = stepsOf(v.id);
     var stepsRow = '<div class="today" style="padding:0;background:none;border:0;margin-top:6px">' +
-      ring(Math.round(sc / 3 * 100), { label: sc + '/3', size: 54, sw: 4.5 }) +
+      ring(Math.round(sc / STEPS_TOTAL * 100), { label: sc + '/' + STEPS_TOTAL, size: 54, sw: 4.5 }) +
       '<div class="mid" style="margin-left:12px"><p class="eyebrow">이 구절 숙달</p>' +
       '<p class="small" style="margin-top:4px;color:var(--ink2)">' +
-      ['배움', '채움', '확인'].map(function (t, i) {
-        var k = ['read', 'blank', 'order'][i];
+      STEPLABELS.map(function (t, i) {
+        var k = STEPKEYS[i];
         return '<span style="color:' + (sts[k] ? 'var(--gold2)' : 'var(--dim)') + '">' + (sts[k] ? '● ' : '○ ') + t + '</span>';
       }).join(' &nbsp; ') + '</p></div></div>';
+    var sc2 = (S.scores && S.scores[v.id]) || null;
 
     var h = '<div class="card big"><div><div style="display:flex;align-items:center;gap:8px">' +
       '<div class="num">' + st + '<small>일</small></div>' + flameHTML(st) + '</div>' +
@@ -1175,11 +1298,379 @@ h1,h2,h3,p{margin:0}
       '<div class="kv"><span>암송 완료</span><b>' + Number(r.n || 0) + '회</b></div>' +
       '<div class="kv"><span>최근 암송일</span><b>' + prettyDate(r.last) + '</b></div>' +
       '<div class="kv"><span>암송한 날</span><b>' + Object.keys(days).length + '일</b></div>' +
+      (sc2 ? '<div class="kv"><span>최근 테스트</span><b style="color:var(--gold2)">' + Number(sc2.s || 0) + '% · ' + prettyDate(sc2.d) + '</b></div>' : '') +
       (dates ? '<div class="dates">' + dates + '</div>' : '<p class="small muted" style="margin-top:10px">아직 기록이 없어요. 외운 뒤 아래 버튼을 눌러 주세요.</p>') +
       stepsRow +
       '<div class="row" style="gap:8px;margin-top:14px"><button class="btn primary grow" data-mark>오늘 암송 완료</button>' +
       '<button class="btn sm" data-reset>기록 지우기</button></div></div>';
     return h;
+  }
+
+
+  /* ================= 타이핑 연습 · 테스트 ================= */
+  /* 띄어쓰기는 한 칸으로 눌러 비교하고, 원문 위치 → 비교 위치 지도를 함께 만든다 */
+  function cleanInfo(s) {
+    s = String(s == null ? '' : s);
+    var out = '', rev = new Array(s.length), gap = false;
+    for (var i = 0; i < s.length; i++) {
+      var ch = s.charAt(i);
+      if (/\s/.test(ch)) { gap = true; rev[i] = -1; continue; }
+      if (gap && out) { out += ' '; }
+      rev[i] = out.length; out += ch; gap = false;
+    }
+    return { s: out, rev: rev };
+  }
+  function plainLen(s) { return String(s == null ? '' : s).replace(/\s/g, '').length; }
+  function lev(a, b) {
+    var n = a.length, m = b.length;
+    if (!n) return m;
+    if (!m) return n;
+    if (n * m > 2500000) return Math.abs(n - m);
+    var prev = new Array(m + 1), cur = new Array(m + 1), i, j;
+    for (j = 0; j <= m; j++) prev[j] = j;
+    for (i = 1; i <= n; i++) {
+      cur[0] = i;
+      var ca = a.charCodeAt(i - 1);
+      for (j = 1; j <= m; j++) {
+        var cost = ca === b.charCodeAt(j - 1) ? 0 : 1;
+        var v = prev[j - 1] + cost;
+        if (prev[j] + 1 < v) v = prev[j] + 1;
+        if (cur[j - 1] + 1 < v) v = cur[j - 1] + 1;
+        cur[j] = v;
+      }
+      var tmp = prev; prev = cur; cur = tmp;
+    }
+    return prev[m];
+  }
+  function typeLines(v, lang) {
+    var lines = lang === 'en' ? v.enVerses : v.koVerses;
+    var text = lang === 'en' ? (v.en || '') : (v.ko || '');
+    var out = [];
+    if (lines && lines.length) {
+      lines.forEach(function (x) { if (x && x.t) out.push({ t: x.t, c: x.c, v: x.v }); });
+    }
+    if (!out.length) splitSentences(text).forEach(function (s) { out.push({ t: s }); });
+    return out;
+  }
+  function lineLabel(L, i) { return L.v ? (L.c + ':' + L.v) : (i + 1) + '절'; }
+
+  /* 따라치기 — 원문 글자마다 비교 위치를 붙여 그린다 */
+  function lineSpans(text) {
+    var ci = cleanInfo(text), h = '';
+    for (var i = 0; i < text.length; i++) {
+      var ch = text.charAt(i), j = ci.rev[i];
+      if (j < 0) { h += ch === ' ' ? ' ' : ''; continue; }
+      h += '<span class="ch pend" data-j="' + j + '">' + esc(ch) + '</span>';
+    }
+    return h;
+  }
+
+  var composing = false;
+  function growInput(el) {
+    if (!el || el.tagName !== 'TEXTAREA') return;
+    el.style.height = 'auto';
+    el.style.height = Math.min(240, Math.max(56, el.scrollHeight)) + 'px';
+  }
+
+  /* ---------- 연습 ---------- */
+  function typeState(v, lang) {
+    var key = v.id + '|' + lang + '|' + S.typeHint;
+    if (!ui.type || ui.type.key !== key) {
+      ui.type = { key: key, idx: 0, lines: typeLines(v, lang), finished: false };
+    }
+    ui.type.lines = typeLines(v, lang);
+    if (ui.type.idx >= ui.type.lines.length) { ui.type.idx = ui.type.lines.length - 1; ui.type.finished = true; }
+    return ui.type;
+  }
+  function typeHTML() {
+    var v = current, lang = S.lang === 'en' ? 'en' : 'ko';
+    var text = lang === 'en' ? (v.en || '') : (v.ko || '');
+    if (!text) return '<div class="card panel"><p class="muted">이 언어 본문이 없어요.</p></div>';
+    var st = typeState(v, lang), lines = st.lines, n = lines.length;
+
+    var head = '<div class="typebar"><div class="seg small" id="segHint" role="group" aria-label="힌트 수준">' +
+      [['show', '본문 보기'], ['hint', '첫 글자'], ['blind', '가리기']].map(function (x) {
+        return '<button data-hint="' + x[0] + '" aria-pressed="' + (S.typeHint === x[0]) + '">' + x[1] + '</button>';
+      }).join('') + '</div></div>';
+
+    if (st.finished) {
+      markStep(v.id, 'type');
+      return head + '<div class="card panel" style="text-align:center;padding:24px 18px">' +
+        '<p class="eyebrow">타이핑 연습 완료</p>' +
+        '<p style="font-size:19px;font-weight:800;margin-top:9px">' + n + '절을 모두 입력했어요</p>' +
+        '<p class="small muted" style="margin-top:6px">이제 테스트로 제대로 외웠는지 확인해 볼까요?</p>' +
+        '<div class="row" style="gap:8px;margin-top:16px"><button class="btn primary grow" data-goto="test">테스트로 →</button>' +
+        '<button class="btn grow" data-type-restart>다시 연습</button></div></div>';
+    }
+
+    var L = lines[st.idx], label = lineLabel(L, st.idx);
+    var lineHTML;
+    if (S.typeHint === 'show') lineHTML = '<p class="tline' + (lang === 'en' ? ' en' : '') + '" id="tline">' + lineSpans(L.t) + '</p>';
+    else if (S.typeHint === 'hint') lineHTML = '<p class="tline hints' + (lang === 'en' ? ' en' : '') + '" id="tline">' + esc(tokensOf(L.t).map(hintText).join(' ')) + '</p>';
+    else lineHTML = '<p class="tline blind" id="tline">' + (lang === 'en' ? 'Type the verse from memory.' : '외운 대로 입력해 보세요.') + '</p>';
+
+    var h = head;
+    h += '<div class="paper">' +
+      '<p class="pref">' + esc(v.ref) + ' · ' +
+        (S.typeHint === 'show' ? '따라치기' : S.typeHint === 'hint' ? '첫 글자 힌트' : '가리고') + '</p>' +
+      lineHTML +
+      '<textarea class="tinput" id="tinput" rows="2" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="' + (lang === 'en' ? 'Type here…' : '여기에 입력…') + '"></textarea>' +
+      '<div class="tprog"><span>' + label + '</span><span id="tStat">0 / ' + plainLen(L.t) + '자</span>' +
+        '<span class="track"><i id="tBar" style="width:0%"></i></span><span class="extra" id="tExtra"></span></div>' +
+      '</div>';
+    h += '<div class="tacts"><button class="btn" data-type-skip>다음 절 →</button>' +
+      '<button class="btn soft grow" data-goto="test">테스트로</button></div>';
+    h += '<p class="notice" style="margin-top:10px">' + (st.idx + 1) + ' / ' + n + '절 · 글자를 맞히면 초록, 틀리면 빨강으로 바뀌어요. 한 절을 다 맞히면 다음 절로 넘어갑니다.</p>';
+    return h;
+  }
+  function bindTypeBox() {
+    var el = $('tinput');
+    if (!el) return;
+    growInput(el);
+    if (ui.focusType) {
+      ui.focusType = false;
+      setTimeout(function () {
+        var t = $('tinput');
+        if (!t) return;
+        t.focus();
+        try { t.setSelectionRange(t.value.length, t.value.length); } catch (e) {}
+      }, 60);
+    }
+  }
+  function onTypeInput(el) {
+    if (!el || el.id !== 'tinput') return;
+    var v = current;
+    if (!v) return;
+    growInput(el);
+    if (S.mode === 'test') {
+      if (ui.test) ui.test.answers[ui.test.idx] = el.value;
+      return;
+    }
+    if (S.mode !== 'type' || !ui.type) return;
+    var L = ui.type.lines[ui.type.idx];
+    if (!L) return;
+    var ci = cleanInfo(L.t), cy = cleanInfo(el.value);
+    /* 조합 중인 마지막 글자는 아직 확정 전이니 빼고 본다 (한글 IME) */
+    var typed = cy.s;
+    if (composing && typed.length) typed = typed.slice(0, -1);
+    var keep = null;
+    if (typed.length * ci.s.length <= 200000) keep = lcsMarks(typed, ci.s);
+    var spans = document.querySelectorAll('#tline .ch');
+    var ok = 0;
+    for (var i = 0; i < spans.length; i++) {
+      var j = Number(spans[i].getAttribute('data-j'));
+      var cls = 'pend';
+      if (keep) {
+        if (keep[j]) cls = 'ok';
+        else if (j < typed.length) cls = 'bad';
+      } else if (j < typed.length) {
+        cls = typed.charAt(j) === ci.s.charAt(j) ? 'ok' : 'bad';
+      }
+      if (cls === 'ok') ok++;
+      if (spans[i].className !== 'ch ' + cls) spans[i].className = 'ch ' + cls;
+    }
+    var stat = $('tStat'), bar = $('tBar'), extra = $('tExtra');
+    var total = plainLen(ci.s);
+    if (stat) stat.textContent = ok + ' / ' + total + '자';
+    if (bar) bar.style.width = Math.round(ok / Math.max(1, total) * 100) + '%';
+    if (extra) extra.textContent = typed.length > ci.s.length ? '+' + (typed.length - ci.s.length) + '자' : '';
+    if (!composing && ci.s.length && cy.s === ci.s) {
+      var st = ui.type;
+      st.idx++;
+      if (st.idx >= st.lines.length) {
+        st.finished = true;
+        toast('타이핑 연습 완료 · ' + st.lines.length + '절');
+      } else {
+        ui.focusType = true;
+      }
+      save();
+      renderStudy();
+    }
+  }
+
+  /* ---------- 테스트 ---------- */
+  function testState(v, lang, kind) {
+    var key = v.id + '|' + lang + '|' + kind;
+    if (!ui.test || ui.test.key !== key) ui.test = { key: key, kind: kind, idx: 0, answers: {}, graded: false, res: null };
+    ui.test.lines = typeLines(v, lang);
+    return ui.test;
+  }
+  function captureTestInput() {
+    var el = $('tinput');
+    if (el && ui.test) ui.test.answers[ui.test.idx] = el.value;
+  }
+  function recordTest(score, kind) {
+    if (!current) return;
+    markStep(current.id, 'test');
+    S.scores = S.scores || {};
+    S.scores[current.id] = { s: Math.round(score), d: today(), k: kind };
+    save();
+  }
+  function lcsMarks(a, b) {
+    var n = a.length, m = b.length, keep = new Array(m);
+    for (var q = 0; q < m; q++) keep[q] = false;
+    if (!n || !m || n * m > 200000) return keep;
+    var w = m + 1;
+    var dp = new Uint16Array((n + 1) * w);
+    for (var i = 1; i <= n; i++) {
+      var ca = a.charCodeAt(i - 1);
+      for (var j = 1; j <= m; j++) {
+        dp[i * w + j] = ca === b.charCodeAt(j - 1)
+          ? dp[(i - 1) * w + j - 1] + 1
+          : Math.max(dp[(i - 1) * w + j], dp[i * w + j - 1]);
+      }
+    }
+    var x = n, y = m;
+    while (x > 0 && y > 0) {
+      if (a.charCodeAt(x - 1) === b.charCodeAt(y - 1)) { keep[y - 1] = true; x--; y--; }
+      else if (dp[(x - 1) * w + y] >= dp[x * w + y - 1]) x--;
+      else y--;
+    }
+    return keep;
+  }
+  function markWrong(t, y) {
+    var keep = lcsMarks(String(y || ''), String(t || ''));
+    var h = '';
+    for (var i = 0; i < t.length; i++) {
+      h += keep[i] ? esc(t.charAt(i)) : '<span class="hit">' + esc(t.charAt(i)) + '</span>';
+    }
+    return h;
+  }
+  function testActions() {
+    return '<div class="tacts" style="margin-top:14px"><button class="btn" data-test-retry>다시 하기</button>' +
+      '<button class="btn primary grow" data-mark>암송 완료로 기록</button></div>' +
+      '<div class="tacts" style="margin-top:8px"><button class="btn ghost wide" data-goto="read">읽기로 돌아가기</button></div>';
+  }
+  function testHTML(kind) {
+    var v = current, lang = S.lang === 'en' ? 'en' : 'ko';
+    var body = '<div class="typebar"><div class="seg small" id="segTestType" role="group" aria-label="테스트 방식">' +
+      [['type', '타이핑'], ['blank', '빈칸 채우기'], ['order', '문장 배열']].map(function (x) {
+        return '<button data-testtype="' + x[0] + '" aria-pressed="' + (S.testType === x[0]) + '">' + x[1] + '</button>';
+      }).join('') + '</div></div>';
+
+    if (S.testType === 'order') return body + orderHTML();
+
+    var st = testState(v, lang, S.testType);
+    if (st.graded) return body + testResultHTML(st);
+    if (S.testType === 'blank') return body + testBlankHTML(v, lang, st);
+
+    var lines = st.lines, n = lines.length, L = lines[st.idx];
+    var h = '<div class="card panel">' +
+      '<p class="pref" style="color:var(--gold);font-size:11.5px;font-weight:800;letter-spacing:.1em">확인 · ' + esc(v.ref) + (n > 1 ? ' · ' + lineLabel(L, st.idx) : '') + '</p>' +
+      '<p class="small muted" style="margin-top:9px">본문을 보지 않고 외운 대로 입력해 보세요. (' + (st.idx + 1) + ' / ' + n + '절)</p>' +
+      '<p class="tline blind" style="margin-top:10px;color:var(--ink2)">' + (lang === 'en' ? 'Type from memory.' : '기억나는 대로 적어 보세요.') + '</p>' +
+      '<textarea class="tinput" id="tinput" rows="3" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="' + (lang === 'en' ? 'Type here…' : '여기에 입력…') + '">' +
+        esc(st.answers[st.idx] || '') + '</textarea>' +
+      '<div class="tacts">' + (st.idx > 0 ? '<button class="btn" data-test-prev>← 이전</button>' : '') +
+        (st.idx < n - 1 ? '<button class="btn primary grow" data-test-next>다음 절 →</button>'
+                        : '<button class="btn primary grow" data-test-grade>채점하기</button>') + '</div></div>';
+    h += '<p class="notice" style="margin-top:10px">' + n + '절을 모두 적고 채점하기를 누르면 정답률과 틀린 부분을 보여 드려요. 띄어쓰기는 채점에서 빼고 봅니다.</p>';
+    return body + h;
+  }
+  function gradeTypingTest(st) {
+    var totalD = 0, totalL = 0, rows = [];
+    st.lines.forEach(function (L, i) {
+      var t = cleanInfo(L.t).s.replace(/ /g, ''), y = cleanInfo(st.answers[i] || '').s.replace(/ /g, '');
+      var d = lev(y, t);
+      totalD += d; totalL += t.length;
+      rows.push({
+        label: lineLabel(L, i), t: t, y: y, d: d,
+        acc: t.length ? Math.max(0, Math.round((1 - d / t.length) * 100)) : (y ? 0 : 100)
+      });
+    });
+    st.graded = true;
+    st.res = { score: totalL ? Math.max(0, Math.round((1 - totalD / totalL) * 100)) : 0, rows: rows, kind: 'type' };
+    recordTest(st.res.score, 'type');
+  }
+  function testBlankHTML(v, lang, st) {
+    var text = lang === 'en' ? (v.en || '') : (v.ko || '');
+    if (!text) return '<div class="card panel"><p class="muted">이 언어 본문이 없어요.</p></div>';
+    var toks = tokensOf(text);
+    var hide = hideSetFor(v, S.testLevel || 1, 16);
+    var total = Object.keys(hide).length;
+    var lvl = [1, 2, 3].map(function (n) {
+      return '<button data-level="' + n + '" aria-pressed="' + ((S.testLevel || 1) === n) + '">' + n + '단계</button>';
+    }).join('');
+    var out = [];
+    toks.forEach(function (t, i) {
+      if (!hide[i]) { out.push('<span class="tok">' + esc(t) + '</span>'); return; }
+      var bare = t.replace(/[^\w가-힣]/g, '');
+      var w = Math.max(2.2, (lang === 'en' ? bare.length * 0.62 : bare.length * 1.02) + 0.9);
+      out.push('<input class="binput" data-bi="' + i + '" style="width:' + w.toFixed(1) + 'em" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="빈칸 ' + (i + 1) + '">');
+    });
+    var h = '<div class="steps" id="segTLevel">' + lvl + '</div>';
+    h += '<div class="paper"><p class="pref">' + esc(v.ref) + ' · ' + (S.testLevel || 1) + '단계 빈칸 테스트</p>' +
+      '<p class="pko blankline' + (lang === 'en' ? ' en' : '') + '">' + out.join(' ') + '</p>' +
+      '<div class="blurbar"><span class="pg">빈칸 ' + total + '개</span><span class="grow"></span>' +
+      '<button class="btn sm p-ghost" data-test-grade style="min-height:34px">채점하기</button></div></div>';
+    h += '<p class="notice" style="margin-top:10px">빈칸에 단어를 직접 입력하고 채점하기를 누르세요. 띄어쓰기와 문장부호는 채점에서 빼고 봅니다.</p>';
+    return h;
+  }
+  function blankKey(s) {
+    return String(s == null ? '' : s).toLowerCase().replace(/[^0-9a-z가-힣]/g, '');
+  }
+  function gradeBlankTest(v, lang, st) {
+    var text = lang === 'en' ? (v.en || '') : (v.ko || '');
+    var toks = tokensOf(text);
+    var inputs = document.querySelectorAll('.binput');
+    var right = 0, total = 0, wrong = [];
+    for (var k = 0; k < inputs.length; k++) {
+      var el = inputs[k], i = Number(el.getAttribute('data-bi'));
+      var want = toks[i] || '', got = el.value;
+      total++;
+      var ok = !!blankKey(got) && blankKey(got) === blankKey(want);
+      el.readOnly = true;
+      el.classList.add(ok ? 'ok' : 'bad');
+      if (ok) right++;
+      else wrong.push({ want: want, got: got });
+    }
+    var score = total ? Math.round(right / total * 100) : 0;
+    st.graded = true;
+    st.res = { score: score, rows: [], kind: 'blank', blank: { right: right, total: total, wrong: wrong } };
+    recordTest(score, 'blank');
+  }
+  function testResultHTML(st) {
+    var r = st.res, okAll = r.score >= 90;
+    var h = '<div class="card panel score"><p class="eyebrow">' + (okAll ? '확인 완료' : '한 번 더') + '</p>' +
+      '<p class="pct">' + r.score + '<small>%</small></p>' +
+      '<p class="lbl">' + (r.kind === 'blank'
+        ? ('빈칸 ' + r.blank.total + '개 중 ' + r.blank.right + '개 정답')
+        : (st.lines.length + '절 중 ' + r.rows.filter(function (x) { return x.d === 0; }).length + '절 완벽')) + '</p></div>';
+
+    if (r.kind === 'blank') {
+      if (r.blank.wrong.length) {
+        h += '<div class="card panel" style="margin-top:12px"><p class="h2">틀린 빈칸 <span class="cnt">' + r.blank.wrong.length + '</span></p>' +
+          '<div class="wrongbox" style="margin-top:10px">';
+        r.blank.wrong.slice(0, 12).forEach(function (x) {
+          h += '<div><span style="color:#ffb0a6;font-weight:800">' + esc(x.got || '(비움)') + '</span> → <b>' + esc(x.want) + '</b></div>';
+        });
+        if (r.blank.wrong.length > 12) h += '<div style="color:var(--dim)">… ' + (r.blank.wrong.length - 12) + '개 더</div>';
+        h += '</div></div>';
+      } else {
+        h += '<div class="done-box" style="margin-top:12px"><b>빈칸을 모두 맞혔어요 🎉</b><p>이 구절은 이제 외운 것 같아요.</p></div>';
+      }
+      return h + testActions();
+    }
+
+    var rows = '';
+    r.rows.forEach(function (x) {
+      rows += '<div class="linerow"><span class="no">' + esc(x.label) + '</span><span class="tx">' +
+        (x.d === 0 ? '완벽해요' : x.d + '자 차이') + '</span>' +
+        '<span class="pc ' + (x.d === 0 ? 'ok' : 'bad') + '">' + x.acc + '%</span></div>';
+    });
+    h += '<div class="card panel" style="margin-top:12px"><p class="h2">절별 정답률</p>' + rows + '</div>';
+    var wrong = r.rows.filter(function (x) { return x.d > 0; }).slice(0, 3);
+    if (wrong.length) {
+      h += '<div class="wrongbox"><b>틀린 부분</b> <span style="color:var(--dim)">— 붉은 글자가 빠지거나 달라진 곳</span>';
+      wrong.forEach(function (x) {
+        var cut = x.t.length > 70 ? x.t.slice(0, 70) + '…' : x.t;
+        h += '<div style="margin-top:9px"><span class="lbl">' + esc(x.label) + '</span><div style="margin-top:2px">' + markWrong(cut, x.y) + '</div></div>';
+      });
+      h += '</div>';
+    } else {
+      h += '<div class="done-box" style="margin-top:12px"><b>모든 절을 정확히 입력했어요 🎉</b><p>완벽해요. 암송 완료로 기록해 두세요.</p></div>';
+    }
+    return h + testActions();
   }
 
   /* ---------------- 축하 (093) ---------------- */
@@ -1428,7 +1919,10 @@ h1,h2,h3,p{margin:0}
       if (!v) { show('home'); renderHome(); return; }
       var changed = !current || current.id !== v.id;
       current = v;
-      if (changed) { ui.revealed = new Set(); ui.showAll = false; ui.order = null; stopSpeak(); }
+      if (changed) {
+        ui.revealed = new Set(); ui.showAll = false; ui.order = null;
+        ui.type = null; ui.test = null; ui.focusType = false; stopSpeak();
+      }
       S.lastId = v.id; save();
       show('study'); renderStudy();
       return;
@@ -1440,6 +1934,42 @@ h1,h2,h3,p{margin:0}
   /* ---------------- 이벤트 ---------------- */
   function bindGlobal() {
     document.addEventListener('click', function (e) {
+      var fbt = e.target.closest('[data-filter]');
+      if (fbt) { S.filter = fbt.getAttribute('data-filter'); save(); renderHome(); return; }
+      var hbt = e.target.closest('#segHint button');
+      if (hbt) { S.typeHint = hbt.getAttribute('data-hint'); ui.type = null; save(); renderStudy(); return; }
+      var tbt = e.target.closest('#segTestType button');
+      if (tbt) { S.testType = tbt.getAttribute('data-testtype'); ui.test = null; save(); renderStudy(); return; }
+      var tlv = e.target.closest('#segTLevel button');
+      if (tlv) { S.testLevel = Number(tlv.getAttribute('data-level')); ui.test = null; save(); renderStudy(); return; }
+      if (e.target.closest('[data-type-skip]')) {
+        if (ui.type) {
+          ui.type.idx++;
+          if (ui.type.idx >= ui.type.lines.length) { ui.type.idx = ui.type.lines.length - 1; ui.type.finished = true; }
+          renderStudy();
+        }
+        return;
+      }
+      if (e.target.closest('[data-type-restart]')) { ui.type = null; renderStudy(); return; }
+      if (e.target.closest('[data-test-next]')) {
+        captureTestInput();
+        if (ui.test) ui.test.idx = Math.min(ui.test.lines.length - 1, ui.test.idx + 1);
+        renderStudy(); return;
+      }
+      if (e.target.closest('[data-test-prev]')) {
+        captureTestInput();
+        if (ui.test) ui.test.idx = Math.max(0, ui.test.idx - 1);
+        renderStudy(); return;
+      }
+      if (e.target.closest('[data-test-grade]')) {
+        var lang0 = S.lang === 'en' ? 'en' : 'ko';
+        if (S.testType === 'blank') gradeBlankTest(current, lang0, ui.test || testState(current, lang0, 'blank'));
+        else { captureTestInput(); if (ui.test) gradeTypingTest(ui.test); }
+        renderStudy();
+        window.scrollTo(0, 0);
+        return;
+      }
+      if (e.target.closest('[data-test-retry]')) { ui.test = null; renderStudy(); window.scrollTo(0, 0); return; }
       var open = e.target.closest('[data-open]');
       if (open) { go('#/v/' + encodeURIComponent(open.getAttribute('data-open'))); return; }
       var listen = e.target.closest('[data-listen]');
@@ -1517,6 +2047,19 @@ h1,h2,h3,p{margin:0}
       }
     });
 
+    $('modeBody').addEventListener('input', function (e) {
+      var t = e.target;
+      if (t && (t.id === 'tinput')) onTypeInput(t);
+    });
+    $('modeBody').addEventListener('compositionstart', function () { composing = true; });
+    $('modeBody').addEventListener('compositionend', function (e) {
+      composing = false;
+      if (e.target && e.target.id === 'tinput') onTypeInput(e.target);
+    });
+    $('modeBody').addEventListener('focusin', function (e) {
+      var t = e.target;
+      if (t && t.classList && t.classList.contains('binput')) { try { t.select(); } catch (err) {} }
+    });
     $('btnReload').addEventListener('click', function () {
       fetchVerses().then(function (ok) {
         mergeVerses(); renderManage(); renderHome();
