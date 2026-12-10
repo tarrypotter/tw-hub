@@ -379,6 +379,8 @@ h1,h2,h3,p{margin:0}
 /* 따라 읽기 하이라이트 (368) */
 .paper .s{transition:background-color .25s, color .25s;border-radius:5px;padding:1px 2px;margin:0 -2px}
 .paper .s.on{background:rgba(216,176,99,.30);color:#1b1408}
+.paper .vs{font-size:11.5px;font-weight:800;color:#9a7736;vertical-align:super;margin-right:4px;letter-spacing:0}
+.paper .vsp{display:block;height:9px;line-height:0}
 
 /* 빈칸 — 종이 위 버전 */
 .paper .blank{background:transparent;border-radius:0;border-bottom:2.5px solid rgba(146,108,42,.5);color:#9a7736}
@@ -729,9 +731,14 @@ h1,h2,h3,p{margin:0}
         '<div class="acts" style="margin-top:14px"><button class="btn primary" id="btnManage2">구절 추가하기</button></div></div>';
     } else {
       var h = '<div class="paper"><p class="pref">오늘의 말씀 · ' + esc(pick.ref) + '</p>';
-      h += '<p class="pko">' + esc(pick.ko || '') + '</p>';
-      if (pick.en) h += '<p class="pen">' + esc(pick.en) + '</p>';
+      /* 한 설교 본문이 여러 절이면 카드에는 첫 절만, 나머지는 '전체 N절'로 알린다 */
+      var more = pick.koVerses && pick.koVerses.length > 1;
+      var heroKo = more ? pick.koVerses[0].t : (pick.ko || '');
+      var heroEn = more && pick.enVerses ? pick.enVerses[0].t : pick.en;
+      h += '<p class="pko">' + esc(heroKo) + '</p>';
+      if (heroEn) h += '<p class="pen">' + esc(heroEn) + '</p>';
       h += '<div class="pmeta">' + (pick.worship ? '<span>' + esc(shortWorship(pick.worship)) + '</span>' : '') +
+        (more ? '<span>본문 ' + pick.koVerses.length + '절</span>' : '') +
         (pick.koVersion ? '<span>' + esc(pick.koVersion) + '</span>' : '') +
         (pick.enVersion ? '<span>' + esc(pick.enVersion) + '</span>' : '') + '</div>';
       h += '<div class="pacts"><button class="btn p-on-paper" data-open="' + esc(pick.id) + '">암송 시작</button>' +
@@ -853,10 +860,31 @@ h1,h2,h3,p{margin:0}
   }
 
   /* --- 읽기 · 듣기 --- */
-  function sentenceSpans(text, tag) {
-    var parts = splitSentences(text);
-    return parts.map(function (t, i) {
-      return '<span class="s" data-s="' + i + '">' + esc(t) + '</span>' + (i < parts.length - 1 ? ' ' : '');
+  /* 읽기·듣기가 같은 단위를 쓰도록 절 단위로 나눈 문장 목록을 만든다 */
+  function readUnits(v, lang) {
+    var lines = lang === 'ko' ? v.koVerses : v.enVerses;
+    var text = lang === 'ko' ? (v.ko || '') : (v.en || '');
+    var out = [];
+    if (lines && lines.length > 1) {
+      lines.forEach(function (x) {
+        splitSentences(x.t).forEach(function (s) { out.push({ t: s, line: x }); });
+      });
+      if (out.length) return out;
+    }
+    return splitSentences(text).map(function (s) { return { t: s, line: null }; });
+  }
+  function sentenceSpans(units) {
+    var withLine = units.filter(function (u) { return u.line; });
+    var spanChap = withLine.length && withLine[0].line.c !== withLine[withLine.length - 1].line.c;
+    var prev = null;
+    return units.map(function (u, i) {
+      var mark = '';
+      if (u.line && u.line !== prev) {
+        mark = '<span class="vs">' + esc(spanChap ? u.line.c + ':' + u.line.v : u.line.v) + '</span> ';
+        if (i > 0) mark = '<span class="vsp"></span>' + mark;
+        prev = u.line;
+      }
+      return '<span class="s" data-s="' + i + '">' + mark + esc(u.t) + '</span>' + (i < units.length - 1 ? ' ' : '');
     }).join('');
   }
   function readHTML() {
@@ -864,9 +892,9 @@ h1,h2,h3,p{margin:0}
     markStep(v.id, 'read');
     var h = '<div class="paper" data-lang="ko" data-role="read">';
     h += '<p class="pref">' + esc(v.ref) + (v.worship ? ' · ' + esc(shortWorship(v.worship)) : '') + '</p>';
-    if (S.lang !== 'en') h += '<p class="pko" data-text="ko">' + sentenceSpans(v.ko, 's') + '</p>';
+    if (S.lang !== 'en') h += '<p class="pko" data-text="ko">' + sentenceSpans(readUnits(v, 'ko')) + '</p>';
     if ((S.lang === 'en' || S.lang === 'both') && v.en) {
-      h += '<p class="pen" data-text="en">' + sentenceSpans(v.en, 's') + '</p>';
+      h += '<p class="pen" data-text="en">' + sentenceSpans(readUnits(v, 'en')) + '</p>';
     }
     h += '<div class="pmeta">' + (v.koVersion && S.lang !== 'en' ? '<span>' + esc(v.koVersion) + '</span>' : '') +
       (v.enVersion && S.lang !== 'ko' ? '<span>' + esc(v.enVersion) + '</span>' : '') + '</div>';
@@ -1244,10 +1272,10 @@ h1,h2,h3,p{margin:0}
     speaking = null; clearHighlight();
     syncSpeakButtons();
   }
-  function speak(text, lang) {
+  function speak(text, lang, ref, units) {
     if (!speechOK()) { toast('이 브라우저는 읽어주기를 지원하지 않아요'); return; }
     stopSpeak();
-    var chunks = splitSentences(text);
+    var chunks = units && units.length ? units.map(function (u) { return u.t; }) : splitSentences(text);
     if (!chunks.length) { toast('읽을 본문이 없어요'); return; }
     var started = false;
     speaking = lang;              /* 버튼이 바로 반응하도록 먼저 켠다 */
@@ -1419,7 +1447,7 @@ h1,h2,h3,p{margin:0}
         var v = findVerse(listen.getAttribute('data-listen'));
         if (!v) return;
         var text = S.lang === 'en' ? (v.en || v.ko) : v.ko;
-        speak(text, S.lang === 'en' ? 'en-US' : 'ko-KR', v.ref);
+        speak(text, S.lang === 'en' ? 'en-US' : 'ko-KR', v.ref, readUnits(v, S.lang === 'en' ? 'en' : 'ko'));
         toast('읽어 드릴게요 · ' + (S.lang === 'en' ? 'English' : '한글'));
         return;
       }
@@ -1429,14 +1457,14 @@ h1,h2,h3,p{margin:0}
         if (speaking === (lang === 'ko' ? 'ko-KR' : 'en-US')) { stopSpeak(); return; }
         var body = lang === 'ko' ? current.ko : (current.en || '');
         if (!body) { toast(lang === 'ko' ? '한글 본문이 없어요' : '영어 본문이 없어요'); return; }
-        speak(body, lang === 'ko' ? 'ko-KR' : 'en-US', current.ref);
+        speak(body, lang === 'ko' ? 'ko-KR' : 'en-US', current.ref, readUnits(current, lang));
         return;
       }
       if (e.target.closest('[data-stop]')) { stopSpeak(); return; }
       var rate = e.target.closest('[data-rate]');
       if (rate) {
         S.rate = Number(rate.getAttribute('data-rate')); save();
-        if (speaking) { var wasKo = speaking === 'ko-KR'; stopSpeak(); speak(wasKo ? current.ko : (current.en || ''), wasKo ? 'ko-KR' : 'en-US'); }
+        if (speaking) { var wasKo = speaking === 'ko-KR'; stopSpeak(); speak(wasKo ? current.ko : (current.en || ''), wasKo ? 'ko-KR' : 'en-US', current.ref, readUnits(current, wasKo ? 'ko' : 'en')); }
         renderStudy();
         return;
       }
