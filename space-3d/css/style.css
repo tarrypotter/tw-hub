@@ -470,7 +470,8 @@ body.orbit-mode .joy { display: none; }
   .tool { width: 41px; height: 44px; border-radius: 11px; }
   .tool .ico { font-size: 14px; }
   .tool .lb { font-size: 8.5px; }
-  .chips button { padding: 8px 11px; font-size: 12px; }
+  .chips button { padding: 8px 10px; font-size: 11.5px; }
+  .chips { gap: 5px; padding: 5px; }
   .hint { display: none; }
 }
 
