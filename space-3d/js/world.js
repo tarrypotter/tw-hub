@@ -1220,6 +1220,9 @@ export function buildWorld(scene, tex, opts = {}) {
   detailG.add(extGroup);
   addCollider(5.95, -7.05, 0.3, 0.3);
 
+  // 카페 왼쪽 스탠드 에어컨 (검은 문 옆)
+  aircon(12.55, 5.3, -Math.PI / 2);
+
   /* ── 흰 빈백 ── */
   const bean = mesh(new THREE.SphereGeometry(0.52, 18, 12), cafeMat.sofa, detailG, true);
   bean.scale.set(1, 0.5, 1);
