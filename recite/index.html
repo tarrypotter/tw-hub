@@ -382,6 +382,16 @@ h1,h2,h3,p{margin:0}
 .paper .vs{font-size:11.5px;font-weight:800;color:#9a7736;vertical-align:super;margin-right:4px;letter-spacing:0}
 .paper .vsp{display:block;height:9px;line-height:0}
 
+/* 한·영 모드 — 절마다 한글 바로 밑에 영어 */
+.paper .vpairs{margin-top:12px}
+.paper .vpair{padding:13px 0;border-bottom:1px solid rgba(120,96,52,.14)}
+.paper .vpair:first-child{padding-top:0}
+.paper .vpair:last-child{border-bottom:0;padding-bottom:0}
+.paper .vpk{font-size:20px;line-height:1.8;font-weight:700;letter-spacing:-.35px;color:#241c10;word-break:keep-all}
+.paper .vpk .vnum{display:inline-block;min-width:1.35em;font-size:11.5px;font-weight:900;color:#9a7736;letter-spacing:0;margin-right:2px}
+.paper .vpe{margin-top:7px;font-family:Georgia,"Times New Roman",serif;font-size:14.5px;line-height:1.7;color:#57493a;word-break:normal}
+@media (max-width:400px){.paper .vpk{font-size:18.5px}.paper .vpe{font-size:13.5px}}
+
 /* 빈칸 — 종이 위 버전 */
 .paper .blank{background:transparent;border-radius:0;border-bottom:2.5px solid rgba(146,108,42,.5);color:#9a7736}
 .paper .blank.open{background:rgba(70,130,95,.13);border-radius:6px;border-bottom-color:rgba(70,130,95,.55);color:#1d3b2a}
@@ -996,6 +1006,32 @@ h1,h2,h3,p{margin:0}
     }
     return splitSentences(text).map(function (s) { return { t: s, line: null }; });
   }
+  /* 한·영 모드: 절 번호 → 한글 → 영어 순으로 절마다 붙여 그린다 (읽어주기 하이라이트는 언어별 전역 순서 유지) */
+  function pairHTML(v) {
+    var koL = (v.koVerses && v.koVerses.length) ? v.koVerses : null;
+    var enL = (v.enVerses && v.enVerses.length) ? v.enVerses : null;
+    if (!koL || !enL || koL.length !== enL.length || !v.ko || !v.en) return '';
+    var spanChap = koL[0].c !== koL[koL.length - 1].c;
+    var koIdx = 0, enIdx = 0, h = '<div class="vpairs">';
+    for (var i = 0; i < koL.length; i++) {
+      var k = koL[i], e = enL[i];
+      var kS = splitSentences(k.t), eS = splitSentences(e.t);
+      var num = spanChap ? (k.c + ':' + k.v) : String(k.v);
+      h += '<div class="vpair">';
+      h += '<p class="vpk" data-text="ko"><span class="vnum">' + esc(num) + '</span>';
+      for (var a = 0; a < kS.length; a++) {
+        h += '<span class="s" data-s="' + (koIdx + a) + '">' + esc(kS[a]) + '</span>' + (a < kS.length - 1 ? ' ' : '');
+      }
+      koIdx += kS.length;
+      h += '</p><p class="vpe" data-text="en">';
+      for (var b = 0; b < eS.length; b++) {
+        h += '<span class="s" data-s="' + (enIdx + b) + '">' + esc(eS[b]) + '</span>' + (b < eS.length - 1 ? ' ' : '');
+      }
+      enIdx += eS.length;
+      h += '</p></div>';
+    }
+    return h + '</div>';
+  }
   function sentenceSpans(units) {
     var withLine = units.filter(function (u) { return u.line; });
     var spanChap = withLine.length && withLine[0].line.c !== withLine[withLine.length - 1].line.c;
@@ -1015,9 +1051,14 @@ h1,h2,h3,p{margin:0}
     markStep(v.id, 'read');
     var h = '<div class="paper" data-lang="ko" data-role="read">';
     h += '<p class="pref">' + esc(v.ref) + (v.worship ? ' · ' + esc(shortWorship(v.worship)) : '') + '</p>';
-    if (S.lang !== 'en') h += '<p class="pko" data-text="ko">' + sentenceSpans(readUnits(v, 'ko')) + '</p>';
-    if ((S.lang === 'en' || S.lang === 'both') && v.en) {
-      h += '<p class="pen" data-text="en">' + sentenceSpans(readUnits(v, 'en')) + '</p>';
+    var paired = (S.lang === 'both') ? pairHTML(v) : '';
+    if (paired) {
+      h += paired;
+    } else {
+      if (S.lang !== 'en') h += '<p class="pko" data-text="ko">' + sentenceSpans(readUnits(v, 'ko')) + '</p>';
+      if ((S.lang === 'en' || S.lang === 'both') && v.en) {
+        h += '<p class="pen" data-text="en">' + sentenceSpans(readUnits(v, 'en')) + '</p>';
+      }
     }
     h += '<div class="pmeta">' + (v.koVersion && S.lang !== 'en' ? '<span>' + esc(v.koVersion) + '</span>' : '') +
       (v.enVersion && S.lang !== 'ko' ? '<span>' + esc(v.enVersion) + '</span>' : '') + '</div>';

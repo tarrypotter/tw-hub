@@ -1,10 +1,354 @@
 {
  "format": "recite-verses",
  "version": 2,
- "updated": "2026-12-10",
+ "updated": "2026-12-11",
  "source": "tarrypotter/qt-multinote captions/index.json + tarrypotter/QT captions/index.json",
- "note": "세종월드교회 설교 본문 — 2026-10-11~2026-12-09 설교 28편(같은 본문은 최신 설교로 묶어 24개). 본문: 개역개정(대한성서공회) / NIV. 새 설교가 올라오면 index.json의 passage를 그대로 items에 더하면 앱에 반영됩니다.",
+ "note": "세종월드교회 설교 본문 — 2026-10-11~2026-12-10 설교 28편 + 새 설교 3편(같은 본문은 최신 설교로 묶어 27개). 본문: 개역개정(대한성서공회) / NIV. 새 설교가 올라오면 index.json의 passage를 그대로 items에 더하면 앱에 반영됩니다.",
  "items": [
+  {
+   "id": "dan6-1-15",
+   "title": "위기앞에서 대처능력",
+   "date": "2026-12-12",
+   "speaker": "임헌규 담임목사",
+   "worship": "2026-12-12 토요예배",
+   "ref": "다니엘 6:1-15",
+   "koVersion": "개역개정",
+   "enVersion": "NIV",
+   "ko": "다리오가 자기의 뜻대로 고관 백이십 명을 세워 전국을 통치하게 하고 또 그들 위에 총리 셋을 두었으니 다니엘이 그 중의 하나이라 이는 고관들로 총리에게 자기의 직무를 보고하게 하여 왕에게 손해가 없게 하려 함이었더라 다니엘은 마음이 민첩하여 총리들과 고관들 위에 뛰어나므로 왕이 그를 세워 전국을 다스리게 하고자 한지라 이에 총리들과 고관들이 국사에 대하여 다니엘을 고발할 근거를 찾고자 하였으나 아무 근거, 아무 허물도 찾지 못하였으니 이는 그가 충성되어 아무 그릇됨도 없고 아무 허물도 없음이었더라 그들이 이르되 이 다니엘은 그 하나님의 율법에서 근거를 찾지 못하면 그를 고발할 수 없으리라 하고 이에 총리들과 고관들이 모여 왕에게 나아가서 그에게 말하되 다리오 왕이여 만수무강 하옵소서 나라의 모든 총리와 지사와 총독과 법관과 관원이 의논하고 왕에게 한 법률을 세우며 한 금령을 정하실 것을 구하나이다 왕이여 그것은 곧 이제부터 삼십일 동안에 누구든지 왕 외의 어떤 신에게나 사람에게 무엇을 구하면 사자 굴에 던져 넣기로 한 것이니이다 그런즉 왕이여 원하건대 금령을 세우시고 그 조서에 왕의 도장을 찍어 메대와 바사의 고치지 아니하는 규례를 따라 그것을 다시 고치지 못하게 하옵소서 하매 이에 다리오 왕이 조서에 왕의 도장을 찍어 금령을 내니라 다니엘이 이 조서에 왕의 도장이 찍힌 것을 알고도 자기 집에 돌아가서는 윗방에 올라가 예루살렘으로 향한 창문을 열고 전에 하던 대로 하루 세 번씩 무릎을 꿇고 기도하며 그의 하나님께 감사하였더라 그 무리들이 모여서 다니엘이 자기 하나님 앞에 기도하며 간구하는 것을 발견하고 이에 그들이 나아가서 왕의 금령에 관하여 왕께 아뢰되 왕이여 왕이 이미 금령에 왕의 도장을 찍어서 이제부터 삼십 일 동안에는 누구든지 왕 외의 어떤 신에게나 사람에게 구하면 사자 굴에 던져 넣기로 하지 아니하였나이까 하니 왕이 대답하여 이르되 이 일이 확실하니 메대와 바사의 고치지 못하는 규례니라 하는지라 그들이 왕 앞에서 말하여 이르되 왕이여 사로잡혀 온 유다 자손 중에 다니엘이 왕과 왕의 도장이 찍힌 금령을 존중하지 아니하고 하루 세 번씩 기도하나이다 하니 왕이 이 말을 듣고 그로 말미암아 심히 근심하여 다니엘을 구원하려고 마음을 쓰며 그를 건져내려고 힘을 다하다가 해가 질 때에 이르렀더라 그 무리들이 또 모여 왕에게로 나아와서 왕께 말하되 왕이여 메대와 바사의 규례를 아시거니와 왕께서 세우신 금령과 법도는 고치지 못할 것이니이다 하니",
+   "en": "It pleased Darius to appoint 120 satraps to rule throughout the kingdom, with three administrators over them, one of whom was Daniel. The satraps were made accountable to them so that the king might not suffer loss. Now Daniel so distinguished himself among the administrators and the satraps by his exceptional qualities that the king planned to set him over the whole kingdom. At this, the administrators and the satraps tried to find grounds for charges against Daniel in his conduct of government affairs, but they were unable to do so. They could find no corruption in him, because he was trustworthy and neither corrupt nor negligent. Finally these men said, “We will never find any basis for charges against this man Daniel unless it has something to do with the law of his God.” So these administrators and satraps went as a group to the king and said: “May King Darius live forever! The royal administrators, prefects, satraps, advisers and governors have all agreed that the king should issue an edict and enforce the decree that anyone who prays to any god or human being during the next thirty days, except to you, Your Majesty, shall be thrown into the lions’ den. Now, Your Majesty, issue the decree and put it in writing so that it cannot be altered—in accordance with the law of the Medes and Persians, which cannot be repealed.” So King Darius put the decree in writing. Now when Daniel learned that the decree had been published, he went home to his upstairs room where the windows opened toward Jerusalem. Three times a day he got down on his knees and prayed, giving thanks to his God, just as he had done before. Then these men went as a group and found Daniel praying and asking God for help. So they went to the king and spoke to him about his royal decree: “Did you not publish a decree that during the next thirty days anyone who prays to any god or human being except to you, Your Majesty, would be thrown into the lions’ den?” The king answered, “The decree stands—in accordance with the law of the Medes and Persians, which cannot be repealed.” Then they said to the king, “Daniel, who is one of the exiles from Judah, pays no attention to you, Your Majesty, or to the decree you put in writing. He still prays three times a day.” When the king heard this, he was greatly distressed; he was determined to rescue Daniel and made every effort until sundown to save him. Then the men went as a group to King Darius and said to him, “Remember, Your Majesty, that according to the law of the Medes and Persians no decree or edict that the king issues can be changed.”",
+   "koVerses": [
+    {
+     "c": 6,
+     "v": 1,
+     "t": "다리오가 자기의 뜻대로 고관 백이십 명을 세워 전국을 통치하게 하고"
+    },
+    {
+     "c": 6,
+     "v": 2,
+     "t": "또 그들 위에 총리 셋을 두었으니 다니엘이 그 중의 하나이라 이는 고관들로 총리에게 자기의 직무를 보고하게 하여 왕에게 손해가 없게 하려 함이었더라"
+    },
+    {
+     "c": 6,
+     "v": 3,
+     "t": "다니엘은 마음이 민첩하여 총리들과 고관들 위에 뛰어나므로 왕이 그를 세워 전국을 다스리게 하고자 한지라"
+    },
+    {
+     "c": 6,
+     "v": 4,
+     "t": "이에 총리들과 고관들이 국사에 대하여 다니엘을 고발할 근거를 찾고자 하였으나 아무 근거, 아무 허물도 찾지 못하였으니 이는 그가 충성되어 아무 그릇됨도 없고 아무 허물도 없음이었더라"
+    },
+    {
+     "c": 6,
+     "v": 5,
+     "t": "그들이 이르되 이 다니엘은 그 하나님의 율법에서 근거를 찾지 못하면 그를 고발할 수 없으리라 하고"
+    },
+    {
+     "c": 6,
+     "v": 6,
+     "t": "이에 총리들과 고관들이 모여 왕에게 나아가서 그에게 말하되 다리오 왕이여 만수무강 하옵소서"
+    },
+    {
+     "c": 6,
+     "v": 7,
+     "t": "나라의 모든 총리와 지사와 총독과 법관과 관원이 의논하고 왕에게 한 법률을 세우며 한 금령을 정하실 것을 구하나이다 왕이여 그것은 곧 이제부터 삼십일 동안에 누구든지 왕 외의 어떤 신에게나 사람에게 무엇을 구하면 사자 굴에 던져 넣기로 한 것이니이다"
+    },
+    {
+     "c": 6,
+     "v": 8,
+     "t": "그런즉 왕이여 원하건대 금령을 세우시고 그 조서에 왕의 도장을 찍어 메대와 바사의 고치지 아니하는 규례를 따라 그것을 다시 고치지 못하게 하옵소서 하매"
+    },
+    {
+     "c": 6,
+     "v": 9,
+     "t": "이에 다리오 왕이 조서에 왕의 도장을 찍어 금령을 내니라"
+    },
+    {
+     "c": 6,
+     "v": 10,
+     "t": "다니엘이 이 조서에 왕의 도장이 찍힌 것을 알고도 자기 집에 돌아가서는 윗방에 올라가 예루살렘으로 향한 창문을 열고 전에 하던 대로 하루 세 번씩 무릎을 꿇고 기도하며 그의 하나님께 감사하였더라"
+    },
+    {
+     "c": 6,
+     "v": 11,
+     "t": "그 무리들이 모여서 다니엘이 자기 하나님 앞에 기도하며 간구하는 것을 발견하고"
+    },
+    {
+     "c": 6,
+     "v": 12,
+     "t": "이에 그들이 나아가서 왕의 금령에 관하여 왕께 아뢰되 왕이여 왕이 이미 금령에 왕의 도장을 찍어서 이제부터 삼십 일 동안에는 누구든지 왕 외의 어떤 신에게나 사람에게 구하면 사자 굴에 던져 넣기로 하지 아니하였나이까 하니 왕이 대답하여 이르되 이 일이 확실하니 메대와 바사의 고치지 못하는 규례니라 하는지라"
+    },
+    {
+     "c": 6,
+     "v": 13,
+     "t": "그들이 왕 앞에서 말하여 이르되 왕이여 사로잡혀 온 유다 자손 중에 다니엘이 왕과 왕의 도장이 찍힌 금령을 존중하지 아니하고 하루 세 번씩 기도하나이다 하니"
+    },
+    {
+     "c": 6,
+     "v": 14,
+     "t": "왕이 이 말을 듣고 그로 말미암아 심히 근심하여 다니엘을 구원하려고 마음을 쓰며 그를 건져내려고 힘을 다하다가 해가 질 때에 이르렀더라"
+    },
+    {
+     "c": 6,
+     "v": 15,
+     "t": "그 무리들이 또 모여 왕에게로 나아와서 왕께 말하되 왕이여 메대와 바사의 규례를 아시거니와 왕께서 세우신 금령과 법도는 고치지 못할 것이니이다 하니"
+    }
+   ],
+   "enVerses": [
+    {
+     "c": 6,
+     "v": 1,
+     "t": "It pleased Darius to appoint 120 satraps to rule throughout the kingdom,"
+    },
+    {
+     "c": 6,
+     "v": 2,
+     "t": "with three administrators over them, one of whom was Daniel. The satraps were made accountable to them so that the king might not suffer loss."
+    },
+    {
+     "c": 6,
+     "v": 3,
+     "t": "Now Daniel so distinguished himself among the administrators and the satraps by his exceptional qualities that the king planned to set him over the whole kingdom."
+    },
+    {
+     "c": 6,
+     "v": 4,
+     "t": "At this, the administrators and the satraps tried to find grounds for charges against Daniel in his conduct of government affairs, but they were unable to do so. They could find no corruption in him, because he was trustworthy and neither corrupt nor negligent."
+    },
+    {
+     "c": 6,
+     "v": 5,
+     "t": "Finally these men said, “We will never find any basis for charges against this man Daniel unless it has something to do with the law of his God.”"
+    },
+    {
+     "c": 6,
+     "v": 6,
+     "t": "So these administrators and satraps went as a group to the king and said: “May King Darius live forever!"
+    },
+    {
+     "c": 6,
+     "v": 7,
+     "t": "The royal administrators, prefects, satraps, advisers and governors have all agreed that the king should issue an edict and enforce the decree that anyone who prays to any god or human being during the next thirty days, except to you, Your Majesty, shall be thrown into the lions’ den."
+    },
+    {
+     "c": 6,
+     "v": 8,
+     "t": "Now, Your Majesty, issue the decree and put it in writing so that it cannot be altered—in accordance with the law of the Medes and Persians, which cannot be repealed.”"
+    },
+    {
+     "c": 6,
+     "v": 9,
+     "t": "So King Darius put the decree in writing."
+    },
+    {
+     "c": 6,
+     "v": 10,
+     "t": "Now when Daniel learned that the decree had been published, he went home to his upstairs room where the windows opened toward Jerusalem. Three times a day he got down on his knees and prayed, giving thanks to his God, just as he had done before."
+    },
+    {
+     "c": 6,
+     "v": 11,
+     "t": "Then these men went as a group and found Daniel praying and asking God for help."
+    },
+    {
+     "c": 6,
+     "v": 12,
+     "t": "So they went to the king and spoke to him about his royal decree: “Did you not publish a decree that during the next thirty days anyone who prays to any god or human being except to you, Your Majesty, would be thrown into the lions’ den?” The king answered, “The decree stands—in accordance with the law of the Medes and Persians, which cannot be repealed.”"
+    },
+    {
+     "c": 6,
+     "v": 13,
+     "t": "Then they said to the king, “Daniel, who is one of the exiles from Judah, pays no attention to you, Your Majesty, or to the decree you put in writing. He still prays three times a day.”"
+    },
+    {
+     "c": 6,
+     "v": 14,
+     "t": "When the king heard this, he was greatly distressed; he was determined to rescue Daniel and made every effort until sundown to save him."
+    },
+    {
+     "c": 6,
+     "v": 15,
+     "t": "Then the men went as a group to King Darius and said to him, “Remember, Your Majesty, that according to the law of the Medes and Persians no decree or edict that the king issues can be changed.”"
+    }
+   ],
+   "order": 1,
+   "source": "위기앞에서 대처능력 (2026-12-12)"
+  },
+  {
+   "id": "jdg21-25",
+   "title": "자기맘대로 사는 인생들",
+   "date": "2026-12-11",
+   "speaker": "임헌규 담임목사",
+   "worship": "2026-12-11 금요예배",
+   "ref": "사사기 21:25",
+   "koVersion": "개역개정",
+   "enVersion": "NIV",
+   "ko": "그 때에 이스라엘에 왕이 없으므로 사람이 각기 자기의 소견에 옳은 대로 행하였더라",
+   "en": "In those days Israel had no king; everyone did as they saw fit.",
+   "koVerses": [
+    {
+     "c": 21,
+     "v": 25,
+     "t": "그 때에 이스라엘에 왕이 없으므로 사람이 각기 자기의 소견에 옳은 대로 행하였더라"
+    }
+   ],
+   "enVerses": [
+    {
+     "c": 21,
+     "v": 25,
+     "t": "In those days Israel had no king; everyone did as they saw fit."
+    }
+   ],
+   "order": 2,
+   "source": "자기맘대로 사는 인생들 (2026-12-11)"
+  },
+  {
+   "id": "mat25-1-13",
+   "title": "깨어있으라",
+   "date": "2026-12-10",
+   "speaker": "임헌규 담임목사",
+   "worship": "2026-12-10 목요예배",
+   "ref": "마태복음 25:1-13",
+   "koVersion": "개역개정",
+   "enVersion": "NIV",
+   "ko": "그 때에 천국은 마치 등을 들고 신랑을 맞으러 나간 열 처녀와 같다 하리니 그 중의 다섯은 미련하고 다섯은 슬기 있는 자라 미련한 자들은 등을 가지되 기름을 가지지 아니하고 슬기 있는 자들은 그릇에 기름을 담아 등과 함께 가져갔더니 신랑이 더디 오므로 다 졸며 잘새 밤중에 소리가 나되 보라 신랑이로다 맞으러 나오라 하매 이에 그 처녀들이 다 일어나 등을 준비할새 미련한 자들이 슬기 있는 자들에게 이르되 우리 등불이 꺼져가니 너희 기름을 좀 나눠 달라 하거늘 슬기 있는 자들이 대답하여 이르되 우리와 너희가 쓰기에 다 부족할까 하노니 차라리 파는 자들에게 가서 너희 쓸 것을 사라 하니 그들이 사러 간 사이에 신랑이 오므로 준비하였던 자들은 함께 혼인 잔치에 들어가고 문은 닫힌지라 그 후에 남은 처녀들이 와서 이르되 주여 주여 우리에게 열어 주소서 대답하여 이르되 진실로 너희에게 이르노니 내가 너희를 알지 못하노라 하였느니라 그런즉 깨어 있으라 너희는 그 날과 그 때를 알지 못하느니라",
+   "en": "“At that time the kingdom of heaven will be like ten virgins who took their lamps and went out to meet the bridegroom. Five of them were foolish and five were wise. The foolish ones took their lamps but did not take any oil with them. The wise ones, however, took oil in jars along with their lamps. The bridegroom was a long time in coming, and they all became drowsy and fell asleep. “At midnight the cry rang out: ‘Here’s the bridegroom! Come out to meet him!’ “Then all the virgins woke up and trimmed their lamps. The foolish ones said to the wise, ‘Give us some of your oil; our lamps are going out.’ “‘No,’ they replied, ‘there may not be enough for both us and you. Instead, go to those who sell oil and buy some for yourselves.’ “But while they were on their way to buy the oil, the bridegroom arrived. The virgins who were ready went in with him to the wedding banquet. And the door was shut. “Later the others also came. ‘Lord, Lord,’ they said, ‘open the door for us!’ “But he replied, ‘Truly I tell you, I don’t know you.’ “Therefore keep watch, because you do not know the day or the hour.",
+   "koVerses": [
+    {
+     "c": 25,
+     "v": 1,
+     "t": "그 때에 천국은 마치 등을 들고 신랑을 맞으러 나간 열 처녀와 같다 하리니"
+    },
+    {
+     "c": 25,
+     "v": 2,
+     "t": "그 중의 다섯은 미련하고 다섯은 슬기 있는 자라"
+    },
+    {
+     "c": 25,
+     "v": 3,
+     "t": "미련한 자들은 등을 가지되 기름을 가지지 아니하고"
+    },
+    {
+     "c": 25,
+     "v": 4,
+     "t": "슬기 있는 자들은 그릇에 기름을 담아 등과 함께 가져갔더니"
+    },
+    {
+     "c": 25,
+     "v": 5,
+     "t": "신랑이 더디 오므로 다 졸며 잘새"
+    },
+    {
+     "c": 25,
+     "v": 6,
+     "t": "밤중에 소리가 나되 보라 신랑이로다 맞으러 나오라 하매"
+    },
+    {
+     "c": 25,
+     "v": 7,
+     "t": "이에 그 처녀들이 다 일어나 등을 준비할새"
+    },
+    {
+     "c": 25,
+     "v": 8,
+     "t": "미련한 자들이 슬기 있는 자들에게 이르되 우리 등불이 꺼져가니 너희 기름을 좀 나눠 달라 하거늘"
+    },
+    {
+     "c": 25,
+     "v": 9,
+     "t": "슬기 있는 자들이 대답하여 이르되 우리와 너희가 쓰기에 다 부족할까 하노니 차라리 파는 자들에게 가서 너희 쓸 것을 사라 하니"
+    },
+    {
+     "c": 25,
+     "v": 10,
+     "t": "그들이 사러 간 사이에 신랑이 오므로 준비하였던 자들은 함께 혼인 잔치에 들어가고 문은 닫힌지라"
+    },
+    {
+     "c": 25,
+     "v": 11,
+     "t": "그 후에 남은 처녀들이 와서 이르되 주여 주여 우리에게 열어 주소서"
+    },
+    {
+     "c": 25,
+     "v": 12,
+     "t": "대답하여 이르되 진실로 너희에게 이르노니 내가 너희를 알지 못하노라 하였느니라"
+    },
+    {
+     "c": 25,
+     "v": 13,
+     "t": "그런즉 깨어 있으라 너희는 그 날과 그 때를 알지 못하느니라"
+    }
+   ],
+   "enVerses": [
+    {
+     "c": 25,
+     "v": 1,
+     "t": "“At that time the kingdom of heaven will be like ten virgins who took their lamps and went out to meet the bridegroom."
+    },
+    {
+     "c": 25,
+     "v": 2,
+     "t": "Five of them were foolish and five were wise."
+    },
+    {
+     "c": 25,
+     "v": 3,
+     "t": "The foolish ones took their lamps but did not take any oil with them."
+    },
+    {
+     "c": 25,
+     "v": 4,
+     "t": "The wise ones, however, took oil in jars along with their lamps."
+    },
+    {
+     "c": 25,
+     "v": 5,
+     "t": "The bridegroom was a long time in coming, and they all became drowsy and fell asleep."
+    },
+    {
+     "c": 25,
+     "v": 6,
+     "t": "“At midnight the cry rang out: ‘Here’s the bridegroom! Come out to meet him!’"
+    },
+    {
+     "c": 25,
+     "v": 7,
+     "t": "“Then all the virgins woke up and trimmed their lamps."
+    },
+    {
+     "c": 25,
+     "v": 8,
+     "t": "The foolish ones said to the wise, ‘Give us some of your oil; our lamps are going out.’"
+    },
+    {
+     "c": 25,
+     "v": 9,
+     "t": "“‘No,’ they replied, ‘there may not be enough for both us and you. Instead, go to those who sell oil and buy some for yourselves.’"
+    },
+    {
+     "c": 25,
+     "v": 10,
+     "t": "“But while they were on their way to buy the oil, the bridegroom arrived. The virgins who were ready went in with him to the wedding banquet. And the door was shut."
+    },
+    {
+     "c": 25,
+     "v": 11,
+     "t": "“Later the others also came. ‘Lord, Lord,’ they said, ‘open the door for us!’"
+    },
+    {
+     "c": 25,
+     "v": 12,
+     "t": "“But he replied, ‘Truly I tell you, I don’t know you.’"
+    },
+    {
+     "c": 25,
+     "v": 13,
+     "t": "“Therefore keep watch, because you do not know the day or the hour."
+    }
+   ],
+   "order": 3,
+   "source": "깨어있으라 (2026-12-10)"
+  },
   {
    "id": "2ki9-1-10",
    "title": "죄인들의 운명",
@@ -120,7 +464,7 @@
      "t": "As for Jezebel, dogs will devour her on the plot of ground at Jezreel, and no one will bury her.’” Then he opened the door and ran."
     }
    ],
-   "order": 1,
+   "order": 4,
    "source": "죄인들의 운명 (2026-12-09)"
   },
   {
@@ -218,7 +562,7 @@
      "t": "For the pagans run after all these things, and your heavenly Father knows that you need them."
     }
    ],
-   "order": 2,
+   "order": 5,
    "source": "염려하지 마라 (2026-12-06)"
   },
   {
@@ -386,7 +730,7 @@
      "t": "and Darius the Mede took over the kingdom, at the age of sixty-two."
     }
    ],
-   "order": 3,
+   "order": 6,
    "source": "신비한 글자 (2026-12-05)"
   },
   {
@@ -444,7 +788,7 @@
      "t": "Everyone who saw it was saying to one another, “Such a thing has never been seen or done, not since the day the Israelites came up out of Egypt. Just imagine! We must do something! So speak up!”"
     }
    ],
-   "order": 4,
+   "order": 7,
    "source": "영향력 없는 공동체 (2026-12-04)"
   },
   {
@@ -572,7 +916,7 @@
      "t": "Then the devil left him, and angels came and attended him."
     }
    ],
-   "order": 5,
+   "order": 8,
    "source": "대가를 지불하라 (2026-12-03) · 낮아짐이 이긴다 (2026-11-26) · 시험을 이겨라 (2026-11-19)"
   },
   {
@@ -680,7 +1024,7 @@
      "t": "But the next day he took a thick cloth, soaked it in water and spread it over the king’s face, so that he died. Then Hazael succeeded him as king."
     }
    ],
-   "order": 6,
+   "order": 9,
    "source": "세상 방법으로도 일하시다 (2026-12-02)"
   },
   {
@@ -738,7 +1082,7 @@
      "t": "“No one can serve two masters. Either you will hate the one and love the other, or you will be devoted to the one and despise the other. You cannot serve both God and money."
     }
    ],
-   "order": 7,
+   "order": 10,
    "source": "하나에 집중하라 (2026-11-29)"
   },
   {
@@ -946,7 +1290,7 @@
      "t": "Now I, Nebuchadnezzar, praise and exalt and glorify the King of heaven, because everything he does is right and all his ways are just. And those who walk in pride he is able to humble."
     }
    ],
-   "order": 8,
+   "order": 11,
    "source": "이기시는 하나님 (2026-11-28)"
   },
   {
@@ -1064,7 +1408,7 @@
      "t": "When you get there, you will find an unsuspecting people and a spacious land that God has put into your hands, a land that lacks nothing whatever.”"
     }
    ],
-   "order": 9,
+   "order": 12,
    "source": "단지파가 망한 이유 (2026-11-27)"
   },
   {
@@ -1202,7 +1546,7 @@
      "t": "The officer on whose arm the king was leaning said to the man of God, “Look, even if the Lord should open the floodgates of the heavens, could this happen?” “You will see it with your own eyes,” answered Elisha, “but you will not eat any of it!”"
     }
    ],
-   "order": 10,
+   "order": 13,
    "source": "비극의 역사 (2026-11-25)"
   },
   {
@@ -1250,7 +1594,7 @@
      "t": "For where your treasure is, there your heart will be also."
     }
    ],
-   "order": 11,
+   "order": 14,
    "source": "이익이 되는 쪽을 선택하라 (2026-11-22)"
   },
   {
@@ -1448,7 +1792,7 @@
      "t": "“This is the dream that I, King Nebuchadnezzar, had. Now, Belteshazzar, tell me what it means, for none of the wise men in my kingdom can interpret it for me. But you can, because the spirit of the holy gods is in you.”"
     }
    ],
-   "order": 12,
+   "order": 15,
    "source": "느부갓네살의 두번 째 꿈 (2026-11-21)"
   },
   {
@@ -1596,7 +1940,7 @@
      "t": "And Micah said, “Now I know that the Lord will be good to me, since this Levite has become my priest.”"
     }
    ],
-   "order": 13,
+   "order": 16,
    "source": "당신은 종교인인가? (2026-11-20)"
   },
   {
@@ -1694,7 +2038,7 @@
      "t": "Naaman’s leprosy will cling to you and to your descendants forever.” Then Gehazi went from Elisha’s presence and his skin was leprous—it had become as white as snow."
     }
    ],
-   "order": 14,
+   "order": 17,
    "source": "게하시의 태도 (2026-11-18)"
   },
   {
@@ -1742,7 +2086,7 @@
      "t": "so that it will not be obvious to others that you are fasting, but only to your Father, who is unseen; and your Father, who sees what is done in secret, will reward you."
     }
    ],
-   "order": 15,
+   "order": 18,
    "source": "금식할때 (2026-11-15)"
   },
   {
@@ -1880,7 +2224,7 @@
      "t": "Then the king promoted Shadrach, Meshach and Abednego in the province of Babylon."
     }
    ],
-   "order": 16,
+   "order": 19,
    "source": "맹렬히 타는 풀무불 (2026-11-14)"
   },
   {
@@ -2208,7 +2552,7 @@
      "t": "Then his brothers and his father’s whole family went down to get him. They brought him back and buried him between Zorah and Eshtaol in the tomb of Manoah his father. He had led Israel twenty years."
     }
    ],
-   "order": 17,
+   "order": 20,
    "source": "결국 이렇게 될줄 알았다 (2026-11-13)"
   },
   {
@@ -2236,7 +2580,7 @@
      "t": "And pray in the Spirit on all occasions with all kinds of prayers and requests. With this in mind, be alert and always keep on praying for all the Lord’s people."
     }
    ],
-   "order": 18,
+   "order": 21,
    "source": "구하라 (2026-11-12)"
   },
   {
@@ -2444,7 +2788,7 @@
      "t": "“Go in peace,” Elisha said. After Naaman had traveled some distance,"
     }
    ],
-   "order": 19,
+   "order": 22,
    "source": "나아만 이야기 (2026-11-11)"
   },
   {
@@ -2482,7 +2826,7 @@
      "t": "But if you do not forgive others their sins, your Father will not forgive your sins."
     }
    ],
-   "order": 20,
+   "order": 23,
    "source": "용서 (2026-11-08)"
   },
   {
@@ -2720,7 +3064,7 @@
      "t": "Samson led Israel for twenty years in the days of the Philistines."
     }
    ],
-   "order": 21,
+   "order": 24,
    "source": "사명을 잃으면 목적이 흐려진다 (2026-11-06)"
   },
   {
@@ -2748,7 +3092,7 @@
      "t": "Take the helmet of salvation and the sword of the Spirit, which is the word of God."
     }
    ],
-   "order": 22,
+   "order": 25,
    "source": "도움을 받자 (2026-11-05)"
   },
   {
@@ -2836,7 +3180,7 @@
      "t": "She went and told the man of God, and he said, “Go, sell the oil and pay your debts. You and your sons can live on what is left.”"
     }
    ],
-   "order": 23,
+   "order": 26,
    "source": "상식과 기적 (2026-11-04)"
   },
   {
@@ -2904,7 +3248,7 @@
      "t": "And lead us not into temptation, but deliver us from the evil one.’"
     }
    ],
-   "order": 24,
+   "order": 27,
    "source": "주기도문(3) (2026-11-01) · 주기도문 iii (2026-10-18) · 주기도문II (2026-10-11)"
   }
  ]
