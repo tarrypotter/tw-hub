@@ -1605,7 +1605,7 @@ export function buildWorld(scene, tex, opts = {}) {
   }
   standFan(-3.35, -5.35, Math.PI + 0.25);
   standFan(-9.9, -5.55, Math.PI - 0.4);
-  standFan(7.35, 5.35, 0.15);
+  standFan(6.1, 6.1, -0.5);
 
   /* ══════════════════ 유리 중문 벽 (북쪽) ══════════════════ */
   const GX0 = -1.2,
