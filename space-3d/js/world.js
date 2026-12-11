@@ -1146,8 +1146,8 @@ export function buildWorld(scene, tex, opts = {}) {
     emissive: 0x2a2c2e,
     emissiveIntensity: 0.25,
   });
-  const foilPanel = mesh(new THREE.PlaneGeometry(2.2, 1.42), foilMat, kitchenG, false, true);
-  foilPanel.position.set(6.4, 1.82, 8.84);
+  const foilPanel = mesh(new THREE.PlaneGeometry(2.0, 1.06), foilMat, kitchenG, false, true);
+  foilPanel.position.set(6.4, 1.62, 8.84);
   foilPanel.rotation.y = Math.PI;
 
   // 스테인리스 개수대 2대 (코어 벽 쪽)
