@@ -2363,6 +2363,11 @@ html[data-theme="light"] .brand span{color:#6a6459}
       if (chCite[k] > 1) { var p = k.split(':'); t.repeats.push({ b: Number(p[0]), c: Number(p[1]), n: chCite[k] }); }
     });
     t.repeats.sort(function (a, b) { return b.n - a.n || a.b - b.b; });
+    t.vreps = [];
+    vKeys.forEach(function (k) {
+      if (vCite[k] > 1) { var p = k.split(':'); t.vreps.push({ b: Number(p[0]), c: Number(p[1]), v: Number(p[2]), n: vCite[k] }); }
+    });
+    t.vreps.sort(function (a, b) { return b.n - a.n || a.b - b.b || a.c - b.c || a.v - b.v; });
     t.dupChapters = t.cites - t.chapters;
     t.dupVerses = t.vcites - t.verses;
     return t;
@@ -2435,6 +2440,10 @@ html[data-theme="light"] .brand span{color:#6a6459}
       (t.repeats.length ? '<div class="reps">' + t.repeats.slice(0, 8).map(function (r) {
         return '<span>' + BOOKS[r.b][0] + ' ' + r.c + '장 · ' + r.n + '회</span>';
       }).join('') + '</div>' : '') +
+      (t.vreps.length ? '<p class="bsay" style="text-align:left;margin-top:8px">같은 절을 다시 다룬 곳 · ' +
+        t.vreps.slice(0, 5).map(function (r) {
+          return BOOKS[r.b][0] + ' ' + r.c + ':' + r.v + ' <b style="color:var(--gold2)">' + r.n + '회</b>';
+        }).join(' · ') + '</p>' : '') +
       '<p class="bsay" style="text-align:left">인용한 절 ' + commaNum(t.vcites) + '개 · 중복을 빼면 ' + commaNum(t.verses) + '개' +
         (t.dupVerses > 0 ? ' (겹친 절 ' + commaNum(t.dupVerses) + ')' : '') + '</p>' +
     '</div>';
