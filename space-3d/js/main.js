@@ -63,7 +63,7 @@ async function boot() {
   const scene = new THREE.Scene();
   const fovFor = () => (window.innerWidth / window.innerHeight < 1 ? 79 : 53);
   const camera = new THREE.PerspectiveCamera(fovFor(), window.innerWidth / window.innerHeight, 0.05, 400);
-  camera.position.set(6.0, 1.62, 6.4);
+  camera.position.set(7.2, 1.62, 4.6);
 
   // 환경 반사 (스테인리스·유리에 살을 붙인다)
   const pmrem = new THREE.PMREMGenerator(renderer);

@@ -1,5 +1,5 @@
 /* 친교실 3D 서비스 워커 — 앱 셸과 three.js 모듈을 캐시한다 */
-const VERSION = 'space3d-v1.0.0';
+const VERSION = 'space3d-v1.1.0';
 const SHELL = [
   './',
   './index.html',

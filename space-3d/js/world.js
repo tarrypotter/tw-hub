@@ -82,11 +82,11 @@ export function buildWorld(scene, tex, opts = {}) {
     woodDark: new THREE.MeshStandardMaterial({ color: 0x5b4630, roughness: 0.55 }),
     steel: new THREE.MeshStandardMaterial({
       map: tex.metal.map,
-      color: 0xd9dde0,
-      metalness: 0.72,
+      color: 0xe9ecef,
+      metalness: 0.88,
       roughnessMap: tex.metal.rough,
-      roughness: 0.42,
-      envMapIntensity: 1.15,
+      roughness: 0.32,
+      envMapIntensity: 1.55,
     }),
     steelDull: new THREE.MeshStandardMaterial({
       map: tex.metal.map,
@@ -196,14 +196,13 @@ export function buildWorld(scene, tex, opts = {}) {
       envMapIntensity: 0.8,
     }),
     foil: new THREE.MeshStandardMaterial({
-      map: tex.foil.map,
+      map: tex.metal.map,
+      roughnessMap: tex.metal.rough,
       bumpMap: tex.foil.bump,
-      bumpScale: 0.045,
-      metalness: 0.8,
-      roughness: 0.18,
-      envMapIntensity: 1.4,
-      emissive: 0x222426,
-      emissiveIntensity: 0.5,
+      bumpScale: 0.02,
+      metalness: 0.9,
+      roughness: 0.22,
+      envMapIntensity: 1.5,
     }),
     panel: new THREE.MeshStandardMaterial({
       color: 0xffffff,
@@ -1901,8 +1900,8 @@ export function buildWorld(scene, tex, opts = {}) {
     [11.2, 0.2],
   ];
   for (const [x, z] of lightSpots) {
-    const p = new THREE.PointLight(0xffeeda, 2.8, 16, 2);
-    p.position.set(x, ROOM.h - 0.42, z);
+    const p = new THREE.PointLight(0xffeeda, 2.6, 17, 2);
+    p.position.set(x, ROOM.h - 0.52, z);
     scene.add(p);
     points.push(p);
   }
@@ -2012,7 +2011,7 @@ export function buildWorld(scene, tex, opts = {}) {
 
   /* ── 스팟(이동 지점) ── */
   api.spots = {
-    all: { walk: [6.0, 6.4, 1.08, -0.02], orbit: [[0, 1.1, 0], 30, 0.72, 1.02] },
+    all: { walk: [7.2, 4.6, 1.42, -0.03], orbit: [[0, 1.1, 0], 30, 0.72, 1.02] },
     cafe: { walk: [7.3, 0.2, -2.0, 0.0], orbit: [[11.4, 1.2, 0.6], 10.5, -1.15, 1.12] },
     dining: { walk: [-6.2, 5.8, -1.37, -0.03], orbit: [[-0.6, 0.9, 2.2], 17, 2.0, 0.95] },
     kitchen: { walk: [-5.9, -3.3, 0.92, -0.04], orbit: [[-9.6, 1.0, -5.0], 12, 2.35, 1.05] },

@@ -10,9 +10,9 @@ export class SpaceControls {
     this.dom = dom;
     this.world = world;
     this.mode = 'walk';
-    this.yaw = 1.08;
+    this.yaw = 1.42;
     this.pitch = -0.02;
-    this.pos = new THREE.Vector3(6.0, 0, 6.4);
+    this.pos = new THREE.Vector3(7.2, 0, 4.6);
     this.vel = new THREE.Vector2();
     this.keys = new Set();
     this.joy = new THREE.Vector2();
