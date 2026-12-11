@@ -1671,10 +1671,10 @@ export function buildWorld(scene, tex, opts = {}) {
     doorSets.push({ panels, open: false });
   }
   // 비상구 유도등
-  const exitSign = mesh(new THREE.PlaneGeometry(0.62, 0.19), M.exit, glassWall, false, false);
-  exitSign.position.set(2.2, 3.02, 0.17);
-  const exitBox = box(0.64, 0.21, 0.08, M.panelFrame, glassWall, false);
-  exitBox.position.set(2.2, 3.02, 0.1);
+  const exitSign = mesh(new THREE.PlaneGeometry(0.7, 0.21), M.exit, glassWall, false, false);
+  exitSign.position.set(2.2, 3.02, 0.24);
+  const exitBox = box(0.72, 0.23, 0.06, M.panelFrame, glassWall, false);
+  exitBox.position.set(2.2, 3.02, 0.2);
   world.add(glassWall);
   // 유리벽 통행 차단 (복도·화장실 없음)
   colliders.push({ x1: GX0 - 0.2, x2: GX1 + 0.2, z1: NZ - 0.4, z2: NZ + 0.2, on: true });

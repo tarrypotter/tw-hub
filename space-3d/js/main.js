@@ -425,11 +425,11 @@ async function boot() {
     toast(isTouch ? '화면을 드래그해 둘러보세요' : '드래그로 둘러보기 · WASD 이동', 2600);
   }, 900);
 
-  // 서비스 워커
+  // 서비스 워커 (부팅이 load 이후에 끝나도 등록되게)
   if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
-    });
+    const reg = () => navigator.serviceWorker.register('./sw.js').catch(() => {});
+    if (document.readyState === 'complete') reg();
+    else window.addEventListener('load', reg, { once: true });
   }
 }
 
