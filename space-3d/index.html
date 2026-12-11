@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>친교실 3D · 세종월드교회 공간 체험</title>
+<meta name="description" content="사진으로 옮긴 세종월드교회 친교실을 1인칭으로 걸어 다니고, 드론 뷰로 내려다보는 3D 공간 체험.">
+<meta name="theme-color" content="#111417">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="친교실 3D">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="./css/style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<canvas id="scene" aria-label="친교실 3D 공간"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+
+<div id="hud">
+  <header class="brand">
+    <span class="brand-badge">3D</span>
+    <div class="brand-text">
+      <b>친교실</b>
+      <small>세종월드교회 · 공간 체험</small>
+    </div>
+  </header>
+
+  <div class="top-right">
+    <div class="map-card">
+      <canvas id="minimap" width="260" height="160" aria-label="현재 위치 미니맵"></canvas>
+      <span class="map-n">N</span>
+    </div>
+    <div class="mode-switch" id="modeSwitch" role="group" aria-label="시점 모드">
+      <button data-mode="walk" class="on" type="button">걷기</button>
+      <button data-mode="orbit" type="button">드론</button>
+    </div>
+    <div class="tools">
+      <button id="btnTime" class="tool" type="button" aria-label="저녁 조명으로"><span class="ico">☾</span><span class="lb">조명</span></button>
+      <button id="btnCeiling" class="tool" type="button" aria-label="천장 숨기기"><span class="ico">▤</span><span class="lb">천장</span></button>
+      <button id="btnDoor" class="tool" type="button" aria-label="유리 중문 열기"><span class="ico">⊞</span><span class="lb">중문</span></button>
+      <button id="btnFan" class="tool" type="button" aria-label="선풍기 끄기"><span class="ico">✳</span><span class="lb">선풍기</span></button>
+    </div>
+  </div>
+
+  <div class="bottom">
+    <div class="chips" id="spots" role="group" aria-label="이동 지점">
+      <button data-spot="all" class="on" type="button"><i></i>전체</button>
+      <button data-spot="cafe" type="button"><i></i>카페 바</button>
+      <button data-spot="dining" type="button"><i></i>식당 홀</button>
+      <button data-spot="kitchen" type="button"><i></i>주방</button>
+      <button data-spot="door" type="button"><i></i>유리 중문</button>
+    </div>
+  </div>
+
+  <div class="joy" id="joystick" aria-hidden="true">
+    <div class="joy-ring"></div>
+    <div class="knob"></div>
+  </div>
+
+  <div class="hint hidden" id="deskHint">드래그로 시점 · WASD 이동 · Shift 빠르게</div>
+
+  <button class="help-btn" id="btnHelp" type="button" aria-label="조작 안내">?</button>
+
+  <div class="sheet hidden" id="help">
+    <div class="sheet-head">
+      <b>조작 안내</b>
+      <button class="close" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="row"><span class="k">걷기</span><p>화면을 드래그해 둘러보고, 왼쪽 조이스틱(PC는 WASD·방향키)으로 걸어 다닙니다. Shift로 빠르게.</p></div>
+      <div class="row"><span class="k">드론</span><p>위에서 360도로 돌려 보고, 휠·두 손가락으로 확대합니다. 천장을 숨기면 내부가 한눈에 보입니다.</p></div>
+      <div class="row"><span class="k">스팟</span><p>아래 칩을 누르면 카페 바·식당 홀·주방·유리 중문으로 부드럽게 이동합니다.</p></div>
+      <div class="row"><span class="k">터치</span><p>유리 중문과 선풍기 날개를 직접 눌러도 열리고 돌아갑니다.</p></div>
+    </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<div id="fallback" class="hidden">
+  <div class="fb-card">
+    <div class="fb-icon">▣</div>
+    <h2>3D를 표시할 수 없습니다</h2>
+    <p class="fb-reason">이 브라우저에서는 WebGL을 사용할 수 없습니다.</p>
+    <p class="fb-help">Chrome·Safari·Edge 최신 버전에서 열거나, 기기 설정에서 하드웨어 가속을 켜 주세요.</p>
+  </div>
+</div>
+
+<div id="loader">
+  <div class="ld-inner">
+    <div class="ld-mark"><span></span></div>
+    <p class="ld-title">친교실을 짓고 있습니다</p>
+    <div class="bar"><span></span></div>
+    <p class="label">재질을 준비하는 중</p>
+  </div>
+</div>
+
+<noscript><div class="noscript">자바스크립트를 켜야 3D 공간이 열립니다.</div></noscript>
+
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
