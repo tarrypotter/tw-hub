@@ -3,7 +3,7 @@
  "version": 2,
  "updated": "2026-12-11",
  "source": "tarrypotter/qt-multinote captions/index.json + tarrypotter/QT captions/index.json",
- "note": "세종월드교회 설교 본문 — 2026-10-11~2026-12-10 설교 28편 + 새 설교 3편(같은 본문은 최신 설교로 묶어 27개). 본문: 개역개정(대한성서공회) / NIV. 새 설교가 올라오면 index.json의 passage를 그대로 items에 더하면 앱에 반영됩니다.",
+ "note": "세종월드교회 설교 본문 — 2026-10-11~2026-12-12 설교 31편(같은 본문은 최신 설교로 묶어 27개). 본문: 개역개정(대한성서공회) / NIV. 새 설교가 올라오면 index.json의 passage를 그대로 items에 더하면 앱에 반영됩니다.",
  "items": [
   {
    "id": "dan6-1-15",
