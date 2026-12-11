@@ -587,6 +587,19 @@ h1,h2,h3,p{margin:0}
 .bhome b{display:block;font-size:14.5px;font-weight:800;margin-top:5px;letter-spacing:-.2px;font-variant-numeric:tabular-nums}
 .bhome p{font-size:11.5px;color:var(--muted);margin-top:3px}
 .bhome:active{transform:scale(.99)}
+/* 구절 찾기 (급한 검색 — 갓피플성경식 문구 데이타) */
+.search{position:relative;display:flex;align-items:center;gap:8px;margin:0 0 10px;padding:0 12px;
+  height:46px;border-radius:14px;background:var(--w4);border:1px solid var(--line2);transition:border-color .15s,background .15s}
+.search .sic{width:17px;height:17px;color:var(--dim);flex:0 0 auto}
+.search input{flex:1;min-width:0;height:100%;background:none;border:0;outline:none;color:var(--ink);
+  font-size:14px;font-weight:600;letter-spacing:-.1px;-webkit-appearance:none;appearance:none}
+.search input::-webkit-search-decoration{display:none}
+.search input::placeholder{color:var(--dim);font-weight:500;letter-spacing:0}
+.search:focus-within{border-color:rgba(216,176,99,.55);background:var(--w7)}
+.qclear{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;
+  background:var(--w12);color:var(--ink2);font-size:15px;font-weight:800;line-height:1}
+html[data-theme="light"] .search{background:#fffefb;border-color:rgba(60,45,20,.16)}
+html[data-theme="light"] .search:focus-within{background:#fff}
 .tsplit{margin-top:14px}
 .tsplit:first-of-type{margin-top:10px}
 .tsplit .thead{display:flex;align-items:baseline;gap:8px;font-size:12.5px;font-weight:800;color:var(--ink2)}
@@ -724,6 +737,12 @@ html[data-theme="light"] .brand span{color:#6a6459}
 
     <div class="sec">
       <div class="sec-head"><p class="h2">암송 구절 <span class="cnt" id="listCount"></span></p></div>
+      <div class="search">
+        <svg class="sic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.6"/><path d="M16 16l4.2 4.2"/></svg>
+        <input id="qSearch" type="text" autocomplete="off" autocorrect="off" spellcheck="false"
+               placeholder="구절·본문 찾기 · 예) 마태 6, 염려" aria-label="구절 검색">
+        <button class="qclear" id="qClear" aria-label="검색 지우기" hidden>&times;</button>
+      </div>
       <div class="filters" id="filters" role="group" aria-label="예배 구분"></div>
       <div class="list" id="list"></div>
     </div>
@@ -1138,9 +1157,18 @@ html[data-theme="light"] .brand span{color:#6a6459}
     return s || '그 밖의 구절';
   }
   var WORSHIP_ORDER = ['수요예배', '목요예배', '금요예배', '토요예배', '주일예배'];
+  function normalizeQ(s) { return String(s || '').replace(/\s+/g, '').toLowerCase(); }
+  function queryList() {
+    var q = normalizeQ(qStr);
+    if (!q) return verses;
+    return verses.filter(function (v) {
+      return normalizeQ((v.title || '') + ' ' + (v.ref || '') + ' ' + (v.ko || '') + ' ' + (v.en || '') + ' ' + (v.worship || '')).indexOf(q) >= 0;
+    });
+  }
   function filterList() {
-    if (!S.filter || S.filter === 'all') return verses;
-    return verses.filter(function (v) { return worshipName(v) === S.filter; });
+    var out = queryList();
+    if (!S.filter || S.filter === 'all') return out;
+    return out.filter(function (v) { return worshipName(v) === S.filter; });
   }
   function doneVerseCount() {
     var n = 0;
@@ -1150,7 +1178,11 @@ html[data-theme="light"] .brand span{color:#6a6459}
 
   function renderHome() {
     var list = filterList();
+    var qActive = !!normalizeQ(qStr);
     $('listCount').textContent = list.length ? list.length + '편' : '';
+    var qClearBtn = $('qClear');
+    if (qClearBtn) qClearBtn.hidden = !qStr;
+    if ($('qSearch') && $('qSearch').value !== qStr) $('qSearch').value = qStr;
 
     /* 누적 암송 현황 */
     var total = verses.length, doneV = doneVerseCount();
@@ -1185,9 +1217,10 @@ html[data-theme="light"] .brand span{color:#6a6459}
     } else { $('continueCard').innerHTML = ''; }
     renderBibleCard();
 
-    /* 예배 구분 필터 */
+    /* 예배 구분 필터 (검색 결과 안에서 세도록) */
+    var pool = queryList();
     var counts = {}, names = [];
-    verses.forEach(function (v) {
+    pool.forEach(function (v) {
       var n = worshipName(v);
       if (!counts[n]) { counts[n] = 0; names.push(n); }
       counts[n]++;
@@ -1195,7 +1228,7 @@ html[data-theme="light"] .brand span{color:#6a6459}
     if (verses.length && S.filter !== 'all' && !counts[S.filter]) { S.filter = 'all'; }
     var order = WORSHIP_ORDER.filter(function (n) { return counts[n]; })
       .concat(names.filter(function (n) { return WORSHIP_ORDER.indexOf(n) < 0; }));
-    var chips = '<button class="fchip" data-filter="all" aria-pressed="' + (S.filter === 'all') + '">모든 예배 <b>' + verses.length + '</b></button>';
+    var chips = '<button class="fchip" data-filter="all" aria-pressed="' + (S.filter === 'all') + '">모든 예배 <b>' + pool.length + '</b></button>';
     order.forEach(function (n) {
       chips += '<button class="fchip" data-filter="' + esc(n) + '" aria-pressed="' + (S.filter === n) + '">' +
         esc(n) + ' <b>' + counts[n] + '</b></button>';
@@ -1205,6 +1238,14 @@ html[data-theme="light"] .brand span{color:#6a6459}
     /* 목록 */
     if (!list.length) {
       if (verseState === 'loading' && !verses.length) { $('list').innerHTML = skeletonHTML(4); return; }
+      if (qActive) {
+        $('list').innerHTML = '<div class="empty"><span class="ico">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.6"/><path d="M16 16l4.2 4.2"/></svg></span>' +
+          '<b>‘' + esc(qStr.trim()) + '’에 맞는 구절이 없어요</b>' +
+          '<p>구절 이름이나 본문 단어로 다시 찾아보세요. 예) 마태 6, 염려, 사사기</p>' +
+          '<button class="btn soft sm" id="qClear2" style="margin-top:8px">검색 지우기</button></div>';
+        return;
+      }
       if (!verses.length) {
         var failed = verseState === 'fail';
         $('list').innerHTML = '<div class="empty"><span class="ico">' +
@@ -2336,6 +2377,7 @@ html[data-theme="light"] .brand span{color:#6a6459}
   }
 
   var bYear = null;
+  var qStr = '';
   function renderBible() {
     var years = bibleYears();
     if (bYear !== 'all' && years.indexOf(bYear) < 0) {
@@ -2542,6 +2584,9 @@ html[data-theme="light"] .brand span{color:#6a6459}
       if (e.target.closest('#btnBack3')) { go('#/'); return; }
       var nav = e.target.closest('[data-nav]');
       if (nav) { go('#/' + nav.getAttribute('data-nav')); return; }
+      if (e.target.closest('#qClear') || e.target.closest('#qClear2')) {
+        qStr = ''; if ($('qSearch')) $('qSearch').value = ''; renderHome(); return;
+      }
       var yb = e.target.closest('#segYear button');
       if (yb) { bYear = yb.getAttribute('data-year'); renderBible(); return; }
       if (e.target.closest('#btnReload2') || e.target.closest('#btnEmptyReload')) {
@@ -2589,8 +2634,7 @@ html[data-theme="light"] .brand span{color:#6a6459}
       }
     });
 
-    $('modeBody').addEventListener('input', function (e) {
-      var t = e.target;
+    $('modeBody').addEventListener('input', function (e) {      var t = e.target;
       if (t && (t.id === 'tinput')) onTypeInput(t);
     });
     $('modeBody').addEventListener('compositionstart', function () { composing = true; });
@@ -2603,6 +2647,16 @@ html[data-theme="light"] .brand span{color:#6a6459}
       if (t && t.classList && t.classList.contains('binput')) { try { t.select(); } catch (err) {} }
     });
     window.addEventListener('hashchange', route);
+    if ($('qSearch')) {
+      $('qSearch').addEventListener('input', function () {
+        qStr = this.value;
+        var c = $('qClear'); if (c) c.hidden = !qStr;
+        renderHome();
+      });
+      $('qSearch').addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { this.blur(); }
+      });
+    }
     if (mqDark) {
       var onScheme = function () { if (S.theme === 'system') applyTheme(); };
       if (mqDark.addEventListener) mqDark.addEventListener('change', onScheme);
