@@ -154,18 +154,29 @@ async function boot() {
   }
   setCeiling(true);
 
-  function setDoors(open) {
-    state.doors = open;
-    for (const d of world.doorSets) {
-      d.open = open;
-      if (d.collider) d.collider.on = !open;
-    }
+  function syncDoorBtn() {
+    const all = world.doorSets.length > 0 && world.doorSets.every((d) => d.open);
+    state.doors = all;
     const b = $('#btnDoor');
     if (b) {
-      b.classList.toggle('active', open);
-      b.querySelector('.ico').textContent = open ? '⊟' : '⊞';
+      b.classList.toggle('active', all);
+      b.querySelector('.ico').textContent = all ? '⊟' : '⊞';
     }
-    toast(open ? '유리 중문이 열렸습니다' : '유리 중문이 닫혔습니다', 1300);
+  }
+  function setDoorState(d, open) {
+    d.open = open;
+    if (d.collider) d.collider.on = !open;
+  }
+  function setDoors(open) {
+    for (const d of world.doorSets) setDoorState(d, open);
+    syncDoorBtn();
+    toast(open ? '유리 중문 두 곳이 열렸습니다' : '유리 중문 두 곳이 닫혔습니다', 1300);
+  }
+  function toggleDoor(d) {
+    setDoorState(d, !d.open);
+    syncDoorBtn();
+    const nm = d.name === 'cafe' ? '카페 쪽' : '주방 쪽';
+    toast(`${nm} 유리 중문이 ${d.open ? '열렸습니다' : '닫혔습니다'}`, 1300);
   }
 
   function setFans(on) {
@@ -194,7 +205,11 @@ async function boot() {
     const hit = hits[0].object;
     const item = world.clickables.find((c) => c.mesh === hit);
     if (!item) return;
-    if (item.type === 'door') setDoors(!state.doors);
+    if (item.type === 'door') {
+      const d = world.doorSets[item.set];
+      if (d) toggleDoor(d);
+      else setDoors(!state.doors);
+    }
     else if (item.type === 'fan') setFans(!state.fans);
     else if (item.type === 'showcase') toast('디저트 쇼케이스 · 오늘의 케이크 3종', 1800);
   }

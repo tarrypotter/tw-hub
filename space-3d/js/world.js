@@ -479,6 +479,8 @@ export function buildWorld(scene, tex, opts = {}) {
 
   /* ── 코어 (계단·엘베·화장실) 박스: 내부는 만들지 않고 외벽·전실만 ── */
   const CX = 0.6; // 코어 서쪽 면(유리 중문 벽)
+  // 카페 북동쪽은 액자를 거는 솔리드 벽
+  vWall(-9, -6.4, CX, 0, ROOM.h, M.wall);
   const CZ = 2.0; // 코어 남쪽 면(주방 북쪽 벽)
   // 코어 바닥(대리석) + 천장
   const coreFloor = mesh(new THREE.PlaneGeometry(12.3, 10.9), M.wallPlain, coreG, false, true);
@@ -747,25 +749,25 @@ export function buildWorld(scene, tex, opts = {}) {
 
   /* ── 하얀 천 소파(오른쪽 벽) + 낮은 테이블 + 노을 액자 ── */
   const sofa = new THREE.Group();
-  mesh(rb(3.5, 0.4, 0.86, 0.06, 4), cafeMat.sofa, sofa, true).position.y = 0.22;
-  const sBack = mesh(rb(3.44, 0.6, 0.22, 0.07, 4), cafeMat.sofa, sofa, true);
+  mesh(rb(3.0, 0.4, 0.86, 0.06, 4), cafeMat.sofa, sofa, true).position.y = 0.22;
+  const sBack = mesh(rb(2.94, 0.6, 0.22, 0.07, 4), cafeMat.sofa, sofa, true);
   sBack.position.set(0, 0.62, -0.34);
   sBack.rotation.x = -0.06;
-  for (const s of [-1, 1]) mesh(rb(0.24, 0.5, 0.86, 0.07, 4), cafeMat.sofa, sofa, true).position.set(s * 1.63, 0.52, 0);
+  for (const s of [-1, 1]) mesh(rb(0.24, 0.5, 0.86, 0.07, 4), cafeMat.sofa, sofa, true).position.set(s * 1.38, 0.52, 0);
   for (let i = 0; i < 3; i++) {
-    mesh(rb(1.02, 0.16, 0.74, 0.07, 4), cafeMat.linen, sofa, true).position.set(-1.08 + i * 1.08, 0.46, 0.04);
-    const cb = mesh(rb(1.0, 0.4, 0.18, 0.08, 4), cafeMat.linen, sofa, true);
-    cb.position.set(-1.08 + i * 1.08, 0.7, -0.2);
+    mesh(rb(0.92, 0.16, 0.74, 0.07, 4), cafeMat.linen, sofa, true).position.set(-0.96 + i * 0.96, 0.46, 0.04);
+    const cb = mesh(rb(0.9, 0.4, 0.18, 0.08, 4), cafeMat.linen, sofa, true);
+    cb.position.set(-0.96 + i * 0.96, 0.7, -0.2);
     cb.rotation.x = -0.14;
   }
   const pil = mesh(rb(0.34, 0.3, 0.14, 0.07, 4), new THREE.MeshStandardMaterial({ color: 0xd9d3c6, roughness: 0.95 }), sofa, true);
   pil.position.set(-1.3, 0.72, -0.05);
   pil.rotation.z = 0.2;
-  sofa.position.set(0.05, 0, -6.45);
+  sofa.position.set(0.05, 0, -7.35);
   sofa.rotation.y = -Math.PI / 2;
   cafeG.add(sofa);
-  addCollider(0.05, -6.45, 1.0, 3.6);
-  mapBlock(0.05, -6.45, 0.86, 3.5, '#efece5');
+  addCollider(0.05, -7.35, 1.0, 3.05);
+  mapBlock(0.05, -7.35, 0.86, 3.0, '#efece5');
 
   const lowTable = new THREE.Group();
   mesh(rb(0.96, 0.06, 0.48, 0.02, 3), M.wood, lowTable, true).position.y = 0.4;
@@ -776,16 +778,16 @@ export function buildWorld(scene, tex, opts = {}) {
       );
     lowTable.add(mesh(tubeGeo(new THREE.Vector3(sx * 0.43, 0.14, -0.2), new THREE.Vector3(sx * 0.43, 0.14, 0.2), 0.01, 6), M.white, lowTable, false));
   }
-  lowTable.position.set(-0.95, 0, -6.45);
+  lowTable.position.set(-0.95, 0, -7.35);
   lowTable.rotation.y = Math.PI / 2;
   cafeG.add(lowTable);
-  addCollider(-0.95, -6.45, 0.58, 1.05);
+  addCollider(-0.95, -7.35, 0.58, 1.05);
 
   // 노을 액자 (오른쪽 벽)
   const artFrame = box(0.05, 0.98, 1.46, M.black, cafeG, false);
-  artFrame.position.set(0.5, 1.98, -8.05);
+  artFrame.position.set(0.5, 1.98, -7.7);
   const art = mesh(new THREE.PlaneGeometry(1.36, 0.88), M.sunset, cafeG, false, false);
-  art.position.set(0.47, 1.98, -8.05);
+  art.position.set(0.47, 1.98, -7.7);
   art.rotation.y = -Math.PI / 2;
 
   /* ── 원목 4인 테이블 + 원목 의자 ── */
@@ -1387,7 +1389,7 @@ export function buildWorld(scene, tex, opts = {}) {
   /* ══════════════════ 유리 중문 벽 (코어 서쪽 면, 두 개의 문) ══════════════════ */
   const glassWall = new THREE.Group();
   glassWall.position.set(CX - 0.05, 0, 0);
-  const GZ0 = -9,
+  const GZ0 = -6.4,
     GZ1 = 2.0;
   // 상·하 레일
   box(0.2, 0.12, GZ1 - GZ0, frameMat, glassWall, true).position.set(0, 2.98, (GZ0 + GZ1) / 2);
@@ -1398,11 +1400,11 @@ export function buildWorld(scene, tex, opts = {}) {
   transom.rotation.y = Math.PI / 2;
   transom.position.set(0, 2.82, (GZ0 + GZ1) / 2);
   // 세로 기둥(멀리언)
-  const mullions = [-9, -7.5, -5.8, -4.8, -3.8, -2.6, -2.0, -0.8, 0.2, 1.2, 2.0];
+  const mullions = [-6.4, -5.8, -4.8, -3.8, -2.6, -2.0, -0.8, 0.2, 1.2, 2.0];
   for (const z of mullions) box(0.16, 2.95, 0.06, frameMat, glassWall, true).position.set(0, 1.5, z);
   // 고정 패널
   for (const [a, b] of [
-    [-9, -5.8],
+    [-6.4, -5.8],
     [-3.8, -2.6],
     [-2.0, -0.8],
     [1.2, 2.0],
@@ -1420,6 +1422,7 @@ export function buildWorld(scene, tex, opts = {}) {
     { a: -0.8, b: 1.2, name: 'kitchen' },
   ];
   for (const op of DOOR_OPENINGS) {
+    const setIndex = doorSets.length;
     const w = (op.b - op.a) / 2;
     const panels = [];
     for (let i = 0; i < 2; i++) {
@@ -1443,10 +1446,10 @@ export function buildWorld(scene, tex, opts = {}) {
       p.position.set(0, 0, closedPos);
       glassWall.add(p);
       panels.push({ obj: p, axis: 'z', closedPos, openPos });
-      clickables.push({ mesh: glassP, type: 'door' });
-      clickables.push({ mesh: fTop, type: 'door' });
-      clickables.push({ mesh: fBot, type: 'door' });
-      clickables.push({ mesh: handle, type: 'door' });
+      clickables.push({ mesh: glassP, type: 'door', set: setIndex });
+      clickables.push({ mesh: fTop, type: 'door', set: setIndex });
+      clickables.push({ mesh: fBot, type: 'door', set: setIndex });
+      clickables.push({ mesh: handle, type: 'door', set: setIndex });
     }
     const c = addCollider(CX - 0.05, (op.a + op.b) / 2, 0.4, op.b - op.a, true);
     doorSets.push({ panels, open: false, name: op.name, collider: c });
@@ -1455,8 +1458,8 @@ export function buildWorld(scene, tex, opts = {}) {
   // 비상구 유도등
   const exitSign = mesh(new THREE.PlaneGeometry(0.7, 0.21), M.exit, glassWall, false, false);
   exitSign.rotation.y = Math.PI / 2;
-  exitSign.position.set(0.24, 3.02, -6.9);
-  box(0.06, 0.23, 0.72, M.panelFrame, glassWall, false).position.set(0.2, 3.02, -6.9);
+  exitSign.position.set(0.24, 3.02, -4.9);
+  box(0.06, 0.23, 0.72, M.panelFrame, glassWall, false).position.set(0.2, 3.02, -4.9);
   world.add(glassWall);
   api.doorColliders = doorSets.map((d) => d.collider);
   api.doorsOpen = false;
@@ -1550,11 +1553,11 @@ export function buildWorld(scene, tex, opts = {}) {
   house(-25, 13, 7, 6, 2.7, Math.PI / 2);
   house(-34, 0, 8, 6, 3.0, Math.PI / 2);
   /* 북쪽(카페 창밖) */
-  house(-8, -26, 7, 5.5, 2.4, Math.PI);
-  house(0.5, -28, 6.5, 5, 2.2, Math.PI);
-  house(-17, -25, 7, 6, 2.5, Math.PI);
-  house(9, -25.5, 6, 5, 2.3, Math.PI);
-  house(18, -27, 7.5, 6, 2.6, Math.PI);
+  house(-8, -26, 7, 5.5, 2.4, 0.02);
+  house(0.5, -28, 6.5, 5, 2.2, -0.03);
+  house(-17, -25, 7, 6, 2.5, 0.05);
+  house(9, -25.5, 6, 5, 2.3, -0.02);
+  house(18, -27, 7.5, 6, 2.6, 0.03);
   /* 낮은 담장 */
   const fenceMat = new THREE.MeshStandardMaterial({ color: 0xc9c3b6, roughness: 0.95 });
   box(64, 0.55, 0.22, fenceMat, ext, true, false).position.set(0, 0.28, 16.2);
@@ -1768,8 +1771,8 @@ export function buildWorld(scene, tex, opts = {}) {
   blob(-2.6, -4.3, 1.05, 1.05);
   blob(-9.0, -7.9, 1.05, 1.05);
   blob(-10.15, -7.55, 1.4, 0.9);
-  blob(0.05, -6.45, 1.2, 3.8);
-  blob(-0.95, -6.45, 0.8, 1.2);
+  blob(0.05, -7.35, 1.2, 3.4);
+  blob(-0.95, -7.35, 0.8, 1.2);
   blob(3.1, 2.42, 0.9, 0.9);
   blob(10.9, 2.42, 2.0, 1.1);
   blob(5.55, 2.45, 1.8, 0.9);
