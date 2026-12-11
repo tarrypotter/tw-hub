@@ -1792,7 +1792,11 @@ h1,h2,h3,p{margin:0}
     });
     var merged = [];   /* 마침표·느낌표 뒤에 떨어진 닫는 따옴표는 앞 문장에 붙인다 */
     out.forEach(function (p) {
-      if (merged.length && /^[”’"'\)\]]+$/.test(p)) { merged[merged.length - 1] += p; return; }
+      if (!p) return;
+      if (merged.length) {
+        var close = p.match(/^[”’"'\)\]]+/);
+        if (close) { merged[merged.length - 1] += close[0]; p = p.slice(close[0].length); if (!p) return; }
+      }
       merged.push(p);
     });
     return merged.length ? merged : [String(text || '')];
