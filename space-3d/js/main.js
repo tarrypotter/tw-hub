@@ -118,14 +118,14 @@ async function boot() {
 
   function applyTime() {
     const ev = state.evening;
-    const open = !state.ceiling;
+    const open = !state.ceiling || state.mode === 'orbit';
     world.sun.intensity = ev ? 0.9 : 4.6;
     world.sun.color.set(ev ? 0xff9a5c : 0xfff1d8);
     world.hemi.intensity = (ev ? 0.34 : 0.9) * (open ? 1.5 : 1);
     world.hemi.color.set(ev ? 0x4c5a78 : 0xdfeaf6);
     world.hemi.groundColor.set(ev ? 0x3a352c : 0x9a9388);
     world.amb.intensity = (ev ? 0.1 : 0.1) + (open ? 0.2 : 0);
-    if (world.topLight) world.topLight.intensity = open ? (state.evening ? 3.2 : 2.4) : 0;
+    if (world.topLight) world.topLight.intensity = open ? (state.evening ? 3.6 : 3.4) : 0;
     world.panelMat.emissiveIntensity = ev ? 3.2 : 1.15;
     for (const p of world.lights.points) p.intensity = ev ? 9 : 2.4;
     if (world.areaLights) {
