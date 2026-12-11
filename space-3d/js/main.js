@@ -63,7 +63,7 @@ async function boot() {
   const scene = new THREE.Scene();
   const fovFor = () => (window.innerWidth / window.innerHeight < 1 ? 79 : 53);
   const camera = new THREE.PerspectiveCamera(fovFor(), window.innerWidth / window.innerHeight, 0.05, 400);
-  camera.position.set(7.2, 1.62, 4.6);
+  camera.position.set(-2.0, 1.62, 8.2);
 
   // 환경 반사 (스테인리스·유리에 살을 붙인다)
   const pmrem = new THREE.PMREMGenerator(renderer);
@@ -119,18 +119,19 @@ async function boot() {
   function applyTime() {
     const ev = state.evening;
     const open = !state.ceiling || state.mode === 'orbit';
-    world.sun.intensity = ev ? 0.9 : 4.6;
+    world.sun.intensity = ev ? 0.9 : 3.9;
     world.sun.color.set(ev ? 0xff9a5c : 0xfff1d8);
-    world.hemi.intensity = (ev ? 0.34 : 0.9) * (open ? 1.5 : 1);
+    world.hemi.intensity = (ev ? 0.5 : 1.5) * (open ? 1.15 : 1);
     world.hemi.color.set(ev ? 0x4c5a78 : 0xdfeaf6);
     world.hemi.groundColor.set(ev ? 0x3a352c : 0x9a9388);
-    world.amb.intensity = (ev ? 0.1 : 0.1) + (open ? 0.2 : 0);
+    world.amb.intensity = (ev ? 0.2 : 0.3) + (open ? 0.15 : 0);
     if (world.topLight) world.topLight.intensity = open ? (state.evening ? 3.6 : 3.4) : 0;
     world.panelMat.emissiveIntensity = ev ? 3.2 : 1.15;
-    for (const p of world.lights.points) p.intensity = ev ? 9 : 2.4;
+    for (const p of world.lights.points) p.intensity = ev ? 9 : 3.6;
     if (world.areaLights) {
-      world.areaLights[0].intensity = ev ? 0.5 : 3.6;
-      world.areaLights[1].intensity = ev ? 0.3 : 1.6;
+      world.areaLights[0].intensity = ev ? 0.5 : 3.9;
+      world.areaLights[1].intensity = ev ? 0.4 : 2.6;
+      if (world.areaLights[2]) world.areaLights[2].intensity = ev ? 0.3 : 1.3;
     }
     scene.background = ev ? world.sky.evening : world.sky.day;
     scene.fog.color.set(ev ? 0x333a52 : 0xdce6ec);
@@ -155,8 +156,10 @@ async function boot() {
 
   function setDoors(open) {
     state.doors = open;
-    for (const d of world.doorSets) d.open = open;
-    world.doorCollider.on = !open;
+    for (const d of world.doorSets) {
+      d.open = open;
+      if (d.collider) d.collider.on = !open;
+    }
     const b = $('#btnDoor');
     if (b) {
       b.classList.toggle('active', open);
@@ -201,45 +204,79 @@ async function boot() {
   const mctx = mm ? mm.getContext('2d') : null;
   const MW = mm ? mm.width : 0;
   const MH = mm ? mm.height : 0;
-  const PAD = 12;
-  const mapScale = Math.min((MW - PAD * 2) / 26, (MH - PAD * 2) / 15);
+  const PAD = 10;
+  const SPANX = ROOM.maxX - ROOM.minX;
+  const SPANZ = ROOM.maxZ - ROOM.minZ;
+  const mapScale = Math.min((MW - PAD * 2) / SPANX, (MH - PAD * 2) / SPANZ);
+  const offX = PAD + ((MW - PAD * 2) - SPANX * mapScale) / 2;
+  const offZ = PAD + ((MH - PAD * 2) - SPANZ * mapScale) / 2;
   function mx(x) {
-    return PAD + (x - ROOM.minX) * mapScale;
+    return offX + (x - ROOM.minX) * mapScale;
   }
   function mz(z) {
-    return PAD + (z - ROOM.minZ) * mapScale;
+    return offZ + (z - ROOM.minZ) * mapScale;
+  }
+  function planPath(ctx) {
+    const p = world.map.room.poly;
+    ctx.beginPath();
+    p.forEach(([x, z], i) => (i ? ctx.lineTo(mx(x), mz(z)) : ctx.moveTo(mx(x), mz(z))));
+    ctx.closePath();
   }
   function drawMinimap() {
     if (!mctx) return;
     mctx.clearRect(0, 0, MW, MH);
-    // 방
-    mctx.fillStyle = 'rgba(22,24,27,0.55)';
-    mctx.fillRect(mx(ROOM.minX), mz(ROOM.minZ), 26 * mapScale, 15 * mapScale);
-    mctx.strokeStyle = 'rgba(255,255,255,0.35)';
+    /* 바닥(ㄴ자) */
+    planPath(mctx);
+    mctx.fillStyle = 'rgba(24,26,30,0.62)';
+    mctx.fill();
+    /* 카페 카펫 / 주방 바닥 */
+    const zones = world.map.zones || [];
+    for (const zo of zones) {
+      mctx.fillStyle = zo.kind === 'cafe' ? 'rgba(120,132,150,0.34)' : 'rgba(150,132,104,0.30)';
+      mctx.fillRect(mx(zo.x1), mz(zo.z1), (zo.x2 - zo.x1) * mapScale, (zo.z2 - zo.z1) * mapScale);
+    }
+    /* 코어(계단·엘베·화장실) — 비어 있는 홈 */
+    const r = world.map.room;
+    mctx.fillStyle = 'rgba(255,255,255,0.10)';
+    mctx.fillRect(mx(r.hallX), mz(ROOM.minZ), (ROOM.maxX - r.hallX) * mapScale, (r.coreZ - ROOM.minZ) * mapScale);
+    mctx.strokeStyle = 'rgba(255,255,255,0.22)';
+    mctx.lineWidth = 1;
+    mctx.strokeRect(mx(r.hallX), mz(ROOM.minZ), (ROOM.maxX - r.hallX) * mapScale, (r.coreZ - ROOM.minZ) * mapScale);
+    /* 외곽선 */
+    planPath(mctx);
+    mctx.strokeStyle = 'rgba(255,255,255,0.42)';
     mctx.lineWidth = 2;
-    mctx.strokeRect(mx(ROOM.minX), mz(ROOM.minZ), 26 * mapScale, 15 * mapScale);
-    // 가구 블록
+    mctx.stroke();
+    /* 가구 블록 */
     for (const b of world.map.blocks) {
       mctx.fillStyle = b.color;
       mctx.globalAlpha = 0.85;
       mctx.fillRect(mx(b.x - b.w / 2), mz(b.z - b.d / 2), b.w * mapScale, b.d * mapScale);
       mctx.globalAlpha = 1;
     }
-    // 창(남쪽)
+    /* 창(서·남·카페 북쪽) */
     mctx.strokeStyle = 'rgba(150,205,235,0.9)';
-    mctx.lineWidth = 4;
-    mctx.beginPath();
-    mctx.moveTo(mx(-13), mz(7.5));
-    mctx.lineTo(mx(13), mz(7.5));
-    mctx.stroke();
-    // 유리 중문(북쪽)
+    mctx.lineWidth = 3;
+    const seg = (x1, z1, x2, z2) => {
+      mctx.beginPath();
+      mctx.moveTo(mx(x1), mz(z1));
+      mctx.lineTo(mx(x2), mz(z2));
+      mctx.stroke();
+    };
+    seg(-13, -9, 0.6, -9);
+    seg(-13, 3, -13, 9);
+    seg(0.6, 9, 13, 9);
+    seg(13, 2, 13, 9);
+    /* 유리 중문 벽 + 두 문 */
     mctx.strokeStyle = 'rgba(120,220,200,0.95)';
-    mctx.lineWidth = 4;
-    mctx.beginPath();
-    mctx.moveTo(mx(-1.2), mz(-7.5));
-    mctx.lineTo(mx(5.6), mz(-7.5));
-    mctx.stroke();
-    // 시점
+    mctx.lineWidth = 3.5;
+    seg(0.6, -9, 0.6, 2.0);
+    for (const d of world.map.doors || []) {
+      mctx.strokeStyle = 'rgba(255,214,92,0.98)';
+      mctx.lineWidth = 5;
+      seg(0.6, d.z1, 0.6, d.z2);
+    }
+    /* 시점 */
     let px, pz, yaw;
     if (controls.mode === 'walk') {
       px = controls.pos.x;
@@ -254,21 +291,19 @@ async function boot() {
     }
     const cx = mx(px);
     const cz = mz(pz);
-    // 시야 부채꼴
     mctx.save();
     mctx.translate(cx, cz);
     mctx.rotate(-yaw);
-    const grad = mctx.createLinearGradient(0, 0, 0, -34);
+    const grad = mctx.createLinearGradient(0, 0, 0, -32);
     grad.addColorStop(0, 'rgba(255,196,60,0.55)');
     grad.addColorStop(1, 'rgba(255,196,60,0)');
     mctx.fillStyle = grad;
     mctx.beginPath();
     mctx.moveTo(0, 0);
-    mctx.arc(0, 0, 34, -Math.PI / 2 - 0.5, -Math.PI / 2 + 0.5);
+    mctx.arc(0, 0, 32, -Math.PI / 2 - 0.5, -Math.PI / 2 + 0.5);
     mctx.closePath();
     mctx.fill();
     mctx.restore();
-    // 현재 위치 점
     mctx.beginPath();
     mctx.fillStyle = '#ffc23c';
     mctx.arc(cx, cz, 4.2, 0, Math.PI * 2);
@@ -288,25 +323,14 @@ async function boot() {
       controls.setMode(m);
       if (m === 'orbit') {
         setCeiling(false);
-        controls.tweenTo(
-          {
-            kind: 'orbit',
-            target: new THREE.Vector3(0, 1.0, 0),
-            dist: 25,
-            azim: 0.85,
-            polar: 1.0,
-          },
-          1.15
-        );
+        const [ot, od, oa, op] = world.spots.all.orbit;
+        controls.tweenTo({ kind: 'orbit', target: new THREE.Vector3(...ot), dist: od, azim: oa, polar: op }, 1.15);
         toast('드론 뷰 · 드래그로 회전, 휠·핀치로 확대', 1800);
       } else {
         setCeiling(true);
-        controls.setWalkPose(
-          Math.min(11, Math.max(-11, controls.pos.x)),
-          Math.min(6.4, Math.max(-6.6, controls.pos.z)),
-          controls.yaw,
-          -0.02
-        );
+        const sx = ROOM.inside(controls.pos.x, controls.pos.z, 0.4) ? controls.pos.x : -2.0;
+        const sz = ROOM.inside(controls.pos.x, controls.pos.z, 0.4) ? controls.pos.z : 8.2;
+        controls.setWalkPose(sx, sz, controls.yaw, -0.02);
         toast('1인칭 · 왼쪽 조이스틱 또는 WASD', 1800);
       }
       document.body.classList.toggle('orbit-mode', m === 'orbit');
@@ -380,8 +404,9 @@ async function boot() {
     // 문 애니메이션
     for (const d of world.doorSets) {
       for (const p of d.panels) {
-        const tx = d.open ? p.openX : p.closedX;
-        p.obj.position.x += (tx - p.obj.position.x) * Math.min(1, dt * 6);
+        const ax = p.axis || 'x';
+        const tx = d.open ? p.openPos : p.closedPos;
+        p.obj.position[ax] += (tx - p.obj.position[ax]) * Math.min(1, dt * 6);
       }
     }
     // 선풍기

@@ -1,6 +1,7 @@
 /* 시점 조작: 1인칭 걷기 / 드론 오빗 / 스팟 이동 */
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { ROOM } from './world.js';
 
 const EYE = 1.62;
 
@@ -10,9 +11,9 @@ export class SpaceControls {
     this.dom = dom;
     this.world = world;
     this.mode = 'walk';
-    this.yaw = 1.42;
+    this.yaw = 0.35;
     this.pitch = -0.02;
-    this.pos = new THREE.Vector3(7.2, 0, 4.6);
+    this.pos = new THREE.Vector3(-2.0, 0, 8.2);
     this.vel = new THREE.Vector2();
     this.keys = new Set();
     this.joy = new THREE.Vector2();
@@ -214,8 +215,8 @@ export class SpaceControls {
   /* ── 충돌 ── */
   _blocked(x, z) {
     const r = this.radius;
-    if (x < -12.7 + r || x > 12.7 - r) return true;
-    if (z < -8.05 + r || z > 7.2 - r) return true;
+    // ㄴ자 평면 안쪽만 걸을 수 있다
+    if (!ROOM.inside(x, z, r)) return true;
     for (const c of this.world.colliders) {
       if (!c.on) continue;
       if (x + r > c.x1 && x - r < c.x2 && z + r > c.z1 && z - r < c.z2) return true;
