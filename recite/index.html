@@ -36,7 +36,7 @@
 /* 라이트 테마 — 기기 설정이 밝으면 자동, 설정 시트에서 직접 고를 수도 있다 */
 html[data-theme="light"]{
   --navy:#f7f3ea; --navy2:#efe8da; --card:#fffdf8; --card2:#fffefb;
-  --ink:#211c14; --ink2:#3b372f; --muted:#655f55; --dim:#7b7468;
+  --ink:#211c14; --ink2:#3b372f; --muted:#655f55; --dim:#6f6a5f;
   --gold:#a9782c; --gold2:#8a5f1e; --line:rgba(150,110,40,.26); --line2:rgba(60,45,20,.14);
   --ok:#2c7a52; --bad:#bb4c41;
   --w3:rgba(60,45,20,.03); --w35:rgba(60,45,20,.035); --w4:rgba(60,45,20,.04);
@@ -581,9 +581,9 @@ h1,h2,h3,p{margin:0}
 .seg.scroll{overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap;justify-content:flex-start}
 .seg.scroll::-webkit-scrollbar{display:none}
 .seg.scroll button{flex:0 0 auto;min-width:76px;padding:0 12px}
-.bhome{display:flex;align-items:center;gap:12px;padding:14px 15px;margin-top:12px;width:100%;text-align:left}
-.bhome .mid{flex:1;min-width:0}
+.bhome{display:flex;align-items:center;gap:12px;padding:14px 15px;margin-top:12px;width:100%;text-align:left}.bhome .mid{flex:1;min-width:0}
 .bhome .eb{display:block;font-size:10.5px;font-weight:800;letter-spacing:.7px;color:var(--gold);text-transform:uppercase}
+.bhome .ring .val{font-size:10.5px;letter-spacing:-.2px}
 .bhome b{display:block;font-size:14.5px;font-weight:800;margin-top:5px;letter-spacing:-.2px;font-variant-numeric:tabular-nums}
 .bhome p{font-size:11.5px;color:var(--muted);margin-top:3px}
 .bhome:active{transform:scale(.99)}
@@ -604,7 +604,7 @@ h1,h2,h3,p{margin:0}
 .bk-grp summary:after{content:"⌄";font-size:13px;color:var(--dim);transition:transform .2s;margin-left:4px}
 .bk-grp[open] summary:after{transform:rotate(180deg)}
 .bkrow{display:flex;align-items:center;gap:9px;padding:7px 1px;border-top:1px solid var(--line2);font-size:12.5px}
-.bkrow .nm{flex:0 0 74px;font-weight:700;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bkrow .nm{flex:0 0 84px;font-weight:700;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bkrow .barb{flex:1;min-width:40px;height:6px;border-radius:99px;background:var(--w8);overflow:hidden}
 .bkrow .barb i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#c4963f,#f0d9a1)}
 .bkrow .mt{flex:0 0 auto;font-size:10.5px;color:var(--dim);font-variant-numeric:tabular-nums;min-width:46px;text-align:right}
@@ -620,6 +620,8 @@ h1,h2,h3,p{margin:0}
 .verpill{display:inline-block;margin-left:6px;font-size:10.5px;letter-spacing:0;color:var(--gold2);
   background:rgba(216,176,99,.12);border:1px solid var(--line);border-radius:999px;padding:2px 8px;text-transform:none}
 .setacts{display:flex;gap:8px;margin-top:10px}
+.btn.danger{color:#ef9a90;border-color:rgba(239,138,128,.30);background:rgba(239,138,128,.08)}
+html[data-theme="light"] .btn.danger{color:#a5433a;border-color:rgba(200,80,70,.28);background:rgba(200,80,70,.07)}
 .chg{border:1px solid var(--line2);border-radius:13px;background:var(--w4);padding:0 12px;margin-top:8px}
 .chg summary{list-style:none;display:flex;align-items:baseline;gap:8px;padding:11px 0;font-size:12.5px;font-weight:800;cursor:pointer}
 .chg summary::-webkit-details-marker{display:none}
@@ -711,7 +713,7 @@ html[data-theme="light"] .brand span{color:#6a6459}
       </span>
       <span class="brand"><b>말씀 암송</b><span>한글 · English · 한·영</span></span>
       <span class="spacer"></span>
-      <button class="iconbtn" id="btnSettings" aria-label="보기 설정" aria-haspopup="dialog" aria-controls="setWrap">
+      <button class="iconbtn" id="btnSettings" aria-label="설정" aria-haspopup="dialog" aria-controls="setWrap">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.4"/><path d="M12 3.2v2.2M12 18.6v2.2M3.2 12h2.2M18.6 12h2.2M5.8 5.8l1.6 1.6M16.6 16.6l1.6 1.6M18.2 5.8l-1.6 1.6M7.4 16.6l-1.6 1.6"/></svg>
       </button>
     </header>
@@ -794,7 +796,7 @@ html[data-theme="light"] .brand span{color:#6a6459}
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="setTitle">
     <div class="grab"></div>
     <div class="sheet-head">
-      <h3 id="setTitle">보기 설정</h3>
+      <h3 id="setTitle">설정</h3>
       <button class="xbtn" id="setClose" aria-label="닫기">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
@@ -825,7 +827,7 @@ html[data-theme="light"] .brand span{color:#6a6459}
     <p class="slabel">기록 관리</p>
     <div class="setacts">
       <button class="btn sm grow" id="btnBackup">기록 내보내기</button>
-      <button class="btn sm grow" id="btnResetAll">기록 지우기</button>
+      <button class="btn sm grow danger" id="btnResetAll">기록 지우기</button>
     </div>
     <p class="sub" style="margin-top:8px">암송 기록·단계·점수를 파일로 보관하거나 이 기기에서 지울 수 있어요. 구절 본문은 그대로예요.</p>
 
@@ -2418,7 +2420,7 @@ html[data-theme="light"] .brand span{color:#6a6459}
     var pv = pctOf(t.verses, BIBLE_TOT.verses);
     var pvTxt = pctText(t.verses, BIBLE_TOT.verses);
     el.innerHTML = '<button class="card bhome" data-nav="bible">' +
-      ring(pv, { label: pvTxt + '%', size: 44, sw: 3.8 }) +
+      ring(pv, { label: pvTxt + '%', size: 46, sw: 3.8 }) +
       '<span class="mid"><span class="eb">설교로 채우는 성경</span>' +
       '<b>' + t.books + '권 · ' + t.chapters + '장 · ' + commaNum(t.verses) + '절</b>' +
       '<p>설교 ' + t.used + '편이 담은 본문이에요</p></span>' +
