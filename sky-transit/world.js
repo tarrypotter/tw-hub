@@ -280,7 +280,7 @@ export function buildWorld(scene, aniso, opts = {}) {
       side: THREE.DoubleSide, depthWrite: false,
     }),
     archGlass: new THREE.MeshPhysicalMaterial({
-      color: 0xa9dcef, roughness: 0.1, metalness: 0.12, transparent: true, opacity: 0.44,
+      color: 0xa9dcef, roughness: 0.1, metalness: 0.12, transparent: true, opacity: 0.32,
       side: THREE.DoubleSide, depthWrite: false, clearcoat: 0.6,
     }),
     white: new THREE.MeshStandardMaterial({ color: 0xe9edf0, roughness: 0.55 }),
