@@ -1,0 +1,20 @@
+{
+  "name": "하늘열차 3D · 대전–세종 하늘 정거장",
+  "short_name": "하늘열차 3D",
+  "description": "인도 위 육교 정거장 — 1층 차도는 그대로, 2층 인도 위 하늘 정거장을 달리는 무인 자율주행 하늘열차·광역전기버스 3D 시뮬레이터.",
+  "lang": "ko",
+  "id": "/tw-hub/sky-transit/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "fullscreen", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#070d13",
+  "theme_color": "#0b131c",
+  "categories": ["navigation", "travel", "utilities"],
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

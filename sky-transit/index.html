@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>하늘열차 3D · 대전–세종 하늘 정거장</title>
+<meta name="description" content="인도 위 육교 정거장 — 1층은 차도, 2층 인도 위 하늘 정거장을 달리는 무인 자율주행 하늘열차·광역전기버스 3D 시뮬레이터. 산내IC에서 봉안리(세종 맥날 DT)까지 12개 역.">
+<meta name="theme-color" content="#0b131c">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="하늘열차 3D">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="stylesheet" href="./style.css?v=1.0.0">
+</head>
+<body>
+<canvas id="scene" aria-label="하늘열차 3D 시뮬레이터"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+
+<div id="hud">
+  <header class="brand">
+    <span class="brand-badge">3D</span>
+    <div class="brand-text">
+      <b>하늘 정거장 <span id="brandKind">하늘열차</span></b>
+      <small id="ledTitle">하늘열차 · 산내IC ↔ 봉안리</small>
+    </div>
+  </header>
+
+  <div class="topright">
+    <div class="seg" id="vehicleToggle" role="group" aria-label="차량 전환">
+      <button data-veh="train" class="on" type="button">🚝 하늘열차</button>
+      <button data-veh="bus" type="button">🚌 광역전기버스</button>
+    </div>
+    <div class="seg thin" id="routeToggle" role="group" aria-label="노선 전환">
+      <button data-route="A" class="on" type="button">노선 A</button>
+      <button data-route="B" type="button">노선 B</button>
+    </div>
+    <div class="route-name" id="routeName">산내IC ↔ 봉안리(세종 맥날 DT)</div>
+  </div>
+
+  <div class="modes" id="modes" role="group" aria-label="카메라 시점">
+    <button data-mode="chase" class="on" type="button"><i>◎</i><span id="lblChase">열차 드론 추적</span></button>
+    <button data-mode="top" type="button"><i>⊤</i><span>항공 탑뷰</span></button>
+    <button data-mode="passenger" type="button"><i>▤</i><span id="lblPass">손님 시점</span></button>
+    <button data-mode="forward" type="button"><i>▲</i><span id="lblFwd">자율주행 전방</span></button>
+    <button data-mode="section" type="button"><i>◫</i><span>단면 보기</span></button>
+    <button data-mode="free" type="button"><i>✥</i><span>자유 시점</span></button>
+  </div>
+
+  <div class="hudcard" id="hudCard">
+    <div class="hr1">
+      <span class="st now" id="curStation">산내IC</span>
+      <span class="arw">→</span>
+      <span class="st next" id="nextStation">옥계동</span>
+    </div>
+    <div class="hr2">
+      <b id="speed">54</b><span class="unit">km/h</span>
+      <span class="sep"></span>
+      <span class="status" id="status">무인 자율주행</span>
+    </div>
+    <div class="hr3"><span>운행 간격 5분</span><span>정원 200인승</span><span>방음벽 적용</span></div>
+  </div>
+
+  <div class="bottom">
+    <div class="strip-wrap">
+      <div class="strip" id="strip" role="group" aria-label="역 목록"></div>
+    </div>
+    <div class="playrow">
+      <button id="btnPlay" type="button" aria-label="일시정지">❚❚</button>
+      <div class="seg tiny" id="speedSeg" role="group" aria-label="재생 속도">
+        <button data-speed="1" class="on" type="button">1x</button>
+        <button data-speed="2" type="button">2x</button>
+        <button data-speed="5" type="button">5x</button>
+      </div>
+      <div class="seg tiny" id="timeSeg" role="group" aria-label="시간대">
+        <button data-time="day" class="on" type="button">낮</button>
+        <button data-time="sunset" type="button">노을</button>
+        <button data-time="night" type="button">야간</button>
+      </div>
+      <button id="btnInfo" type="button" aria-label="안내">?</button>
+    </div>
+  </div>
+
+  <div class="sheet hidden" id="help">
+    <div class="sheet-head">
+      <b>하늘 정거장 · 조작 안내</b>
+      <button class="close" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="row"><span class="k">단면</span><p>1층은 차도(차선 그대로), 2층은 <b>인도 바로 위</b> 하늘 정거장입니다. 도로 위로 걸치는 육교는 없습니다.</p></div>
+      <div class="row"><span class="k">정거장</span><p>아치형 지붕으로 비·눈·햇빛을 막고, 지하철처럼 <b>에스컬레이터·계단·유리 엘리베이터</b>로 인도에서 바로 올라갑니다. 기둥은 슬림해서 인도 폭을 크게 먹지 않습니다.</p></div>
+      <div class="row"><span class="k">차량</span><p>운전실 없는 무인 자율주행. 3량 굴절 편성 <b>정원 200명</b>, <b>5분 간격</b> 운행. 위 버튼으로 하늘열차(레일)와 광역전기버스(고무바퀴)를 바로 바꿔 볼 수 있습니다.</p></div>
+      <div class="row"><span class="k">방음벽</span><p>역 사이 상판 바깥 모서리에 반투명 방음벽을 세워 건물 쪽 소음을 막고, 시야는 열어 두었습니다.</p></div>
+      <div class="row"><span class="k">시점</span><p><b>드론 추적</b>(차량 뒤에서 따라가기) · <b>항공 탑뷰</b>(위에서 하늘 정거장과 아래 차도를 한눈에) · <b>손님 시점</b>(차 안 창밖으로) · <b>자율주행 전방</b>(무인 운전 시점) · <b>단면 보기</b>(건물·인도·도로 단면) · <b>자유 시점</b>(드래그 회전·확대). 아래 역 이름을 누르면 그 역으로 날아갑니다.</p></div>
+      <div class="row"><span class="k">노선</span><p>노선 A 산내IC ↔ 봉안리(세종 맥날 DT) 12개 역 · 노선 B 대전정부청사 ↔ 정부세종청사 8개 역.</p></div>
+      <div class="row"><span class="k">참고</span><p>화면에서는 운행을 빠르게 보여 줍니다(실제 배차 5분, 1x 버튼으로 속도 조절).</p></div>
+    </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<div id="fallback" class="hidden">
+  <div class="fb-card">
+    <div class="fb-icon">▣</div>
+    <h2>3D를 표시할 수 없습니다</h2>
+    <p class="fb-reason">이 브라우저에서는 WebGL을 사용할 수 없습니다.</p>
+    <p class="fb-help">Chrome·Safari·Edge 최신 버전에서 열거나, 기기 설정에서 하드웨어 가속을 켜 주세요.</p>
+  </div>
+</div>
+
+<div id="loader">
+  <div class="ld-inner">
+    <div class="ld-mark"><span></span></div>
+    <p class="ld-title">하늘 정거장을 짓고 있습니다</p>
+    <div class="bar"><span></span></div>
+    <p class="label">인도 위로 선로를 올리는 중</p>
+  </div>
+</div>
+
+<noscript><div class="noscript">자바스크립트를 켜야 3D 하늘 정거장이 열립니다.</div></noscript>
+
+<script type="module" src="./app.js?v=1.0.0"></script>
+</body>
+</html>
