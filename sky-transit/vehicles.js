@@ -117,7 +117,7 @@ export function buildFleet(corridor, kind) {
         }
       }
       box(carLen - 0.3, 0.5, 2.66, darkMat, carLen * 0.5, 0.88, 0, car);
-      for (const sgn of [-1, 1]) box(carLen - 1.6, 1.02, 0.04, winMat, carLen * 0.55, 1.95, sgn * 1.3, car);
+      for (const sgn of [-1, 1]) box(carLen - 1.5, 1.0, 0.05, winMat, carLen * 0.55, 1.96, sgn * 1.345, car);
       for (const sgn of [-1, 1]) {
         box(carLen - 0.5, 0.06, 0.06, lidarMat, carLen * 0.5, 1.18, sgn * 1.33, car);
         for (let w = 0; w < 4; w++) {
@@ -126,7 +126,7 @@ export function buildFleet(corridor, kind) {
         }
         box(carLen - 1.9, 0.07, 0.05, bodyMat2, carLen * 0.52, 2.5, sgn * 1.33, car);
       }
-      box(carLen - 0.8, 0.1, 2.0, bodyMat2, carLen * 0.5, 2.95, 0, car);
+      box(carLen - 0.8, 0.1, 2.0, new THREE.MeshStandardMaterial({ color: 0xc2ccd4, roughness: 0.55, metalness: 0.35 }), carLen * 0.5, 2.95, 0, car);
       box(1.4, 0.24, 1.4, darkMat, carLen * 0.5, 3.09, 0, car);
       box(0.82, 0.1, 0.82, lidarMat, carLen * 0.5, 3.23, 0, car);
       for (const bx of [1.5, carLen - 1.9]) box(1.9, 0.38, 2.0, darkMat, bx, 0.16, 0, car);
