@@ -145,10 +145,10 @@ async function boot() {
       controls.enabled = true;
       const st = nearestStation();
       const f = frameAt(st.s);
-      const p = f.p.clone().addScaledVector(tanV, -7).addScaledVector(sideV, -12.6);
-      p.y = 2.3;
-      const t = f.p.clone().addScaledVector(tanV, 1).addScaledVector(sideV, 11);
-      t.y = DECK.y + 2.6;
+      const p = f.p.clone().addScaledVector(tanV, -13).addScaledVector(sideV, 39);
+      p.y = 25;
+      const t = f.p.clone().addScaledVector(tanV, 3).addScaledVector(sideV, -2);
+      t.y = DECK.y + 0.5;
       startFly(p, t, 1.3);
       if (!silent) toast('단면 보기 — 건물 · 인도 · 차도 단면', 1600);
       return;
