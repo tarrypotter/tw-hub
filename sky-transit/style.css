@@ -552,15 +552,15 @@ html, body {
 #btnMap.on { background: rgba(16, 66, 82, 0.86); border-color: rgba(63, 224, 247, 0.6); }
 
 @media (max-width: 900px) {
-  #mapwrap { width: 148px; height: 100px; top: calc(304px + var(--safe-t)); }
+  #mapwrap { width: 148px; height: 100px; top: calc(330px + var(--safe-t)); }
 }
 @media (max-width: 480px) {
-  #mapwrap { width: 116px; height: 82px; top: calc(268px + var(--safe-t)); }
+  #mapwrap { width: 116px; height: 82px; top: calc(336px + var(--safe-t)); }
   #mapwrap .map-label { font-size: 7.5px; }
 }
 @media (max-width: 420px) {
-  #mapwrap { width: 104px; height: 74px; }
+  #mapwrap { width: 104px; height: 74px; top: calc(330px + var(--safe-t)); }
 }
 @media (max-height: 700px) {
-  #mapwrap { width: 108px; height: 76px; }
+  #mapwrap { width: 96px; height: 68px; top: calc(322px + var(--safe-t)); }
 }
