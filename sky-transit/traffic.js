@@ -1,12 +1,11 @@
 /* 하늘열차 3D — 1층 차도 차량 흐름 (승용차·트럭, 무인 열차와 무관) */
 import * as THREE from './three.module.js';
-import { ROAD } from './world.js';
 
 const LANES = [
-  { z: 4.3, dir: 1, speed: 15.5 },
-  { z: 1.0, dir: 1, speed: 18.0 },
-  { z: -2.4, dir: -1, speed: 17.0 },
-  { z: -5.7, dir: -1, speed: 14.5 },
+  { u: 4.3, dir: 1, speed: 15.5 },
+  { u: 1.0, dir: 1, speed: 18.0 },
+  { u: -2.4, dir: -1, speed: 17.0 },
+  { u: -5.7, dir: -1, speed: 14.5 },
 ];
 
 const COLORS = [0xf2f4f6, 0x2b2f36, 0x9aa3ab, 0x1f4f8a, 0x8e2b2b, 0xd9dde0, 0x3a4a3c, 0xc9a227];
@@ -14,6 +13,7 @@ const COLORS = [0xf2f4f6, 0x2b2f36, 0x9aa3ab, 0x1f4f8a, 0x8e2b2b, 0xd9dde0, 0x3a
 export function buildTraffic(corridor, count = 18) {
   const group = new THREE.Group();
   corridor.root.add(group);
+  const line = corridor.line;
 
   const carBody = new THREE.BoxGeometry(4.4, 0.85, 1.85);
   const cabinGeo = new THREE.BoxGeometry(2.3, 0.72, 1.7);
@@ -38,10 +38,10 @@ export function buildTraffic(corridor, count = 18) {
     const g = new THREE.Group();
     const bodyMat = new THREE.MeshStandardMaterial({ color: COLORS[Math.floor(rnd() * COLORS.length)], roughness: 0.42, metalness: 0.35 });
     if (isTruck) {
-      const box = new THREE.Mesh(truckBox, new THREE.MeshStandardMaterial({ color: 0xe7e9ea, roughness: 0.6 }));
-      box.position.set(-1.4, 1.35, 0);
-      box.castShadow = true;
-      g.add(box);
+      const bx = new THREE.Mesh(truckBox, new THREE.MeshStandardMaterial({ color: 0xe7e9ea, roughness: 0.6 }));
+      bx.position.set(-1.4, 1.35, 0);
+      bx.castShadow = true;
+      g.add(bx);
       const cab = new THREE.Mesh(truckCab, bodyMat);
       cab.position.set(2.6, 0.95, 0);
       cab.castShadow = true;
@@ -61,7 +61,6 @@ export function buildTraffic(corridor, count = 18) {
       roof.position.set(-0.15, 1.68, 0);
       g.add(roof);
     }
-    // 바퀴
     for (const wx of [-1.4, 1.4]) {
       for (const wz of [-0.92, 0.92]) {
         const w = new THREE.Mesh(wheelGeo, tireMat);
@@ -70,24 +69,21 @@ export function buildTraffic(corridor, count = 18) {
         g.add(w);
       }
     }
-    // 전조등 · 후미등
-    for (const s of [-1, 1]) {
+    for (const sgn of [-1, 1]) {
       const h = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.16, 0.36), headMat);
-      h.position.set(2.2, 0.72, s * 0.62);
+      h.position.set(2.2, 0.72, sgn * 0.62);
       g.add(h);
       const t = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.14, 0.34), tailMat);
-      t.position.set(-2.22, 0.72, s * 0.62);
+      t.position.set(-2.22, 0.72, sgn * 0.62);
       g.add(t);
     }
-    g.rotation.y = lane.dir > 0 ? 0 : Math.PI;
     group.add(g);
-
-    const x = corridor.x0 + ((i * 53.7) % (corridor.x1 - corridor.x0 - 20)) + 10;
-    g.position.set(x, 0.05, lane.z);
     cars.push({
-      obj: g, x, z: lane.z, dir: lane.dir,
+      obj: g,
+      s: 10 + ((i * 53.7) % Math.max(20, line.len - 20)),
+      u: lane.u,
+      dir: lane.dir,
       speed: lane.speed * (0.82 + rnd() * 0.35),
-      base: lane.speed,
     });
   }
 
@@ -99,13 +95,14 @@ export function buildTraffic(corridor, count = 18) {
     },
     update(dt, paused) {
       if (paused || dt <= 0) return;
-      const x0 = corridor.x0 + 4;
-      const x1 = corridor.x1 - 4;
+      const L = line.len;
       for (const c of cars) {
-        c.x += c.speed * dt * c.dir;
-        if (c.x > x1) c.x = x0;
-        if (c.x < x0) c.x = x1;
-        c.obj.position.x = c.x;
+        c.s += c.speed * dt * c.dir;
+        if (c.s > L - 6) c.s = 6;
+        if (c.s < 6) c.s = L - 6;
+        const f = line.frame(c.s);
+        c.obj.position.set(f.p.x + f.side.x * c.u, 0.05, f.p.z + f.side.z * c.u);
+        c.obj.rotation.y = f.h + (c.dir > 0 ? 0 : Math.PI);
       }
     },
   };

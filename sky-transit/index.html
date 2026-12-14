@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>하늘열차 3D · 대전–세종 하늘 정거장</title>
-<meta name="description" content="인도 위 육교 정거장 — 1층은 차도, 2층 인도 위 하늘 정거장을 달리는 무인 자율주행 하늘열차·광역전기버스 3D 시뮬레이터. 산내IC에서 봉안리(세종 맥날 DT)까지 12개 역.">
+<title>하늘열차 3D · 대전–세종 실측 노선</title>
+<meta name="description" content="실측 지도 좌표로 다시 지은 대전–세종 하늘 정거장 3D. 1층은 차도, 2층 인도 위 하늘 정거장을 달리는 무인 하늘열차·광역전기버스. 산내IC에서 봉안리(세종 맥날 DT)까지 12역, 대전정부청사에서 정부세종청사까지 8역.">
 <meta name="theme-color" content="#0b131c">
 <meta name="color-scheme" content="dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
-<link rel="stylesheet" href="./style.css?v=1.0.0">
+<link rel="stylesheet" href="./style.css?v=1.1.0">
 </head>
 <body>
 <canvas id="scene" aria-label="하늘열차 3D 시뮬레이터"></canvas>
@@ -52,6 +52,11 @@
     <button data-mode="free" type="button"><i>✥</i><span>자유 시점</span></button>
   </div>
 
+  <div id="mapwrap">
+    <canvas id="minimap" aria-label="실측 노선 미니맵"></canvas>
+    <span class="map-label">실측 노선도</span>
+  </div>
+
   <div class="hudcard" id="hudCard">
     <div class="hr1">
       <span class="st now" id="curStation">산내IC</span>
@@ -82,6 +87,7 @@
         <button data-time="sunset" type="button">노을</button>
         <button data-time="night" type="button">야간</button>
       </div>
+      <button id="btnMap" type="button" class="on" aria-label="미니맵">🗺</button>
       <button id="btnInfo" type="button" aria-label="안내">?</button>
     </div>
   </div>
@@ -92,13 +98,14 @@
       <button class="close" type="button" aria-label="닫기">✕</button>
     </div>
     <div class="sheet-body">
-      <div class="row"><span class="k">단면</span><p>1층은 차도(차선 그대로), 2층은 <b>인도 바로 위</b> 하늘 정거장입니다. 도로 위로 걸치는 육교는 없습니다.</p></div>
-      <div class="row"><span class="k">정거장</span><p>아치형 지붕으로 비·눈·햇빛을 막고, 지하철처럼 <b>에스컬레이터·계단·유리 엘리베이터</b>로 인도에서 바로 올라갑니다. 기둥은 슬림해서 인도 폭을 크게 먹지 않습니다.</p></div>
-      <div class="row"><span class="k">차량</span><p>운전실 없는 무인 자율주행. 3량 굴절 편성 <b>정원 200명</b>, <b>5분 간격</b> 운행. 위 버튼으로 하늘열차(레일)와 광역전기버스(고무바퀴)를 바로 바꿔 볼 수 있습니다.</p></div>
-      <div class="row"><span class="k">방음벽</span><p>역 사이 상판 바깥 모서리에 반투명 방음벽을 세워 건물 쪽 소음을 막고, 시야는 열어 두었습니다.</p></div>
-      <div class="row"><span class="k">시점</span><p><b>드론 추적</b>(차량 뒤에서 따라가기) · <b>항공 탑뷰</b>(위에서 하늘 정거장과 아래 차도를 한눈에) · <b>손님 시점</b>(차 안 창밖으로) · <b>자율주행 전방</b>(무인 운전 시점) · <b>단면 보기</b>(건물·인도·도로 단면) · <b>자유 시점</b>(드래그 회전·확대). 아래 역 이름을 누르면 그 역으로 날아갑니다.</p></div>
-      <div class="row"><span class="k">노선</span><p>노선 A 산내IC ↔ 봉안리(세종 맥날 DT) 12개 역 · 노선 B 대전정부청사 ↔ 정부세종청사 8개 역.</p></div>
-      <div class="row"><span class="k">참고</span><p>화면에서는 운행을 빠르게 보여 줍니다(실제 배차 5분, 1x 버튼으로 속도 조절).</p></div>
+      <div class="row"><span class="k">실측</span><p>역 20곳은 <b>지도 실좌표(위·경도)</b> 그대로입니다. 선로는 실제 도로(OSRM 경로)를 따라 <b>1:16 축척</b>으로 구부렸고, 산내IC → 옥계동 구간과 고운동 → 봉안리 구간만 실좌표를 잇는 신설 정렬입니다.</p></div>
+      <div class="row"><span class="k">단면</span><p>1층은 차도(4차로), 2층은 <b>인도 바로 위</b> 하늘 정거장입니다. 도로 위로 걸치는 육교는 없습니다. 급곡선 구간에서는 단면 폭이 조금 좁아집니다.</p></div>
+      <div class="row"><span class="k">정거장</span><p>아치형 지붕으로 비·눈·햇빛을 막고, <b>에스컬레이터·계단·유리 엘리베이터</b>로 인도에서 바로 올라갑니다.</p></div>
+      <div class="row"><span class="k">차량</span><p>운전실 없는 무인 자율주행. 3량 굴절 편성 <b>정원 200명</b>, <b>5분 간격</b>. 위 버튼으로 하늘열차(레일)와 광역전기버스(고무바퀴)를 바꿔 볼 수 있습니다.</p></div>
+      <div class="row"><span class="k">하천</span><p>대전천·대동천·갑천·금강을 실제 위치에 놓고, 지나는 곳마다 <b>교량과 물속 교각</b>을 세웠습니다. 대전 ↔ 세종 경계에는 표지 아치가 있습니다.</p></div>
+      <div class="row"><span class="k">미니맵</span><p>오른쪽 위 <b>실측 노선도</b>는 실제 위·경도를 그대로 그린 지도입니다. 점이 역, 흰 점이 지금 달리는 차량입니다. 🗺 버튼으로 끄고 켤 수 있습니다.</p></div>
+      <div class="row"><span class="k">시점</span><p><b>드론 추적</b> · <b>항공 탑뷰</b> · <b>손님 시점</b> · <b>자율주행 전방</b> · <b>단면 보기</b> · <b>자유 시점</b>. 아래 역 이름을 누르면 그 역으로 날아갑니다.</p></div>
+      <div class="row"><span class="k">노선</span><p>노선 A 산내IC ↔ 봉안리(세종 맥날 DT) 12개 역(실측 58.6km) · 노선 B 대전정부청사 ↔ 정부세종청사 8개 역(실측 27.6km).</p></div>
     </div>
   </div>
 
@@ -117,14 +124,14 @@
 <div id="loader">
   <div class="ld-inner">
     <div class="ld-mark"><span></span></div>
-    <p class="ld-title">하늘 정거장을 짓고 있습니다</p>
+    <p class="ld-title">실측 지도 위에 하늘 정거장을 짓고 있습니다</p>
     <div class="bar"><span></span></div>
-    <p class="label">인도 위로 선로를 올리는 중</p>
+    <p class="label">대전–세종 좌표를 불러오는 중</p>
   </div>
 </div>
 
 <noscript><div class="noscript">자바스크립트를 켜야 3D 하늘 정거장이 열립니다.</div></noscript>
 
-<script type="module" src="./app.js?v=1.0.0"></script>
+<script type="module" src="./app.js?v=1.1.0"></script>
 </body>
 </html>
