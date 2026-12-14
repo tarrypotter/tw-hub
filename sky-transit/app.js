@@ -389,7 +389,7 @@ async function boot() {
       // 손님 시점 — 차 안에서 옆·앞 파노라마 창 너머로 정거장과 1층 차도를 본다
       camTmp.set(v.len / 2 - 4.0, 1.95, -0.6);
       v.group.localToWorld(camTmp);
-      lookTmp.set(v.len / 2 - 7.5, 1.1, -30);
+      lookTmp.set(v.len / 2 - 12.5, 1.2, -30);
       v.group.localToWorld(lookTmp);
       const k = 1 - Math.exp(-raw * 8);
       camera.position.lerp(camTmp, state.camReady ? k : 1);
