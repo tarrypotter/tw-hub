@@ -968,7 +968,7 @@
 
   /* ── 시작 ──────────────────────────────────────── */
   document.documentElement.style.setProperty('--fs', fsize + 'px');
-  applyTheme(ld('sl-theme', matchMedia('(prefers-color-scheme:light)').matches ? 'light' : 'dark'));
+  applyTheme(ld('sl-theme', 'dark'));
   route();
   refreshChrome();
 
