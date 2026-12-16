@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="ko" data-theme="dark">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SHIELD LAB · 보안 아카데미</title>
-<meta name="description" content="정보보호학과 커리큘럼 61개 챕터로 배우고, 브라우저 안 모의 서버에서 SQL 인젝션·XSS·접근 제어 우회·IDOR·JWT 변조를 직접 공격해 보는 보안 학습 워크벤치.">
-<meta name="theme-color" content="#070b12">
-<meta name="color-scheme" content="dark light">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SHIELD LAB 보안 연습장</title>
+<meta name="description" content="정보보호학과 커리큘럼 순서로 전공 기초부터 고급까지 6권의 전자책, 61개 챕터의 보안 이론을 담은 학습 사이트입니다. 책장을 넘기듯 카드 페이지로 챕터를 읽고, 퀴즈로 확인하고, 용어 플래시카드로 복습하고, 브라우저 안 모의 서버(NEXUS STORE)에서 6가지 웹 취약점을 직접 공격해 봅니다.">
+<meta name="theme-color" content="#13292e">
+<meta name="color-scheme" content="light dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -16,181 +16,973 @@
 <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-<link rel="stylesheet" href="./style.css?v=3.0.2">
+<link rel="stylesheet" href="./hack.css?v=3.1.0">
+<style>
+/* 모바일 보정 · 좁은 화면에서 읽기 바가 제목을 뭉개지 않게 두 줄로 */
+@media(max-width:600px){
+  .reader .rbar{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;
+    grid-template-areas:"back ttl ttl toc" "m m f f";column-gap:8px;row-gap:8px;align-items:center}
+  .reader .rbar .back{grid-area:back}
+  .reader .rbar .ttl{grid-area:ttl;display:flex;flex-direction:column;line-height:1.25;min-width:0}
+  .reader .rbar .tocbtn{grid-area:toc}
+  .reader .rbar .seg:first-of-type{grid-area:m;justify-self:start}
+  .reader .rbar .seg:last-of-type{grid-area:f;justify-self:end}
+}
+/* 모의 해킹 지표가 들어간 랭킹 카드 */
+.rk .mecard .split{grid-template-columns:repeat(3,minmax(0,1fr))}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f2ee,#0f1315);--card:light-dark(#fff,#171c1f);--paper:light-dark(#fffdf8,#1a1f22);--ink:light-dark(#14181b,#e9ecee);--mute:light-dark(#5b6369,#9aa4ab);--line:light-dark(#dcd8d1,#2a3236);--acc:#e5322d;--deep:light-dark(#13292e,#0a1a1d);--teal:light-dark(#1d6b72,#5fb7bf);--ok:light-dark(#1d7a43,#7fd48a);--fs:18px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0 0 .4em}a{color:inherit}code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button{font-family:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:10px;border:2px solid currentColor;background:transparent;font-weight:600;font-size:16px;text-decoration:none;cursor:pointer}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.chip{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.scroll{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);border-radius:4px;transition:width .4s}
+[data-view]{display:none}[data-view].on{display:block}
+.phead{padding:36px 0 8px}.phead h1{font-size:clamp(30px,4.4vw,44px)}
+.lead{color:var(--mute);margin:0 0 20px;max-width:44em}
+.empty{padding:40px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
-<a class="skip" href="#main">본문으로 건너뛰기</a>
 
-<div class="app">
-  <!-- ─────────── 좌측 레일 (데스크톱) ─────────── -->
-  <aside class="rail" id="rail" aria-label="주 메뉴">
-    <a class="brand" href="#home" aria-label="SHIELD LAB 홈">
-      <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none"><path d="M12 2.4l8 2.9v6c0 5-3.2 8.8-8 10.7-4.8-1.9-8-5.7-8-10.7v-6l8-2.9z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.4 11.6l2.9 2.7 4.4-4.9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </span>
-      <span class="brand-txt"><b>SHIELD<span>LAB</span></b><small>보안 아카데미 · 모의침투</small></span>
-    </a>
+<style>
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;text-decoration:none;flex:none}
+.tnav{display:flex;gap:2px;margin-left:12px}
+.hback{flex:none;width:44px;height:44px;margin-left:-8px;border-radius:10px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer}
+.hback[hidden]{display:none}.top .wrap{gap:12px}
+.tnav a{padding:10px 14px;border-radius:8px;text-decoration:none;color:var(--mute);font-weight:600}
+.tnav a.on,.tnav a:hover{color:var(--ink);background:var(--card)}
+.sbtn{margin-left:auto;display:flex;align-items:center;gap:10px;min-height:42px;min-width:220px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--mute);cursor:pointer;font-size:15px}
+.sbtn kbd{margin-left:auto;font:12px "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;padding:2px 6px}
+.ppill{flex:none;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--mute)}.ppill .bar{width:72px}
+@media(max-width:900px){.tnav,.ppill{display:none}.sbtn{min-width:0;width:44px;height:44px;padding:0;justify-content:center}.sbtn span,.sbtn kbd{display:none}}
+</style>
+<header class="top">
+ <div class="wrap">
+  <button class="hback" id="backBtn" type="button" aria-label="뒤로 가기" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <a class="logo" href="#home" aria-label="SHIELD LAB 홈"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#e5322d"/><path d="M10 23V7m0 1h10l-2.5 4L20 16H10" stroke="#fff" stroke-width="2.4" fill="none" stroke-linejoin="round"/></svg>SHIELD LAB</a>
+  <nav class="tnav" aria-label="주 메뉴"><a href="#home" data-nav="home">홈</a><a href="#learn" data-nav="learn">서재</a><a href="#cards" data-nav="cards">카드 복습</a><a href="#practice" data-nav="practice">실습</a><a href="#hack" data-nav="hack">모의 해킹</a><a href="#rank" data-nav="rank">랭킹</a></nav>
+  <button class="sbtn" id="openCmd" aria-label="챕터와 문제 검색"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>챕터·용어·문제 검색</span><kbd>Ctrl K</kbd></button>
+  <a class="xpill" href="#badges" title="레벨과 배지"><span id="xLv">Lv.1</span><div class="bar"><i id="xBar" style="width:0"></i></div><small id="xXp">0 XP</small></a>
+ </div>
+</header>
 
-    <button class="searchbtn" id="railSearch" type="button">
-      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.4" stroke="currentColor" stroke-width="1.8"/><path d="M16 16l4.4 4.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-      <span>챕터·문제 검색</span><kbd>⌘K</kbd>
-    </button>
-
-    <nav class="rail-nav">
-      <p class="rail-cap">학습</p>
-      <a href="#home" data-nav="home"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-3H4zM14 7h6V4h-6z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span>대시보드</span></a>
-      <a href="#learn" data-nav="learn"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h5v16H5zM14 4h5v16h-5z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span>트랙 · 챕터</span><em class="navcount" id="navLearnCount">0/61</em></a>
-      <a href="#cards" data-nav="cards"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="6.5" width="13" height="13" rx="2.4" stroke="currentColor" stroke-width="1.7"/><path d="M7 6.5V5a2 2 0 012-2h10a2 2 0 012 2v10a2 2 0 01-2 2h-1.5" stroke="currentColor" stroke-width="1.7"/></svg><span>카드 복습</span></a>
-      <p class="rail-cap">실전</p>
-      <a href="#practice" data-nav="practice"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 20V4m0 1.5h11l-3 4 3 4H6" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></svg><span>실습 문제</span><em class="navcount" id="navPracticeCount">0</em></a>
-      <a href="#hack" data-nav="hack" class="nav-hack"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 17l5.5-5.5M14.5 6.5L20 12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="17.5" cy="5.5" r="2.2" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 20.5l3.2-3.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M9 12.5l2.5 2.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>모의 해킹</span><em class="pill-new">NEW</em></a>
-      <a href="#rank" data-nav="rank"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 20V12M12 20V5M19 20v-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>랭킹</span></a>
-      <a href="#badges" data-nav="badges"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5l2.5 5 5.5.8-4 3.9 1 5.5-5-2.7-5 2.7 1-5.5-4-3.9 5.5-.8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>기록 · 배지</span></a>
-    </nav>
-
-    <div class="rail-foot">
-      <div class="rail-level" id="railLevel"></div>
-      <div class="rail-utils">
-        <button class="util-btn" id="themeBtn" type="button" aria-pressed="false">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 019.5 4a8.5 8.5 0 1010.5 10.5z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
-          <span>테마</span>
-        </button>
-        <span class="rail-ver">v3.0</span>
-      </div>
-    </div>
-  </aside>
-
-  <!-- ─────────── 본문 ─────────── -->
-  <div class="main">
-    <header class="topbar" id="topbar">
-      <div class="tb-left">
-        <a class="buoy" href="#home" aria-label="SHIELD LAB">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.4l8 2.9v6c0 5-3.2 8.8-8 10.7-4.8-1.9-8-5.7-8-10.7v-6l8-2.9z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.4 11.6l2.9 2.7 4.4-4.9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-        <div class="crumb"><b id="crumb">대시보드</b><span id="crumbSub"></span></div>
-      </div>
-      <div class="tb-right">
-        <button class="icon-btn only-mobile" id="topSearch" type="button" aria-label="검색">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.4" stroke="currentColor" stroke-width="1.8"/><path d="M16 16l4.4 4.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-        </button>
-        <span class="chip-chip streak" id="streakChip" title="연속 학습">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3c3.2 3.4 5.5 5.9 5.5 9.2A5.5 5.5 0 016.5 12C6.5 8.7 8.8 6.2 12 3z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 20c-1.6-1.4-2.4-2.6-2.4-4a2.4 2.4 0 014.8 0c0 1.4-.8 2.6-2.4 4z" fill="currentColor" opacity=".55"/></svg>
-          <b id="streakNum">0</b><i>일</i>
-        </span>
-        <a class="xpchip" id="xpChip" href="#badges" aria-label="레벨과 경험치">
-          <span class="xplv" id="xLv">Lv.1</span>
-          <span class="xpbar" aria-hidden="true"><i id="xBar"></i></span>
-          <small id="xXp">0 XP</small>
-        </a>
-        <button class="icon-btn only-mobile" id="themeMini" type="button" aria-label="테마 전환">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 019.5 4a8.5 8.5 0 1010.5 10.5z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
-        </button>
-      </div>
-    </header>
-
-    <main id="main" class="views">
-      <section class="view" data-view="home"><div id="vHome" class="pad"></div></section>
-      <section class="view" data-view="learn"><div id="vLearn" class="pad"></div></section>
-      <section class="view" data-view="lesson"><div id="vLesson"></div></section>
-      <section class="view" data-view="cards"><div id="vCards" class="pad"></div></section>
-      <section class="view" data-view="practice"><div id="vPractice" class="pad"></div></section>
-      <section class="view" data-view="hack"><div id="vHack" class="pad hackpad"></div></section>
-      <section class="view" data-view="rank"><div id="vRank" class="pad"></div></section>
-      <section class="view" data-view="badges"><div id="vBadges" class="pad"></div></section>
-    </main>
-
-    <footer class="foot">
-      <b>SHIELD LAB</b>
-      <span>교육용 보안 학습 · 배운 기술은 허가된 곳에서만</span>
-      <span class="foot-sep">·</span>
-      <span>모든 실습은 브라우저 안에서만 실행됩니다</span>
-    </footer>
+<main>
+<!-- HOME -->
+<style>
+.hero{background:var(--deep);color:#eef3f3;padding:52px 0 60px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px);line-height:1.05}
+.hero p{color:#b9c8ca;font-size:17px;max-width:34em}
+.hero .btn{color:#eef3f3}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:18px;border-radius:18px;background:#0b1416;border:1px solid #2b3a3d;box-shadow:0 30px 60px -24px #000c}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero{padding:34px 0 40px}}
+</style>
+<section data-view="home">
+ <div class="hero"><div class="wrap">
+  <div>
+   <h1>여섯 권의 책으로<br>보안을 처음부터.</h1>
+   <p>정보보호학과 커리큘럼 순서대로 전공 기초부터 고급까지 61개 챕터예요. 책장을 넘기듯 읽고, 퀴즈로 확인하고, 카드로 복습하고, 직접 풀어 보세요.</p>
+   <div class="cta"><a class="btn pri" id="contBtn" href="#learn">읽기 시작하기</a><a class="btn" href="#cards">카드 복습</a></div>
   </div>
-</div>
+  <div class="shelf" id="heroShelf" aria-label="책장"></div>
+ </div></div>
 
-<!-- ─────────── 모바일 하단 탭 ─────────── -->
-<nav class="tabbar" id="tabbar" aria-label="하단 메뉴">
-  <a href="#home" data-nav="home"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-3H4zM14 7h6V4h-6z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span>홈</span></a>
-  <a href="#learn" data-nav="learn"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h5v16H5zM14 4h5v16h-5z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span>트랙</span></a>
-  <a href="#hack" data-nav="hack" class="tab-hack"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 17l5.5-5.5M14.5 6.5L20 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="17.5" cy="5.5" r="2.2" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 20.5l3.2-3.2M9 12.5l2.5 2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>모의해킹</span></a>
-  <a href="#practice" data-nav="practice"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 20V4m0 1.5h11l-3 4 3 4H6" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></svg><span>실습</span></a>
-  <button type="button" id="moreTab" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="18" cy="12" r="1.7" fill="currentColor"/></svg><span>더보기</span></button>
+ <style>
+ .band{padding:52px 0}.band+.band{padding-top:0}
+ .band h2{font-size:clamp(24px,3.4vw,34px)}
+ .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+ .stat{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-decoration:none}
+ .stat b{display:block;font-size:30px;line-height:1.1}.stat span{color:var(--mute);font-size:14px}.stat.hl b{color:var(--acc)}
+ a.stat:hover{border-color:var(--acc)}
+ .next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+ .lcard{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--bk,var(--acc));border-radius:14px;padding:18px;text-decoration:none}
+ .lcard:hover{border-color:var(--acc)}
+ .lcard .m{font-size:13px;color:var(--mute)}.lcard b{font-size:18px;line-height:1.3}.lcard p{margin:0;color:var(--mute);font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+ .cat{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;text-decoration:none;min-height:64px}
+ .cat:hover{border-color:var(--acc)}.cat .ic{width:40px;height:40px;border-radius:10px;background:var(--deep);display:grid;place-items:center;flex:none}
+ .cat b{display:block}.cat small{color:var(--mute)}
+ .rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+ .rule{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+ .rule h3{font-size:17px;display:flex;gap:10px;align-items:center}.rule h3::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--acc);flex:none}
+ .rule p{margin:0;color:var(--mute);font-size:15px}
+ @media(max-width:900px){.stats,.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.next{grid-template-columns:minmax(0,1fr)}}
+ @media(max-width:700px){.rules{grid-template-columns:minmax(0,1fr)}}
+ </style>
+ <div class="band"><div class="wrap"><h2>오늘의 학습</h2><div class="today" id="statGrid"></div></div></div>
+ <div class="band" id="recentBand" hidden><div class="wrap"><h2>최근 본 장</h2><p class="lead">읽었던 장을 다시 펼쳐 보세요. 서재에서 "읽은 장"만 모아 볼 수도 있어요.</p><div class="next" id="recentList"></div></div></div>
+ <div class="band"><div class="wrap"><h2>다음에 읽을 챕터</h2><p class="lead">책 순서대로 아직 안 끝낸 챕터예요.</p><div class="next" id="nextList"></div></div></div>
+ <div class="band"><div class="wrap"><h2>분야별로 보기</h2><div class="cats" id="catList"></div></div></div>
+ <div class="band"><div class="wrap"><h2>꼭 지켜야 할 이용 규칙</h2>
+  <div class="rules">
+   <div class="rule"><h3>허가된 대상만</h3><p>이 사이트의 실습과 내 PC의 실습 환경 외에는 시도하지 않아요. 허가 없는 접근은 정보통신망법 위반이에요.</p></div>
+   <div class="rule"><h3>풀이는 끝난 뒤에</h3><p>진행 중인 대회 문제의 플래그와 풀이는 공유하지 않아요.</p></div>
+   <div class="rule"><h3>남에게 피해 주지 않기</h3><p>공용 문제 서버에 과도한 요청이나 자동 스캐너를 돌리지 않아요.</p></div>
+   <div class="rule"><h3>찾으면 제보</h3><p>실제 서비스의 취약점을 발견하면 운영사에 비공개로 알리고 추가 시험은 멈춰요.</p></div>
+  </div>
+ </div></div>
+</section>
+
+<!-- LIBRARY -->
+<style>
+.book{position:relative;display:flex;flex-direction:column;aspect-ratio:3/4;border-radius:4px 12px 12px 4px;padding:14px 14px 12px 20px;background:var(--bk);color:#fff;text-decoration:none;box-shadow:inset 8px 0 0 #0003,0 10px 24px -12px #0009;cursor:pointer;border:0;text-align:left;font:inherit;transition:transform .2s}
+.book:hover{transform:translateY(-4px)}
+.book .no{font:600 11px "JetBrains Mono",monospace;opacity:.8}
+.book b{font-size:clamp(16px,1.9vw,22px);line-height:1.15;margin-top:8px}
+.book small{font-size:12px;opacity:.85;margin-top:6px;line-height:1.35}
+.book .ft{margin-top:auto;font-size:12px;opacity:.9}
+.book .ft .bar{height:5px;background:#ffffff40;margin-top:4px}.book .ft .bar i{background:#fff}
+.book[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:3px}
+.book .ck{position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;background:#fff;color:var(--bk);display:grid;place-items:center;font-size:13px;font-weight:700}
+.lib{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin:8px 0 28px}
+.toc2{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:32px;padding-bottom:56px}
+.binfo{position:sticky;top:84px;align-self:start;background:var(--card);border:1px solid var(--line);border-top:8px solid var(--bk);border-radius:14px;padding:20px}
+.binfo h2{font-size:24px}.binfo p{color:var(--mute);font-size:15px}
+.binfo .btn{width:100%;margin-top:14px}
+.llist{display:grid;gap:10px}
+.lrow{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;text-decoration:none}
+.lrow:hover{border-color:var(--acc)}
+.lrow .n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:1px solid var(--line);font-weight:700;font-size:14px}
+.lrow.done .n{background:var(--teal);border-color:var(--teal);color:#fff}
+.lrow.cur .n{border:2px solid var(--acc)}
+.lrow b{display:block;font-size:17px}.lrow p{margin:2px 0 0;color:var(--mute);font-size:14px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.lrow .m{font-size:13px;color:var(--mute);text-align:right;white-space:nowrap}
+@media(max-width:1000px){.lib{grid-template-columns:repeat(3,minmax(0,1fr))}.toc2{grid-template-columns:minmax(0,1fr)}.binfo{position:static}}
+@media(max-width:600px){.lib{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 10px}.lib .book{flex:0 0 42%;scroll-snap-align:start}.lrow{grid-template-columns:40px minmax(0,1fr);padding:12px 14px}.lrow .m{grid-column:2;text-align:left}.lrow .n{width:40px;height:40px}}
+</style>
+<section data-view="learn">
+ <div class="wrap">
+  <div class="phead"><h1>서재</h1><p class="lead">여섯 권을 순서대로 읽으면 정보보호학과 과정을 한 바퀴 돌아요. 책을 고르면 목차가 열려요.</p></div>
+  <div class="lib" id="lib" role="group" aria-label="책 목록"></div>
+  <div class="scroll" id="catChips" role="group" aria-label="분야 필터" style="margin-bottom:16px"></div>
+  <div class="toc2"><aside class="binfo" id="binfo"></aside><div class="llist" id="lList"></div></div>
+ </div>
+</section>
+
+<!-- READER -->
+<style>
+body.reading .tabbar,body.reading footer{display:none}
+.reader{display:flex;flex-direction:column;height:calc(100dvh - 65px)}
+.rbar{display:flex;align-items:center;gap:10px;padding:8px 16px;border-bottom:1px solid var(--line);background:var(--bg);min-height:56px}
+.rbar .back{display:flex;align-items:center;gap:4px;min-height:44px;padding:0 10px;border-radius:8px;text-decoration:none;font-weight:600;color:var(--mute);flex:none}
+.rbar .back:hover{background:var(--card);color:var(--ink)}
+.rbar .ttl{flex:1;font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rbar .ttl small{color:var(--mute);font-weight:600;margin-right:6px}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex:none}
+.seg button{min-height:40px;min-width:44px;padding:0 10px;border:0;background:var(--card);font-weight:600;font-size:13px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.pages{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+.pages::-webkit-scrollbar{display:none}
+.page{flex:0 0 100%;scroll-snap-align:center;display:flex;justify-content:center;padding:20px 16px}
+.sheet{width:100%;max-width:720px;height:100%;overflow-y:auto;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(22px,4vw,44px);box-shadow:0 18px 40px -28px #0008;font-size:var(--fs);display:flex;flex-direction:column;position:relative}
+.sheet .pno{margin-top:auto;padding-top:20px;font-size:13px;color:var(--mute);display:flex;justify-content:space-between}
+.sheet .kick{font-size:13px;font-weight:700;color:var(--bk);margin-bottom:10px}
+.sheet h1{font-size:clamp(28px,4.4vw,42px)}
+.sheet h2{font-size:1.45em;margin-bottom:.6em}
+.sheet p{margin:0 0 1em;line-height:1.75}
+.cover{background:var(--bk);color:#fff;border:0}
+.cover .kick,.cover .pno{color:#ffffffcc}
+.cover .sum{margin-top:18px;padding:16px;border-radius:12px;background:#0000002e;font-size:1em}
+.cover .mt{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;font-size:14px}
+.cover .mt span{padding:3px 10px;border-radius:999px;background:#ffffff26}
+.cover .hint{margin-top:22px;font-size:14px;opacity:.85}
+.pages.list{display:block;overflow:visible;scroll-snap-type:none}
+.pages.list .page{display:block;padding:10px 16px}.pages.list .sheet{height:auto;margin:0 auto;overflow:visible}
+.reader.list{height:auto}.reader.list .rnav{display:none}
+.cmp{display:grid;gap:12px}
+.cmp div{border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.cmp span{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 8px 6px 14px;font-size:13px;font-weight:700;color:#fff}
+.cmp .x span{background:var(--acc)}.cmp .o span{background:#2f8a55}
+.cmp pre{margin:0;background:#0b0f10;color:#cfe0e1;padding:14px;font:13px/1.6 "JetBrains Mono",monospace;overflow-x:auto;white-space:pre}
+.cpbtn{min-height:32px;padding:0 10px;border-radius:6px;border:0;background:#ffffff26;color:#fff;font-size:12px;cursor:pointer}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px}
+.tcard{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--card)}
+.tcard b{display:block;margin-bottom:4px}.tcard span{color:var(--mute);font-size:.9em}
+.opts{display:grid;gap:8px;margin-top:8px}
+.opt{text-align:left;min-height:50px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:.95em}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt.right{border:2px solid #2f8a55;background:color-mix(in srgb,#2f8a55 14%,var(--card))}
+.opt.wrong{border:2px solid var(--acc);opacity:.7}
+.why{margin-top:14px;font-size:.95em;display:none}.why.on{display:block}
+.pbtns{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}
+.pbtn{min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--acc);color:#fff;font-weight:600;font-size:15px;cursor:pointer}
+.pbtn.done{background:var(--teal)}.pbtn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.donebox{display:flex;align-items:center;gap:14px;padding:16px;border-radius:14px;background:var(--card);border:1px solid var(--line);margin-bottom:18px}
+.donebox .big{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:var(--line);flex:none}
+.donebox.ok .big{background:var(--teal);color:#fff}
+.nextch{display:block;padding:18px;border-radius:14px;background:var(--bk2,var(--deep));color:#fff;text-decoration:none}
+.nextch small{opacity:.8;display:block}.nextch b{font-size:1.1em}
+.rnav{display:flex;align-items:center;gap:14px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg)}
+.rnav button{min-height:48px;min-width:96px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:15px;cursor:pointer}
+.rnav button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.rnav button:disabled{opacity:.4;cursor:default}
+.rnav .mid{flex:1;display:flex;flex-direction:column;gap:6px;align-items:center;font-size:13px;color:var(--mute);font-weight:600}
+.rnav .mid .bar{width:100%;max-width:360px;height:6px}
+.dots{display:flex;gap:6px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--acc);width:20px;border-radius:4px}
+@media(max-width:600px){.rbar{padding:6px 8px;gap:6px}.rbar .ttl small{display:none}.rnav button{min-width:72px;padding:0 10px}.dots{display:none}.page{padding:12px 10px}}
+</style>
+<section data-view="lesson"><div class="reader" id="reader"></div></section>
+
+<!-- CARDS -->
+<style>
+.deckbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.fstage{max-width:620px;margin:0 auto;padding-bottom:64px}
+.fcount{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);font-weight:600;margin-bottom:8px}
+.flip{perspective:1200px;cursor:pointer;margin:14px 0}
+.flip .in{position:relative;aspect-ratio:3/2;transition:transform .45s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:20px;padding:clamp(20px,4vw,36px);display:flex;flex-direction:column;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 24px 50px -30px #000a}
+.face.f{background:var(--bk);color:#fff}
+.face.b{background:var(--paper);border:1px solid var(--line);transform:rotateY(180deg)}
+.face small{font-size:13px;font-weight:600;opacity:.8}
+.face .term{margin:auto 0;font-size:clamp(30px,6vw,46px);font-weight:700;line-height:1.15;text-align:center}
+.face .def{margin:auto 0;font-size:clamp(19px,3vw,24px);line-height:1.5;text-align:center}
+.face .tap{text-align:center;font-size:13px;opacity:.75}
+.face a{color:var(--teal);font-weight:600;font-size:14px;text-align:center}
+.fbtns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fbtns button{min-height:56px;border-radius:14px;font-weight:700;font-size:16px;cursor:pointer;border:2px solid var(--line);background:var(--card)}
+.fbtns .k{background:var(--teal);border-color:var(--teal);color:#fff}
+.fdone{text-align:center;padding:40px 20px;border:1px dashed var(--line);border-radius:20px}
+.fdone b{display:block;font-size:26px;margin-bottom:8px}
+.ftools{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.ftools button{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14px;cursor:pointer}
+</style>
+<section data-view="cards">
+ <div class="wrap">
+  <div class="phead"><h1>카드 복습</h1><p class="lead">챕터에 나온 용어 카드예요. 눌러서 뒤집고, 아는 카드는 "알아요"로 덱에서 빼세요. 모르는 카드는 뒤로 돌아와 다시 나와요.</p></div>
+  <div class="deckbar"><div class="scroll" id="deckChips" role="group" aria-label="책 고르기"></div><label style="display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600;min-height:44px"><input type="checkbox" id="onlyNew" checked style="width:20px;height:20px"> 아는 카드 빼기</label></div>
+  <div class="fstage" id="fstage"></div>
+ </div>
+</section>
+
+<!-- BADGES -->
+<section data-view="badges"><div class="wrap">
+ <div class="phead"><h1>기록과 배지</h1><p class="lead">읽은 쪽, 완독한 장, 모은 조각이 모두 여기에 쌓여요. 기록은 이 브라우저에 저장돼요.</p></div>
+ <div class="sumrow" id="sumRow"></div>
+ <h2 style="font-size:24px">배지 도감</h2><div class="bgrid" id="bGrid"></div>
+ <h2 style="font-size:24px">수료증</h2><div class="certs" id="certList"></div>
+</div></section>
+
+<!-- REWARDS UI -->
+<style>
+.xpill{flex:none;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--ink);text-decoration:none;padding:6px 10px;border-radius:10px}
+.xpill:hover{background:var(--card)}.xpill .bar{width:72px}.xpill small{color:var(--mute);font-weight:600}
+@media(max-width:900px){.xpill .bar,.xpill small{display:none}}
+/* page edge, flip, stamp, fragment */
+.sheet{box-shadow:var(--edge,none),0 18px 40px -28px #0008}
+.flipping{position:fixed;z-index:45;margin:0;pointer-events:none;transform-origin:left center;backface-visibility:hidden;will-change:transform}
+.flipping .shade{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,#0000 30%,#0006);opacity:0;pointer-events:none}
+.stamp{position:absolute;top:22px;right:22px;width:104px;height:104px;border:5px double var(--acc);border-radius:50%;color:var(--acc);display:grid;place-items:center;text-align:center;font-weight:800;font-size:15px;line-height:1.15;transform:rotate(-14deg);background:color-mix(in srgb,var(--acc) 8%,transparent)}
+.stamp small{display:block;font-size:11px;font-weight:700}
+.stamp.gold{border-color:#c9a227;color:#b8901a;background:color-mix(in srgb,#e8c766 18%,transparent)}
+.stamp.anim{animation:stampIn .55s cubic-bezier(.2,1.5,.4,1)}
+@keyframes stampIn{0%{transform:scale(2.4) rotate(-40deg);opacity:0}100%{transform:scale(1) rotate(-14deg);opacity:1}}
+.frag{position:absolute;width:44px;height:44px;border:0;background:none;display:grid;place-items:center;cursor:pointer;opacity:.28;border-radius:50%;padding:0}
+.frag:hover,.frag:focus-visible{opacity:1;background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.frag.got{animation:fragGot .6s ease-out forwards}
+@keyframes fragGot{to{transform:scale(2.4) translateY(-30px);opacity:0}}
+.xpfly{position:fixed;z-index:46;font-weight:800;color:var(--acc);pointer-events:none;animation:xpFly 1.1s ease-out forwards;font-size:15px}
+@keyframes xpFly{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-36px)}}
+/* gold book */
+.book.gold{box-shadow:inset 8px 0 0 #0003,inset 0 0 0 3px #e8c766,0 10px 24px -12px #0009;overflow:hidden}
+.book.gold::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,#0000 38%,#fff5 50%,#0000 62%);background-size:250% 100%;animation:sheen 3.5s ease-in-out infinite;pointer-events:none}
+@keyframes sheen{0%{background-position:120% 0}60%,100%{background-position:-60% 0}}
+.book .rib{position:absolute;top:10px;right:-30px;transform:rotate(40deg);background:#e8c766;color:#3a2c00;font-size:11px;font-weight:800;padding:3px 34px}
+/* home today */
+.today{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.tcard2{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-decoration:none}
+a.tcard2:hover{border-color:var(--acc)}
+.tcard2 .lb{font-size:13px;color:var(--mute);font-weight:600}
+.tcard2 b{font-size:26px;line-height:1.15}.tcard2 small{color:var(--mute);font-size:13px}
+.tcard2.lvc{background:var(--deep);color:#eef3f3;border:0}.tcard2.lvc .lb,.tcard2.lvc small{color:#9fb1b3}.tcard2.lvc .bar{background:#ffffff26}
+.goalset{display:flex;gap:6px;margin-top:4px}.goalset button{min-height:36px;min-width:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-weight:600;font-size:13px;cursor:pointer}
+.goalset button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.wk{display:flex;gap:5px;margin-top:4px}.wk i{flex:1;height:10px;border-radius:3px;background:var(--line)}.wk i.on{background:var(--acc)}.wk i.rest{background:repeating-linear-gradient(45deg,var(--line) 0 3px,transparent 3px 6px)}
+@media(max-width:900px){.today{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* badges view */
+.sumrow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:28px}
+.sumrow div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}.sumrow b{display:block;font-size:24px}.sumrow span{font-size:13px;color:var(--mute)}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:12px;padding-bottom:28px}
+.badge{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 12px}
+.badge .md{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--c);box-shadow:inset 0 0 0 4px #fff4,0 6px 14px -8px #0008}
+.badge b{font-size:15px}.badge small{color:var(--mute);font-size:12px;line-height:1.4}
+.badge.off{opacity:.45}.badge.off .md{background:var(--line);box-shadow:none}
+.certs{display:flex;flex-wrap:wrap;gap:10px;padding-bottom:56px}
+@media(max-width:900px){.sumrow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* certificate */
+#cert{position:fixed;inset:0;z-index:55;background:#000b;display:none;align-items:center;justify-content:center;padding:16px}
+#cert.open{display:flex}
+.cpaper{width:min(640px,100%);max-height:92vh;overflow:auto;background:#fffdf6;color:#2a2112;border-radius:8px;padding:clamp(24px,5vw,48px);text-align:center;border:10px solid #e8c766;outline:2px solid #c9a227;outline-offset:-18px;position:relative}
+.cpaper h2{font-size:clamp(30px,5vw,44px);letter-spacing:.02em;margin:6px 0}
+.cpaper .who{font-size:26px;font-weight:700;border-bottom:2px solid #c9a227;display:inline-block;padding:0 18px 4px;margin:14px 0}
+.cpaper p{margin:8px 0;line-height:1.7}
+.cpaper .seal{width:86px;height:86px;border-radius:50%;background:#e5322d;color:#fff;display:grid;place-items:center;margin:18px auto 0;font-weight:800;font-size:13px;box-shadow:inset 0 0 0 4px #fff6}
+.cpaper input{min-height:44px;font:16px 'IBM Plex Sans KR',sans-serif;padding:0 12px;border:1px solid #d8c9a0;border-radius:8px;background:#fff;color:#2a2112;text-align:center}
+.cpaper .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:10px;border:1px solid #d8c9a0;background:#fff;font-size:22px;cursor:pointer;color:#2a2112}
+body.reading #toast{bottom:96px}
+#toast.big{font-size:17px;padding:16px 22px;background:var(--acc);color:#fff}
+.sndbtn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+</style>
+<div id="cert" role="dialog" aria-modal="true" aria-label="수료증"><div class="cpaper" id="cpaper"></div></div>
+
+<style>
+.tocbtn{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14px;cursor:pointer;flex:none}
+#toc{position:fixed;inset:0;z-index:52;background:#0007;display:none}
+#toc.open{display:block}
+.tpanel{position:absolute;top:0;right:0;bottom:0;width:min(380px,100%);background:var(--bg);border-left:1px solid var(--line);display:flex;flex-direction:column;animation:tIn .25s ease-out}
+@keyframes tIn{from{transform:translateX(40px);opacity:0}}
+.thd{display:flex;align-items:flex-start;gap:10px;padding:18px 18px 10px}
+.thd div{flex:1}.thd small{display:block;color:var(--mute);font-size:13px;font-weight:600}.thd b{font-size:18px;line-height:1.3}
+.thd button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:22px;cursor:pointer;flex:none}
+#tocTabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0 18px 12px}
+#tocTabs button{min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:14px;cursor:pointer}
+#tocTabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#tocList{flex:1;overflow:auto;padding:0 12px 20px}
+.trow{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 10px;border:0;border-radius:12px;background:none;text-align:left;cursor:pointer;font-size:15px}
+.trow:hover{background:var(--card)}.trow.on{background:var(--card);box-shadow:inset 3px 0 0 var(--acc)}
+.trow .tn{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;flex:none;border:1px solid var(--line);font-size:13px;font-weight:700;background:var(--card)}
+.trow.dn .tn{background:var(--teal);border-color:var(--teal);color:#fff}
+.trow .tt{flex:1;line-height:1.35}.trow .tg{font-size:12px;font-weight:700;color:var(--acc);flex:none}
+.trow.dn .tg{color:var(--teal)}
+.tsum{padding:12px 10px;font-size:13px;color:var(--mute)}
+@media(max-width:600px){.tocbtn span{display:none}.tocbtn{width:44px;padding:0;justify-content:center}.tpanel{top:auto;left:0;width:100%;height:78vh;border-left:0;border-top:1px solid var(--line);border-radius:18px 18px 0 0;animation-name:tUp}@keyframes tUp{from{transform:translateY(40px);opacity:0}}}
+.stchips{display:flex;gap:6px;flex:none;padding-right:8px;margin-right:4px;border-right:1px solid var(--line)}
+</style>
+<div id="toc" role="dialog" aria-modal="true" aria-label="목차"><div class="tpanel"><div class="thd"><div id="tocHead"></div><button type="button" id="tocX" aria-label="목차 닫기">×</button></div><div id="tocTabs" role="tablist"><button type="button" role="tab" data-t="page">이 장의 쪽</button><button type="button" role="tab" data-t="book">이 책의 장</button></div><div id="tocList"></div></div></div>
+<!-- PRACTICE -->
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 14px}
+.tools input,.tools select{min-height:46px;font:16px 'IBM Plex Sans KR',sans-serif;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.tools input{flex:1 1 240px}
+.clist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px;margin:16px 0 12px}
+.ch{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--card);display:flex;flex-direction:column;gap:10px}
+.ch.done{border-color:var(--teal)}
+.ch .top2{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute)}
+.ch h3{font-size:18px;margin:0}.ch p{margin:0;font-size:15px;color:var(--mute);flex:1}
+.lvd{display:inline-flex;gap:3px;align-items:center}.lvd i{width:16px;height:6px;border-radius:3px;background:var(--line)}.lvd i.on{background:var(--acc)}
+.ch .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ch button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--ink);background:transparent;font-weight:600;font-size:14px;cursor:pointer}
+.ch.done button{background:var(--teal);border-color:var(--teal);color:#fff}
+.note{font-size:13px;color:var(--mute);padding-bottom:56px}
+</style>
+<section data-view="practice">
+ <div class="wrap">
+  <div class="phead"><h1>실습 문제</h1><p class="lead">문제를 열고 직접 공격해서 플래그를 찾아 제출하세요. 막히면 관련 챕터를 먼저 읽어 보세요.</p></div>
+  <div class="tools">
+   <input id="q" type="search" placeholder="문제 이름이나 키워드" aria-label="문제 검색">
+   <select id="lvSel" aria-label="난이도"><option value="0">모든 난이도</option><option value="1">입문</option><option value="2">초급</option><option value="3">중급</option></select>
+   <select id="stSel" aria-label="풀이 상태"><option value="all">전체</option><option value="todo">안 푼 문제</option><option value="done">푼 문제</option></select>
+  </div>
+  <div class="scroll" id="pChips" role="group" aria-label="분야 필터"></div>
+  <div class="clist" id="cList"></div>
+  <p class="note">모든 문제는 이 브라우저 안에서만 동작하는 연습용 시뮬레이션이에요. 실제 서버나 남의 사이트에는 아무 요청도 보내지 않아요.</p>
+ </div>
+</section>
+
+
+<!-- MOCK HACKING -->
+<section data-view="hack"><div class="wrap" id="vHack" style="padding-top:24px;padding-bottom:64px"></div></section>
+
+<!-- RANK -->
+<style>
+.rk{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;padding-bottom:64px}
+.rrow{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.rrow .n{font-weight:700;color:var(--mute)}.rrow:nth-child(-n+3) .n{color:var(--acc)}
+.rrow.me{background:color-mix(in srgb,var(--acc) 10%,transparent);border-radius:10px;padding-inline:10px}
+.rrow .bar{margin-top:6px;height:6px}.rrow .bar i{background:var(--teal)}
+.mecard{background:var(--deep);color:#eef3f3;border-radius:16px;padding:24px}
+.mecard .big{font-size:48px;font-weight:700;line-height:1}
+.mecard p{color:#b0c2c4;margin:10px 0 0}
+.mecard .bar{background:#ffffff1a;margin-top:16px}
+.mecard .split{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.mecard .split div{background:#ffffff10;border-radius:10px;padding:12px}.mecard .split b{display:block;font-size:22px}
+@media(max-width:860px){.rk{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section data-view="rank">
+ <div class="wrap">
+  <div class="phead"><h1>랭킹</h1><p class="lead">읽은 쪽·완독·퀴즈·플래그 조각으로 얻은 경험치에 실습 문제 점수를 더해요. 다른 참가자는 예시 데이터예요.</p></div>
+  <div class="rk"><div id="board"></div>
+   <div class="mecard"><div style="color:#9fb1b3;font-weight:600">내 점수</div><div class="big" id="myPt">0</div><div class="bar"><i id="myBar"></i></div><p id="myTxt"></p><div class="split"><div><b id="myL">0</b>챕터 완료</div><div><b id="myC">0</b>문제 해결</div><div><b id="myH">0/6</b>모의 침투</div></div></div>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<style>
+footer{background:var(--deep);color:#b0c2c4;padding:32px 0 40px;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+.tabbar{display:none}
+@media(max-width:900px){
+ footer{padding-bottom:110px}
+ .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+ .tabbar a,.tabbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;font-size:12px;font-weight:600;color:var(--mute);text-decoration:none;background:none;border:0;cursor:pointer}
+ .tabbar .on{color:var(--acc)}
+ [data-view=learn],[data-view=cards],[data-view=practice],[data-view=rank],[data-view=home]{padding-bottom:8px}
+}
+</style>
+<footer><div class="wrap"><b style="color:#eef3f3">SHIELD LAB</b><span>교육용 보안 학습 사이트 · 배운 기술은 허가된 곳에서만</span></div></footer>
+<nav class="tabbar" aria-label="하단 메뉴">
+ <a href="#home" data-nav="home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg>홈</a>
+ <a href="#learn" data-nav="learn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h4v16H4zM10 4h4v16h-4zM16 5l3.5-1 2 15.5-3.5 1z"/></svg>서재</a>
+ <a href="#cards" data-nav="cards"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 6V4h14v14h-4"/></svg>카드</a>
+ <a href="#practice" data-nav="practice"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 21V4m0 1h11l-3 4 3 4H6"/></svg>실습</a>
+ <a href="#hack" data-nav="hack"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l5.5-5.5M14.5 6.5L20 12"/><circle cx="17.5" cy="5.5" r="2.2"/><path d="M3.5 20.5l3.2-3.2M9 12.5l2.5 2.5"/></svg>모의해킹</a>
 </nav>
 
-<!-- ─────────── 더보기 시트 ─────────── -->
-<div class="scrim" id="sheetScrim" hidden></div>
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="더보기 메뉴" hidden>
-  <div class="sheet-grip" aria-hidden="true"></div>
-  <div class="sheet-body">
-    <p class="sheet-cap">학습</p>
-    <a class="sheet-row" href="#cards" data-sheetnav><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="6.5" width="13" height="13" rx="2.4" stroke="currentColor" stroke-width="1.7"/><path d="M7 6.5V5a2 2 0 012-2h10a2 2 0 012 2v10a2 2 0 01-2 2h-1.5" stroke="currentColor" stroke-width="1.7"/></svg>카드 복습</a>
-    <a class="sheet-row" href="#rank" data-sheetnav><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 20V12M12 20V5M19 20v-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>랭킹</a>
-    <a class="sheet-row" href="#badges" data-sheetnav><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5l2.5 5 5.5.8-4 3.9 1 5.5-5-2.7-5 2.7 1-5.5-4-3.9 5.5-.8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>기록 · 배지</a>
-    <p class="sheet-cap">도구</p>
-    <button class="sheet-row" id="sheetSearch" type="button"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.4" stroke="currentColor" stroke-width="1.8"/><path d="M16 16l4.4 4.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>챕터·문제 검색</button>
-    <button class="sheet-row" id="sheetTheme" type="button"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 019.5 4a8.5 8.5 0 1010.5 10.5z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>테마 전환</button>
-    <button class="sheet-close" id="sheetClose" type="button">닫기</button>
-  </div>
+<!-- COMMAND PALETTE -->
+<style>
+#cmd{position:fixed;inset:0;z-index:60;background:#000a;display:none;align-items:flex-start;justify-content:center;padding:10vh 16px 16px}
+#cmd.open{display:flex}
+.cbox{width:min(640px,100%);background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 30px 80px -20px #000}
+.cbox input{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font:17px 'IBM Plex Sans KR',sans-serif;padding:18px 20px;outline:none}
+#cres{max-height:60vh;overflow:auto;padding:6px}
+.cr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 14px;border-radius:10px;cursor:pointer;min-height:48px}
+.cr.sel{background:var(--bg)}
+.cr .k{font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--deep);color:#fff}
+.cr .k.c{background:var(--acc)}
+.cr small{color:var(--mute);font-size:13px}
+.chint{padding:10px 16px;font-size:12px;color:var(--mute);border-top:1px solid var(--line)}
+@media(max-width:600px){#cmd{padding:0}.cbox{border-radius:0;height:100%;display:flex;flex-direction:column}#cres{max-height:none;flex:1}}
+</style>
+<div id="cmd" role="dialog" aria-modal="true" aria-label="검색">
+ <div class="cbox">
+  <input id="cin" placeholder="챕터, 용어, 문제 검색 (예: XSS, 해시, 포인터)" autocomplete="off" aria-label="검색어">
+  <div id="cres" role="listbox"></div>
+  <div class="chint">↑↓ 이동 · Enter 열기 · Esc 닫기</div>
+ </div>
 </div>
 
-<!-- ─────────── 커맨드 팔레트 ─────────── -->
-<div class="palette" id="cmd" role="dialog" aria-modal="true" aria-label="검색" hidden>
-  <div class="palette-box">
-    <div class="palette-in">
-      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.4" stroke="currentColor" stroke-width="1.8"/><path d="M16 16l4.4 4.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-      <input id="cin" type="text" placeholder="챕터, 용어, 실습 문제 검색" autocomplete="off" aria-label="검색어" spellcheck="false">
-      <button class="palette-esc" id="cmdClose" type="button">ESC</button>
-    </div>
-    <div id="cres" class="palette-list" role="listbox"></div>
-    <div class="palette-foot"><span>↑↓ 이동</span><span>↵ 열기</span><span>esc 닫기</span></div>
-  </div>
+<!-- CHALLENGE DIALOG -->
+<style>
+#dlg{position:fixed;inset:0;z-index:50;background:#000b;display:none;align-items:center;justify-content:center;padding:16px}
+#dlg.open{display:flex}
+.pane{background:var(--card);width:min(760px,100%);max-height:92vh;overflow:auto;border-radius:16px;padding:24px;border:1px solid var(--line)}
+.pane .hd{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--mute);font-size:14px}
+.pane .x{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:22px;cursor:pointer;flex:none}
+.pane h3{font-size:clamp(22px,3vw,28px);margin:6px 0 8px}
+.pane .story{color:var(--mute);margin:0 0 16px}
+.lab{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:12px}
+.lab pre{margin:0;background:#0b0f10;color:#cfe0e1;border-radius:10px;padding:14px;font:13px/1.65 "JetBrains Mono",monospace;overflow-x:auto;white-space:pre}
+.lab .r{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lab input,.lab textarea,.flag input{min-height:44px;font:16px "JetBrains Mono",monospace;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);flex:1 1 180px}
+.lab textarea{width:100%;min-height:70px;resize:vertical}
+.lab button,.flag button{min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--ink);color:var(--bg);font-weight:600;font-size:15px;cursor:pointer}
+.lab label{font-size:14px;color:var(--mute);font-weight:600}
+.out{min-height:44px;padding:12px;border-radius:10px;border:1px dashed var(--line);font:14px/1.6 "JetBrains Mono",monospace;overflow-wrap:anywhere;white-space:pre-wrap}
+.out.good{border:1px solid #2f9e5a;color:var(--ok)}.out.bad{border:1px solid var(--acc);color:var(--acc)}
+.mem{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.mem span{display:grid;place-items:center;height:38px;border-radius:6px;background:var(--card);border:1px solid var(--line);font:13px "JetBrains Mono",monospace}
+.mem span.a{background:color-mix(in srgb,var(--acc) 18%,var(--card));border-color:var(--acc)}.mem span.hit{background:var(--acc);color:#fff}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--mute)}
+.pane details{margin-top:14px;font-size:15px}.pane summary{cursor:pointer;font-weight:600;min-height:32px}
+.flag{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+#fmsg{margin-top:10px;font-weight:600}
+.lesson{margin-top:12px;padding:14px;border-radius:10px;background:color-mix(in srgb,var(--teal) 14%,var(--card));font-size:15px;display:none}
+.mtab{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:4px;font:12px "JetBrains Mono",monospace}
+.mtab span{padding:4px 6px;border-radius:6px;background:var(--card);border:1px solid var(--line)}
+.rel{margin-top:10px;font-size:14px}.rel a{color:var(--teal);font-weight:600}
+@media(max-width:600px){#dlg{padding:0}.pane{max-height:100vh;height:100%;border-radius:0;padding:18px}.mem{grid-template-columns:repeat(5,minmax(0,1fr))}}
+</style>
+<div id="dlg" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+ <div class="pane">
+  <div class="hd"><span id="dMeta"></span><button class="x" id="dClose" aria-label="닫기">×</button></div>
+  <h3 id="dTitle"></h3>
+  <p class="story" id="dStory"></p>
+  <div class="lab" id="dLab"></div>
+  <details id="dHintBox"><summary>힌트 보기</summary><p id="dHint"></p></details>
+  <form class="flag" id="fForm"><input id="fIn" placeholder="FLAG{...}" aria-label="플래그 입력" autocomplete="off" spellcheck="false"><button>제출</button></form>
+  <div id="fmsg" role="status"></div>
+  <div class="lesson" id="dLesson"></div>
+  <div class="rel" id="dRel"></div>
+ </div>
 </div>
 
-<!-- ─────────── 실습 문제 다이얼로그 ─────────── -->
-<div class="modal" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dTitle" hidden>
-  <div class="modal-card">
-    <div class="modal-top">
-      <span id="dMeta" class="tagline"></span>
-      <button class="xbtn" id="dClose" type="button" aria-label="닫기">✕</button>
-    </div>
-    <h2 id="dTitle"></h2>
-    <p class="modal-story" id="dStory"></p>
-    <div class="lab" id="dLab"></div>
-    <details class="hintbox" id="dHintBox"><summary>힌트 보기</summary><p id="dHint"></p></details>
-    <form class="flagform" id="fForm">
-      <input id="fIn" placeholder="FLAG{...}" aria-label="플래그 입력" autocomplete="off" spellcheck="false" autocapitalize="off">
-      <button type="submit">제출</button>
-    </form>
-    <div id="fmsg" class="fmsg" role="status"></div>
-    <div class="lesson" id="dLesson"></div>
-    <div class="rel" id="dRel"></div>
-  </div>
-</div>
+<style>
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;z-index:70;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;transition:.25s;pointer-events:none;max-width:calc(100% - 32px)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){#toast{bottom:84px}}
+</style>
+<div id="toast" role="status" aria-live="polite"></div>
 
-<!-- ─────────── 목차 시트 ─────────── -->
-<div class="scrim" id="tocScrim" hidden></div>
-<div class="toc" id="toc" role="dialog" aria-modal="true" aria-label="목차" hidden>
-  <div class="toc-head">
-    <div><small id="tocSub"></small><b id="tocTitle"></b></div>
-    <button class="xbtn" id="tocX" type="button" aria-label="목차 닫기">✕</button>
-  </div>
-  <div class="toc-seg" id="tocTabs" role="tablist">
-    <button type="button" role="tab" data-t="page" aria-selected="true">이 장의 목차</button>
-    <button type="button" role="tab" data-t="book" aria-selected="false">같은 트랙</button>
-  </div>
-  <div class="toc-list" id="tocList"></div>
-</div>
 
-<!-- ─────────── 수료증 ─────────── -->
-<div class="modal cert-modal" id="cert" role="dialog" aria-modal="true" aria-label="수료증" hidden>
-  <div class="cert-paper" id="cpaper"></div>
-</div>
+<script src="lessons.js?v=3.1.0"></script>
+<script src="challenges.js?v=3.1.0"></script>
+<script src="hacklab.js?v=3.1.0"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const BOOKS=[
+ {n:'전공 기초',s:'수학·C·자료구조·컴퓨터구조·OS·DB·네트워크·암호 수학',c:'#2f4d7a',d:'보안 과목을 이해하려고 정보보호학과가 먼저 배우는 컴퓨터공학 기초예요. 이산수학, C와 포인터, 자료구조, 컴퓨터구조, 어셈블리, 운영체제, 데이터베이스, 네트워크, 정수론, 파이썬을 다뤄요.'},
+ {n:'기초',s:'보안 개념 · 리눅스 · 웹 동작 · 윤리',c:'#1d6b72',d:'보안의 기본 개념과 운영체제·네트워크·웹이 어떻게 돌아가는지, 데이터 표현, 보안 원칙과 윤리를 익혀요.'},
+ {n:'초급',s:'웹 취약점 · 암호 첫걸음 · 개인정보 · 시큐어 코딩',c:'#2f8a55',d:'가장 흔한 웹 취약점(인증, 접근 제어, XSS, SQL 인젝션 등), 암호와 로그의 첫걸음, 개인정보보호법, 시큐어 코딩이에요.'},
+ {n:'중급',s:'서버 공격 · 메모리 · 리버싱 · TLS · 관리체계',c:'#b8621b',d:'서버 쪽 공격, 메모리 구조와 보호 기법, 리버싱, TLS, 네트워크·무선 보안, 관제 실무, ISMS-P와 위험 평가를 다뤄요.'},
+ {n:'상급',s:'힙 · ROP · 암호 공격 · 클라우드 · 사고 대응',c:'#c4322d',d:'포맷 스트링·힙·ROP 개념, 암호 구현 실수, OAuth/JWT, 클라우드, 사고 대응, 악성코드 분석, IoT와 블록체인, 보안 평가예요.'},
+ {n:'고급',s:'위협 모델링 · 퍼징 · 공급망 · AI 보안',c:'#4a3a6b',d:'위협 모델링, 커널 보호, 퍼징, 공급망, 탐지 엔지니어링, 제로 트러스트, AI 보안, 책임 있는 공개와 커리어까지예요.'}];
+const LVN=BOOKS.map(b=>b.n);
+const CATS=[['web','웹','웹 해킹'],['pwn','시스템','시스템 해킹'],['rev','리버싱','리버싱'],['crypto','암호','암호학'],['foren','포렌식','포렌식'],['misc','기타','기타']];
+const LCATS=['전공기초','기본','웹','시스템','리버싱','암호','네트워크','포렌식','클라우드','응용','관리','설계'];
+const CNAME={web:'웹 해킹',pwn:'시스템 해킹',rev:'리버싱',crypto:'암호학',foren:'포렌식',misc:'기타'};
+const CLV=['','입문','초급','중급','고급'],PT=[0,100,200,350,500],LPT=30;
+const HPT=140; /* 모의 해킹 미션 1개 점수 */
+const ICON={'전공기초':'<path d="M4 19V5l8-2 8 2v14l-8 2z"/><path d="M12 3v18"/>','기본':'<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/>','웹':'<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16"/>','시스템':'<rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>','리버싱':'<path d="M8 6l-5 6 5 6M16 6l5 6-5 6M13 5l-2 14"/>','암호':'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>','네트워크':'<circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/><circle cx="12" cy="6" r="2"/><path d="M12 8v4M6 16l6-4 6 4"/>','포렌식':'<circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/>','클라우드':'<path d="M7 18a4 4 0 010-8 6 6 0 0111.5 1.5A3.5 3.5 0 0118 18z"/>','응용':'<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 17h2"/>','관리':'<path d="M6 3h9l3 3v15H6z"/><path d="M9 11h6M9 15h6"/>','설계':'<path d="M4 20h16M6 16l10-10 2 2L8 18H6z"/>'};
+const svg=(k,c='#fff')=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[k]||ICON['기본']}</svg>`;
+const smooth=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
 
-<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+/* storage */
+const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let solved=new Set(ld('shieldlab-solved',[]).filter(id=>CH.some(c=>c.id===id)));
+let done=new Set(ld('shieldlab-done',[]).filter(id=>LESSONS.some(l=>l.id===id)));
+let known=new Set(ld('shieldlab-known',[]));
+let last=ld('shieldlab-last',null),pos=ld('shieldlab-pos',{});
+let fs=ld('shieldlab-fs',18),rmode=ld('shieldlab-mode','book');
+document.documentElement.style.setProperty('--fs',fs+'px');
+const saveAll=()=>{sv('shieldlab-solved',[...solved]);sv('shieldlab-done',[...done])};
 
-<script src="./lessons.js?v=3.0.2"></script>
-<script src="./challenges.js?v=3.0.2"></script>
-<script src="./hacklab.js?v=3.0.2"></script>
-<script src="./app.js?v=3.0.2"></script>
+const byId=id=>LESSONS.find(l=>l.id===id);
+const idx=id=>LESSONS.findIndex(l=>l.id===id);
+const inBook=b=>LESSONS.filter(l=>l.lv===b);
+const nextTodo=()=>LESSONS.find(l=>!done.has(l.id));
+const points=()=>CH.filter(c=>solved.has(c.id)).reduce((a,c)=>a+PT[c.l],0)+R2.xp+R2.hack.size*HPT;
+let maxPts=0;
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
+function refreshProgress(){const L=lvInfo();$('#xLv').textContent=`Lv.${L.i+1} ${L.t}`;$('#xBar').style.width=(L.max?100:L.cur/L.need*100)+'%';$('#xXp').textContent=R2.xp.toLocaleString('ko-KR')+' XP'}
+
+const bookHTML=(i,tag='a',pressed)=>{const b=BOOKS[i],ls=inBook(i),d=ls.filter(l=>done.has(l.id)).length;const attr=tag==='a'?`href="#learn-${i}"`:`type="button" data-b="${i}" aria-pressed="${!!pressed}"`;const g=R2.books.has(i);return `<${tag} class="book${g?' gold':''}" ${attr} style="--bk:${b.c}">${g?'<span class="rib">완독</span>':d===ls.length?'<span class="ck">✓</span>':''}<span class="no">BOOK ${i+1}</span><b>${b.n}</b><small>${b.s}</small><span class="ft">${d}/${ls.length}장<div class="bar"><i style="width:${d/ls.length*100}%"></i></div></span></${tag}>`};
+
+/* REWARDS */
+const LEVELS=[[0,'입문자'],[100,'견습생'],[300,'탐험가'],[600,'분석가'],[1000,'버그 헌터'],[1600,'리버서'],[2400,'방어 설계자'],[3500,'화이트햇'],[5000,'레드팀 리더'],[7000,'보안 아키텍트'],[9500,'보안 마스터']];
+const SECRETS=[{b:'RkxBR3tiNHMxY19idTFsZDNyfQ==',h:'e6b8ad64fb1b910d7d440bb8ce474cd1abef174e65722b88b2c23790a9d140f4'},{b:'RkxBR3tmMXJzdF9zdDNwc19zNGZlfQ==',h:'0fadef63aed3a63c4afb79286cd95a35e539d5d9c5a9d8e7b0c874786e77641e'},{b:'RkxBR3t3M2JfZDNmM25kM3J9',h:'54b12fb6e5a2119db5b70050ae43b0c9f918e9b6854a33636f4eb1f0794fdf97'},{b:'RkxBR3ttM20wcnlfbTRzdDNyfQ==',h:'2296b239b23dba179b861d5ded7d9e7e16ae141ec7dc13e6b8f7c28bcf5ff96b'},{b:'RkxBR3tkMzNwX2QxdjNyfQ==',h:'68382c58e249a1d45101c358cdf0ffcd190762b859ba6598481c85573865d164'},{b:'RkxBR3tzM2N1cjF0eV9zNGczfQ==',h:'ca539690e6ff0b97daebfbba96db6c79adbfd7cbe7ab8063363f6fa1a313eaa1'}];
+const R2={xp:ld('sl-xp',0),seen:new Set(ld('sl-seen',[])),frag:new Set(ld('sl-frag',[])),first:new Set(ld('sl-first',[])),tried:new Set(ld('sl-tried',[])),qstreak:ld('sl-qstreak',0),xpCh:new Set(ld('sl-xpch',[])),books:new Set(ld('sl-books',[])),days:ld('sl-days',{}),goal:ld('sl-goal',5),badges:ld('sl-badges',{}),snd:ld('sl-snd',false),name:ld('sl-name',''),goalDays:new Set(ld('sl-goaldays',[])),hack:new Set(ld('sl-hack',[]))};
+const saveR=()=>{sv('sl-xp',R2.xp);sv('sl-seen',[...R2.seen]);sv('sl-frag',[...R2.frag]);sv('sl-first',[...R2.first]);sv('sl-tried',[...R2.tried]);sv('sl-qstreak',R2.qstreak);sv('sl-xpch',[...R2.xpCh]);sv('sl-books',[...R2.books]);sv('sl-days',R2.days);sv('sl-goal',R2.goal);sv('sl-badges',R2.badges);sv('sl-snd',R2.snd);sv('sl-name',R2.name);sv('sl-goaldays',[...R2.goalDays]);sv('sl-hack',[...R2.hack])};
+const dkey=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const lvOf=xp=>{let i=0;while(i+1<LEVELS.length&&xp>=LEVELS[i+1][0])i++;return i};
+const lvInfo=()=>{const i=lvOf(R2.xp),a=LEVELS[i][0],b=LEVELS[i+1]?LEVELS[i+1][0]:a;return {i,t:LEVELS[i][1],cur:R2.xp-a,need:b-a,max:!LEVELS[i+1]}};
+function todayCount(){return (R2.days[dkey()]||0)}
+function streak(){
+ let d=new Date();if(!R2.days[dkey(d)])d=addDays(d,-1);
+ let n=0,lastRest=-99,miss=0;
+ for(let k=0;k<400;k++){const has=R2.days[dkey(d)];
+  if(has){n++;miss=0}else{if(miss||k-lastRest<7||n===0)break;lastRest=k;miss=1}
+  d=addDays(d,-1)}
+ return n}
+/* pieces of a book's secret, one per chapter */
+function piecesOf(b){const s=SECRETS[b].b,ls=inBook(b),n=ls.length,base=Math.floor(s.length/n),ex=s.length%n;let p=0;return ls.map((l,k)=>{const len=base+(k<ex?1:0),c=s.slice(p,p+len);p+=len;return {lid:l.id,c}})}
+const fragOf=l=>piecesOf(l.lv).find(p=>p.lid===l.id).c;
+const hsh=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h};
+/* secret challenges, one per book, added to CH */
+SECRETS.forEach((s,b)=>CH.push({id:'s'+b,c:'misc',l:3,secret:b,n:`${b+1}권 비밀 문제`,d:`${b+1}권 ${LVN[b]}에서 모은 플래그 조각으로 푸는 문제.`,h:s.h,
+ story:`${b+1}권의 각 장에 숨어 있던 조각을 장 순서대로 이어 붙이면 Base64 문자열이 돼요. 디코딩해서 나온 플래그를 제출하세요.`,
+ lab:`<label>모은 조각 (장 순서)</label><pre id="frags" style="white-space:pre-wrap"></pre>${b64Tool}`,
+ setup:r=>{b64Setup(r);const ps=piecesOf(b);r.querySelector('#frags').textContent=ps.map((p,k)=>`${String(k+1).padStart(2,' ')}장  ${R2.frag.has(p.lid)?p.c:'??'}`).join('\n')+'\n\n이어 붙이기: '+ps.map(p=>R2.frag.has(p.lid)?p.c:'??').join('')},
+ hint:'조각을 순서대로 이어 붙인 문자열 전체를 Base64 디코더에 넣어 보세요.',lesson:'흩어진 단서를 모아 순서대로 조립하는 건 포렌식과 CTF의 기본기예요.'}));
+const secretOpen=b=>piecesOf(b).every(p=>R2.frag.has(p.lid))||solved.has('s'+b);
+/* sound */
+let actx=null;
+function pageSound(){if(!R2.snd)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const t=actx.currentTime,len=.28,buf=actx.createBuffer(1,actx.sampleRate*len,actx.sampleRate),d=buf.getChannelData(0);for(let i=0;i<d.length;i++){const x=i/d.length;d[i]=(Math.random()*2-1)*Math.pow(1-x,2)*(x<.08?x/.08:1)}const src=actx.createBufferSource();src.buffer=buf;const f=actx.createBiquadFilter();f.type='bandpass';f.frequency.setValueAtTime(2600,t);f.frequency.exponentialRampToValueAtTime(900,t+len);f.Q.value=.8;const g=actx.createGain();g.gain.value=.35;src.connect(f).connect(g).connect(actx.destination);src.start()}catch(e){}}
+/* xp + celebration */
+function flyXP(n,el){if(!el)return;const r=el.getBoundingClientRect(),s=document.createElement('div');s.className='xpfly';s.textContent=`+${n} XP`;s.style.left=(r.left+r.width/2-30)+'px';s.style.top=(r.top-6)+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),1200)}
+function award(n,why,el){const before=lvOf(R2.xp);R2.xp+=n;saveR();refreshProgress();if(el)flyXP(n,el);else if(why)toast(`${why} +${n} XP`);const after=lvOf(R2.xp);if(after>before)setTimeout(()=>bigToast(`레벨 업! Lv.${after+1} ${LEVELS[after][1]}`),el?500:1400)}
+let btt;function bigToast(m){const t=$('#toast');t.textContent=m;t.classList.add('on','big');clearTimeout(btt);clearTimeout(tt);btt=setTimeout(()=>t.classList.remove('on','big'),2600)}
+/* study day + goal */
+function countPage(){const k=dkey();R2.days[k]=(R2.days[k]||0)+1;if(R2.days[k]===R2.goal&&!R2.goalDays.has(k)){R2.goalDays.add(k);saveR();setTimeout(()=>{award(20,'오늘 목표 달성!');checkBadges()},700)}saveR()}
+/* badges */
+const BADGES=[
+ ['page1','첫 쪽','첫 쪽을 넘겼어요','#1d6b72',()=>R2.seen.size>=1],
+ ['ch1','첫 장 완독','장 하나를 끝까지',"#2f8a55",()=>done.size>=1],
+ ['ch10','열 장','10장 완독','#2f8a55',()=>done.size>=10],
+ ['ch30','서른 장','30장 완독','#2f8a55',()=>done.size>=30],
+ ['chall','완독왕','61장 전부 완독','#c9a227',()=>done.size>=LESSONS.length],
+ ['book1','첫 책','책 한 권 완독','#c9a227',()=>R2.books.size>=1],
+ ['book6','전권 완독','여섯 권 모두 완독','#c9a227',()=>R2.books.size>=6],
+ ['q10','명사수','퀴즈 10개 연속 한 번에 정답','#e5322d',()=>R2.qstreak>=10],
+ ['qbook','완벽한 책','한 권의 퀴즈를 모두 한 번에','#e5322d',()=>BOOKS.some((b,i)=>inBook(i).every(l=>R2.first.has(l.id)))],
+ ['frag1','보물 발견','첫 플래그 조각','#4a3a6b',()=>R2.frag.size>=1],
+ ['fragb','조각 수집가','한 권의 조각 전부','#4a3a6b',()=>BOOKS.some((b,i)=>piecesOf(i).every(p=>R2.frag.has(p.lid)))],
+ ['sec1','비밀 해제','비밀 문제 첫 해결','#4a3a6b',()=>SECRETS.some((s,i)=>solved.has('s'+i))],
+ ['st3','3일 연속','3일 연속 학습','#b8621b',()=>streak()>=3],
+ ['st7','일주일','7일 연속 학습','#b8621b',()=>streak()>=7],
+ ['st30','한 달','30일 연속 학습','#b8621b',()=>streak()>=30],
+ ['goal1','오늘 목표','오늘 목표 첫 달성','#b8621b',()=>R2.goalDays.size>=1],
+ ['night','올빼미','자정~새벽 4시에 학습','#2f4d7a',()=>false],
+ ['early','아침형','새벽 5~7시에 학습','#2f4d7a',()=>false],
+ ['card50','카드 50장','용어 카드 50장 외움','#1d6b72',()=>known.size>=50],
+ ['chal1','첫 해킹','실습 문제 첫 해결','#e5322d',()=>CH.some(c=>c.secret===undefined&&solved.has(c.id))],
+ ['chalall','실습 정복','기본 실습 14문제 전부','#e5322d',()=>CH.filter(c=>c.secret===undefined).every(c=>solved.has(c.id))],
+ ['hack1','첫 침투','모의 해킹 미션 첫 성공','#e5322d',()=>R2.hack.size>=1],
+ ['hack6','전 구간 침투','모의 해킹 6미션 전부','#c9a227',()=>R2.hack.size>=6],
+ ['lv5','Lv.5','레벨 5 달성','#14181b',()=>lvOf(R2.xp)>=4],
+ ['lv10','Lv.10','레벨 10 달성','#14181b',()=>lvOf(R2.xp)>=9]];
+const BICON='<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg>';
+function checkBadges(){const h=new Date().getHours();const extra={night:h<4,early:h>=5&&h<7};
+ for(const [id,n,,,test] of BADGES){if(R2.badges[id])continue;if((extra[id]&&R2.seen.size)||(!(id in extra)&&test())){R2.badges[id]=dkey();saveR();setTimeout(()=>bigToast(`새 배지: ${n}`),300)}}}
+/* certificate */
+function showCert(b){const bk2=BOOKS[b];$('#cpaper').innerHTML=`<button class="x" type="button" id="certX" aria-label="닫기">×</button><div style="font:700 13px 'JetBrains Mono',monospace;color:#8a6d1d">SHIELD LAB CERTIFICATE</div><h2>수료증</h2><div class="who" id="certName">${R2.name?esc(R2.name):'이름을 적어 주세요'}</div><p><b>BOOK ${b+1} · ${bk2.n}</b> 과정의<br>${inBook(b).length}개 장을 모두 읽고 확인 퀴즈를 통과했음을 증명합니다.</p><p style="color:#7a6a45;font-size:14px">${esc(R2.books.has(b)?(R2.badges['book_'+b]||dkey()):dkey())} · 교육용 보안 학습 사이트 SHIELD LAB</p><div class="seal">SHIELD<br>LAB</div><p style="margin-top:18px"><input id="certIn" placeholder="수료증에 넣을 이름 (선택)" value="${esc(R2.name)}" aria-label="수료증 이름"></p><p style="font-size:13px;color:#7a6a45">화면을 캡처해서 보관하거나 공유할 수 있어요.</p>`;
+ $('#cert').classList.add('open');history.pushState({m:'cert'},'',location.href);$('#certX').focus()}
+function closeCert(fromPop){const c=$('#cert');if(!c.classList.contains('open'))return;c.classList.remove('open');if(fromPop!==true&&history.state&&history.state.m)history.back()}
+$('#cert').addEventListener('click',e=>{if(e.target.id==='cert'||e.target.id==='certX')closeCert()});
+$('#cert').addEventListener('input',e=>{if(e.target.id==='certIn'){R2.name=e.target.value.slice(0,30);saveR();$('#certName').textContent=R2.name||'이름을 적어 주세요'}});
+/* chapter + book completion rewards */
+function onChapterDone(l,el){
+ if(!R2.xpCh.has(l.id)){R2.xpCh.add(l.id);saveR();award(30,'장 완독',el)}
+ const b=l.lv;if(!R2.books.has(b)&&inBook(b).every(x=>done.has(x.id))){R2.books.add(b);R2.badges['book_'+b]=dkey();saveR();setTimeout(()=>{award(300,`${b+1}권 완독!`);showCert(b)},900)}
+ checkBadges()}
+
+maxPts=CH.reduce((a,c)=>a+PT[c.l],0)+LEVELS[LEVELS.length-1][0]+6*HPT;
+/* HOME */
+function renderHome(){
+ $('#heroShelf').innerHTML=BOOKS.map((b,i)=>bookHTML(i)).join('');
+ const lt=last&&byId(last),nt=nextTodo(),cb=$('#contBtn');
+ if(lt&&!done.has(lt.id)){cb.textContent='이어 읽기: '+lt.t;cb.href='#lesson-'+lt.id}
+ else if(nt&&done.size){cb.textContent='다음 챕터: '+nt.t;cb.href='#lesson-'+nt.id}
+ else if(nt){cb.textContent='1권 1장부터 읽기';cb.href='#lesson-'+nt.id}
+ else{cb.textContent='모든 책 완독! 다시 보기';cb.href='#learn'}
+ const pts=points();
+ const L=lvInfo(),st=streak(),tc=todayCount(),gd=Math.min(1,tc/R2.goal),bc=BADGES.filter(b=>R2.badges[b[0]]).length;
+ const wk=[...Array(7)].map((_,k)=>{const d=addDays(new Date(),k-6);return R2.days[dkey(d)]?'on':''}).map(c=>`<i class="${c}"></i>`).join('');
+ $('#statGrid').innerHTML=`<a class="tcard2 lvc" href="#badges"><span class="lb">내 레벨</span><b>Lv.${L.i+1} ${L.t}</b><div class="bar"><i style="width:${L.max?100:L.cur/L.need*100}%"></i></div><small>${L.max?'최고 레벨이에요':`다음 레벨까지 ${(L.need-L.cur).toLocaleString('ko-KR')} XP`}</small></a>
+ <div class="tcard2"><span class="lb">연속 학습</span><b>${st}일</b><div class="wk" aria-label="최근 7일">${wk}</div><small>일주일에 하루는 쉬어도 이어져요</small></div>
+ <div class="tcard2"><span class="lb">오늘의 목표</span><b>${tc} / ${R2.goal}쪽</b><div class="bar"><i style="width:${gd*100}%;${gd>=1?'background:var(--teal)':''}"></i></div><div class="goalset" role="group" aria-label="하루 목표">${[3,5,10,20].map(n=>`<button type="button" data-goal="${n}" aria-pressed="${R2.goal===n}">${n}쪽</button>`).join('')}</div></div>
+ <a class="tcard2" href="#badges"><span class="lb">배지 · 조각</span><b>${bc} / ${BADGES.length}</b><small>플래그 조각 ${R2.frag.size} / ${LESSONS.length} · 외운 카드 ${known.size}</small></a>`;
+ const nx=LESSONS.filter(l=>!done.has(l.id)).slice(0,3);
+ const rc=recent.map(byId).filter(Boolean).slice(0,3);$('#recentBand').hidden=!rc.length;$('#recentList').innerHTML=rc.map(l=>lcard(l).replace('<span class="m">',`<span class="m">${done.has(l.id)?'✓ 완독 · ':'읽는 중 · '}`)).join('');
+ $('#nextList').innerHTML=nx.length?nx.map(lcard).join(''):'<div class="empty">모든 챕터를 읽었어요. 실습 문제에 도전해 보세요.</div>';
+ $('#catList').innerHTML=LCATS.map(c=>`<a class="cat" href="#learn" data-cat="${c}"><span class="ic">${svg(c)}</span><span><b>${c}</b><small>챕터 ${LESSONS.filter(l=>l.cat===c).length}개</small></span></a>`).join('');
+}
+const lcard=l=>`<a class="lcard" href="#lesson-${l.id}" style="--bk:${BOOKS[l.lv].c}"><span class="m">${l.lv+1}권 ${LVN[l.lv]} · ${l.cat} · ${l.min}분</span><b>${esc(l.t)}</b><p>${esc(l.sum)}</p></a>`;
+$('#statGrid').addEventListener('click',e=>{const g=e.target.closest('[data-goal]');if(!g)return;R2.goal=+g.dataset.goal;saveR();renderHome()});
+$('#catList').addEventListener('click',e=>{const a=e.target.closest('[data-cat]');if(!a)return;lcat=a.dataset.cat;bk=-1});
+
+/* LIBRARY */
+let bk=0,lcat='all',lstat='all';
+function renderLearn(){
+ $('#lib').innerHTML=BOOKS.map((b,i)=>bookHTML(i,'button',bk===i)).join('');
+ $('#catChips').innerHTML=`<div class="stchips">${[['all','모든 장'],['done','읽은 장'],['todo','안 읽은 장']].map(([v,n])=>`<button class="chip" data-st="${v}" aria-pressed="${lstat===v}">${n}</button>`).join('')}</div>`+[['all','전체'],...LCATS.map(c=>[c,c])].map(([v,n])=>`<button class="chip" data-c="${v}" aria-pressed="${lcat===v}">${n}</button>`).join('');
+ const pool=LESSONS.filter(l=>(bk<0||l.lv===bk)&&(lcat==='all'||l.cat===lcat)&&(lstat==='all'||(lstat==='done')===done.has(l.id)));
+ const d=pool.filter(l=>done.has(l.id)).length,b=BOOKS[bk];
+ const first=pool.find(l=>!done.has(l.id))||pool[0];
+ const bi=$('#binfo');bi.style.setProperty('--bk',b?b.c:'var(--acc)');
+ bi.innerHTML=`<span style="font:600 12px 'JetBrains Mono',monospace;color:var(--mute)">${b?'BOOK '+(bk+1):'모든 책'}</span><h2>${b?b.n:esc(lcat)+' 분야'}</h2><p>${b?b.d:'여러 책에 흩어진 '+esc(lcat)+' 분야 챕터를 모았어요.'}</p><div style="display:flex;gap:10px;align-items:center;font-size:14px;color:var(--mute)"><span>${d}/${pool.length}장 완료</span><div class="bar" style="flex:1"><i style="width:${pool.length?d/pool.length*100:0}%"></i></div></div>${first?`<a class="btn pri" href="#lesson-${first.id}">${d&&d<pool.length?'이어 읽기':d===pool.length?'처음부터 다시':'읽기 시작'}</a>`:''}${b?(()=>{const ps=piecesOf(bk),gN=ps.filter(p=>R2.frag.has(p.lid)).length;return `<div style="margin-top:16px;font-size:14px;color:var(--mute)">숨은 플래그 조각 <b style="color:var(--ink)">${gN} / ${ps.length}</b></div><div class="wk" style="margin-top:6px">${ps.map(p=>`<i class="${R2.frag.has(p.lid)?'on':''}"></i>`).join('')}</div>${secretOpen(bk)?`<button class="btn" style="margin-top:12px" type="button" data-open="s${bk}">${solved.has('s'+bk)?'✓ 비밀 문제 다시 보기':'비밀 문제 풀기'}</button>`:''}${R2.books.has(bk)?`<button class="btn" style="margin-top:10px" type="button" data-cert="${bk}">수료증 보기</button>`:''}`})():''}`;
+ $('#lList').innerHTML=pool.length?pool.map((l,k)=>`<a class="lrow${done.has(l.id)?' done':''}${first&&first.id===l.id&&!done.has(l.id)?' cur':''}" href="#lesson-${l.id}"><span class="n">${done.has(l.id)?'✓':(bk<0?(l.lv+1)+'권':k+1+'장')}</span><span><b>${esc(l.t)}</b><p>${esc(l.sum)}</p></span><span class="m">${l.cat} · ${l.min}분</span></a>`).join(''):'<div class="empty">이 책에는 해당 분야 챕터가 없어요. 다른 책을 골라 보세요.</div>';
+}
+$('#binfo').addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){openCh(o.dataset.open);return}const c=e.target.closest('[data-cert]');if(c)showCert(+c.dataset.cert)});
+$('#lib').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;bk=+b.dataset.b;rep('#learn-'+bk);renderLearn()});
+$('#catChips').addEventListener('click',e=>{const s=e.target.closest('[data-st]');if(s){lstat=s.dataset.st;renderLearn();return}const b=e.target.closest('[data-c]');if(!b)return;lcat=b.dataset.c;if(lcat==='all'&&bk<0)bk=0;renderLearn()});
+
+/* TERMS for cards */
+const TERMS=LESSONS.flatMap(l=>(l.terms||[]).map((t,k)=>({key:l.id+':'+k,t:t[0],d:t[1],lid:l.id,lv:l.lv,lt:l.t})));
+
+/* READER */
+let curP=[],recent=ld('sl-recent',[]).filter(id=>LESSONS.some(l=>l.id===id));
+let cur=null,pg=0,np=0;
+const stampHTML=(l,anim)=>`<div class="stamp${R2.first.has(l.id)?' gold':''}${anim?' anim':''}" id="stamp">${R2.first.has(l.id)?'완벽':'완독'}<small>${dkey().slice(5).replace('-','.')}</small></div>`;
+const edge=n=>{const m=Math.min(n,6);if(!m)return '0 0 #0000';return [...Array(m)].map((_,i)=>`${(i+1)*3}px ${i+1}px 0 -1px var(--paper),${(i+1)*3}px ${i+1}px 0 0 var(--line)`).join(',')};
+function pagesOf(l){
+ const P=[];
+ P.push({t:'표지',cls:'cover',html:`<div class="kick">BOOK ${l.lv+1} · ${LVN[l.lv]} · ${inBook(l.lv).indexOf(l)+1}장</div><h1>${esc(l.t)}</h1><div class="sum">${esc(l.sum)}</div><div class="mt"><span>${l.cat}</span><span>${l.min}분</span><span>{N}쪽</span>${done.has(l.id)?'<span>✓ 읽음</span>':''}</div><div class="hint">${rmode==='book'?'옆으로 넘기거나 아래 "다음" 버튼을 누르세요 →':'아래로 스크롤해 읽으세요 ↓'}</div>${R2.frag.has(l.id)?'':'<div class="hint">이 장 어딘가에 플래그 조각이 숨어 있어요.</div>'}`});
+ const fi=hsh(l.id)%l.sec.length,hv=hsh(l.id+'#');
+ l.sec.forEach((s,k)=>P.push({t:s[0],html:`<div class="kick">${esc(l.t)}</div><h2>${esc(s[0])}</h2><p>${esc(s[1])}</p>${k===fi&&!R2.frag.has(l.id)?`<button class="frag" type="button" aria-label="숨은 플래그 조각" style="top:${40+hv%45}%;left:${6+(hv>>7)%80}%"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2.2" stroke-linejoin="round"><path d="M6 21V4m0 1h11l-3 4 3 4H6"/></svg></button>`:''}`}));
+ if(l.code)P.push({t:'코드로 보기',html:`<div class="kick">코드로 보기</div><h2>취약한 코드 vs 안전한 코드</h2><div class="cmp"><div class="x"><span>✕ ${esc(l.code.bl)}<button class="cpbtn" type="button" data-copy>복사</button></span><pre>${esc(l.code.bad)}</pre></div><div class="o"><span>✓ ${esc(l.code.gl)}<button class="cpbtn" type="button" data-copy>복사</button></span><pre>${esc(l.code.good)}</pre></div></div>`});
+ if(l.terms)P.push({t:'핵심 용어',html:`<div class="kick">핵심 용어</div><h2>이 장의 용어 ${l.terms.length}개</h2><div class="tgrid">${l.terms.map(([t,d])=>`<div class="tcard"><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join('')}</div><div class="pbtns" style="margin-top:16px"><a class="pbtn ghost" style="display:inline-flex;align-items:center;text-decoration:none" href="#cards" data-deck="${l.lv}">이 책 카드로 복습하기</a></div>`});
+ P.push({t:'확인 퀴즈',quiz:1,html:`<div class="kick">확인 퀴즈</div><h2>${esc(l.quiz.q)}</h2><div class="opts">${l.quiz.o.map((o,k)=>`<button class="opt" type="button" data-k="${k}">${esc(o)}</button>`).join('')}</div><div class="why" id="why"></div>`});
+ const rel=(l.go||[]).map(c=>CH.find(x=>x.id===c)).filter(Boolean);
+ const i=idx(l.id),nx=LESSONS[i+1];
+ P.push({t:'마무리',fin:1,html:`${done.has(l.id)?stampHTML(l,false):''}<div class="kick">마무리</div><div class="donebox${done.has(l.id)?' ok':''}" id="donebox"><span class="big">${done.has(l.id)?'✓':'?'}</span><div><b>${done.has(l.id)?'이 장을 끝냈어요':'퀴즈를 맞히면 완료돼요'}</b><div style="font-size:14px;color:var(--mute)"><button type="button" id="doneBtn" style="background:none;border:0;padding:6px 0;color:var(--teal);font-weight:600;cursor:pointer;font-size:14px">${done.has(l.id)?'완료 취소':'퀴즈 없이 완료로 표시'}</button></div></div></div>${rel.length?`<b>이 원리로 직접 풀어 보기</b><div class="pbtns">${rel.map(c=>`<button class="pbtn${solved.has(c.id)?' done':''}" type="button" data-open="${c.id}">${solved.has(c.id)?'✓ ':''}${esc(c.n)} · ${CLV[c.l]}</button>`).join('')}</div>`:''}${nx?`<a class="nextch" href="#lesson-${nx.id}" style="--bk2:${BOOKS[nx.lv].c}"><small>${nx.lv!==l.lv?'다음 책 · '+(nx.lv+1)+'권 '+LVN[nx.lv]:'다음 장'}</small><b>${esc(nx.t)} →</b></a>`:`<a class="nextch" href="#practice"><small>마지막 장이에요</small><b>실습 문제로 가기 →</b></a>`}`});
+ return P;
+}
+function renderLesson(id){
+ const l=byId(id);if(!l){location.hash='learn';return}
+ cur=l;last=id;sv('shieldlab-last',id);recent=[id,...recent.filter(x=>x!==id)].slice(0,8);sv('sl-recent',recent);
+ const P=pagesOf(l);curP=P;np=P.length;const bc=BOOKS[l.lv].c;
+ const R=$('#reader');R.className='reader'+(rmode==='list'?' list':'');R.style.setProperty('--bk',bc);
+ R.innerHTML=`<div class="rbar"><a class="back" href="#learn-${l.lv}" aria-label="서재로">‹ 서재</a><div class="ttl"><small>${l.lv+1}권 ${LVN[l.lv]}</small>${esc(l.t)}</div><button type="button" class="tocbtn" id="tocBtn" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>목차</span></button><div class="seg" role="group" aria-label="보기 방식"><button type="button" data-mode="book" aria-pressed="${rmode==='book'}">책</button><button type="button" data-mode="list" aria-pressed="${rmode==='list'}">스크롤</button></div><div class="seg"><button type="button" data-fs="-1" aria-label="글자 작게">가-</button><button type="button" data-fs="1" aria-label="글자 크게">가+</button><button type="button" class="sndbtn" data-snd aria-pressed="${R2.snd}" aria-label="넘김 소리">소리</button></div></div>
+ <div class="pages${rmode==='list'?' list':''}" id="pages" tabindex="-1">${P.map((p,k)=>`<div class="page"><section class="sheet${p.cls?' '+p.cls:''}" aria-label="${k+1}쪽" style="--edge:${rmode==='book'?edge(np-1-k):'0 0 #0000'}">${p.html.replace('{N}',np)}<div class="pno"><span>${esc(l.t)}</span><span>${k+1} / ${np}</span></div></section></div>`).join('')}</div>
+ <div class="rnav"><button type="button" id="pPrev">‹ 이전</button><div class="mid"><span id="pLbl"></span><div class="bar"><i id="pgBar"></i></div><div class="dots" id="dots">${P.map(()=>'<i></i>').join('')}</div></div><button type="button" id="pNext" class="pri">다음 ›</button></div>`;
+ document.body.classList.add('reading');
+ const start=Math.min(pos[id]||0,np-1);
+ pg=start;
+ requestAnimationFrame(()=>{const ps=$('#pages');if(rmode==='book'&&ps){ps.style.scrollBehavior='auto';ps.scrollLeft=start*ps.clientWidth;ps.style.scrollBehavior=''}updNav()});
+ $('#pages').addEventListener('scroll',onPgScroll,{passive:true});
+ if(listObs)listObs.disconnect();
+ if(rmode==='list'&&'IntersectionObserver' in window){const sh=[...$$('#pages .sheet')];listObs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const k=sh.indexOf(en.target);if(k>=0&&k!==pg){pg=k;updNav()}}}),{threshold:.55});sh.forEach(s=>listObs.observe(s))}
+}
+let listObs=null;
+let pst;function onPgScroll(){clearTimeout(pst);pst=setTimeout(()=>{const ps=$('#pages');if(!ps||rmode!=='book')return;pg=Math.round(ps.scrollLeft/ps.clientWidth);updNav()},60)}
+function updNav(){
+ if(!cur)return;pos[cur.id]=pg;sv('shieldlab-pos',pos);
+ const sk=cur.id+':'+pg;if(!R2.seen.has(sk)){R2.seen.add(sk);countPage();const x=2+2*pg+(pg===np-1?10:0);award(x,null,$('#pLbl').offsetParent?$('#pLbl'):null);checkBadges()}
+ $('#pLbl').textContent=`${pg+1} / ${np}쪽`;$('#pgBar').style.width=((pg+1)/np*100)+'%';
+ $$('#dots i').forEach((d,k)=>d.classList.toggle('on',k===pg));
+ $('#pPrev').disabled=pg===0;
+ const nx=LESSONS[idx(cur.id)+1];const n=$('#pNext');
+ if(pg<np-1){n.textContent='다음 ›';n.disabled=false}else{n.textContent=nx?'다음 장 ›':'끝';n.disabled=!nx}
+}
+function goPage(k){const ps=$('#pages');if(!ps)return;k=Math.max(0,Math.min(np-1,k));
+ if(rmode==='book')ps.scrollTo({left:k*ps.clientWidth,behavior:smooth()});else ps.children[k].scrollIntoView({behavior:smooth()});
+ pg=k;updNav()}
+let flipping=null;
+function jump(k){const ps=$('#pages');ps.style.scrollBehavior='auto';ps.scrollLeft=k*ps.clientWidth;ps.style.scrollBehavior='';pg=k;updNav()}
+function flipTo(k){const ps=$('#pages');if(!ps)return;k=Math.max(0,Math.min(np-1,k));if(k===pg)return;
+ if(flipping){flipping.finish();}
+ if(rmode!=='book'||matchMedia('(prefers-reduced-motion:reduce)').matches||!Element.prototype.animate){goPage(k);return}
+ const dir=k>pg?1:-1,from=ps.children[pg].querySelector('.sheet'),to=ps.children[k].querySelector('.sheet'),src=dir>0?from:to,r=from.getBoundingClientRect();
+ const c=src.cloneNode(true);c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));c.classList.add('flipping');c.setAttribute('aria-hidden','true');c.removeAttribute('aria-label');
+ Object.assign(c.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',overflow:'hidden'});
+ const sh=document.createElement('div');sh.className='shade';c.appendChild(sh);
+ if(dir>0)jump(k);
+ $('#reader').appendChild(c);c.scrollTop=src.scrollTop;
+ const P='perspective(1800px) rotateY(',kf=dir>0?[{transform:P+'0deg)'},{transform:P+'-100deg)'}]:[{transform:P+'-100deg)'},{transform:P+'0deg)'}];
+ const an=c.animate(kf,{duration:560,easing:'cubic-bezier(.35,.1,.25,1)'});
+ sh.animate(dir>0?[{opacity:0},{opacity:1}]:[{opacity:1},{opacity:0}],{duration:560});
+ flipping=an;an.onfinish=()=>{if(dir<0)jump(k);c.remove();if(flipping===an)flipping=null}}
+function nextBtn(){if(pg<np-1){pageSound();flipTo(pg+1)}else{const nx=LESSONS[idx(cur.id)+1];if(nx)location.hash='lesson-'+nx.id}}
+function prevBtn(){if(pg>0){pageSound();flipTo(pg-1)}}
+function markDone(on){const fresh=on&&!done.has(cur.id);if(on)done.add(cur.id);else{done.delete(cur.id);toast('완료를 취소했어요')}saveAll();refreshProgress();
+ if(fresh){const fin=$$('#pages .sheet').pop();const old=fin&&fin.querySelector('.stamp');if(old)old.remove();if(fin)fin.insertAdjacentHTML('afterbegin',stampHTML(cur,true));onChapterDone(cur,$('#donebox'))}
+ if(!on){const s=$('#stamp');if(s)s.remove()}
+ const db=$('#donebox');if(db){db.className='donebox'+(done.has(cur.id)?' ok':'');db.querySelector('.big').textContent=done.has(cur.id)?'✓':'?';db.querySelector('b').textContent=done.has(cur.id)?'이 장을 끝냈어요':'퀴즈를 맞히면 완료돼요';$('#doneBtn').textContent=done.has(cur.id)?'완료 취소':'퀴즈 없이 완료로 표시'}}
+$('#reader').addEventListener('click',e=>{
+ if(!cur)return;const l=cur;
+ const bl=e.target.closest('.back');if(bl){e.preventDefault();if(stack.length>1&&stack[stack.length-2].startsWith('#learn'))history.back();else location.hash='learn-'+l.lv;return}
+ if(e.target.id==='pPrev'){prevBtn();return}
+ const fg=e.target.closest('.frag');if(fg){if(R2.frag.has(l.id))return;R2.frag.add(l.id);saveR();fg.classList.add('got');setTimeout(()=>fg.remove(),650);const ps=piecesOf(l.lv),g=ps.filter(p=>R2.frag.has(p.lid)).length;award(15,null,fg);if(g===ps.length)setTimeout(()=>bigToast(`${l.lv+1}권 조각을 다 모았어요! 비밀 문제가 열렸어요`),500);else toast(`플래그 조각 발견! ${l.lv+1}권 ${g}/${ps.length} · 조각: ${fragOf(l)}`);checkBadges();return}
+ const sb=e.target.closest('[data-snd]');if(sb){R2.snd=!R2.snd;saveR();sb.setAttribute('aria-pressed',R2.snd);if(R2.snd)pageSound();return}
+ if(e.target.id==='pNext'){nextBtn();return}
+ const m=e.target.closest('[data-mode]');if(m){rmode=m.dataset.mode;sv('shieldlab-mode',rmode);const keep=pg;pos[l.id]=keep;renderLesson(l.id);if(rmode==='list')setTimeout(()=>{const ps=$('#pages');if(keep&&ps)ps.children[keep].scrollIntoView()},30);return}
+ const f=e.target.closest('[data-fs]');if(f){fs=Math.max(15,Math.min(24,fs+ +f.dataset.fs));document.documentElement.style.setProperty('--fs',fs+'px');sv('shieldlab-fs',fs);return}
+ const o=e.target.closest('[data-open]');if(o){openCh(o.dataset.open);return}
+ const dk=e.target.closest('[data-deck]');if(dk){deck=+dk.dataset.deck;return}
+ const cp=e.target.closest('[data-copy]');if(cp){const t=cp.closest('div').querySelector('pre').textContent;try{navigator.clipboard.writeText(t).then(()=>toast('코드를 복사했어요'),()=>toast('복사하지 못했어요'))}catch(err){toast('복사하지 못했어요')}return}
+ if(e.target.id==='doneBtn'){markDone(!done.has(l.id));return}
+ const op=e.target.closest('.opt');
+ if(op&&!op.disabled){const k=+op.dataset.k,w=$('#why');
+  if(k===l.quiz.a){$$('.opt').forEach(b=>{b.disabled=true;if(+b.dataset.k===l.quiz.a)b.classList.add('right')});w.innerHTML='<b style="color:var(--ok)">정답이에요.</b> '+esc(l.quiz.why);w.className='why on';if(!R2.tried.has(l.id)&&!R2.first.has(l.id)){R2.first.add(l.id);R2.qstreak++;saveR();award(20,null,op)}markDone(true)}
+  else{if(!R2.first.has(l.id)){R2.tried.add(l.id);R2.qstreak=0;saveR()}op.classList.add('wrong');op.disabled=true;w.innerHTML='<b style="color:var(--acc)">아쉬워요.</b> 다른 보기를 골라 보세요.';w.className='why on'}}
+});
+
+/* TOC DRAWER */
+let tocTab='page';
+function renderToc(){
+ const l=cur;if(!l)return;
+ $$('#tocTabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tocTab));
+ $('#tocHead').innerHTML=`<small>${l.lv+1}권 ${LVN[l.lv]}</small><b>${esc(l.t)}</b>`;
+ if(tocTab==='page'){$('#tocList').innerHTML=curP.map((p,k)=>{const seen=R2.seen.has(l.id+':'+k);return `<button type="button" class="trow${k===pg?' on':''}" data-pg="${k}"><span class="tn">${seen?'✓':k+1}</span><span class="tt">${esc(p.t)}</span>${k===pg?'<span class="tg">지금</span>':''}</button>`}).join('')}
+ else{const ls=inBook(l.lv);$('#tocList').innerHTML=ls.map((x,k)=>`<button type="button" class="trow${x.id===l.id?' on':''}${done.has(x.id)?' dn':''}" data-lid="${x.id}"><span class="tn">${done.has(x.id)?'✓':k+1}</span><span class="tt">${esc(x.t)}</span>${x.id===l.id?'<span class="tg">읽는 중</span>':done.has(x.id)?'<span class="tg">다시 보기</span>':''}</button>`).join('')+`<div class="tsum">${ls.filter(x=>done.has(x.id)).length} / ${ls.length}장 완독</div>`}
+ const on=$('#tocList .on');if(on&&on.scrollIntoView)on.scrollIntoView({block:'nearest'});
+}
+function openToc(){if(!cur)return;tocTab='page';renderToc();$('#toc').classList.add('open');history.pushState({m:'toc'},'',location.href);const f=$('#tocList .on')||$('#tocX');f.focus()}
+function closeToc(fromPop){const t=$('#toc');if(!t.classList.contains('open'))return;t.classList.remove('open');if(fromPop!==true&&history.state&&history.state.m)history.back();const b=$('#tocBtn');if(b)b.focus()}
+$('#toc').addEventListener('click',e=>{
+ if(e.target.id==='toc'||e.target.closest('#tocX')){closeToc();return}
+ const tb=e.target.closest('[data-t]');if(tb){tocTab=tb.dataset.t;renderToc();return}
+ const p=e.target.closest('[data-pg]');if(p){const k=+p.dataset.pg;closeToc();setTimeout(()=>{if(rmode==='book')flipTo(k);else goPage(k)},60);return}
+ const c=e.target.closest('[data-lid]');if(c){if(c.dataset.lid===cur.id){closeToc();return}closeToc(true);rep('#lesson-'+c.dataset.lid);route()}
+});
+$('#reader').addEventListener('click',e=>{if(e.target.closest('#tocBtn'))openToc()});
+/* CARDS */
+let deck=-1,queue=[],flipped=false;
+function buildQueue(){const only=$('#onlyNew').checked;queue=TERMS.filter(t=>(deck<0||t.lv===deck)&&(!only||!known.has(t.key)));for(let i=queue.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[queue[i],queue[j]]=[queue[j],queue[i]]}flipped=false}
+function renderCards(rebuild){
+ $('#deckChips').innerHTML=[[-1,'전체 책'],...BOOKS.map((b,i)=>[i,(i+1)+'권 '+b.n])].map(([v,n])=>`<button class="chip" data-d="${v}" aria-pressed="${deck===v}">${n}</button>`).join('');
+ if(rebuild)buildQueue();
+ const all=TERMS.filter(t=>deck<0||t.lv===deck),kn=all.filter(t=>known.has(t.key)).length;
+ const head=`<div class="fcount"><span>외운 카드 ${kn} / ${all.length}</span><span>${queue.length?'남은 카드 '+queue.length:''}</span></div><div class="bar"><i style="width:${all.length?kn/all.length*100:0}%"></i></div>`;
+ if(!queue.length){$('#fstage').innerHTML=head+`<div class="fdone" style="margin-top:16px"><b>${kn===all.length?'이 덱을 모두 외웠어요':'이번 덱을 다 봤어요'}</b><p style="color:var(--mute)">모르는 카드만 다시 보거나, 처음부터 전부 다시 볼 수 있어요.</p><div class="ftools"><button type="button" data-act="again">모르는 카드 다시</button><button type="button" data-act="reset">외운 기록 지우고 처음부터</button></div></div>`;return}
+ const c=queue[0];
+ $('#fstage').innerHTML=head+`<div class="flip${flipped?' on':''}" id="flip" role="button" tabindex="0" aria-label="카드 뒤집기"><div class="in"><div class="face f" style="--bk:${BOOKS[c.lv].c}"><small>${c.lv+1}권 · ${esc(c.lt)}</small><div class="term">${esc(c.t)}</div><div class="tap">눌러서 뜻 보기 · 스페이스</div></div><div class="face b"><small style="color:var(--mute)">${esc(c.t)}</small><div class="def">${esc(c.d)}</div><a href="#lesson-${c.lid}">이 용어가 나온 장 읽기 →</a></div></div></div><div class="fbtns"><button type="button" data-act="no">다시 볼래요 ←</button><button type="button" class="k" data-act="yes">알아요 →</button></div><div class="ftools"><button type="button" data-act="shuffle">섞기</button></div>`;
+}
+function cardAct(a){
+ if(a==='flip'){flipped=!flipped;const f=$('#flip');if(f)f.classList.toggle('on',flipped);return}
+ if(a==='yes'&&queue.length){known.add(queue.shift().key);sv('shieldlab-known',[...known]);flipped=false;renderCards();checkBadges()}
+ else if(a==='no'&&queue.length){queue.push(queue.shift());flipped=false;renderCards()}
+ else if(a==='shuffle'||a==='again'){renderCards(true)}
+ else if(a==='reset'){TERMS.filter(t=>deck<0||t.lv===deck).forEach(t=>known.delete(t.key));sv('shieldlab-known',[...known]);renderCards(true)}
+}
+$('#fstage').addEventListener('click',e=>{if(e.target.closest('a'))return;const b=e.target.closest('[data-act]');if(b){cardAct(b.dataset.act);return}if(e.target.closest('#flip'))cardAct('flip')});
+$('#deckChips').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;deck=+b.dataset.d;renderCards(true)});
+$('#onlyNew').addEventListener('change',()=>renderCards(true));
+
+/* PRACTICE */
+let pcat='all';
+$('#pChips').innerHTML=[['all','전체'],...CATS.map(c=>[c[0],c[2]])].map(([v,n])=>`<button class="chip" data-c="${v}" aria-pressed="${v==='all'}">${n}</button>`).join('');
+function renderPractice(){
+ const q=$('#q').value.trim().toLowerCase(),lvv=+$('#lvSel').value,st=$('#stSel').value;
+ const rows=CH.filter(x=>(x.secret===undefined||secretOpen(x.secret))&&(pcat==='all'||x.c===pcat)&&(!lvv||x.l===lvv)&&(st==='all'||(st==='done')===solved.has(x.id))&&(!q||(x.n+x.d).toLowerCase().includes(q)));
+ $('#cList').innerHTML=rows.length?rows.map(x=>{const d=solved.has(x.id);return `<article class="ch${d?' done':''}"><div class="top2"><span>${CNAME[x.c]}${d?' · 해결':''}</span><span class="lvd">${[1,2,3,4].map(i=>`<i class="${i<=x.l?'on':''}"></i>`).join('')} ${CLV[x.l]}</span></div><h3>${x.n}</h3><p>${x.d}</p><div class="row"><b>${PT[x.l]}점</b><button data-id="${x.id}">${d?'✓ 다시 보기':'도전하기'}</button></div></article>`}).join(''):'<div class="empty" style="grid-column:1/-1">조건에 맞는 문제가 없어요. 필터를 바꿔 보세요.</div>';
+ $$('#pChips .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===pcat));
+}
+$('#pChips').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;pcat=b.dataset.c;renderPractice()});
+$('#cList').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)openCh(b.dataset.id)});
+['#q','#lvSel','#stSel'].forEach(s=>$(s).addEventListener('input',renderPractice));
+
+/* CHALLENGE DIALOG */
+const dlg=$('#dlg');let cch=null,lastFocus=null;
+function openCh(id,noPush){
+ cch=CH.find(x=>x.id===id);if(!cch)return;lastFocus=document.activeElement;
+ $('#dMeta').textContent=`${CNAME[cch.c]} · ${CLV[cch.l]} · ${PT[cch.l]}점`;
+ $('#dTitle').textContent=cch.n;$('#dStory').textContent=cch.story;
+ $('#dLab').innerHTML=cch.lab;$('#dHint').textContent=cch.hint;$('#dHintBox').open=false;
+ $('#fIn').value='';const m=$('#fmsg');m.textContent='';m.style.color='';
+ const ls=$('#dLesson');ls.textContent='배운 점: '+cch.lesson;ls.style.display=solved.has(cch.id)?'block':'none';
+ if(solved.has(cch.id)){m.textContent='이미 푼 문제예요.';m.style.color='var(--teal)'}
+ const rl=LESSONS.filter(l=>(l.go||[]).includes(cch.id)).slice(0,3);
+ $('#dRel').innerHTML=rl.length?'관련 챕터: '+rl.map(l=>`<a href="#lesson-${l.id}">${esc(l.t)}</a>`).join(', '):'';
+ if(cch.setup)cch.setup($('#dLab'));
+ if(!dlg.classList.contains('open')&&!noPush)history.pushState({m:'ch'},'',location.href);
+ dlg.classList.add('open');document.body.style.overflow='hidden';$('#dClose').focus();
+}
+function closeCh(fromPop){if(!dlg.classList.contains('open'))return;dlg.classList.remove('open');if(fromPop!==true&&history.state&&history.state.m)history.back();document.body.style.overflow='';cch=null;if(lastFocus&&document.contains(lastFocus))lastFocus.focus()}
+$('#dClose').addEventListener('click',()=>closeCh());
+dlg.addEventListener('click',e=>{if(e.target===dlg){closeCh();return}const a=e.target.closest('#dRel a');if(a){e.preventDefault();closeCh(true);rep(a.getAttribute('href'));route()}});
+async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+$('#fForm').addEventListener('submit',async e=>{
+ e.preventDefault();if(!cch)return;const m=$('#fmsg'),v=$('#fIn').value.trim();
+ if(!v){m.textContent='플래그를 입력하세요.';m.style.color='var(--acc)';return}
+ let h;try{h=await sha(v)}catch(err){m.textContent='이 브라우저에서는 정답 확인을 할 수 없어요.';return}
+ if(h===cch.h){const first=!solved.has(cch.id);solved.add(cch.id);saveAll();m.textContent=first?`정답이에요! +${PT[cch.l]}점`:'정답이에요!';m.style.color='var(--teal)';$('#dLesson').style.display='block';if(first)toast(`문제 해결! +${PT[cch.l]}점`);checkBadges();route(true)}
+ else{m.textContent=/^FLAG\{.*\}$/.test(v)?'틀렸어요. 다시 살펴보세요.':'틀렸어요. 형식은 FLAG{...}이에요.';m.style.color='var(--acc)'}
+});
+
+/* RANK */
+function renderRank(){
+ const pts=points();
+ const BOARD=[['null_byte',4850],['r3verser',4300],['sejong_sec',3900],['packet_dog',3150],['xor_kim',2800],['baby_pwn',2250],['webmin_lee',1900]];
+ const all=[...BOARD.map(([n,p])=>({n,p})),{n:'나',p:pts,me:1}].sort((a,b)=>b.p-a.p);
+ const top=all[0].p||1;
+ $('#board').innerHTML=all.map((r,i)=>`<div class="rrow${r.me?' me':''}"><span class="n">${i+1}</span><span><span class="mono">${esc(r.n)}</span><div class="bar"><i style="width:${r.p/top*100}%"></i></div></span><b>${r.p.toLocaleString('ko-KR')}</b></div>`).join('');
+ $('#myPt').textContent=pts.toLocaleString('ko-KR');$('#myBar').style.width=(pts/maxPts*100)+'%';
+ $('#myL').textContent=done.size;$('#myC').textContent=solved.size;if($('#myH'))$('#myH').textContent=R2.hack.size+'/6';
+ $('#myTxt').textContent=`최대 ${maxPts.toLocaleString('ko-KR')}점 중 ${Math.round(pts/maxPts*100)}%를 모았어요.`;
+}
+
+
+/* COMMAND PALETTE */
+const cmd=$('#cmd'),cin=$('#cin');let cres=[],csel=0,cFocus=null;
+const norm=s=>s.toLowerCase().replace(/\s+/g,'');
+function search(q){
+ const n=norm(q);
+ const L=LESSONS.map(l=>{const hay=norm(l.t+' '+l.cat+' '+l.sum+' '+l.sec.map(s=>s[0]+' '+s[1]).join(' ')+' '+(l.terms||[]).map(t=>t.join(' ')).join(' '));let s=0;if(!n)s=1;else if(norm(l.t).includes(n))s=3;else if(hay.includes(n))s=1;return {k:'챕터',t:l.t,sub:(l.lv+1)+'권 '+LVN[l.lv]+' · '+l.cat,go:'#lesson-'+l.id,s}});
+ const C=CH.map(c=>{const hay=norm(c.n+c.d+c.story+CNAME[c.c]);let s=0;if(!n)s=.5;else if(norm(c.n).includes(n))s=2.5;else if(hay.includes(n))s=1;return {k:'실습',t:c.n,sub:CNAME[c.c]+' · '+CLV[c.l],open:c.id,s}});
+ const V=[['홈','#home'],['서재','#learn'],['카드 복습','#cards'],['실습 문제','#practice'],['모의 해킹','#hack'],['랭킹','#rank'],['기록과 배지','#badges'],...LVN.map((x,i)=>[(i+1)+'권 '+x,`#learn-${i}`])].map(([t,go])=>({k:'이동',t,sub:'',go,s:!n?0:norm(t).includes(n)?2:0}));
+ return [...L,...C,...V].filter(r=>r.s>0).sort((a,b)=>b.s-a.s).slice(0,n?30:12);
+}
+function drawCmd(){
+ cres=search(cin.value);csel=Math.min(csel,Math.max(0,cres.length-1));
+ $('#cres').innerHTML=cres.length?cres.map((r,i)=>`<div class="cr${i===csel?' sel':''}" role="option" aria-selected="${i===csel}" data-i="${i}"><span class="k${r.k==='실습'?' c':''}">${r.k}</span><span>${esc(r.t)}</span><small>${esc(r.sub)}</small></div>`).join(''):'<div class="empty" style="margin:10px">찾는 결과가 없어요. 다른 단어로 검색해 보세요.</div>';
+ const s=$('#cres .sel');if(s&&s.scrollIntoView)s.scrollIntoView({block:'nearest'});
+}
+function openCmd(){cFocus=document.activeElement;if(!cmd.classList.contains('open'))history.pushState({m:'cmd'},'',location.href);cmd.classList.add('open');cin.value='';csel=0;drawCmd();cin.focus()}
+function closeCmd(fromPop){if(!cmd.classList.contains('open'))return;cmd.classList.remove('open');if(fromPop!==true&&history.state&&history.state.m)history.back();if(cFocus&&document.contains(cFocus))cFocus.focus()}
+function pick(i){const r=cres[i];if(!r)return;closeCmd(true);if(r.open){history.replaceState({m:'ch'},'',location.href);openCh(r.open,true)}else{rep(r.go);route()}}
+cin.addEventListener('input',()=>{csel=0;drawCmd()});
+cin.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();csel=Math.min(cres.length-1,csel+1);drawCmd()}else if(e.key==='ArrowUp'){e.preventDefault();csel=Math.max(0,csel-1);drawCmd()}else if(e.key==='Enter'){e.preventDefault();pick(csel)}});
+$('#cres').addEventListener('click',e=>{const r=e.target.closest('[data-i]');if(r)pick(+r.dataset.i)});
+cmd.addEventListener('click',e=>{if(e.target===cmd)closeCmd()});
+$('#openCmd').addEventListener('click',openCmd);const _tabSearch=$('#tabSearch');if(_tabSearch)_tabSearch.addEventListener('click',openCmd);
+document.addEventListener('keydown',e=>{
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();cmd.classList.contains('open')?closeCmd():openCmd();return}
+ if(e.key==='Escape'){if($('#toc').classList.contains('open'))closeToc();else if($('#cert').classList.contains('open'))closeCert();else if(cmd.classList.contains('open'))closeCmd();else closeCh();return}
+ if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&!dlg.classList.contains('open')){e.preventDefault();openCmd()}
+});
+
+
+/* KEYS */
+document.addEventListener('keydown',e=>{
+ if(dlg.classList.contains('open')||cmd.classList.contains('open')||$('#cert').classList.contains('open')||$('#toc').classList.contains('open'))return;
+ if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
+ if(view==='lesson'&&rmode==='book'){if(e.key==='ArrowRight'){e.preventDefault();nextBtn()}else if(e.key==='ArrowLeft'){e.preventDefault();prevBtn()}}
+ if(view==='cards'){if(e.key===' '){e.preventDefault();cardAct('flip')}else if(e.key==='ArrowRight')cardAct('yes');else if(e.key==='ArrowLeft')cardAct('no')}
+});
+addEventListener('resize',()=>{if(view==='lesson'&&rmode==='book'){const ps=$('#pages');if(ps){ps.style.scrollBehavior='auto';ps.scrollLeft=pg*ps.clientWidth;ps.style.scrollBehavior=''}}});
+
+/* BADGES VIEW */
+function renderBadges(){
+ const L=lvInfo();
+ $('#sumRow').innerHTML=[[`Lv.${L.i+1}`,L.t],[R2.xp.toLocaleString('ko-KR'),'경험치'],[`${streak()}일`,'연속 학습'],[`${done.size}/${LESSONS.length}`,'완독한 장'],[`${R2.frag.size}/${LESSONS.length}`,'플래그 조각'],[`${solved.size}/${CH.length}`,'푼 문제']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+ $('#bGrid').innerHTML=BADGES.map(([id,n,d,c])=>{const on=R2.badges[id];return `<div class="badge${on?'':' off'}" style="--c:${c}"><span class="md">${BICON}</span><b>${n}</b><small>${d}${on?'<br>'+on:''}</small></div>`}).join('');
+ const got=BOOKS.map((b,i)=>i).filter(i=>R2.books.has(i));
+ $('#certList').innerHTML=got.length?got.map(i=>`<button class="btn" type="button" data-cert="${i}">${i+1}권 ${BOOKS[i].n} 수료증</button>`).join(''):'<div class="empty" style="width:100%">책 한 권을 다 읽으면 수료증이 생겨요.</div>';
+}
+$('#certList').addEventListener('click',e=>{const c=e.target.closest('[data-cert]');if(c)showCert(+c.dataset.cert)});
+/* ROUTER + BACK */
+let view='home';const stack=[];
+function rep(h){history.replaceState(null,'',h);stack[stack.length-1]=h}
+function parentOf(){if(view==='lesson'&&cur)return '#learn-'+cur.lv;return '#home'}
+function goBack(){if(stack.length>1)history.back();else{const p=parentOf();rep(p);route()}}
+function route(keep){
+ const h=location.hash.slice(1)||'home';
+ let v=h,arg=null;
+ if(h.startsWith('lesson-')){v='lesson';arg=h.slice(7)}
+ else if(/^learn-\d$/.test(h)){v='learn';bk=+h.slice(6);if(bk>5)bk=0;lcat='all'}
+ else if(h==='learn'){if(bk<0&&lcat==='all')bk=0}
+ else if(!['home','practice','rank','cards','badges','hack'].includes(h))v='home';
+ const hh='#'+h;if(stack.length>1&&stack[stack.length-2]===hh)stack.pop();else if(stack[stack.length-1]!==hh)stack.push(hh);
+ const prev=view;view=v;
+ $('#backBtn').hidden=v==='home';
+ if(v!=='lesson'){document.body.classList.remove('reading');cur=null}
+ $$('[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===v));
+ $$('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===(v==='lesson'?'learn':v)));
+ if(v==='home')renderHome();if(v==='learn')renderLearn();if(v==='practice')renderPractice();if(v==='rank')renderRank();
+ if(v==='badges')renderBadges();if(v==='cards')renderCards(!keep||prev!=='cards');if(v==='hack')renderHack();
+ if(v==='lesson'){if(keep&&cur&&cur.id===arg){const s=pg;pos[arg]=s;renderLesson(arg)}else renderLesson(arg)}
+ const l=arg&&byId(arg);
+ document.title=(v==='lesson'&&l?l.t:{home:'SHIELD LAB 보안 연습장',learn:'서재',practice:'실습 문제',rank:'랭킹',cards:'카드 복습',badges:'기록과 배지',hack:'모의 해킹'}[v])+(v==='home'?'':' · SHIELD LAB');
+ refreshProgress();
+ if(!keep)scrollTo(0,0);
+}
+addEventListener('hashchange',()=>{closeCh(true);closeCmd(true);closeCert(true);closeToc(true);route()});
+addEventListener('popstate',()=>{const m=history.state&&history.state.m;if(m!=='ch')closeCh(true);if(m!=='cmd')closeCmd(true);if(m!=='cert')closeCert(true);if(m!=='toc')closeToc(true)});
+$('#backBtn').addEventListener('click',goBack);
+
+/* 모의 해킹(hacklab.js) 연동 */
+function renderHack(){const root=$('#vHack');if(root&&window.HACKLAB&&HACKLAB.mount)HACKLAB.mount(root,window.SL)}
+window.SL={
+ solvedSet:()=>R2.hack,
+ isSolved:id=>R2.hack.has(id),
+ markSolved(id,xp){
+  if(R2.hack.has(id))return false;
+  R2.hack.add(id);saveR();award(xp||HPT,'모의 침투 성공');checkBadges();refreshProgress();
+  if(view==='rank')renderRank();if(view==='badges')renderBadges();
+  return true},
+ onChange(){refreshProgress();if(view==='rank')renderRank();if(view==='badges')renderBadges()},
+ toast:(m,big)=>big?bigToast(m):toast(m),
+ esc
+};
+route();
+}
+</script>
+<script>
+/* PWA · 새 배포가 감지되면 한 번만 새로고침 */
+(function () {
+  if (!('serviceWorker' in navigator) || !location.protocol.startsWith('http')) return;
+  var reloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', function () {
+    if (reloaded) return; reloaded = true; location.reload();
+  });
+  addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' })
+      .then(function (r) { r.update().catch(function () { }); })
+      .catch(function () { });
+  });
+})();
+</script>
 </body>
 </html>
