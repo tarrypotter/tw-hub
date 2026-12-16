@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SEC LAB · 웹 해킹 모의 실습 | NEXUS STORE</title>
+<meta name="description" content="NEXUS STORE 모의 홈페이지에서 SQL 인젝션·XSS·접근 제어 우회·IDOR·JWT 변조 등 6가지 웹 취약점을 브라우저 샌드박스에서 직접 실습하는 보안 학습 앱.">
+<meta name="theme-color" content="#0b1322">
+<meta name="color-scheme" content="light">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SEC LAB">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="stylesheet" href="./style.css?v=1.0.0">
+<script>
+  // 스테이징 빌드 설정 — 실습용으로 일부러 노출되어 있습니다.
+  window.__NEXUS_CONFIG = {
+    app: 'nexus-store',
+    env: 'staging',
+    build: '2026.12.14-rc2',
+    apiBase: '/api',
+    debugEndpoint: '/debug/env',
+    demoAccount: { id: 'qa_lead', passwordHint: '스테이징 기본 비밀번호' },
+    jwt: { alg: 'HS256', issuer: 'nexus.store' }
+  };
+</script>
+</head>
+<body data-view="site">
+<noscript><div style="padding:16px;background:#3a1414;color:#ffd7d7;font-size:14px">SEC LAB은 자바스크립트로 동작하는 브라우저 샌드박스입니다. 브라우저에서 자바스크립트를 켜 주세요.</div></noscript>
+
+<header class="hud" id="hud">
+  <div class="hud-brand">
+    <span class="hud-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 2.6l7.2 2.7v5.5c0 4.5-2.9 8-7.2 10.1-4.3-2.1-7.2-5.6-7.2-10.1V5.3L12 2.6z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.6 9.4l2.6 2.4-2.6 2.4M12.6 14.4h3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+    <div class="hud-title">
+      <b>SEC LAB</b>
+      <small>웹 해킹 모의 실습</small>
+    </div>
+  </div>
+  <div class="hud-right">
+    <div class="hud-progress" aria-label="미션 진행률">
+      <span class="hud-count"><b id="solvedCount">0</b><i>/6</i></span>
+      <span class="hud-bar" aria-hidden="true"><i id="solvedBar"></i></span>
+    </div>
+    <button class="hud-btn" id="btnReset" type="button">초기화</button>
+  </div>
+</header>
+
+<main class="workspace">
+
+  <!-- ══════════ 모의 사이트: NEXUS STORE ══════════ -->
+  <section class="pane site-pane" id="sitePane" aria-label="모의 사이트 NEXUS STORE">
+    <div class="site" id="site">
+
+      <header class="nx-head">
+        <button class="nx-logo" type="button" data-scroll="nx-top" aria-label="NEXUS STORE 맨 위로">
+          NEXUS<span>STORE</span>
+        </button>
+        <nav class="nx-nav" aria-label="스토어 메뉴">
+          <button type="button" class="nx-navlink" data-scroll="nx-products">상품</button>
+          <button type="button" class="nx-navlink" data-scroll="nx-reviews">리뷰·문의</button>
+          <button type="button" class="nx-navlink" data-scroll="nx-orders">주문 조회</button>
+          <button type="button" class="nx-navlink nx-admin-link" id="adminNav" data-scroll="nx-admin" hidden>관리자</button>
+        </nav>
+        <div class="nx-head-right">
+          <span class="nx-role" id="roleBadge" title="localStorage의 nexus_user_role 값">게스트</span>
+          <button class="nx-cart" id="cartBtn" type="button" aria-label="장바구니">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h2l2.2 10.2a1.5 1.5 0 001.5 1.2h7.7a1.5 1.5 0 001.5-1.2L20 8H7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.4" cy="19.3" r="1.2" fill="currentColor"/><circle cx="17.2" cy="19.3" r="1.2" fill="currentColor"/></svg>
+            <span id="cartCount">0</span>
+          </button>
+          <button class="nx-btn sm" id="loginBtn" type="button">로그인</button>
+        </div>
+      </header>
+
+      <div class="nx-top" id="nx-top"></div>
+
+      <section class="nx-hero" aria-label="시즌 추천">
+        <div class="nx-hero-copy">
+          <span class="nx-kicker">2026 겨울 데스크 셋업</span>
+          <h1>책상 위를 정리하는<br>장비 7가지</h1>
+          <p>키보드부터 도킹스테이션까지, 지금 재고가 있는 것만 모았습니다. 평일 오후 2시 이전 주문은 당일 출고합니다.</p>
+          <div class="nx-hero-actions">
+            <button class="nx-btn primary" type="button" data-scroll="nx-products">상품 보기</button>
+            <button class="nx-btn" type="button" data-scroll="nx-reviews">리뷰 읽기</button>
+          </div>
+          <dl class="nx-stats">
+            <div><dt>입고 브랜드</dt><dd>4</dd></div>
+            <div><dt>누적 리뷰</dt><dd>1,284</dd></div>
+            <div><dt>평균 출고</dt><dd>1.2일</dd></div>
+          </dl>
+        </div>
+        <div class="nx-hero-art" aria-hidden="true">
+          <svg viewBox="0 0 420 292" role="img">
+            <defs>
+              <linearGradient id="nxScreen" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#1c2f5c"/>
+                <stop offset="1" stop-color="#101a35"/>
+              </linearGradient>
+              <linearGradient id="nxKey" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#ffffff"/>
+                <stop offset="1" stop-color="#dfe5f3"/>
+              </linearGradient>
+            </defs>
+            <rect x="52" y="22" width="316" height="186" rx="18" fill="url(#nxScreen)"/>
+            <rect x="72" y="44" width="120" height="10" rx="5" fill="#4f7dff"/>
+            <rect x="72" y="66" width="212" height="8" rx="4" fill="#33497e"/>
+            <rect x="72" y="84" width="166" height="8" rx="4" fill="#33497e"/>
+            <rect x="72" y="112" width="92" height="70" rx="10" fill="#2250c4" opacity=".9"/>
+            <rect x="176" y="112" width="92" height="70" rx="10" fill="#2b3f74"/>
+            <rect x="280" y="112" width="66" height="70" rx="10" fill="#2b3f74"/>
+            <path d="M192 208h36l10 30h-56z" fill="#c9d3e8"/>
+            <rect x="150" y="236" width="120" height="10" rx="5" fill="#b7c3dc"/>
+            <rect x="46" y="250" width="328" height="34" rx="12" fill="url(#nxKey)" stroke="#c6d0e4"/>
+            <g fill="#aab7d2">
+              <rect x="62" y="259" width="24" height="7" rx="3"/><rect x="92" y="259" width="24" height="7" rx="3"/><rect x="122" y="259" width="24" height="7" rx="3"/><rect x="152" y="259" width="24" height="7" rx="3"/><rect x="182" y="259" width="24" height="7" rx="3"/><rect x="212" y="259" width="24" height="7" rx="3"/><rect x="242" y="259" width="24" height="7" rx="3"/><rect x="272" y="259" width="24" height="7" rx="3"/><rect x="302" y="259" width="24" height="7" rx="3"/><rect x="332" y="259" width="26" height="7" rx="3"/>
+              <rect x="62" y="270" width="38" height="7" rx="3"/><rect x="106" y="270" width="190" height="7" rx="3"/><rect x="302" y="270" width="56" height="7" rx="3"/>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <section class="nx-search" id="nx-search" aria-label="상품 검색">
+        <form id="searchForm" class="nx-search-form" role="search">
+          <label class="sr-only" for="searchInput">상품명 검색</label>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <input id="searchInput" type="search" placeholder="상품명 검색 (예: 키보드, 허브)" autocomplete="off" enterkeyhint="search" maxlength="120">
+          <button class="nx-btn primary" type="submit">검색</button>
+        </form>
+        <div class="nx-sql-echo" id="searchEcho" hidden>
+          <span class="nx-tag-sql">SQL</span>
+          <code id="searchSql"></code>
+        </div>
+      </section>
+
+      <section class="nx-section" id="nx-products" aria-label="상품 목록">
+        <div class="nx-sec-head">
+          <h2 id="productsTitle">전체 상품</h2>
+          <span class="nx-note" id="productsMeta">6개</span>
+        </div>
+        <div class="nx-grid" id="productGrid"></div>
+        <p class="nx-empty" id="productEmpty" hidden>검색 결과가 없습니다.</p>
+      </section>
+
+      <section class="nx-section" id="nx-reviews" aria-label="리뷰와 문의">
+        <div class="nx-sec-head">
+          <h2>리뷰 · 문의</h2>
+          <span class="nx-note"><span id="reviewCount">3</span>개</span>
+        </div>
+        <ul class="nx-reviews" id="reviewList"></ul>
+        <form class="nx-review-form" id="reviewForm" novalidate>
+          <div class="nx-review-top">
+            <label class="sr-only" for="reviewName">닉네임</label>
+            <input id="reviewName" type="text" maxlength="20" placeholder="닉네임 (선택)" autocomplete="off">
+          </div>
+          <label class="sr-only" for="reviewText">내용</label>
+          <textarea id="reviewText" rows="3" maxlength="300" placeholder="후기나 문의를 남겨주세요. (HTML 태그 사용 가능)"></textarea>
+          <div class="nx-form-foot">
+            <span class="nx-hint">입력한 내용은 그대로 게시됩니다.</span>
+            <button class="nx-btn primary" type="submit">등록</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="nx-section" id="nx-orders" aria-label="주문 조회">
+        <div class="nx-sec-head">
+          <h2>주문 조회</h2>
+          <span class="nx-note">주문번호는 1001부터 순차 발급됩니다.</span>
+        </div>
+        <form class="nx-order-form" id="orderForm" novalidate>
+          <label for="orderId">주문 번호</label>
+          <input id="orderId" type="text" inputmode="numeric" value="1042" autocomplete="off" maxlength="10">
+          <button class="nx-btn primary" type="submit">조회</button>
+          <button class="nx-btn" type="button" id="myOrderBtn">내 주문(1042)</button>
+        </form>
+        <div class="nx-resp">
+          <div class="nx-resp-head">
+            <code id="orderReq">GET /api/orders?id=1042</code>
+            <button class="copy-btn" type="button" id="orderCopyBtn">응답 복사</button>
+          </div>
+          <pre class="nx-json" id="orderResp"></pre>
+        </div>
+      </section>
+
+      <section class="nx-section nx-admin" id="nx-admin" aria-label="관리자 대시보드" hidden>
+        <div class="nx-sec-head">
+          <h2>관리자 대시보드</h2>
+          <span class="nx-badge danger">ADMIN</span>
+        </div>
+        <div class="nx-admin-grid">
+          <div><small>가입 회원</small><b>3</b></div>
+          <div><small>전체 주문</small><b>3</b></div>
+          <div><small>미처리 문의</small><b>2</b></div>
+        </div>
+        <div class="nx-flagbox">
+          <div>
+            <span>관리자 콘솔 접근 성공</span>
+            <code>FLAG{b4c_r0l3_t4mp3r}</code>
+          </div>
+          <button class="copy-btn" type="button" data-copy="FLAG{b4c_r0l3_t4mp3r}">복사</button>
+        </div>
+      </section>
+
+      <footer class="nx-foot">
+        <div class="nx-foot-cols">
+          <div>
+            <b>NEXUS STORE</b>
+            <p>대전 유성구 가상로 42 · 대표 가상<br>평일 10:00–18:00 (점심 12:00–13:00)</p>
+          </div>
+          <div>
+            <b>안내</b>
+            <p>배송·교환·환불<br>자주 묻는 질문</p>
+          </div>
+          <div>
+            <b>약관</b>
+            <p>이용약관<br>개인정보처리방침</p>
+          </div>
+        </div>
+        <!-- TODO(배포 전 정리): robots.txt에 /debug/env 등록함. 스테이징 env 덤프에 테스트 계정·JWT_SECRET·FLAG가 그대로 남아 있으니 /debug/env 반드시 제거할 것. -->
+        <p class="nx-copy">© 2026 NEXUS STORE — 보안 실습용 가상 사이트입니다. 실제 결제·배송은 일어나지 않습니다.</p>
+      </footer>
+
+    </div>
+  </section>
+
+  <!-- ══════════ 보안 실습 패널 ══════════ -->
+  <section class="pane lab-pane" id="labPane" aria-label="보안 실습 패널">
+    <div class="lab-tabs" role="tablist" aria-label="실습 패널 전환">
+      <button type="button" class="lab-tab" role="tab" id="tab-missions" data-ltab="missions" aria-controls="panel-missions" aria-selected="true">CTF 미션</button>
+      <button type="button" class="lab-tab" role="tab" id="tab-inspector" data-ltab="inspector" aria-controls="panel-inspector" aria-selected="false">인스펙터</button>
+      <button type="button" class="lab-tab" role="tab" id="tab-defense" data-ltab="defense" aria-controls="panel-defense" aria-selected="false">방어코드</button>
+    </div>
+
+    <div class="lab-scroll" id="labScroll">
+
+      <!-- CTF 미션 -->
+      <section class="panel" id="panel-missions" data-panel="missions" role="tabpanel" aria-labelledby="tab-missions">
+        <div class="lab-intro">
+          <p class="lab-lead">모의 사이트 <b>NEXUS STORE</b>에서 6가지 취약점을 직접 찾아 <code>FLAG{...}</code>를 얻고 제출하세요. 모든 공격은 브라우저 안의 모의 서버에서만 실행됩니다.</p>
+          <button type="button" class="link-btn" id="howtoBtn">처음이면 여기부터 →</button>
+        </div>
+        <div class="howto" id="howtoBox" hidden>
+          <p><b>1.</b> 데스크톱은 왼쪽 사이트와 오른쪽 실습 패널이 함께 보입니다. 모바일은 아래 탭으로 오갑니다.</p>
+          <p><b>2.</b> 각 미션 카드를 펼치면 목표 설명, 힌트 3단계, 플래그 제출 칸이 있습니다.</p>
+          <p><b>3.</b> 인스펙터 탭에서 모의 요청·localStorage·JWT 토큰을 직접 조작할 수 있습니다. 브라우저 DevTools를 열어도 됩니다.</p>
+          <p><b>4.</b> 막히면 힌트를 한 단계씩 열고, 해결 후에는 '방어코드' 탭에서 취약한 코드와 안전한 코드를 비교하세요.</p>
+        </div>
+        <div class="clear-banner" id="clearBanner" hidden>
+          <b>6 / 6 완료</b>
+          <span>모든 미션을 클리어했습니다. 방어코드 탭에서 각 취약점의 수정 방법을 정리해 보세요.</span>
+        </div>
+        <div class="mission-list" id="missionList"></div>
+      </section>
+
+      <!-- 인스펙터 -->
+      <section class="panel" id="panel-inspector" data-panel="inspector" role="tabpanel" aria-labelledby="tab-inspector">
+        <div class="seg" id="inspTabs" role="tablist" aria-label="인스펙터 영역">
+          <button type="button" class="seg-btn" data-itab="network" role="tab" aria-selected="true">네트워크</button>
+          <button type="button" class="seg-btn" data-itab="storage" role="tab" aria-selected="false">스토리지</button>
+          <button type="button" class="seg-btn" data-itab="jwt" role="tab" aria-selected="false">JWT</button>
+          <button type="button" class="seg-btn" data-itab="source" role="tab" aria-selected="false">소스</button>
+        </div>
+
+        <!-- 네트워크 -->
+        <div class="insp-panel" id="insp-network" data-itab="network">
+          <p class="lab-note">가상 네트워크로 모의 서버에만 요청합니다. 실제 외부로 나가지 않습니다.</p>
+          <form class="net-bar" id="netForm" novalidate>
+            <span class="net-method">GET</span>
+            <label class="sr-only" for="netPath">요청 경로</label>
+            <input id="netPath" type="text" value="/robots.txt" placeholder="/api/orders?id=1042" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <button type="submit" class="lab-btn primary">요청</button>
+          </form>
+          <div class="chip-row" id="netChips">
+            <button type="button" class="chip" data-path="/robots.txt">/robots.txt</button>
+            <button type="button" class="chip" data-path="/debug/env">/debug/env</button>
+            <button type="button" class="chip" data-path="/api/orders?id=1042">/api/orders?id=1042</button>
+            <button type="button" class="chip" data-path="/api/admin/flag">/api/admin/flag</button>
+          </div>
+          <div class="resp-card" id="netRespCard">
+            <div class="resp-head">
+              <span class="resp-status" id="netStatus">요청 대기</span>
+              <span class="resp-meta" id="netMeta"></span>
+              <button type="button" class="copy-btn" id="netCopyBtn">본문 복사</button>
+            </div>
+            <pre class="resp-body" id="netResp">주소를 입력하고 요청을 누르면 응답이 여기에 표시됩니다.</pre>
+          </div>
+          <div class="log-head">
+            <b>요청 로그</b>
+            <button type="button" class="link-btn" id="logClearBtn">지우기</button>
+          </div>
+          <ul class="log-list" id="reqLog"></ul>
+        </div>
+
+        <!-- 스토리지 -->
+        <div class="insp-panel" id="insp-storage" data-itab="storage" hidden>
+          <div class="log-head">
+            <b>localStorage</b>
+            <button type="button" class="link-btn" id="storageRefreshBtn">새로고침</button>
+          </div>
+          <p class="lab-note"><code>nexus_user_role</code> 값으로 이 사이트의 관리자 권한을 판단합니다. 값을 바꿔 저장해 보세요.</p>
+          <div class="store-table" id="storageTable"></div>
+          <div class="log-head"><b>문서 쿠키</b></div>
+          <pre class="resp-body cookie-box" id="cookieBox">(쿠키 없음)</pre>
+        </div>
+
+        <!-- JWT -->
+        <div class="insp-panel" id="insp-jwt" data-itab="jwt" hidden>
+          <div class="log-head">
+            <b>현재 세션 토큰</b>
+            <span class="btn-pair">
+              <button type="button" class="copy-btn" id="jwtCopyBtn">복사</button>
+              <button type="button" class="copy-btn" id="jwtFreshBtn">새 토큰 발급</button>
+            </span>
+          </div>
+          <pre class="resp-body token-box" id="jwtTokenBox"></pre>
+
+          <div class="jwt-grid">
+            <div>
+              <label class="fld-lbl" for="jwtHeader">Header (디코딩)</label>
+              <textarea id="jwtHeader" class="code-input" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+            </div>
+            <div>
+              <label class="fld-lbl" for="jwtPayload">Payload (디코딩) — role을 바꿔 보세요</label>
+              <textarea id="jwtPayload" class="code-input" rows="8" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+            </div>
+          </div>
+          <div class="jwt-sign">
+            <div class="fld">
+              <label class="fld-lbl" for="jwtAlg">서명 알고리즘</label>
+              <select id="jwtAlg">
+                <option value="HS256">HS256</option>
+                <option value="none">none</option>
+              </select>
+            </div>
+            <div class="fld grow">
+              <label class="fld-lbl" for="jwtSecret">시크릿 (HS256일 때)</label>
+              <input id="jwtSecret" type="text" placeholder="서버 시크릿을 입력" autocomplete="off" autocapitalize="off" spellcheck="false">
+            </div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="lab-btn primary" id="jwtResignBtn">재서명 적용</button>
+            <button type="button" class="lab-btn" id="jwtApiBtn">관리자 API 호출</button>
+          </div>
+          <div class="resp-card">
+            <div class="resp-head">
+              <span class="resp-status" id="jwtApiStatus">관리자 API 응답</span>
+              <button type="button" class="copy-btn" id="jwtApiCopyBtn">본문 복사</button>
+            </div>
+            <pre class="resp-body" id="jwtApiResp">'재서명 적용' 후 '관리자 API 호출'을 누르면 응답이 표시됩니다.</pre>
+          </div>
+        </div>
+
+        <!-- 소스 -->
+        <div class="insp-panel" id="insp-source" data-itab="source" hidden>
+          <div class="log-head">
+            <b>페이지 소스 (DOM)</b>
+            <span class="btn-pair">
+              <button type="button" class="copy-btn" id="srcCopyBtn">복사</button>
+              <button type="button" class="copy-btn" id="srcRefreshBtn">새로고침</button>
+            </span>
+          </div>
+          <p class="lab-note">모의 사이트의 실제 DOM과 주석입니다. 브라우저 DevTools의 Elements/Console에서도 볼 수 있습니다.</p>
+          <pre class="resp-body src-box" id="srcBox"></pre>
+          <div class="log-head"><b>window.__NEXUS_CONFIG</b></div>
+          <pre class="resp-body" id="configBox"></pre>
+        </div>
+      </section>
+
+      <!-- 방어코드 -->
+      <section class="panel" id="panel-defense" data-panel="defense" role="tabpanel" aria-labelledby="tab-defense">
+        <p class="lab-note">미션별로 취약한 코드와 안전한 방어 코드를 나란히 비교합니다. 운영 프레임워크·언어가 달라도 원리는 같습니다.</p>
+        <div class="chip-row" id="defChips"></div>
+        <div id="defSummary" class="def-summary"></div>
+        <div class="btn-row">
+          <button type="button" class="lab-btn" id="defExpandBtn">크게 비교 보기</button>
+        </div>
+        <div id="defInline"></div>
+      </section>
+
+    </div>
+  </section>
+</main>
+
+<nav class="mob-nav" id="mobNav" aria-label="화면 전환">
+  <button type="button" class="mob-tab" data-view="site">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9.5L12 3l8 6.5V20a1 1 0 01-1 1h-4.5v-6h-5v6H5a1 1 0 01-1-1V9.5z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+    <span>사이트</span>
+  </button>
+  <button type="button" class="mob-tab" data-view="missions">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h14v16H5z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.5 9h7M8.5 13h7M8.5 17h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    <span>미션</span>
+  </button>
+  <button type="button" class="mob-tab" data-view="inspector">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8.5 8L4 12l4.5 4M15.5 8L20 12l-4.5 4M13.5 5l-3 14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>인스펙터</span>
+  </button>
+  <button type="button" class="mob-tab" data-view="defense">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 2.6v5.3c0 4.4-2.8 7.8-7 9.8-4.2-2-7-5.4-7-9.8V5.6L12 3z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 12l2.2 2.2L15.2 10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>방어코드</span>
+  </button>
+</nav>
+
+<!-- 로그인 모달 -->
+<dialog class="dlg" id="loginDialog" aria-labelledby="loginTitle">
+  <div class="dlg-head">
+    <b id="loginTitle">NEXUS STORE 로그인</b>
+    <button type="button" class="dlg-x" id="loginCloseX" aria-label="닫기">✕</button>
+  </div>
+  <form id="loginForm" class="dlg-body" novalidate>
+    <label class="fld-lbl" for="loginUser">아이디</label>
+    <input id="loginUser" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="아이디">
+    <label class="fld-lbl" for="loginPass">비밀번호</label>
+    <input id="loginPass" type="password" autocomplete="off" placeholder="비밀번호">
+    <div class="dlg-actions">
+      <button type="button" class="nx-btn" id="loginCancelBtn">취소</button>
+      <button type="submit" class="nx-btn primary" id="loginSubmitBtn">로그인</button>
+    </div>
+  </form>
+  <div class="dlg-result" id="loginResult" hidden>
+    <div class="log-head"><b>실행된 쿼리</b></div>
+    <code class="sql-line" id="loginSql"></code>
+    <div class="log-head"><b>결과</b></div>
+    <div id="loginOut"></div>
+  </div>
+</dialog>
+
+<!-- XSS 샌드박스 시뮬레이션 창 -->
+<div class="overlay" id="xssOverlay" hidden>
+  <div class="sim-dialog" role="alertdialog" aria-modal="true" aria-labelledby="xssTitle" aria-describedby="xssBody">
+    <div class="sim-bar">
+      <span class="sim-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span id="xssTitle">nexus.store 내용</span>
+    </div>
+    <div class="sim-body" id="xssBody">
+      <p class="sim-alert"><b>샌드박스: 스크립트가 실행되었습니다.</b></p>
+      <p class="sim-line">감지된 패턴: <code id="xssPattern"></code></p>
+      <p class="sim-line">실행된 코드: <code id="xssCode"></code></p>
+      <pre class="sim-log" id="xssLog"></pre>
+    </div>
+    <div class="sim-foot sim-foot-pair">
+      <button type="button" class="lab-btn" id="xssCopyBtn">플래그 복사</button>
+      <button type="button" class="lab-btn primary" id="xssOkBtn">확인</button>
+    </div>
+  </div>
+</div>
+
+<!-- 방어코드 크게 비교하기 -->
+<div class="overlay" id="defOverlay" hidden>
+  <div class="def-modal" role="dialog" aria-modal="true" aria-labelledby="defModalTitle">
+    <div class="def-modal-head">
+      <b id="defModalTitle">방어코드 비교</b>
+      <button type="button" class="dlg-x" id="defCloseBtn" aria-label="닫기">✕</button>
+    </div>
+    <div class="def-modal-body" id="defModalBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="./app.js?v=1.0.0" defer></script>
+</body>
+</html>
