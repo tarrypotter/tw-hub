@@ -957,7 +957,7 @@
     markSolved(id, xp) {
       if (R2.hack.has(id)) return false;
       R2.hack.add(id); saveR();
-      award(xp || 90, '모의 침투 성공');
+      award(xp || 90, null);
       checkBadges(); refreshChrome();
       if (view === 'home') renderHome();
       return true;
