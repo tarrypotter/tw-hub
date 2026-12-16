@@ -5,8 +5,7 @@
 6가지 웹 취약점을 직접 공격해 보는 보안 학습 사이트입니다.
 
 - 라이브: https://tarrypotter.github.io/tw-hub/sec-lab/
-- 원본: Claude Artifact `FLAGYARD 보안 연습장` (사용자 제공 ZIP `FLAGYARD-b067884f…`)
-  - 원본의 HTML/CSS/JS·디자인·기능을 그대로 쓰고, 브랜드 표기만 `SHIELD LAB`으로 바꿨습니다.
+- 기반: 사용자가 직접 받아서 준 원본 보안 연습장 코드(ZIP)의 HTML/CSS/JS·디자인·기능을 그대로 살리고, 브랜드 표기만 `SHIELD LAB`으로 바꿨습니다.
 - 추가한 것: **모의 해킹** 탭(`hacklab.js`, `hack.css`) 과 PWA(`manifest.webmanifest`, `sw.js`, `icons/`)
 
 ## 파일
