@@ -50,6 +50,16 @@
       "name": "서재",
       "short_name": "서재",
       "url": "./#learn"
+    },
+    {
+      "name": "카드 복습",
+      "short_name": "카드",
+      "url": "./#cards"
+    },
+    {
+      "name": "설정",
+      "short_name": "설정",
+      "url": "./#settings"
     }
   ]
 }

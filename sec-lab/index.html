@@ -7,6 +7,7 @@
 <meta name="description" content="정보보호학과 커리큘럼 순서로 전공 기초부터 고급까지 6권의 전자책, 61개 챕터의 보안 이론을 담은 학습 사이트입니다. 책장을 넘기듯 카드 페이지로 챕터를 읽고, 퀴즈로 확인하고, 용어 플래시카드로 복습하고, 브라우저 안 모의 서버(NEXUS STORE)에서 6가지 웹 취약점을 직접 공격해 봅니다.">
 <meta name="theme-color" content="#13292e">
 <meta name="color-scheme" content="light dark">
+<script>/* 저장된 테마를 첫 페인트 전에 적용(깜빡임 방지) */try{var __t=localStorage.getItem('sl-theme');if(__t)__t=JSON.parse(__t);if(__t==='light'||__t==='dark')document.documentElement.dataset.theme=__t}catch(e){}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -16,7 +17,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-<link rel="stylesheet" href="./hack.css?v=3.1.2">
+<link rel="stylesheet" href="./hack.css?v=3.2.0">
 <style>
 /* 앱처럼 · 확대(핀치·더블탭·iOS 제스처) 고정 */
 html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -81,7 +82,7 @@ button{font-family:inherit;color:inherit}
  <div class="wrap">
   <button class="hback" id="backBtn" type="button" aria-label="뒤로 가기" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
   <a class="logo" href="#home" aria-label="SHIELD LAB 홈"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#e5322d"/><path d="M10 23V7m0 1h10l-2.5 4L20 16H10" stroke="#fff" stroke-width="2.4" fill="none" stroke-linejoin="round"/></svg>SHIELD LAB</a>
-  <nav class="tnav" aria-label="주 메뉴"><a href="#home" data-nav="home">홈</a><a href="#learn" data-nav="learn">서재</a><a href="#cards" data-nav="cards">카드 복습</a><a href="#practice" data-nav="practice">실습</a><a href="#hack" data-nav="hack">모의 해킹</a><a href="#rank" data-nav="rank">랭킹</a></nav>
+  <nav class="tnav" aria-label="주 메뉴"><a href="#home" data-nav="home">홈</a><a href="#learn" data-nav="learn">서재</a><a href="#practice" data-nav="practice">실습</a><a href="#rank" data-nav="rank">랭킹</a><a href="#settings" data-nav="settings">설정</a></nav>
   <button class="sbtn" id="openCmd" aria-label="챕터와 문제 검색"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>챕터·용어·문제 검색</span><kbd>Ctrl K</kbd></button>
   <a class="xpill" href="#badges" title="레벨과 배지"><span id="xLv">Lv.1</span><div class="bar"><i id="xBar" style="width:0"></i></div><small id="xXp">0 XP</small></a>
  </div>
@@ -269,8 +270,19 @@ body.reading .tabbar,body.reading footer{display:none}
 .ftools{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
 .ftools button{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14px;cursor:pointer}
 </style>
+<!-- 실습 허브 세그먼트 (카드 복습 · 실습 문제 · 모의 해킹) -->
+<style>
+.labseg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;max-width:560px;margin:22px 0 0;padding:4px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.labseg button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 10px;border:0;border-radius:10px;background:none;color:var(--mute);font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
+.labseg button:hover{color:var(--ink)}
+.labseg button[aria-pressed=true]{background:var(--deep);color:#eef3f3;box-shadow:0 6px 16px -10px #0009}
+.labseg em{font-style:normal;font-family:"JetBrains Mono",monospace;font-size:12px;opacity:.85}
+.labseg+.phead{padding-top:22px}
+@media(max-width:600px){.labseg{max-width:none;margin:16px 0 0}.labseg button{font-size:13px;padding:0 6px}}
+</style>
 <section data-view="cards">
  <div class="wrap">
+  <div class="labseg" data-seg="cards"></div>
   <div class="phead"><h1>카드 복습</h1><p class="lead">챕터에 나온 용어 카드예요. 눌러서 뒤집고, 아는 카드는 "알아요"로 덱에서 빼세요. 모르는 카드는 뒤로 돌아와 다시 나와요.</p></div>
   <div class="deckbar"><div class="scroll" id="deckChips" role="group" aria-label="책 고르기"></div><label style="display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600;min-height:44px"><input type="checkbox" id="onlyNew" checked style="width:20px;height:20px"> 아는 카드 빼기</label></div>
   <div class="fstage" id="fstage"></div>
@@ -389,6 +401,7 @@ body.reading #toast{bottom:calc(96px + var(--safe-bottom))}
 </style>
 <section data-view="practice">
  <div class="wrap">
+  <div class="labseg" data-seg="practice"></div>
   <div class="phead"><h1>실습 문제</h1><p class="lead">문제를 열고 직접 공격해서 플래그를 찾아 제출하세요. 막히면 관련 챕터를 먼저 읽어 보세요.</p></div>
   <div class="tools">
    <input id="q" type="search" placeholder="문제 이름이나 키워드" aria-label="문제 검색">
@@ -403,7 +416,7 @@ body.reading #toast{bottom:calc(96px + var(--safe-bottom))}
 
 
 <!-- MOCK HACKING -->
-<section data-view="hack"><div class="wrap" id="vHack" style="padding-top:24px;padding-bottom:64px"></div></section>
+<section data-view="hack"><div class="wrap" style="padding-top:0"><div class="labseg" data-seg="hack"></div><div id="vHack" style="padding-top:22px;padding-bottom:64px"></div></div></section>
 
 <!-- RANK -->
 <style>
@@ -429,6 +442,46 @@ body.reading #toast{bottom:calc(96px + var(--safe-bottom))}
  </div>
 </section>
 
+<!-- SETTINGS -->
+<style>
+.set{display:grid;gap:16px;max-width:860px;padding-bottom:64px}
+.setcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.setcard>h2{font-size:19px;margin:0 0 4px}
+.setcard>p{margin:0 0 12px;color:var(--mute);font-size:14px}
+.srow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.srow:first-of-type{border-top:0;padding-top:4px}
+.srow .lb{font-weight:600;font-size:15px;line-height:1.35}
+.srow .lb small{display:block;font-weight:400;color:var(--mute);font-size:13px;margin-top:3px}
+.sseg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg);flex:none}
+.sseg button{min-height:40px;padding:0 16px;border:0;background:none;font-weight:600;font-size:14px;cursor:pointer;color:var(--mute)}
+.sseg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.sseg button+button{border-left:1px solid var(--line)}
+.sw{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-size:14px;font-weight:600;color:var(--mute)}
+.sw input{position:absolute;opacity:0;width:1px;height:1px}
+.sw .tr{width:52px;height:30px;border-radius:999px;background:var(--line);position:relative;transition:.2s;flex:none}
+.sw .tr::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:.2s}
+.sw input:checked+.tr{background:var(--teal)}
+.sw input:checked+.tr::after{transform:translateX(22px)}
+.sw input:focus-visible+.tr{outline:3px solid var(--acc);outline-offset:2px}
+.fsrow{display:flex;align-items:center;gap:8px;flex:none}
+.fsrow output{min-width:56px;text-align:center;font-weight:700;font-family:"JetBrains Mono",monospace}
+.fsrow button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:700;font-size:16px;cursor:pointer}
+.fsrow button:disabled{opacity:.4;cursor:default}
+.fsprev{border:1px dashed var(--line);border-radius:10px;padding:12px 14px;margin-top:10px;font-size:var(--fs);line-height:1.65;background:var(--bg)}
+.setbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.danger{color:var(--acc);border-color:var(--acc)}
+.ver{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:15px}
+.setnote{font-size:13px;color:var(--mute);margin-top:10px;min-height:18px}
+.setme{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:6px}
+.setme div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}
+.setme b{display:block;font-size:20px;line-height:1.2}.setme span{font-size:13px;color:var(--mute)}
+@media(max-width:600px){.setme{grid-template-columns:repeat(2,minmax(0,1fr))}.setcard{padding:16px 16px 18px}.sseg button{padding:0 12px}}
+</style>
+<section data-view="settings"><div class="wrap">
+ <div class="phead"><h1>설정</h1><p class="lead">화면과 책 읽는 방식을 내게 맞추고, 이 브라우저에 쌓인 기록을 관리해요.</p></div>
+ <div class="set" id="setRoot"></div>
+</div></section>
+
 </main>
 
 <style>
@@ -437,19 +490,18 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
 .tabbar{display:none}
 @media(max-width:900px){
  footer{padding-bottom:calc(110px + var(--safe-bottom))}
- .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);padding:4px 4px calc(4px + var(--safe-bottom))}
+ .tabbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);padding:4px 4px calc(4px + var(--safe-bottom))}
  .tabbar a,.tabbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;font-size:12px;font-weight:600;color:var(--mute);text-decoration:none;background:none;border:0;cursor:pointer}
  .tabbar .on{color:var(--acc)}
- [data-view=learn],[data-view=cards],[data-view=practice],[data-view=rank],[data-view=home]{padding-bottom:8px}
+ [data-view=learn],[data-view=cards],[data-view=practice],[data-view=rank],[data-view=home],[data-view=settings],[data-view=hack]{padding-bottom:8px}
 }
 </style>
 <footer><div class="wrap"><b style="color:#eef3f3">SHIELD LAB</b><span>교육용 보안 학습 사이트 · 배운 기술은 허가된 곳에서만</span></div></footer>
 <nav class="tabbar" aria-label="하단 메뉴">
  <a href="#home" data-nav="home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg>홈</a>
  <a href="#learn" data-nav="learn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h4v16H4zM10 4h4v16h-4zM16 5l3.5-1 2 15.5-3.5 1z"/></svg>서재</a>
- <a href="#cards" data-nav="cards"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 6V4h14v14h-4"/></svg>카드</a>
- <a href="#practice" data-nav="practice"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 21V4m0 1h11l-3 4 3 4H6"/></svg>실습</a>
- <a href="#hack" data-nav="hack"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l5.5-5.5M14.5 6.5L20 12"/><circle cx="17.5" cy="5.5" r="2.2"/><path d="M3.5 20.5l3.2-3.2M9 12.5l2.5 2.5"/></svg>모의해킹</a>
+ <a href="#practice" data-nav="practice"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4m0 1h11l-3 4 3 4H6"/></svg>실습</a>
+ <a href="#settings" data-nav="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.9.3l-.1.1A2 2 0 114 17l.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1A1.7 1.7 0 004.6 9a1.7 1.7 0 00-.3-1.9L4.2 7A2 2 0 117 4.2l.1.1a1.7 1.7 0 001.9.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.9-.3l.1-.1A2 2 0 1120 7l-.1.1a1.7 1.7 0 00-.3 1.9V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>설정</a>
 </nav>
 
 <!-- COMMAND PALETTE -->
@@ -528,9 +580,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
 <div id="toast" role="status" aria-live="polite"></div>
 
 
-<script src="lessons.js?v=3.1.2"></script>
-<script src="challenges.js?v=3.1.2"></script>
-<script src="hacklab.js?v=3.1.2"></script>
+<script src="lessons.js?v=3.2.0"></script>
+<script src="challenges.js?v=3.2.0"></script>
+<script src="hacklab.js?v=3.2.0"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -887,7 +939,7 @@ function search(q){
  const n=norm(q);
  const L=LESSONS.map(l=>{const hay=norm(l.t+' '+l.cat+' '+l.sum+' '+l.sec.map(s=>s[0]+' '+s[1]).join(' ')+' '+(l.terms||[]).map(t=>t.join(' ')).join(' '));let s=0;if(!n)s=1;else if(norm(l.t).includes(n))s=3;else if(hay.includes(n))s=1;return {k:'챕터',t:l.t,sub:(l.lv+1)+'권 '+LVN[l.lv]+' · '+l.cat,go:'#lesson-'+l.id,s}});
  const C=CH.map(c=>{const hay=norm(c.n+c.d+c.story+CNAME[c.c]);let s=0;if(!n)s=.5;else if(norm(c.n).includes(n))s=2.5;else if(hay.includes(n))s=1;return {k:'실습',t:c.n,sub:CNAME[c.c]+' · '+CLV[c.l],open:c.id,s}});
- const V=[['홈','#home'],['서재','#learn'],['카드 복습','#cards'],['실습 문제','#practice'],['모의 해킹','#hack'],['랭킹','#rank'],['기록과 배지','#badges'],...LVN.map((x,i)=>[(i+1)+'권 '+x,`#learn-${i}`])].map(([t,go])=>({k:'이동',t,sub:'',go,s:!n?0:norm(t).includes(n)?2:0}));
+ const V=[['홈','#home'],['서재','#learn'],['실습',"#practice"],['카드 복습','#cards'],['실습 문제','#practice'],['모의 해킹','#hack'],['랭킹','#rank'],['기록과 배지','#badges'],['설정','#settings'],...LVN.map((x,i)=>[(i+1)+'권 '+x,`#learn-${i}`])].map(([t,go])=>({k:'이동',t,sub:'',go,s:!n?0:norm(t).includes(n)?2:0}));
  return [...L,...C,...V].filter(r=>r.s>0).sort((a,b)=>b.s-a.s).slice(0,n?30:12);
 }
 function drawCmd(){
@@ -928,6 +980,92 @@ function renderBadges(){
  $('#certList').innerHTML=got.length?got.map(i=>`<button class="btn" type="button" data-cert="${i}">${i+1}권 ${BOOKS[i].n} 수료증</button>`).join(''):'<div class="empty" style="width:100%">책 한 권을 다 읽으면 수료증이 생겨요.</div>';
 }
 $('#certList').addEventListener('click',e=>{const c=e.target.closest('[data-cert]');if(c)showCert(+c.dataset.cert)});
+/* SETTINGS v3.2.0 */
+const APP_V='3.2.0';
+const curTheme=()=>{const t=ld('sl-theme','system');return t==='light'||t==='dark'?t:'system'};
+function applyTheme(t){
+ const r=document.documentElement;
+ if(t==='light'||t==='dark')r.dataset.theme=t;else r.removeAttribute('data-theme');
+ const m=document.querySelector('meta[name=theme-color]');
+ if(m)m.setAttribute('content',t==='light'?'#13292e':(t==='dark'||matchMedia('(prefers-color-scheme:dark)').matches)?'#0f1315':'#13292e');
+}
+function setTheme(t){sv('sl-theme',t);applyTheme(t);if(view==='settings')renderSettings();toast(t==='system'?'기기 설정(다크 모드)을 따라가요':t==='light'?'라이트 모드로 바꿨어요':'다크 모드로 바꿨어요')}
+try{matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{if(curTheme()==='system')applyTheme('system')})}catch(e){}
+applyTheme(curTheme());
+let resetArm=0,resetTimer=null;
+function renderSettings(){
+ const t=curTheme(),L=lvInfo(),bc=BADGES.filter(b=>R2.badges[b[0]]).length,cert=BOOKS.filter((b,i)=>R2.books.has(i)).length;
+ const seg=(opts,cur,attr)=>`<div class="sseg" role="group">${opts.map(([v,n])=>`<button type="button" ${attr}="${v}" aria-pressed="${cur===v}">${n}</button>`).join('')}</div>`;
+ $('#setRoot').innerHTML=`
+ <div class="setcard"><h2>화면</h2><p>테마를 바꿔요. 시스템을 고르면 기기의 다크 모드 설정을 따라가요.</p>
+  <div class="srow"><span class="lb">테마<small>${t==='system'?'지금은 기기 설정을 따라가는 중이에요':'직접 고른 테마로 고정했어요'}</small></span>${seg([['system','시스템'],['light','라이트'],['dark','다크']],t,'data-theme-s')}</div>
+ </div>
+ <div class="setcard"><h2>전자책 읽기</h2><p>책을 펼쳤을 때의 기본값이에요. 읽는 화면 위에서도 바로 바꿀 수 있어요.</p>
+  <div class="srow"><span class="lb">글자 크기<small>본문 ${fs}px · 15~24px</small></span><div class="fsrow"><button type="button" data-fs="-1" aria-label="글자 작게"${fs<=15?' disabled':''}>가−</button><output id="fsOut">${fs}px</output><button type="button" data-fs="1" aria-label="글자 크게"${fs>=24?' disabled':''}>가+</button></div></div>
+  <div class="srow" style="display:block;padding-top:2px"><div class="fsprev" aria-hidden="true">보안은 완벽한 제품이 아니라 끊임없이 관리하는 과정에 가까워요.</div></div>
+  <div class="srow"><span class="lb">책넘기기 효과음<small>책장을 넘길 때 바스락 소리를 내요</small></span><label class="sw"><input type="checkbox" id="sndToggle"${R2.snd?' checked':''}><span class="tr"></span><span>${R2.snd?'켜짐':'꺼짐'}</span></label></div>
+  <div class="srow"><span class="lb">기본 보기 모드<small>책은 좌우로 넘기고, 스크롤은 위아래로 읽어요</small></span>${seg([['book','책'],['list','스크롤']],rmode,'data-mode-s')}</div>
+ </div>
+ <div class="setcard"><h2>내 기록 · 랭킹</h2><p>경험치·배지·수료증은 이 브라우저에 저장돼요.</p>
+  <div class="setme"><div><b>Lv.${L.i+1}</b><span>${L.t}</span></div><div><b>${R2.xp.toLocaleString('ko-KR')}</b><span>XP</span></div><div><b>${bc} / ${BADGES.length}</b><span>배지</span></div><div><b>${cert} / ${BOOKS.length}</b><span>수료증</span></div></div>
+  <div class="setbtns" style="margin-top:14px"><a class="btn pri" href="#rank">랭킹 · 점수 보기</a><a class="btn" href="#badges">기록과 배지</a></div>
+ </div>
+ <div class="setcard"><h2>앱 정보 · 데이터 관리</h2><p>오프라인 캐시와 학습 기록을 관리해요.</p>
+  <div class="srow" style="padding-top:4px"><span class="lb">앱 버전<small>SHIELD LAB · PWA</small></span><span class="ver">v${APP_V}</span></div>
+  <div class="srow" style="padding-bottom:4px"><span class="lb">오프라인 캐시<small>새 버전이 나왔는지 서버에 확인하고 캐시를 갱신해요</small></span><button class="btn" type="button" id="cacheBtn">캐시 새로고침</button></div>
+  <div class="setnote" id="cacheNote" role="status" aria-live="polite"></div>
+  <div class="srow"><span class="lb">학습 · 모의해킹 기록 초기화<small>읽은 장·퀴즈·카드·플래그·XP가 모두 지워져요. 되돌릴 수 없어요</small></span><button class="btn danger" type="button" id="resetBtn">${resetArm?'정말 지울까요? 한 번 더':'기록 초기화'}</button></div>
+  <div class="setnote">${resetArm?'6초 안에 한 번 더 누르면 지워요.':'테마 설정은 그대로 두고 학습 기록만 지워요.'}</div>
+ </div>`;
+}
+function armReset(){
+ if(!resetArm){resetArm=1;renderSettings();clearTimeout(resetTimer);resetTimer=setTimeout(()=>{resetArm=0;if(view==='settings')renderSettings()},6000);return}
+ clearTimeout(resetTimer);resetArm=0;
+ let n=0;
+ try{for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(!k||k==='sl-theme')continue;if(/^(shieldlab-|sl-|nx_)/.test(k)){localStorage.removeItem(k);n++}}}catch(e){}
+ toast(n?`기록 ${n}개를 지웠어요. 처음부터 다시 시작해요`:'지울 기록이 없었어요');
+ setTimeout(()=>location.reload(),900);
+}
+async function refreshCache(){
+ const btn=$('#cacheBtn'),note=$('#cacheNote');
+ const say=m=>{if(note)note.textContent=m};
+ if(!('serviceWorker' in navigator)||!location.protocol.startsWith('http')){say('이 브라우저에서는 오프라인 캐시를 쓸 수 없어요.');toast('오프라인 캐시를 쓸 수 없어요');return}
+ if(btn){btn.disabled=true;btn.textContent='확인 중…'}
+ say('서버에 최신 버전을 확인하고 있어요…');
+ try{
+  const reg=await navigator.serviceWorker.getRegistration();
+  if(!reg){
+   await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'});
+   say('오프라인 캐시를 새로 등록했어요.');toast('캐시를 새로 등록했어요');
+  }else{
+   await reg.update();
+   if(reg.waiting){reg.waiting.postMessage('SKIP_WAITING');say('새 버전을 받았어요. 화면을 새로 고칠게요…');}
+   else say(`최신 버전(v${APP_V})을 쓰고 있어요.`);
+  }
+ }catch(err){say('확인하지 못했어요. 잠시 뒤 다시 눌러 주세요.')}
+ if(btn){btn.disabled=false;btn.textContent='캐시 새로고침'}
+}
+$('#setRoot').addEventListener('click',e=>{
+ const th=e.target.closest('[data-theme-s]');if(th){setTheme(th.dataset.themeS);return}
+ const f=e.target.closest('[data-fs]');if(f){fs=Math.max(15,Math.min(24,fs+ +f.dataset.fs));document.documentElement.style.setProperty('--fs',fs+'px');sv('shieldlab-fs',fs);renderSettings();return}
+ const m=e.target.closest('[data-mode-s]');if(m){rmode=m.dataset.modeS;sv('shieldlab-mode',rmode);renderSettings();toast(rmode==='book'?'기본 보기: 책':'기본 보기: 스크롤');return}
+ if(e.target.closest('#cacheBtn')){refreshCache();return}
+ if(e.target.closest('#resetBtn')){armReset();return}
+});
+$('#setRoot').addEventListener('change',e=>{
+ if(e.target.id==='sndToggle'){R2.snd=e.target.checked;saveR();renderSettings();toast(R2.snd?'책 넘기는 소리를 켰어요':'책 넘기는 소리를 껐어요')}
+});
+
+/* 실습 허브 세그먼트 */
+const LABSEG=[['#cards','카드 복습','cards'],['#practice','실습 문제','practice'],['#hack','모의 해킹','hack']];
+function renderLabSeg(v){
+ $$('.labseg').forEach(box=>{box.innerHTML=LABSEG.map(([h,n,k])=>`<button type="button" data-lab="${h}" aria-pressed="${k===v}">${n}</button>`).join('')});
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-lab]');if(!b)return;
+ if(location.hash===b.dataset.lab){route()}else location.hash=b.dataset.lab;
+});
+
 /* ROUTER + BACK */
 let view='home';const stack=[];
 function rep(h){history.replaceState(null,'',h);stack[stack.length-1]=h}
@@ -939,18 +1077,20 @@ function route(keep){
  if(h.startsWith('lesson-')){v='lesson';arg=h.slice(7)}
  else if(/^learn-\d$/.test(h)){v='learn';bk=+h.slice(6);if(bk>5)bk=0;lcat='all'}
  else if(h==='learn'){if(bk<0&&lcat==='all')bk=0}
- else if(!['home','practice','rank','cards','badges','hack'].includes(h))v='home';
+ else if(!['home','practice','rank','cards','badges','hack','settings'].includes(h))v='home';
  const hh='#'+h;if(stack.length>1&&stack[stack.length-2]===hh)stack.pop();else if(stack[stack.length-1]!==hh)stack.push(hh);
  const prev=view;view=v;
  $('#backBtn').hidden=v==='home';
  if(v!=='lesson'){document.body.classList.remove('reading');cur=null}
  $$('[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===v));
- $$('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===(v==='lesson'?'learn':v)));
+ $$('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===(v==='lesson'?'learn':(v==='cards'||v==='hack')?'practice':v)));
+ renderLabSeg(v);
  if(v==='home')renderHome();if(v==='learn')renderLearn();if(v==='practice')renderPractice();if(v==='rank')renderRank();
  if(v==='badges')renderBadges();if(v==='cards')renderCards(!keep||prev!=='cards');if(v==='hack')renderHack();
+ if(v==='settings')renderSettings();
  if(v==='lesson'){if(keep&&cur&&cur.id===arg){const s=pg;pos[arg]=s;renderLesson(arg)}else renderLesson(arg)}
  const l=arg&&byId(arg);
- document.title=(v==='lesson'&&l?l.t:{home:'SHIELD LAB 보안 연습장',learn:'서재',practice:'실습 문제',rank:'랭킹',cards:'카드 복습',badges:'기록과 배지',hack:'모의 해킹'}[v])+(v==='home'?'':' · SHIELD LAB');
+ document.title=(v==='lesson'&&l?l.t:{home:'SHIELD LAB 보안 연습장',learn:'서재',practice:'실습 문제',rank:'랭킹',cards:'카드 복습',badges:'기록과 배지',hack:'모의 해킹',settings:'설정'}[v])+(v==='home'?'':' · SHIELD LAB');
  refreshProgress();
  if(!keep)scrollTo(0,0);
 }
