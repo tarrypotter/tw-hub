@@ -850,7 +850,7 @@ html[data-theme="light"] .brand span{color:#6a6459}
     </div>
     <p class="sub" style="margin-top:8px">암송 기록·단계·점수를 파일로 보관하거나 이 기기에서 지울 수 있어요. 구절 본문은 그대로예요.</p>
 
-    <p class="slabel">업데이트 내역 <span class="verpill" id="appVer">v1.4.1</span></p>
+    <p class="slabel">업데이트 내역 <span class="verpill" id="appVer">v1.4.2</span></p>
     <div id="chgList"></div>
   </div>
 </div>
@@ -926,8 +926,11 @@ html[data-theme="light"] .brand span{color:#6a6459}
       bs[i].setAttribute('aria-pressed', Number(bs[i].getAttribute('data-fs')) === S.fs ? 'true' : 'false');
     }
   }
-  var APP_VER = '1.4.1';
+  var APP_VER = '1.4.2';
   var CHANGELOG = [
+    { v: '1.4.2', d: '2026.12.16', items: [
+      '구절을 새로 열면 항상 읽기 탭부터 열려요'
+    ] },
     { v: '1.4.1', d: '2026.12.16', items: [
       '설교 5편(너희는 먼저·잘한 것 같은 데 망한 사람·충성된 종, 무익한 종·낙심되고 불안할 때·사자 굴에 들어갈지라도)을 더했어요.',
       '‘설교로 채우는 성경’ 집계에 새 설교 본문이 반영돼요.'
@@ -2504,6 +2507,7 @@ html[data-theme="light"] .brand span{color:#6a6459}
       if (changed) {
         ui.revealed = new Set(); ui.showAll = false; ui.order = null;
         ui.type = null; ui.test = null; ui.focusType = false; stopSpeak();
+        S.mode = 'read';   /* 새 구절은 항상 읽기 탭부터 */
       }
       S.lastId = v.id; save();
       show('study'); renderStudy();
@@ -2566,7 +2570,11 @@ html[data-theme="light"] .brand span{color:#6a6459}
       }
       if (e.target.closest('[data-test-retry]')) { ui.test = null; renderStudy(); window.scrollTo(0, 0); return; }
       var open = e.target.closest('[data-open]');
-      if (open) { go('#/v/' + encodeURIComponent(open.getAttribute('data-open'))); return; }
+      if (open) {
+        S.mode = 'read'; save();   /* 목록·이어서 카드로 구절을 열면 읽기 탭부터 */
+        go('#/v/' + encodeURIComponent(open.getAttribute('data-open')));
+        return;
+      }
       var listen = e.target.closest('[data-listen]');
       if (listen) {
         var v = findVerse(listen.getAttribute('data-listen'));
