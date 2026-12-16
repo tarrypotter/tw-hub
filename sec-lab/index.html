@@ -302,6 +302,8 @@ body.reading .tabbar,body.reading footer{display:none}
 .xpill{flex:none;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--ink);text-decoration:none;padding:6px 10px;border-radius:10px}
 .xpill:hover{background:var(--card)}.xpill .bar{width:72px}.xpill small{color:var(--mute);font-weight:600}
 @media(max-width:900px){.xpill .bar,.xpill small{display:none}}
+/* 아주 좀은 화면(≤360px)에서 헤더가 가로로 삐져나가지 않게 */
+@media(max-width:360px){.top .wrap{padding:0 14px}.logo{font-size:16px;gap:8px}.logo svg{width:26px;height:26px}.xpill{font-size:13px;padding:6px 6px;gap:6px}}
 /* page edge, flip, stamp, fragment */
 .sheet{box-shadow:var(--edge,none),0 18px 40px -28px #0008}
 .flipping{position:fixed;z-index:45;margin:0;pointer-events:none;transform-origin:left center;backface-visibility:hidden;will-change:transform}
