@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>SHIELD LAB 보안 연습장</title>
 <meta name="description" content="정보보호학과 커리큘럼 순서로 전공 기초부터 고급까지 6권의 전자책, 61개 챕터의 보안 이론을 담은 학습 사이트입니다. 책장을 넘기듯 카드 페이지로 챕터를 읽고, 퀴즈로 확인하고, 용어 플래시카드로 복습하고, 브라우저 안 모의 서버(NEXUS STORE)에서 6가지 웹 취약점을 직접 공격해 봅니다.">
 <meta name="theme-color" content="#13292e">
@@ -16,8 +16,14 @@
 <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-<link rel="stylesheet" href="./hack.css?v=3.1.0">
+<link rel="stylesheet" href="./hack.css?v=3.1.1">
 <style>
+/* 앱처럼 · 확대(핀치·더블탭·iOS 제스처) 고정 */
+html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+*,*::before,*::after{touch-action:manipulation}
+@media(max-width:1000px){
+  input:not([type=checkbox]):not([type=radio]),textarea,select{font-size:16px}
+}
 /* 모바일 보정 · 좁은 화면에서 읽기 바가 제목을 뭉개지 않게 두 줄로 */
 @media(max-width:600px){
   .reader .rbar{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;
@@ -522,9 +528,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
 <div id="toast" role="status" aria-live="polite"></div>
 
 
-<script src="lessons.js?v=3.1.0"></script>
-<script src="challenges.js?v=3.1.0"></script>
-<script src="hacklab.js?v=3.1.0"></script>
+<script src="lessons.js?v=3.1.1"></script>
+<script src="challenges.js?v=3.1.1"></script>
+<script src="hacklab.js?v=3.1.1"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -970,8 +976,21 @@ route();
 }
 </script>
 <script>
-/* PWA · 새 배포가 감지되면 한 번만 새로고침 */
+/* PWA · 새 배포가 감지되면 한 번만 새로고침 + 모바일 확대 차단 */
 (function () {
+  /* iOS Safari 제스처(핀치) 확대 차단 */
+  ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (n) {
+    document.addEventListener(n, function (e) { e.preventDefault(); }, { passive: false });
+  });
+  /* 더블탭 확대 차단 — 버튼·링크·입력칸의 빠른 연속 탭은 그대로 동작 */
+  var lastTap = 0;
+  document.addEventListener('touchend', function (e) {
+    var now = Date.now();
+    var act = e.target && e.target.closest ? e.target.closest('button,a,input,textarea,select,label,[role="button"]') : null;
+    if (!act && now - lastTap <= 300) e.preventDefault();
+    lastTap = now;
+  }, { passive: false });
+
   if (!('serviceWorker' in navigator) || !location.protocol.startsWith('http')) return;
   var reloaded = false;
   navigator.serviceWorker.addEventListener('controllerchange', function () {
