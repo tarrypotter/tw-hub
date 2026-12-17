@@ -482,7 +482,9 @@ export function buildWorld(scene, tex, opts = {}) {
     for (const sx of [-1, 1]) box(0.07, 2.62 - 1.15, 0.09, M.frameBlack, kitchenG, false).position.set(cxm + (sx * (b2 - a2)) / 2, (1.15 + 2.62) / 2, 9 - 0.14);
     box(b2 - a2 - 0.08, 0.05, 0.06, M.frameBlack, kitchenG, false).position.set(cxm, 1.9, 9 - 0.15);
   }
-  // 주방 동쪽 벽 창
+  // 동쪽 외벽: 복도 끝 벽 + 주방 창
+  vWall(-9, 2.2, 8.6, 0, ROOM.h, M.wall);
+  vWall(6.0, 9, 8.6, 0, ROOM.h, M.wall);
   windowBand('z', 2.2, 6.0, 8.6, { sill: 1.05, top: 2.5, bay: 1.9, out: 1, blinds: [0.7, 0.5] });
 
   const CX = 0.6; // 세로 유리벽
