@@ -170,7 +170,7 @@ async function boot() {
   function setDoors(open) {
     for (const d of world.doorSets) setDoorState(d, open);
     syncDoorBtn();
-    toast(open ? '유리 중문 두 곳이 열렸습니다' : '유리 중문 두 곳이 닫혔습니다', 1300);
+    toast(open ? '유리 자동문 두 곳이 열렸습니다' : '유리 자동문 두 곳이 닫혔습니다', 1300);
   }
   function toggleDoor(d) {
     setDoorState(d, !d.open);
@@ -210,6 +210,20 @@ async function boot() {
       if (d) toggleDoor(d);
       else setDoors(!state.doors);
     }
+    else if (item.type === 'auto') {
+      const d = world.doorSets[item.set];
+      if (d) {
+        if (d.open) {
+          setDoorState(d, false);
+          syncDoorBtn();
+          toast('자동문이 닫힙니다', 1200);
+        } else {
+          setDoorState(d, true);
+          syncDoorBtn();
+          toast('AUTO · 자동문이 열렸습니다', 1400);
+        }
+      }
+    }
     else if (item.type === 'fan') setFans(!state.fans);
     else if (item.type === 'showcase') toast('디저트 쇼케이스 · 오늘의 케이크 3종', 1800);
   }
@@ -247,16 +261,20 @@ async function boot() {
     /* 카페 카펫 / 주방 바닥 */
     const zones = world.map.zones || [];
     for (const zo of zones) {
-      mctx.fillStyle = zo.kind === 'cafe' ? 'rgba(120,132,150,0.34)' : 'rgba(150,132,104,0.30)';
+      mctx.fillStyle =
+        zo.kind === 'cafe' ? 'rgba(120,132,150,0.34)' : zo.kind === 'corridor' ? 'rgba(196,172,134,0.30)' : 'rgba(150,132,104,0.30)';
       mctx.fillRect(mx(zo.x1), mz(zo.z1), (zo.x2 - zo.x1) * mapScale, (zo.z2 - zo.z1) * mapScale);
     }
     /* 코어(계단·엘베·화장실) — 비어 있는 홈 */
     const r = world.map.room;
-    mctx.fillStyle = 'rgba(255,255,255,0.10)';
-    mctx.fillRect(mx(r.hallX), mz(ROOM.minZ), (ROOM.maxX - r.hallX) * mapScale, (r.coreZ - ROOM.minZ) * mapScale);
-    mctx.strokeStyle = 'rgba(255,255,255,0.22)';
-    mctx.lineWidth = 1;
-    mctx.strokeRect(mx(r.hallX), mz(ROOM.minZ), (ROOM.maxX - r.hallX) * mapScale, (r.coreZ - ROOM.minZ) * mapScale);
+    /* 복도 · 전실(베이지 바닥) */
+    const cor = r.corr,
+      ves = r.vest;
+    for (const c of [cor, ves]) {
+      if (!c) continue;
+      mctx.fillStyle = 'rgba(196,172,134,0.42)';
+      mctx.fillRect(mx(c.x1), mz(c.z1), (c.x2 - c.x1) * mapScale, (c.z2 - c.z1) * mapScale);
+    }
     /* 외곽선 */
     planPath(mctx);
     mctx.strokeStyle = 'rgba(255,255,255,0.42)';
@@ -278,18 +296,25 @@ async function boot() {
       mctx.lineTo(mx(x2), mz(z2));
       mctx.stroke();
     };
-    seg(-13, -9, 0.6, -9);
-    seg(-13, 3, -13, 9);
-    seg(0.6, 9, 13, 9);
-    seg(13, 2, 13, 9);
-    /* 유리 중문 벽 + 두 문 */
+    seg(-13, -8.9, 0.6, -8.9); // 카페 북쪽 창
+    seg(-13, -9, -13, 9); // 서쪽 창벽
+    seg(-13, 8.9, 8.6, 8.9); // 남쪽 창벽
+    seg(4.2, 2.2, 8.6, 2.2); // 주방 동쪽 창
+    /* 유리벽(ㄴ자) + 자동문 2곳 */
     mctx.strokeStyle = 'rgba(120,220,200,0.95)';
     mctx.lineWidth = 3.5;
-    seg(0.6, -9, 0.6, 2.0);
+    seg(0.6, -9, 0.6, 0); // 세로 유리벽
+    seg(0.6, 0, 4.2, 0); // 가로 유리벽
+    // 주방 벽
+    mctx.strokeStyle = 'rgba(255,255,255,0.35)';
+    mctx.lineWidth = 2;
+    seg(4.2, 0, 4.2, 9);
+    seg(4.2, -3.6, 8.6, -3.6);
+    mctx.strokeStyle = 'rgba(255,214,92,0.98)';
+    mctx.lineWidth = 5;
     for (const d of world.map.doors || []) {
-      mctx.strokeStyle = 'rgba(255,214,92,0.98)';
-      mctx.lineWidth = 5;
-      seg(0.6, d.z1, 0.6, d.z2);
+      if (d.axis === 'x') seg(d.x1, d.z1, d.x2, d.z2);
+      else seg(d.at, d.z1, d.at, d.z2);
     }
     /* 시점 */
     let px, pz, yaw;
@@ -366,7 +391,7 @@ async function boot() {
   $('#btnHelp')?.addEventListener('click', () => $('#help')?.classList.toggle('hidden'));
   $('#help .close')?.addEventListener('click', () => $('#help')?.classList.add('hidden'));
 
-  const spotNames = { all: '전체', cafe: '카페 바', dining: '식당 홀', kitchen: '주방', door: '유리 중문' };
+  const spotNames = { all: '전체', cafe: '카페 바', dining: '식당 홀', kitchen: '주방', door: '유리 중문', corridor: '복도' };
   document.querySelectorAll('#spots button').forEach((btn) => {
     btn.addEventListener('click', () => {
       const k = btn.dataset.spot;

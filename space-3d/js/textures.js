@@ -893,6 +893,248 @@ function groundMaps(aniso) {
   return { map: tex(c, { repeat: [40, 40], srgb: true, aniso }) };
 }
 
+/* ───────────── 복도 바닥: 따뜻한 베이지 대형 타일 (60cm) ───────────── */
+function corridorTileMaps(aniso) {
+  const S = 1024;
+  const t = S / 2;
+  const c = cv(S);
+  const g = cx(c);
+  g.fillStyle = '#7d7264';
+  g.fillRect(0, 0, S, S);
+  for (let i = 0; i < 2; i++) {
+    for (let j = 0; j < 2; j++) {
+      const v = rand(168, 186);
+      g.fillStyle = `rgb(${v},${v - 12},${v - 28})`;
+      g.fillRect(i * t + 3, j * t + 3, t - 6, t - 6);
+    }
+  }
+  // 석재 무늬의 옅은 얼룩
+  for (let i = 0; i < 320; i++) {
+    const x = Math.random() * S,
+      y = Math.random() * S,
+      r = rand(10, 110);
+    const grd = g.createRadialGradient(x, y, 0, x, y, r);
+    const dark = Math.random() > 0.45;
+    grd.addColorStop(0, dark ? 'rgba(120,106,88,0.10)' : 'rgba(226,216,198,0.12)');
+    grd.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = grd;
+    g.fillRect(x - r, y - r, r * 2, r * 2);
+  }
+  // 가는 석영 결
+  for (let i = 0; i < 40; i++) {
+    g.strokeStyle = `rgba(255,252,244,${rand(0.03, 0.09)})`;
+    g.lineWidth = rand(0.8, 2.4);
+    g.beginPath();
+    const x = Math.random() * S,
+      y = Math.random() * S;
+    g.moveTo(x, y);
+    g.bezierCurveTo(x + 60, y + 24, x + 140, y - 18, x + 260, y + 30);
+    g.stroke();
+  }
+  grain(c, 12000, 0.09, 1.5, 150);
+  // 줄눈
+  for (let i = 0; i <= 2; i++) {
+    const p = i * 512;
+    g.strokeStyle = 'rgba(104,94,80,0.85)';
+    g.lineWidth = 4;
+    g.beginPath();
+    g.moveTo(p, 0);
+    g.lineTo(p, S);
+    g.moveTo(0, p);
+    g.lineTo(S, p);
+    g.stroke();
+  }
+  // 거칠기 (반광택)
+  const rc = cv(S);
+  const rg = cx(rc);
+  rg.fillStyle = '#8f8f8f';
+  rg.fillRect(0, 0, S, S);
+  for (let i = 0; i < 90; i++) {
+    const x = Math.random() * S,
+      y = Math.random() * S,
+      r = rand(30, 170);
+    const grd = rg.createRadialGradient(x, y, 0, x, y, r);
+    const v = rand(110, 170) | 0;
+    grd.addColorStop(0, `rgba(${v},${v},${v},0.45)`);
+    grd.addColorStop(1, 'rgba(0,0,0,0)');
+    rg.fillStyle = grd;
+    rg.fillRect(x - r, y - r, r * 2, r * 2);
+  }
+  grain(rc, 5000, 0.2, 2, 170);
+  return {
+    map: tex(c, { repeat: [1, 1], srgb: true, aniso }),
+    rough: tex(rc, { repeat: [1, 1], aniso }),
+  };
+}
+
+/* ───────────── 벽: 흰색 직사각형 타일 (30 x 60cm) ───────────── */
+function wallTileMaps(aniso) {
+  const W = 512,
+    H = 1024;
+  const c = cv(W, H);
+  const g = cx(c);
+  g.fillStyle = '#cfcdc6';
+  g.fillRect(0, 0, W, H);
+  // 타일 2열 x 4행 (0.6m x 2.4m)
+  const tw = W / 2,
+    th = H / 4;
+  for (let i = 0; i < 2; i++) {
+    for (let j = 0; j < 4; j++) {
+      const v = rand(246, 252) | 0;
+      g.fillStyle = `rgb(${v},${v},${v - 2})`;
+      g.fillRect(i * tw + 2, j * th + 2, tw - 4, th - 4);
+      // 유약의 미세한 광택 그라데이션
+      const grd = g.createLinearGradient(i * tw, j * th, i * tw + tw, j * th + th);
+      grd.addColorStop(0, 'rgba(255,255,255,0.10)');
+      grd.addColorStop(0.55, 'rgba(230,232,234,0.06)');
+      grd.addColorStop(1, 'rgba(255,255,255,0.02)');
+      g.fillStyle = grd;
+      g.fillRect(i * tw + 2, j * th + 2, tw - 4, th - 4);
+      g.strokeStyle = 'rgba(196,196,190,0.5)';
+      g.lineWidth = 1;
+      g.strokeRect(i * tw + 3, j * th + 3, tw - 6, th - 6);
+    }
+  }
+  grain(c, 5000, 0.05, 1.4, 210);
+  return { map: tex(c, { repeat: [1, 1], srgb: true, aniso }) };
+}
+
+/* ───────────── 가로 줄무늬 흰 벽 패널 ───────────── */
+function louverMap(aniso) {
+  const W = 512,
+    H = 512;
+  const c = cv(W, H);
+  const g = cx(c);
+  g.fillStyle = '#f2f1ed';
+  g.fillRect(0, 0, W, H);
+  const n = 12;
+  for (let i = 0; i <= n; i++) {
+    const y = (i * H) / n;
+    const grd = g.createLinearGradient(0, y - 6, 0, y + 6);
+    grd.addColorStop(0, 'rgba(214,212,206,0.0)');
+    grd.addColorStop(0.45, 'rgba(178,175,168,0.55)');
+    grd.addColorStop(0.6, 'rgba(232,230,224,0.9)');
+    grd.addColorStop(1, 'rgba(250,249,246,0.0)');
+    g.fillStyle = grd;
+    g.fillRect(0, y - 6, W, 12);
+  }
+  grain(c, 6000, 0.05, 1.4, 205);
+  return { map: tex(c, { repeat: [1, 1], srgb: true, aniso }) };
+}
+
+/* ───────────── 자동문 버튼 (검은 판 + AUTO + 열림 스티커) ───────────── */
+function autoPanelMap() {
+  const W = 256,
+    H = 700;
+  const c = cv(W, H);
+  const g = cx(c);
+  g.fillStyle = '#1b1d1f';
+  g.fillRect(0, 0, W, H);
+  const sh = g.createLinearGradient(0, 0, W, 0);
+  sh.addColorStop(0, 'rgba(255,255,255,0.10)');
+  sh.addColorStop(0.45, 'rgba(255,255,255,0.02)');
+  sh.addColorStop(1, 'rgba(0,0,0,0.25)');
+  g.fillStyle = sh;
+  g.fillRect(0, 0, W, H);
+  g.fillStyle = '#f2f2f2';
+  g.font = 'bold 60px Helvetica, Arial, sans-serif';
+  g.textAlign = 'center';
+  g.fillText('AUTO', W / 2, 96);
+  // 손바닥 아이콘 박스
+  g.strokeStyle = 'rgba(226,226,226,0.85)';
+  g.lineWidth = 4;
+  g.strokeRect(64, 130, 128, 128);
+  g.beginPath();
+  g.moveTo(104, 226);
+  g.lineTo(104, 190);
+  g.quadraticCurveTo(104, 172, 118, 172);
+  g.quadraticCurveTo(132, 172, 132, 190);
+  g.lineTo(132, 200);
+  g.lineTo(132, 180);
+  g.quadraticCurveTo(132, 164, 146, 164);
+  g.quadraticCurveTo(160, 164, 160, 182);
+  g.lineTo(160, 196);
+  g.quadraticCurveTo(162, 182, 174, 182);
+  g.quadraticCurveTo(186, 182, 186, 198);
+  g.lineTo(186, 232);
+  g.lineTo(150, 232);
+  g.closePath();
+  g.lineWidth = 5;
+  g.stroke();
+  // 물리 버튼
+  g.fillStyle = '#0e0f10';
+  g.fillRect(70, 286, 116, 74);
+  g.strokeStyle = 'rgba(150,150,150,0.55)';
+  g.lineWidth = 3;
+  g.strokeRect(70, 286, 116, 74);
+  // 흰 스티커 (열림)
+  g.save();
+  g.translate(W / 2, 470);
+  g.rotate(-0.04);
+  g.fillStyle = '#f4f2ea';
+  g.fillRect(-78, -96, 156, 192);
+  g.fillStyle = '#2b2b2b';
+  g.font = 'bold 46px system-ui, sans-serif';
+  g.textAlign = 'center';
+  g.fillText('열', 0, -22);
+  g.fillText('림', 0, 34);
+  g.fillStyle = '#8a8a86';
+  g.font = '20px system-ui, sans-serif';
+  g.fillText('버튼을 누르세요', 0, 76);
+  g.restore();
+  return tex(c, { srgb: true });
+}
+
+/* ───────────── 초록 로고 매트 (세상을 섬기는 자성교회) ───────────── */
+function matLogoMap() {
+  const W = 768,
+    H = 448;
+  const c = cv(W, H);
+  const g = cx(c);
+  g.fillStyle = '#15161a';
+  g.fillRect(0, 0, W, H);
+  grain(c, 9000, 0.14, 1.6, 70);
+  g.strokeStyle = 'rgba(80,84,90,0.9)';
+  g.lineWidth = 8;
+  g.strokeRect(14, 14, W - 28, H - 28);
+  // 초록 로고 마크
+  g.fillStyle = '#3f9a5f';
+  g.beginPath();
+  g.arc(W / 2 - 168, H / 2 - 34, 44, 0, TAU);
+  g.fill();
+  g.fillStyle = '#15161a';
+  g.fillRect(W / 2 - 176, H / 2 - 78, 16, 88);
+  g.fillRect(W / 2 - 200, H / 2 - 44, 64, 16);
+  // 교회 이름
+  g.fillStyle = '#2f8f55';
+  g.font = 'bold 62px system-ui, sans-serif';
+  g.textAlign = 'left';
+  g.fillText('세상을 섬기는', W / 2 - 92, H / 2 - 40);
+  g.fillText('자성교회', W / 2 - 92, H / 2 + 40);
+  g.fillStyle = 'rgba(120,200,150,0.55)';
+  g.font = '24px system-ui, sans-serif';
+  g.fillText('JASUNG CHURCH', W / 2 - 90, H / 2 + 88);
+  return tex(c, { srgb: true });
+}
+
+/* ───────────── 계단실 안내 표지 (빨간 바탕) ───────────── */
+function stairSignMap() {
+  const W = 512,
+    H = 160;
+  const c = cv(W, H);
+  const g = cx(c);
+  g.fillStyle = '#b1262b';
+  g.fillRect(0, 0, W, H);
+  g.fillStyle = '#fdf7f2';
+  g.font = 'bold 66px system-ui, sans-serif';
+  g.textAlign = 'center';
+  g.fillText('계단 · 엘리베이터', W / 2, 100);
+  g.strokeStyle = 'rgba(255,255,255,0.65)';
+  g.lineWidth = 4;
+  g.strokeRect(12, 12, W - 24, H - 24);
+  return tex(c, { srgb: true });
+}
+
 export function createTextureLibrary(maxAniso = 8) {
   const a = Math.min(8, maxAniso || 8);
   return {
@@ -920,5 +1162,11 @@ export function createTextureLibrary(maxAniso = 8) {
     carpet: carpetMaps(a),
     roof: roofTileMaps(a),
     ground: groundMaps(a),
+    corridor: corridorTileMaps(a),
+    wallTile: wallTileMaps(a),
+    louver: louverMap(a),
+    autoPanel: autoPanelMap(),
+    matLogo: matLogoMap(),
+    stairSign: stairSignMap(),
   };
 }
