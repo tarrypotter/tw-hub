@@ -728,12 +728,14 @@ export function buildWorld(scene, tex, opts = {}) {
     addCollider((hole.x1 + hole.x2) / 2, (hole.z1 + hole.z2) / 2, hole.x2 - hole.x1 + 0.1, hole.z2 - hole.z1 + 0.1);
 
     // 소화전 함 2개 (서쪽 벽면)
+    const cabMat = new THREE.MeshStandardMaterial({ color: 0xd3d8dc, metalness: 0.4, roughness: 0.36, envMapIntensity: 1.1 });
     const cab = (z, w, h) => {
       const g = new THREE.Group();
-      box(0.06, h, w, M.steel, g, true);
-      const door = box(0.02, h - 0.1, w - 0.1, M.steel, g, false);
+      box(0.06, h, w, cabMat, g, true);
+      const door = box(0.02, h - 0.1, w - 0.1, cabMat, g, false);
       door.position.x = 0.04;
       box(0.03, 0.1, 0.02, M.steelDull, g, false).position.set(0.06, 0, w / 2 - 0.12);
+      box(0.01, 0.02, w - 0.14, M.steelDark, g, false).position.set(0.055, h / 2 - 0.09, 0);
       g.position.set(STAIR.x1 + 0.16, 1.25, z);
       corridorG.add(g);
     };
@@ -1072,8 +1074,9 @@ export function buildWorld(scene, tex, opts = {}) {
   // 벽붙이 소화전 함 (유리문 금속함) · 스테인리스 함
   function wallCabinet(z, w, h, y = 1.3, withGlass = false) {
     const g = new THREE.Group();
-    box(0.07, h, w, M.steelDull, g, true);
-    const door = box(0.015, h - 0.08, w - 0.08, withGlass ? M.glassShelf : M.steel, g, false);
+    const cm = new THREE.MeshStandardMaterial({ color: 0xd3d8dc, metalness: 0.4, roughness: 0.36, envMapIntensity: 1.1 });
+    box(0.07, h, w, cm, g, true);
+    const door = box(0.015, h - 0.08, w - 0.08, withGlass ? M.glassShelf : cm, g, false);
     door.position.x = -0.045;
     box(0.02, 0.12, 0.02, M.steelDark, g, false).position.set(-0.06, 0, w / 2 - 0.1);
     g.position.set(WALLX, y, z);
