@@ -893,50 +893,38 @@ function groundMaps(aniso) {
   return { map: tex(c, { repeat: [40, 40], srgb: true, aniso }) };
 }
 
-/* ───────────── 복도 바닥: 따뜻한 베이지 대형 타일 (60cm) ───────────── */
+/* ───────────── 복도·계단실 바닥: 회색 물방울 무늬 테라조 대형 타일 (60cm) ───────────── */
 function corridorTileMaps(aniso) {
   const S = 1024;
   const t = S / 2;
   const c = cv(S);
   const g = cx(c);
-  g.fillStyle = '#7d7264';
+  g.fillStyle = '#6f6d70';
   g.fillRect(0, 0, S, S);
   for (let i = 0; i < 2; i++) {
     for (let j = 0; j < 2; j++) {
-      const v = rand(168, 186);
-      g.fillStyle = `rgb(${v},${v - 12},${v - 28})`;
-      g.fillRect(i * t + 3, j * t + 3, t - 6, t - 6);
+      const v = rand(158, 176) | 0;
+      g.fillStyle = `rgb(${v + 6},${v},${v - 2})`;
+      g.fillRect(i * t + 4, j * t + 4, t - 8, t - 8);
     }
   }
-  // 석재 무늬의 옅은 얼룩
-  for (let i = 0; i < 320; i++) {
-    const x = Math.random() * S,
-      y = Math.random() * S,
-      r = rand(10, 110);
-    const grd = g.createRadialGradient(x, y, 0, x, y, r);
-    const dark = Math.random() > 0.45;
-    grd.addColorStop(0, dark ? 'rgba(120,106,88,0.10)' : 'rgba(226,216,198,0.12)');
-    grd.addColorStop(1, 'rgba(0,0,0,0)');
-    g.fillStyle = grd;
-    g.fillRect(x - r, y - r, r * 2, r * 2);
-  }
-  // 가는 석영 결
-  for (let i = 0; i < 40; i++) {
-    g.strokeStyle = `rgba(255,252,244,${rand(0.03, 0.09)})`;
-    g.lineWidth = rand(0.8, 2.4);
-    g.beginPath();
+  // 물방울(테라조 자갈) 무늬
+  for (let i = 0; i < 7000; i++) {
     const x = Math.random() * S,
       y = Math.random() * S;
-    g.moveTo(x, y);
-    g.bezierCurveTo(x + 60, y + 24, x + 140, y - 18, x + 260, y + 30);
-    g.stroke();
+    const r = rand(1.2, 5.2);
+    const tone = Math.random();
+    g.fillStyle = tone > 0.55 ? `rgba(232,226,224,${rand(0.25, 0.6)})` : `rgba(${rand(70, 110) | 0},${rand(64, 100) | 0},${rand(68, 104) | 0},${rand(0.25, 0.5)})`;
+    g.beginPath();
+    g.ellipse(x, y, r, r * rand(0.6, 1), rand(0, 3), 0, TAU);
+    g.fill();
   }
-  grain(c, 12000, 0.09, 1.5, 150);
-  // 줄눈
+  grain(c, 12000, 0.07, 1.4, 170);
+  // 줄눈 (60cm)
   for (let i = 0; i <= 2; i++) {
     const p = i * 512;
-    g.strokeStyle = 'rgba(104,94,80,0.85)';
-    g.lineWidth = 4;
+    g.strokeStyle = 'rgba(96,92,94,0.9)';
+    g.lineWidth = 5;
     g.beginPath();
     g.moveTo(p, 0);
     g.lineTo(p, S);
@@ -947,24 +935,57 @@ function corridorTileMaps(aniso) {
   // 거칠기 (반광택)
   const rc = cv(S);
   const rg = cx(rc);
-  rg.fillStyle = '#8f8f8f';
+  rg.fillStyle = '#787878';
   rg.fillRect(0, 0, S, S);
   for (let i = 0; i < 90; i++) {
     const x = Math.random() * S,
       y = Math.random() * S,
       r = rand(30, 170);
     const grd = rg.createRadialGradient(x, y, 0, x, y, r);
-    const v = rand(110, 170) | 0;
+    const v = rand(100, 150) | 0;
     grd.addColorStop(0, `rgba(${v},${v},${v},0.45)`);
     grd.addColorStop(1, 'rgba(0,0,0,0)');
     rg.fillStyle = grd;
     rg.fillRect(x - r, y - r, r * 2, r * 2);
   }
-  grain(rc, 5000, 0.2, 2, 170);
+  grain(rc, 5000, 0.2, 2, 150);
   return {
     map: tex(c, { repeat: [1, 1], srgb: true, aniso }),
     rough: tex(rc, { repeat: [1, 1], aniso }),
   };
+}
+
+/* ───────────── 복도 천장: 원형 요철이 있는 흰 천장판 ───────────── */
+function corrCeilMaps(aniso) {
+  const S = 512;
+  const c = cv(S);
+  const g = cx(c);
+  g.fillStyle = '#e9e7e1';
+  g.fillRect(0, 0, S, S);
+  for (let i = 0; i < 2; i++) {
+    for (let j = 0; j < 2; j++) {
+      const x = i * (S / 2),
+        y = j * (S / 2);
+      g.strokeStyle = 'rgba(168,164,156,0.95)';
+      g.lineWidth = 4;
+      g.strokeRect(x + 2, y + 2, S / 2 - 4, S / 2 - 4);
+      const cx0 = x + S / 4,
+        cy0 = y + S / 4;
+      const grd = g.createRadialGradient(cx0 - 14, cy0 - 14, 4, cx0, cy0, S / 5);
+      grd.addColorStop(0, 'rgba(255,255,255,0.95)');
+      grd.addColorStop(0.55, 'rgba(222,219,212,0.75)');
+      grd.addColorStop(1, 'rgba(176,172,164,0.9)');
+      g.fillStyle = grd;
+      g.beginPath();
+      g.arc(cx0, cy0, S / 5.2, 0, TAU);
+      g.fill();
+      g.strokeStyle = 'rgba(150,146,138,0.55)';
+      g.lineWidth = 3;
+      g.stroke();
+    }
+  }
+  grain(c, 4000, 0.04, 1.2, 215);
+  return { map: tex(c, { repeat: [1, 1], srgb: true, aniso }) };
 }
 
 /* ───────────── 벽: 흰색 직사각형 타일 (30 x 60cm) ───────────── */
@@ -1163,6 +1184,7 @@ export function createTextureLibrary(maxAniso = 8) {
     roof: roofTileMaps(a),
     ground: groundMaps(a),
     corridor: corridorTileMaps(a),
+    corrCeil: corrCeilMaps(a),
     wallTile: wallTileMaps(a),
     louver: louverMap(a),
     autoPanel: autoPanelMap(),

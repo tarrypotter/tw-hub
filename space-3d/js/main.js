@@ -63,7 +63,7 @@ async function boot() {
   const scene = new THREE.Scene();
   const fovFor = () => (window.innerWidth / window.innerHeight < 1 ? 79 : 53);
   const camera = new THREE.PerspectiveCamera(fovFor(), window.innerWidth / window.innerHeight, 0.05, 400);
-  camera.position.set(-2.0, 1.62, 8.2);
+  camera.position.set(-5.8, 1.62, 5.0);
 
   // 환경 반사 (스테인리스·유리에 살을 붙인다)
   const pmrem = new THREE.PMREMGenerator(renderer);
@@ -170,13 +170,13 @@ async function boot() {
   function setDoors(open) {
     for (const d of world.doorSets) setDoorState(d, open);
     syncDoorBtn();
-    toast(open ? '유리 자동문 두 곳이 열렸습니다' : '유리 자동문 두 곳이 닫혔습니다', 1300);
+    toast(open ? '유리문이 모두 열렸습니다' : '유리문이 모두 닫혔습니다', 1300);
   }
   function toggleDoor(d) {
     setDoorState(d, !d.open);
     syncDoorBtn();
-    const nm = d.name === 'cafe' ? '카페 쪽' : '주방 쪽';
-    toast(`${nm} 유리 중문이 ${d.open ? '열렸습니다' : '닫혔습니다'}`, 1300);
+    const nm = d.name === 'stairs' ? '계단실 유리문' : '유리 자동문';
+    toast(`${nm}이 ${d.open ? '열렸습니다' : '닫혔습니다'}`, 1300);
   }
 
   function setFans(on) {
@@ -258,23 +258,14 @@ async function boot() {
     planPath(mctx);
     mctx.fillStyle = 'rgba(24,26,30,0.62)';
     mctx.fill();
-    /* 카페 카펫 / 주방 바닥 */
+    /* 구역 색 */
     const zones = world.map.zones || [];
+    const zoneColor = { cafe: 'rgba(110,124,144,0.34)', hall: 'rgba(92,108,138,0.30)', kitchen: 'rgba(150,138,120,0.34)', corridor: 'rgba(170,168,168,0.42)', stair: 'rgba(150,148,150,0.42)' };
     for (const zo of zones) {
-      mctx.fillStyle =
-        zo.kind === 'cafe' ? 'rgba(120,132,150,0.34)' : zo.kind === 'corridor' ? 'rgba(196,172,134,0.30)' : 'rgba(150,132,104,0.30)';
+      mctx.fillStyle = zoneColor[zo.kind] || 'rgba(150,132,104,0.30)';
       mctx.fillRect(mx(zo.x1), mz(zo.z1), (zo.x2 - zo.x1) * mapScale, (zo.z2 - zo.z1) * mapScale);
     }
-    /* 코어(계단·엘베·화장실) — 비어 있는 홈 */
     const r = world.map.room;
-    /* 복도 · 전실(베이지 바닥) */
-    const cor = r.corr,
-      ves = r.vest;
-    for (const c of [cor, ves]) {
-      if (!c) continue;
-      mctx.fillStyle = 'rgba(196,172,134,0.42)';
-      mctx.fillRect(mx(c.x1), mz(c.z1), (c.x2 - c.x1) * mapScale, (c.z2 - c.z1) * mapScale);
-    }
     /* 외곽선 */
     planPath(mctx);
     mctx.strokeStyle = 'rgba(255,255,255,0.42)';
@@ -296,20 +287,19 @@ async function boot() {
       mctx.lineTo(mx(x2), mz(z2));
       mctx.stroke();
     };
-    seg(-13, -8.9, 0.6, -8.9); // 카페 북쪽 창
-    seg(-13, -9, -13, 9); // 서쪽 창벽
-    seg(-13, 8.9, 8.6, 8.9); // 남쪽 창벽
-    seg(4.2, 2.2, 8.6, 2.2); // 주방 동쪽 창
-    /* 유리벽(ㄴ자) + 자동문 2곳 */
+    if (r.windows) {
+      const ww = r.windows.west;
+      seg(ww[0], ww[1], ww[2], ww[3]);
+      for (const sw of r.windows.south || []) seg(sw[0], sw[1], sw[2], sw[3]);
+    }
+    /* 동쪽 일자형 유리벽 */
     mctx.strokeStyle = 'rgba(120,220,200,0.95)';
     mctx.lineWidth = 3.5;
-    seg(0.6, -9, 0.6, 0); // 세로 유리벽
-    seg(0.6, 0, 4.2, 0); // 가로 유리벽
-    // 주방 벽
+    if (r.glass) for (const gseg of r.glass) seg(gseg[0], gseg[1], gseg[2], gseg[3]);
+    // 복도·계단실 경계 벽
     mctx.strokeStyle = 'rgba(255,255,255,0.35)';
     mctx.lineWidth = 2;
-    seg(4.2, 0, 4.2, 9);
-    seg(4.2, -3.6, 8.6, -3.6);
+    seg(2.1, -7.4, 2.1, 8.4);
     mctx.strokeStyle = 'rgba(255,214,92,0.98)';
     mctx.lineWidth = 5;
     for (const d of world.map.doors || []) {
@@ -368,8 +358,8 @@ async function boot() {
         toast('드론 뷰 · 드래그로 회전, 휠·핀치로 확대', 1800);
       } else {
         setCeiling(true);
-        const sx = ROOM.inside(controls.pos.x, controls.pos.z, 0.4) ? controls.pos.x : -2.0;
-        const sz = ROOM.inside(controls.pos.x, controls.pos.z, 0.4) ? controls.pos.z : 8.2;
+        const sx = ROOM.inside(controls.pos.x, controls.pos.z, 0.4) ? controls.pos.x : -5.8;
+        const sz = ROOM.inside(controls.pos.x, controls.pos.z, 0.4) ? controls.pos.z : 5.0;
         controls.setWalkPose(sx, sz, controls.yaw, -0.02);
         toast('1인칭 · 왼쪽 조이스틱 또는 WASD', 1800);
       }
@@ -391,7 +381,7 @@ async function boot() {
   $('#btnHelp')?.addEventListener('click', () => $('#help')?.classList.toggle('hidden'));
   $('#help .close')?.addEventListener('click', () => $('#help')?.classList.add('hidden'));
 
-  const spotNames = { all: '전체', cafe: '카페 바', dining: '식당 홀', kitchen: '주방', door: '유리 중문', corridor: '복도' };
+  const spotNames = { all: '전체', cafe: '카페 바', dining: '식당 홀', kitchen: '주방', door: '유리 자동문', corridor: '복도', stairs: '계단실' };
   document.querySelectorAll('#spots button').forEach((btn) => {
     btn.addEventListener('click', () => {
       const k = btn.dataset.spot;
