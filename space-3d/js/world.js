@@ -2467,7 +2467,7 @@ export function buildWorld(scene, tex, opts = {}) {
     kitchen: { walk: [-4.8, 4.95, Math.PI, -0.03], orbit: [[-4.8, 1.0, 6.8], 9, 3.1, 1.0] },
     door: { walk: [-2.4, -2.0, -Math.PI / 2, -0.01], orbit: [[0.2, 1.4, -2.0], 7, -1.45, 1.05] },
     corridor: { walk: [1.15, 1.2, 0.0, -0.02], orbit: [[1.15, 1.2, -2.0], 9, 0.12, 1.02] },
-    stairs: { walk: [1.15, -6.5, 0.0, -0.02], orbit: [[1.5, 1.0, -8.8], 9, 0.25, 1.02] },
+    stairs: { walk: [1.15, -8.05, 0.3, -0.03], orbit: [[1.6, 1.0, -8.8], 9, 0.25, 1.02] },
   };
 
   api.materials = M;
