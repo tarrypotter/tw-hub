@@ -127,7 +127,19 @@ button{font:inherit;color:inherit}
 @media (min-width:900px){.wrap{max-width:860px}}
 
 /* ── 머리말 ───────────────────────────────── */
-.hero{padding:calc(26px + env(safe-area-inset-top)) 0 0}
+.hero{padding:calc(26px + env(safe-area-inset-top, 0px)) 0 0}
+/* 모바일 브라우저: 위쪽 여백을 조금 더 둔다 */
+@media (max-width:720px) and (display-mode: browser){
+  .hero{padding-top:calc(40px + env(safe-area-inset-top, 0px))}
+}
+/* 아이폰 사파리·인앱 브라우저: 상태 표시줄 아래 떠 있는 상단 주소창이
+   로고·제목·테마 버튼을 덮지 않도록 그 아래로 헤더를 내린다.
+   (안전 영역 값이 0이거나 상태 표시줄 높이만 와도 주소창 높이를 넘기도록 바닥값을 둔다) */
+@supports (-webkit-touch-callout: none){
+  @media (max-width:720px) and (display-mode: browser){
+    .hero{padding-top:max(calc(env(safe-area-inset-top, 0px) + 32px), 134px)}
+  }
+}
 .hero-top{display:flex;align-items:center;gap:10px}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
 .mark{width:38px;height:38px;flex:none;border-radius:12px;display:grid;place-items:center;
@@ -340,24 +352,6 @@ footer p{margin:0 0 5px;word-break:keep-all}
 footer p:last-child{margin:0}
 footer b{color:var(--ink-2);font-weight:650}
 
-/* ── 새 버전 알림 ─────────────────────────── */
-#updateBar{
-  position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));
-  max-width:596px;margin:0 auto;z-index:40;
-  display:none;align-items:center;gap:12px;
-  padding:11px 11px 11px 16px;border-radius:15px;
-  background:var(--ink);color:var(--paper);
-  box-shadow:0 16px 34px -14px rgba(0,0,0,.55);
-  font-size:12.5px;
-}
-#updateBar.on{display:flex}
-#updateBar span{flex:1}
-#updateBar button{
-  flex:none;border:0;border-radius:10px;padding:8px 13px;cursor:pointer;
-  background:var(--paper);color:var(--ink);
-  font-size:12px;font-weight:700;
-}
-
 /* 등장 */
 @keyframes rise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
 .card{animation:rise .45s cubic-bezier(.32,.72,0,1) backwards}
@@ -510,8 +504,6 @@ footer b{color:var(--ink-2);font-weight:650}
   </footer>
 </div>
 
-<div id="updateBar" role="status"><span>새로 고친 화면이 있어요.</span><button type="button" id="updateBtn">새로 열기</button></div>
-
 <script>
 (function(){
   /* ── 화면 밝기 ─────────────────────────── */
@@ -636,31 +628,10 @@ footer b{color:var(--ink-2);font-weight:650}
     platformHint.hidden = true;
   });
 
-  /* ── 새 버전 알림 ──────────────────────── */
+  /* ── 서비스 워커: 새 버전은 알림 없이 조용히 바로 적용 ────── */
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function(){
-      navigator.serviceWorker.register('./sw.js').then(function(reg){
-        var bar = document.getElementById('updateBar');
-        var btn = document.getElementById('updateBtn');
-        function offer(worker){
-          bar.classList.add('on');
-          btn.onclick = function(){
-            btn.disabled = true;
-            btn.textContent = '여는 중…';
-            worker.postMessage({type:'SKIP_WAITING'});
-          };
-        }
-        if (reg.waiting && navigator.serviceWorker.controller) offer(reg.waiting);
-        reg.addEventListener('updatefound', function(){
-          var sw = reg.installing;
-          if (!sw) return;
-          sw.addEventListener('statechange', function(){
-            if (sw.state === 'installed' && navigator.serviceWorker.controller) offer(sw);
-          });
-        });
-        navigator.serviceWorker.addEventListener('controllerchange', function(){
-          if (btn.disabled) location.reload();
-        });
+      navigator.serviceWorker.register('./sw.js', {updateViaCache: 'none'}).then(function(reg){
         document.addEventListener('visibilitychange', function(){
           if (document.visibilityState === 'visible') reg.update().catch(function(){});
         });
