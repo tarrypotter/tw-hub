@@ -1,19 +1,19 @@
 {
+  "id": "/tw-hub/sejong/",
   "name": "세종월드교회 앱 모음",
   "short_name": "교회 앱 모음",
-  "description": "세종월드교회에서 쓰는 앱을 한곳에 모았습니다. 설교·큐티 노트, 카페 주문, 실 예약, 말씀 암송, 3D 공간 체험.",
+  "description": "설교·큐티 노트부터 카페 주문, 실 예약, 말씀 암송, 3층 3D 공간 체험까지. 세종월드교회에서 쓰는 앱 일곱 개를 한곳에.",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
   "orientation": "portrait",
-  "background_color": "#f6f4ed",
-  "theme_color": "#204b39",
-  "categories": [
-    "lifestyle",
-    "education"
-  ],
+  "background_color": "#F4F1E9",
+  "theme_color": "#194733",
+  "categories": ["lifestyle", "education", "productivity"],
+  "prefer_related_applications": false,
   "icons": [
     {
       "src": "./icon-192.png",

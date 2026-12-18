@@ -1,14 +1,19 @@
-/* 세종월드교회 앱 모음 PWA — 화면은 새것을 먼저(고친 게 바로 보이게), 아이콘만 캐시 우선 */
-const VERSION = 'sejong-v1.0.0';
+/* 세종월드교회 앱 모음 PWA
+   - 화면(index)은 네트워크 우선: 고친 내용이 캐시에 묵지 않게
+   - 아이콘·매니페스트는 캐시 우선 + 뒤에서 갱신
+   - 새 버전은 기다리지 않고 바로 활성화 */
+const VERSION = 'sejong-v2.0.0';
 const SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',
+  './icon-maskable-512.png',
   './apple-touch-icon.png',
   './favicon-32.png'
 ];
+const NETWORK_TIMEOUT = 4000;
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
@@ -26,12 +31,20 @@ self.addEventListener('activate', (e) => {
   );
 });
 
-function cachePut(req, res) {
+function put(req, res) {
   if (!res || !res.ok) return;
   try {
     const copy = res.clone();
     caches.open(VERSION).then((c) => c.put(req, copy)).catch(() => {});
   } catch (err) {}
+}
+
+function timeout(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms, null));
+}
+
+function isPage(url, req) {
+  return req.mode === 'navigate' || /\/index\.html$/.test(url.pathname) || /\/sejong\/?$/.test(url.pathname);
 }
 
 self.addEventListener('fetch', (e) => {
@@ -40,21 +53,39 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  /* 페이지는 네트워크 우선 — 새 링크나 고친 글이 캐시에 묵지 않게 */
-  if (req.mode === 'navigate' || /\/index\.html$/.test(url.pathname) || /\/sejong\/?$/.test(url.pathname)) {
-    e.respondWith(
-      fetch(req)
-        .then((res) => { cachePut(new Request('./index.html'), res.clone()); return res; })
-        .catch(() => caches.match('./index.html').then((c) => c || caches.match('./')))
-    );
+  if (isPage(url, req)) {
+    e.respondWith((async () => {
+      const cache = await caches.open(VERSION);
+      try {
+        const res = await Promise.race([fetch(req, { cache: 'no-cache' }), timeout(NETWORK_TIMEOUT)]);
+        if (res) {
+          put(new Request('./index.html'), res.clone());
+          return res;
+        }
+      } catch (err) {}
+      return (await cache.match(req)) || (await cache.match('./index.html')) || (await cache.match('./')) || fetch(req);
+    })());
     return;
   }
 
-  e.respondWith(
-    caches.match(req).then((hit) => hit || fetch(req).then((res) => { cachePut(req, res.clone()); return res; }))
-  );
+  e.respondWith((async () => {
+    const cache = await caches.open(VERSION);
+    const hit = await cache.match(req);
+    if (hit) {
+      fetch(req).then((res) => put(req, res)).catch(() => {});
+      return hit;
+    }
+    try {
+      const res = await fetch(req);
+      put(req, res.clone());
+      return res;
+    } catch (err) {
+      return hit || Response.error();
+    }
+  })());
 });
 
 self.addEventListener('message', (e) => {
-  if (e.data && e.data.type === 'skip-waiting') self.skipWaiting();
+  if (!e.data) return;
+  if (e.data.type === 'SKIP_WAITING' || e.data.type === 'skip-waiting') self.skipWaiting();
 });

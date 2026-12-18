@@ -2,326 +2,681 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<script>
+  try{var t=localStorage.getItem('sejong-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>세종월드교회 앱 모음</title>
-<meta name="description" content="세종월드교회에서 쓰는 앱을 한곳에 모았습니다. 설교·큐티 노트, 카페 주문, 실 예약, 말씀 암송, 3D 공간 체험.">
-<meta name="theme-color" content="#204b39">
+<meta name="description" content="세종월드교회에서 쓰는 앱 일곱 개를 한곳에 모았습니다. 설교·큐티 노트, 카페 주문, 실 예약, 말씀 암송, 3층 3D 공간 체험.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F4F1E9" id="themeColor">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="교회 앱 모음">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:title" content="세종월드교회 앱 모음">
+<meta property="og:description" content="설교·큐티 노트부터 카페 주문, 실 예약, 말씀 암송, 3층 3D 공간 체험까지 한곳에.">
+<meta property="og:type" content="website">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <style>
 :root{
-  --paper:#f6f4ed;
-  --paper-2:#efece2;
-  --card:#fffdf7;
-  --ink:#1c2a23;
-  --muted:#67776e;
-  --line:rgba(28,42,35,.13);
-  --line-strong:rgba(28,42,35,.22);
-  --green:#26604a;
-  --green-soft:rgba(38,96,74,.09);
-  --shadow:0 1px 2px rgba(28,42,35,.05), 0 10px 24px -18px rgba(28,42,35,.35);
+  --paper:#F4F1E9;
+  --paper-2:#EFEBE1;
+  --wash:rgba(126,167,138,.20);
+  --surface:#FFFDF8;
+  --surface-2:#F8F5ED;
+  --ink:#131D18;
+  --ink-2:#586860;
+  --ink-3:#8A958D;
+  --line:rgba(19,29,24,.105);
+  --hair:rgba(19,29,24,.05);
+  --pine:#1C5741;
+  --pine-2:#2A7559;
+  --on-pine:#F7F4EB;
+  --seg:rgba(19,29,24,.055);
+  --seg-on:#FFFFFF;
+  --filters-bg:rgba(244,241,233,.80);
+  --shadow-s:0 1px 1px rgba(19,29,24,.04), 0 2px 5px -2px rgba(19,29,24,.07);
+  --shadow-m:0 1px 2px rgba(19,29,24,.04), 0 10px 24px -18px rgba(19,29,24,.40);
+  --shadow-h:0 2px 5px rgba(19,29,24,.05), 0 20px 40px -24px rgba(19,29,24,.48);
+  --seg-shadow:0 1px 1px rgba(19,29,24,.06), 0 2px 7px -3px rgba(19,29,24,.18);
+  --note:rgba(19,29,24,.035);
+  --radius:20px;
+  color-scheme:light;
 }
-@media (prefers-color-scheme: dark){
-  :root{
-    --paper:#11170f;
-    --paper-2:#0c120c;
-    --card:#18211b;
-    --ink:#e8eee7;
-    --muted:#93a29a;
-    --line:rgba(232,238,231,.13);
-    --line-strong:rgba(232,238,231,.24);
-    --green:#8fc7a8;
-    --green-soft:rgba(143,199,168,.11);
-    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 24px -18px rgba(0,0,0,.9);
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0A110D;
+    --paper-2:#080E0A;
+    --wash:rgba(58,120,88,.30);
+    --surface:#121B16;
+    --surface-2:#0E1712;
+    --ink:#E8EFE8;
+    --ink-2:#98A89E;
+    --ink-3:#6E8077;
+    --line:rgba(232,239,232,.105);
+    --hair:rgba(232,239,232,.05);
+    --pine:#8FD2AF;
+    --pine-2:#A6E0C1;
+    --on-pine:#08170F;
+    --seg:rgba(255,255,255,.055);
+    --seg-on:#202C25;
+    --filters-bg:rgba(10,17,13,.80);
+    --shadow-s:0 1px 1px rgba(0,0,0,.35), 0 2px 6px -2px rgba(0,0,0,.45);
+    --shadow-m:0 1px 2px rgba(0,0,0,.35), 0 12px 26px -20px rgba(0,0,0,.9);
+    --shadow-h:0 2px 6px rgba(0,0,0,.4), 0 22px 44px -26px rgba(0,0,0,1);
+    --seg-shadow:0 1px 1px rgba(0,0,0,.4), 0 2px 7px -3px rgba(0,0,0,.6);
+    --note:rgba(255,255,255,.035);
+    color-scheme:dark;
   }
 }
-*{box-sizing:border-box}
+:root[data-theme="dark"]{
+  --paper:#0A110D;
+  --paper-2:#080E0A;
+  --wash:rgba(58,120,88,.30);
+  --surface:#121B16;
+  --surface-2:#0E1712;
+  --ink:#E8EFE8;
+  --ink-2:#98A89E;
+  --ink-3:#6E8077;
+  --line:rgba(232,239,232,.105);
+  --hair:rgba(232,239,232,.05);
+  --pine:#8FD2AF;
+  --pine-2:#A6E0C1;
+  --on-pine:#08170F;
+  --seg:rgba(255,255,255,.055);
+  --seg-on:#202C25;
+  --filters-bg:rgba(10,17,13,.80);
+  --shadow-s:0 1px 1px rgba(0,0,0,.35), 0 2px 6px -2px rgba(0,0,0,.45);
+  --shadow-m:0 1px 2px rgba(0,0,0,.35), 0 12px 26px -20px rgba(0,0,0,.9);
+  --shadow-h:0 2px 6px rgba(0,0,0,.4), 0 22px 44px -26px rgba(0,0,0,1);
+  --seg-shadow:0 1px 1px rgba(0,0,0,.4), 0 2px 7px -3px rgba(0,0,0,.6);
+  --note:rgba(255,255,255,.035);
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{
   margin:0;
+  min-height:100dvh;
   background:var(--paper);
   color:var(--ink);
-  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard Variable",Pretendard,"Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
   font-size:16px;
   line-height:1.6;
+  letter-spacing:-.006em;
   -webkit-font-smoothing:antialiased;
-  padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+  padding-bottom:env(safe-area-inset-bottom);
 }
-a{color:inherit}
-.wrap{max-width:620px;margin:0 auto;padding:0 18px}
+body::before{
+  content:"";position:fixed;inset:0 0 auto;height:420px;pointer-events:none;z-index:0;
+  background:radial-gradient(120% 70% at 18% -8%,var(--wash) 0%,transparent 62%);
+  opacity:.9;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--pine);outline-offset:3px;border-radius:8px}
+.sr{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.wrap{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:0 20px}
+@media (min-width:900px){.wrap{max-width:860px}}
 
-/* 머리말 */
-header.top{
-  padding:calc(36px + env(safe-area-inset-top)) 0 4px;
-}
-.eyebrow{
-  display:block;
-  font-size:11px;
-  letter-spacing:.16em;
-  font-weight:700;
-  color:var(--green);
-  margin:0 0 10px;
+/* ── 머리말 ───────────────────────────────── */
+.hero{padding:calc(26px + env(safe-area-inset-top)) 0 0}
+.hero-top{display:flex;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.mark{width:38px;height:38px;flex:none;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(160deg,#265F47,#123324 70%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.08), inset 0 1px 0 rgba(255,255,255,.16), 0 4px 10px -6px rgba(9,30,20,.6);}
+.mark svg{width:22px;height:22px;display:block;color:#F2EDDF}
+.brand-txt{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.brand-txt b{font-size:12.5px;font-weight:700;letter-spacing:.01em;color:var(--ink)}
+.brand-txt span{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.icon-btn{margin-left:auto;width:40px;height:40px;flex:none;display:grid;place-items:center;
+  border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink-2);
+  box-shadow:var(--shadow-s);cursor:pointer;transition:color .18s,border-color .18s,transform .18s,background .18s}
+.icon-btn:active{transform:scale(.94)}
+.icon-btn svg{width:17px;height:17px}
+.icon-btn .moon{display:none}
+:root[data-theme="dark"] .icon-btn .moon{display:block}
+:root[data-theme="dark"] .icon-btn .sun{display:none}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .icon-btn .moon{display:block}
+  :root:not([data-theme="light"]) .icon-btn .sun{display:none}
 }
 h1{
-  font-size:29px;
-  line-height:1.3;
-  letter-spacing:-.02em;
+  margin:26px 0 0;
+  font-size:clamp(30px,8.4vw,40px);
+  line-height:1.22;
+  letter-spacing:-.035em;
   font-weight:800;
-  margin:0 0 10px;
   word-break:keep-all;
 }
+h1 em{font-style:normal;color:var(--pine)}
 .lead{
-  margin:0;
-  font-size:14.5px;
-  color:var(--muted);
-  line-height:1.75;
+  margin:12px 0 0;
+  max-width:31em;
+  font-size:14.5px;line-height:1.72;color:var(--ink-2);
   word-break:keep-all;
 }
-.count{
+.meta{display:flex;align-items:center;gap:12px;margin:18px 0 0;font-size:12px;color:var(--ink-3);letter-spacing:.01em}
+.meta b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.meta i{width:3px;height:3px;border-radius:50%;background:var(--ink-3);opacity:.5}
+
+/* ── 거르개 ───────────────────────────────── */
+.filters{
+  position:sticky;top:0;z-index:20;
+  margin:16px -20px 0;padding:10px 20px;
+  background:var(--filters-bg);
+  -webkit-backdrop-filter:blur(16px) saturate(150%);
+  backdrop-filter:blur(16px) saturate(150%);
+  border-bottom:1px solid transparent;
+  transition:border-color .22s ease;
+}
+.filters.stuck{border-bottom-color:var(--line)}
+.pills{position:relative;display:flex;gap:2px;width:max-content;max-width:100%;
+  padding:4px;border-radius:999px;background:var(--seg)}
+.ind{
+  position:absolute;top:4px;left:0;height:calc(100% - 8px);border-radius:999px;
+  background:var(--seg-on);box-shadow:var(--seg-shadow);
+  transition:transform .34s cubic-bezier(.32,.72,0,1), width .34s cubic-bezier(.32,.72,0,1);
+  will-change:transform,width;pointer-events:none;
+}
+.pill{
+  position:relative;z-index:1;display:inline-flex;align-items:center;gap:6px;
+  min-height:44px;padding:0 16px;border:0;border-radius:999px;background:none;cursor:pointer;
+  font-size:13.5px;font-weight:650;letter-spacing:-.01em;color:var(--ink-2);
+  -webkit-tap-highlight-color:transparent;
+  transition:color .2s ease;
+}
+.pill[aria-pressed="true"]{color:var(--pine)}
+.pill .n{font-size:11px;font-weight:700;color:var(--ink-3);font-variant-numeric:tabular-nums;transition:color .2s}
+.pill[aria-pressed="true"] .n{color:var(--pine);opacity:.75}
+
+/* ── 묶음 ────────────────────────────────── */
+main{margin:24px 0 0}
+.group{margin:0 0 22px;scroll-margin-top:76px}
+.group[hidden]{display:none}
+.grp{
   display:flex;align-items:center;gap:10px;
-  margin:26px 0 6px;
-  font-size:12px;color:var(--muted);
+  margin:0 0 10px;padding:0 2px;
+  font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--ink-3);
 }
-.count::before,.count::after{content:"";height:1px;background:var(--line);flex:1}
+.grp[hidden]{display:none}
+.grp::after{content:"";flex:1;height:1px;background:var(--line)}
+.cards{display:grid;gap:10px}
+@media (min-width:900px){.cards{grid-template-columns:1fr 1fr;gap:12px}}
 
-/* 묶음 */
-section.group{margin:26px 0 0}
-section.group:first-of-type{margin-top:14px}
-h2.grp{
-  display:flex;align-items:baseline;gap:8px;
-  font-size:12.5px;font-weight:700;letter-spacing:.02em;
-  color:var(--muted);
-  margin:0 0 10px;
-}
-h2.grp::after{content:"";flex:1;height:1px;background:var(--line);transform:translateY(-4px)}
-
-/* 카드 */
+/* ── 카드 ────────────────────────────────── */
 .card{
-  display:flex;gap:13px;align-items:flex-start;
-  text-decoration:none;
-  background:var(--card);
+  --h:158;
+  position:relative;display:grid;grid-template-columns:46px minmax(0,1fr);
+  column-gap:13px;align-content:start;align-items:start;
+  padding:15px;
+  background:var(--surface);
   border:1px solid var(--line);
-  border-radius:18px;
-  padding:15px 15px 14px;
-  margin:0 0 10px;
-  box-shadow:var(--shadow);
-  -webkit-tap-highlight-color:rgba(38,96,74,.12);
-  transition:border-color .18s ease, transform .18s ease;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow-m);
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .2s cubic-bezier(.32,.72,0,1), box-shadow .24s ease, border-color .2s ease;
 }
-.card:active{transform:scale(.985);border-color:var(--line-strong)}
-.card:last-child{margin-bottom:0}
-.ico{
-  flex:none;width:42px;height:42px;border-radius:12px;
-  background:var(--green-soft);
-  display:grid;place-items:center;
-  color:var(--green);
-  margin-top:1px;
+.card::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55);
+  opacity:.7;
 }
-.ico svg{width:21px;height:21px;display:block}
-.txt{flex:1;min-width:0}
+:root[data-theme="dark"] .card::after{box-shadow:inset 0 1px 0 rgba(255,255,255,.045)}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .card::after{box-shadow:inset 0 1px 0 rgba(255,255,255,.045)}
+}
+.card:active{transform:scale(.988)}
+@media (hover:hover){
+  .card:hover{transform:translateY(-2px);box-shadow:var(--shadow-h);
+    border-color:color-mix(in srgb, var(--pine) 26%, var(--line))}
+  .card:hover .go{background:var(--pine);border-color:transparent;color:var(--on-pine);transform:translate(1px,-1px)}
+  .card:hover .badge{transform:translateY(-1px) scale(1.03)}
+}
+.badge{
+  grid-column:1;grid-row:1;align-self:start;
+  width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
+  background:var(--surface-2);
+  background:linear-gradient(158deg,
+    color-mix(in srgb, hsl(var(--h) 52% 52%) 13%, var(--surface)),
+    color-mix(in srgb, hsl(var(--h) 52% 52%) 7%, var(--surface)));
+  color:color-mix(in srgb, hsl(var(--h) 58% 42%) 62%, var(--ink));
+  box-shadow:inset 0 0 0 1px color-mix(in srgb, hsl(var(--h) 48% 48%) 17%, transparent),
+             inset 0 1px 0 rgba(255,255,255,.5);
+  transition:transform .22s cubic-bezier(.32,.72,0,1);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .badge{box-shadow:inset 0 0 0 1px color-mix(in srgb, hsl(var(--h) 60% 60%) 20%, transparent),
+    inset 0 1px 0 rgba(255,255,255,.05)}
+}
+:root[data-theme="dark"] .badge{box-shadow:inset 0 0 0 1px color-mix(in srgb, hsl(var(--h) 60% 60%) 20%, transparent),
+  inset 0 1px 0 rgba(255,255,255,.05)}
+.badge svg{width:22px;height:22px;display:block}
+.card-top{grid-column:2;grid-row:1;min-width:0;padding-top:10px}
 .card h3{
-  font-size:15.5px;font-weight:700;letter-spacing:-.01em;
-  margin:0 0 4px;
-  display:flex;align-items:center;gap:6px;
+  margin:0;font-size:15.8px;line-height:1.42;font-weight:700;letter-spacing:-.018em;
+  word-break:keep-all;padding-right:34px;
+}
+.desc{
+  display:block;grid-column:1 / -1;margin:12px 0 0;font-size:13.5px;line-height:1.7;color:var(--ink-2);
   word-break:keep-all;
 }
-.card .tag{
-  font-size:10.5px;font-weight:700;letter-spacing:.02em;
-  color:var(--green);
-  border:1px solid var(--line);
-  border-radius:999px;
-  padding:1px 7px;
-  flex:none;
-  transform:translateY(-1px);
+.tags{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:5px;margin:11px 0 0;padding:0;list-style:none}
+.tags li{
+  font-size:11px;font-weight:600;letter-spacing:-.005em;line-height:1.5;
+  padding:3px 8px;border-radius:8px;color:color-mix(in srgb, var(--pine) 74%, var(--ink-2));
+  background:color-mix(in srgb, var(--pine) 7%, transparent);
+  white-space:nowrap;
 }
-.card p.desc{
-  margin:0;font-size:13.5px;line-height:1.65;color:var(--muted);
+.note{
+  grid-column:1 / -1;
+  display:flex;gap:7px;align-items:flex-start;
+  margin:11px 0 0;padding:8px 10px 8px 9px;border-radius:10px;
+  background:var(--note);
+  font-size:11px;line-height:1.55;color:var(--ink-3);
   word-break:keep-all;
 }
-.card p.ops{
-  margin:8px 0 0;font-size:12px;line-height:1.55;color:var(--muted);
-  opacity:.82;
-  display:flex;gap:6px;align-items:flex-start;
-  word-break:keep-all;
-}
-.card p.ops svg{flex:none;width:13px;height:13px;margin-top:2px;opacity:.85}
+.note svg{flex:none;width:12px;height:12px;margin-top:2px;opacity:.85}
 .go{
-  flex:none;align-self:center;
-  color:var(--green);
-  font-size:15px;
-  opacity:.75;
-  padding-left:2px;
+  position:absolute;top:14px;right:14px;z-index:2;
+  width:28px;height:28px;border-radius:9px;display:grid;place-items:center;
+  border:1px solid var(--line);color:var(--ink-3);
+  transition:background .2s,color .2s,transform .2s,border-color .2s;
 }
+.go svg{width:12px;height:12px}
 
-/* 아래 */
+/* ── 홈 화면에 추가 ───────────────────────── */
+.install{
+  margin:26px 0 0;padding:18px 16px 16px;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow-m);
+}
+@media (min-width:640px){
+  .install{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;padding:20px 20px 18px;align-items:start}
+  .install h2,.install .sub{grid-column:1}
+  .install .sub{margin-top:8px}
+  .steps{grid-column:2;grid-row:1 / span 2;margin-top:0}
+  .install-foot{grid-column:1 / -1;margin-top:16px;padding-top:14px;border-top:1px solid var(--hair)}
+}
+.install h2{
+  margin:0;font-size:14.5px;font-weight:750;letter-spacing:-.02em;
+}
+.install .sub{margin:6px 0 0;font-size:12.5px;line-height:1.65;color:var(--ink-2);word-break:keep-all}
+.steps{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:9px;counter-reset:s}
+.steps[hidden]{display:none}
+.steps li{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;line-height:1.6;color:var(--ink-2);word-break:keep-all}
+.steps li::before{
+  counter-increment:s;content:counter(s);
+  flex:none;width:19px;height:19px;border-radius:7px;display:grid;place-items:center;
+  font-size:10.5px;font-weight:700;color:var(--pine);
+  background:color-mix(in srgb, var(--pine) 11%, transparent);
+}
+.steps b{color:var(--ink);font-weight:650}
+.install-foot{display:flex;align-items:center;gap:10px;margin:14px 0 0;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:7px;
+  min-height:40px;padding:0 15px;border:0;border-radius:11px;cursor:pointer;
+  background:var(--pine);color:var(--on-pine);
+  font-size:12.5px;font-weight:700;letter-spacing:-.01em;
+  box-shadow:0 1px 2px rgba(9,30,20,.22), inset 0 1px 0 rgba(255,255,255,.14);
+  transition:transform .16s,filter .2s;
+}
+.btn:active{transform:scale(.97)}
+.btn[hidden]{display:none}
+.btn svg{width:14px;height:14px}
+.install-state{margin:0;font-size:11.5px;color:var(--ink-3);display:flex;align-items:center;gap:6px}
+.install-state[hidden]{display:none}
+.install-state svg{width:13px;height:13px;color:var(--pine)}
+.platform{margin:0;font-size:11px;color:var(--ink-3)}
+.platform[hidden]{display:none}
+
+/* ── 아래 ────────────────────────────────── */
 footer{
-  margin:30px 0 0;
-  padding:18px 0 calc(34px + env(safe-area-inset-bottom));
+  margin:28px 0 0;padding:20px 2px calc(36px + env(safe-area-inset-bottom));
   border-top:1px solid var(--line);
-  font-size:12px;color:var(--muted);line-height:1.7;
+  font-size:11.5px;line-height:1.75;color:var(--ink-3);
 }
-footer p{margin:0 0 6px;word-break:keep-all}
+footer p{margin:0 0 5px;word-break:keep-all}
 footer p:last-child{margin:0}
-footer b{color:var(--ink);font-weight:600}
+footer b{color:var(--ink-2);font-weight:650}
 
-/* 새 버전 알림 */
+/* ── 새 버전 알림 ─────────────────────────── */
 #updateBar{
-  position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));
-  max-width:596px;margin:0 auto;
-  display:none;align-items:center;gap:10px;
+  position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));
+  max-width:596px;margin:0 auto;z-index:40;
+  display:none;align-items:center;gap:12px;
+  padding:11px 11px 11px 16px;border-radius:15px;
   background:var(--ink);color:var(--paper);
-  border-radius:14px;padding:11px 12px 11px 15px;
-  font-size:13px;
-  box-shadow:0 12px 28px -12px rgba(0,0,0,.55);
-  z-index:20;
+  box-shadow:0 16px 34px -14px rgba(0,0,0,.55);
+  font-size:12.5px;
 }
 #updateBar.on{display:flex}
 #updateBar span{flex:1}
 #updateBar button{
-  flex:none;border:0;border-radius:9px;
+  flex:none;border:0;border-radius:10px;padding:8px 13px;cursor:pointer;
   background:var(--paper);color:var(--ink);
-  font:inherit;font-weight:700;font-size:12.5px;
-  padding:7px 12px;cursor:pointer;
+  font-size:12px;font-weight:700;
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* 등장 */
+@keyframes rise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+.card{animation:rise .45s cubic-bezier(.32,.72,0,1) backwards}
+.cards .card:nth-child(2){animation-delay:.05s}
+.cards .card:nth-child(3){animation-delay:.1s}
+.cards .card:nth-child(4){animation-delay:.15s}
+.hero-top{animation:rise .5s cubic-bezier(.32,.72,0,1) backwards}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+}
 </style>
 </head>
 <body>
-
 <div class="wrap">
-  <header class="top">
-    <span class="eyebrow">SEJONG WORLD CHURCH</span>
-    <h1>세종월드교회 앱 모음</h1>
-    <p class="lead">이 개발자가 만든 세종월드교회 앱을 한곳에 모았습니다. 필요한 앱을 누르면 바로 열려요.</p>
-    <div class="count">앱 7개</div>
+  <header class="hero">
+    <div class="hero-top">
+      <div class="brand">
+        <span class="mark" aria-hidden="true">
+          <svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M28 84V50a20 20 0 0 1 40 0v34"/>
+            <path d="M48 14v28M36 25h24"/>
+          </svg>
+        </span>
+        <span class="brand-txt">
+          <b>세종월드교회</b>
+          <span>Apps</span>
+        </span>
+      </div>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="어두운 화면으로 바꾸기">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.1"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.4A8.4 8.4 0 0 1 10.6 4a8.4 8.4 0 1 0 9.4 9.4Z"/></svg>
+      </button>
+    </div>
+
+    <h1>예배와 삶에 쓰는<br><em>일곱 개의 앱</em></h1>
+    <p class="lead">설교와 큐티, 카페 주문, 실 예약, 말씀 암송, 3층 공간 둘러보기까지. 필요한 앱을 눌러 바로 열립니다.</p>
+    <div class="meta">
+      <span>앱 <b>7</b>개</span><i></i>
+      <span>말씀·큐티 <b>4</b></span><i></i>
+      <span>생활·공간 <b>3</b></span>
+    </div>
   </header>
 
-  <main>
-    <section class="group" aria-labelledby="g-word">
+  <nav class="filters" id="filters" aria-label="앱 분류">
+    <div class="pills" id="pills" role="group" aria-label="앱 분류 고르기">
+      <span class="ind" id="ind" aria-hidden="true"></span>
+      <button class="pill" type="button" data-cat="all" aria-pressed="true">전체 <span class="n">7</span></button>
+      <button class="pill" type="button" data-cat="word" aria-pressed="false">말씀·큐티 <span class="n">4</span></button>
+      <button class="pill" type="button" data-cat="life" aria-pressed="false">생활·공간 <span class="n">3</span></button>
+    </div>
+    <p class="sr" aria-live="polite" id="live"></p>
+  </nav>
+
+  <main id="apps">
+    <section class="group" data-cat="word" aria-labelledby="g-word">
       <h2 class="grp" id="g-word">말씀과 큐티</h2>
+      <div class="cards">
 
-      <a class="card" href="https://qt-life-sermon-20261109.web.app/" target="_blank" rel="noopener">
-        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10a2 2 0 0 1 2 2v14a1.7 1.7 0 0 0-1.7-1.7H5.5A1.5 1.5 0 0 1 4 16.8z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H14a2 2 0 0 0-2 2v14a1.7 1.7 0 0 1 1.7-1.7h4.8A1.5 1.5 0 0 0 20 16.8z"/></svg></span>
-        <span class="txt">
-          <h3>세종월드교회 멀티노트</h3>
-          <p class="desc">유튜브·음성 설교를 스크립트와 함께 보면서 큐티를 씁니다. 정리노트, 부서별 큐티 제출, PDF·Word·이미지 저장과 공유, 새 설교 알림까지 있어요.</p>
-          <p class="ops"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg><span>관리자 계정으로 로그인하면 설교 등록과 부서 큐티룸 관리 화면이 따로 열립니다.</span></p>
-        </span>
-        <span class="go" aria-hidden="true">↗</span>
-      </a>
+        <a class="card" style="--h:158" href="https://qt-life-sermon-20261109.web.app/" target="_blank" rel="noopener">
+          <span class="badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.4C10.4 5.2 8.4 4.7 5.2 4.7v12.6c3.2 0 5.2.5 6.8 1.7 1.6-1.2 3.6-1.7 6.8-1.7V4.7c-3.2 0-5.2.5-6.8 1.7Z"/><path d="M12 6.4V19"/></svg></span>
+            <div class="card-top"><h3>세종월드교회 멀티노트</h3><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 10.5 10.5 5.5M6.6 5.5h3.9v3.9"/></svg></span></div>
+            <p class="desc">유튜브·음성 설교를 자막과 함께 보며 큐티를 씁니다. 부서별 큐티 제출과 PDF·이미지 저장까지.</p>
+            <ul class="tags"><li>설교 자막</li><li>부서 큐티</li><li>PDF 저장</li></ul>
+            <span class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2.4"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg><span>관리자 계정으로 로그인하면 설교 등록과 부서 큐티룸 화면이 앱 안에서 따로 열립니다.</span></span>
+        </a>
 
-      <a class="card" href="https://tarrypotter.github.io/QT/" target="_blank" rel="noopener">
-        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3h8L19 7.5V21H6.5a1.5 1.5 0 0 1-1.5-1.5V4.5A1.5 1.5 0 0 1 6.5 3z"/><path d="M14 3v5h5"/><path d="M9 12.5h6M9 16h4"/></svg></span>
-        <span class="txt">
-          <h3>세종월드교회 큐티노트 ver2</h3>
-          <p class="desc">로그인 없이 이 기기에만 가볍게 저장되는 큐티노트예요. 멀티노트 설교 목록과 자동으로 연동되고, JSON 백업도 서로 호환됩니다.</p>
-        </span>
-        <span class="go" aria-hidden="true">↗</span>
-      </a>
+        <a class="card" style="--h:188" href="https://tarrypotter.github.io/QT/" target="_blank" rel="noopener">
+          <span class="badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.6h7.4L19 8.2v12.2H7a1.6 1.6 0 0 1-1.6-1.6V5.2A1.6 1.6 0 0 1 7 3.6Z"/><path d="M14 3.6v4.8h4.8"/><path d="M9 12.6h6M9 16.2h3.6"/></svg></span>
+            <div class="card-top"><h3>세종월드교회 큐티노트 ver2</h3><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 10.5 10.5 5.5M6.6 5.5h3.9v3.9"/></svg></span></div>
+            <p class="desc">로그인 없이 이 기기에만 저장되는 가벼운 큐티노트. 멀티노트 설교 목록과 이어지고 백업 파일도 서로 호환됩니다.</p>
+            <ul class="tags"><li>로그인 없이</li><li>기기 저장</li><li>멀티노트 연동</li></ul>
+        </a>
+
+        <a class="card" style="--h:288" href="https://tarrypotter.github.io/tw-hub/recite/" target="_blank" rel="noopener">
+          <span class="badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 8.6c-1.9 0-3.4 1.4-3.4 3.2 0 1.7 1.3 3 3 3 1.4 0 2.3-.8 2.3-2 0-1.2-.9-2-2.3-2-.5 0-.9.1-1.2.3.2-.9 1-1.6 2-1.8"/><path d="M17.2 8.6c-1.9 0-3.4 1.4-3.4 3.2 0 1.7 1.3 3 3 3 1.4 0 2.3-.8 2.3-2 0-1.2-.9-2-2.3-2-.5 0-.9.1-1.2.3.2-.9 1-1.6 2-1.8"/><path d="M4.6 14.9V6.6A2.1 2.1 0 0 1 6.7 4.5h10.6a2.1 2.1 0 0 1 2.1 2.1v6.6a2.1 2.1 0 0 1-2.1 2.1H9.2l-4.6 3.2Z"/></svg></span>
+            <div class="card-top"><h3>말씀 암송</h3><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 10.5 10.5 5.5M6.6 5.5h3.9v3.9"/></svg></span></div>
+            <p class="desc">개역개정·NIV 한영 구절을 읽고 듣고, 빈칸 채우기와 타이핑을 거쳐 테스트까지 네 단계로 외웁니다.</p>
+            <ul class="tags"><li>한영 구절</li><li>4단계 학습</li><li>오프라인</li></ul>
+        </a>
+
+        <a class="card" style="--h:206" href="https://tarrypotter.github.io/BMA/" target="_blank" rel="noopener">
+          <span class="badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.6 6.9l1.5-1.5 1.5 1.5M4.6 12.4l1.5-1.5 1.5 1.5M4.6 17.9l1.5-1.5 1.5 1.5"/><path d="M10.6 6.9h8.8M10.6 12.4h8.8M10.6 17.9h8.8"/></svg></span>
+            <div class="card-top"><h3>말씀하루 · 60구절</h3><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 10.5 10.5 5.5M6.6 5.5h3.9v3.9"/></svg></span></div>
+            <p class="desc">60구절을 하루 한 구절씩, 문제 풀이로 되풀이하며 익히는 학습 앱입니다.</p>
+            <ul class="tags"><li>60구절</li><li>문제 풀이</li></ul>
+        </a>
+
+      </div>
     </section>
 
-    <section class="group" aria-labelledby="g-life">
-      <h2 class="grp" id="g-life">교회 생활</h2>
+    <section class="group" data-cat="life" aria-labelledby="g-life">
+      <h2 class="grp" id="g-life">생활과 공간</h2>
+      <div class="cards">
 
-      <a class="card" href="https://tarrypotter.github.io/tw-hub/cafe/" target="_blank" rel="noopener">
-        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M17 9h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M4 21h13"/></svg></span>
-        <span class="txt">
-          <h3>세종월드교회 카페</h3>
-          <p class="desc">폰으로 미리 주문하고 가게에서 바로 주문해요. 제조 완료·입금 확인을 실시간 알림으로 받고, 성전·재실 상태도 확인할 수 있어요.</p>
-          <p class="ops"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg><span>카운터 태블릿용 키오스크 모드와, 2단계 PIN을 넣어야 열리는 사장·관리자 모드(주문·결제·메뉴 관리)가 따로 있습니다.</span></p>
-        </span>
-        <span class="go" aria-hidden="true">↗</span>
-      </a>
+        <a class="card" style="--h:32" href="https://tarrypotter.github.io/tw-hub/cafe/" target="_blank" rel="noopener">
+          <span class="badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M4.4 9.4h12.2v5.4a4.2 4.2 0 0 1-4.2 4.2H8.6a4.2 4.2 0 0 1-4.2-4.2Z"/><path d="M16.6 10.6h1.3a2.4 2.4 0 0 1 0 4.8h-1.3"/><path d="M4.4 21.2h12.2"/><path d="M8.4 6.2V4.4M12.4 6.2V4.4"/></svg></span>
+            <div class="card-top"><h3>세종월드교회 카페</h3><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 10.5 10.5 5.5M6.6 5.5h3.9v3.9"/></svg></span></div>
+            <p class="desc">폰으로 미리 주문하고 가게에서 바로 받습니다. 제조 완료·입금 확인 알림과 성전·재실 현황을 함께 봅니다.</p>
+            <ul class="tags"><li>미리 주문</li><li>실시간 알림</li><li>재실 현황</li></ul>
+            <span class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2.4"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg><span>카운터 태블릿용 키오스크 모드와, 2단계 PIN을 거쳐 열리는 사장님 화면(주문·결제·메뉴 관리)이 따로 있습니다.</span></span>
+        </a>
 
-      <a class="card" href="https://sejong-room.joripspace.run/" target="_blank" rel="noopener">
-        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h3.5"/></svg></span>
-        <span class="txt">
-          <h3>세종월드교회 실 예약</h3>
-          <p class="desc">세종 성전과 대전 자성성전의 모임 공간을 층별 타임라인으로 보고, 비어 있는 시간에 예약을 신청합니다.</p>
-          <p class="ops"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg><span>예약 승인·거절과 목사실 현황을 다루는 관리자 화면은 따로 있습니다.</span></p>
-        </span>
-        <span class="go" aria-hidden="true">↗</span>
-      </a>
-    </section>
+        <a class="card" style="--h:224" href="https://sejong-room.joripspace.run/" target="_blank" rel="noopener">
+          <span class="badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><rect x="3.8" y="5.4" width="16.4" height="14.8" rx="2.6"/><path d="M3.8 10.2h16.4M8.2 3.4v4M15.8 3.4v4"/><path d="M7.6 14h4.2"/></svg></span>
+            <div class="card-top"><h3>세종월드교회 실 예약</h3><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 10.5 10.5 5.5M6.6 5.5h3.9v3.9"/></svg></span></div>
+            <p class="desc">세종 성전과 대전 자성성전의 모임 공간을 층별 타임라인으로 살펴보고, 비어 있는 시간에 예약을 신청합니다.</p>
+            <ul class="tags"><li>층별 타임라인</li><li>예약 신청</li><li>두 성전</li></ul>
+            <span class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2.4"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg><span>예약 승인·거절과 목양실 현황을 다루는 관리자 화면은 앱 안에서 따로 열립니다.</span></span>
+        </a>
 
-    <section class="group" aria-labelledby="g-recite">
-      <h2 class="grp" id="g-recite">말씀 암송과 둘러보기</h2>
+        <a class="card" style="--h:8" href="https://tarrypotter.github.io/DJSC3F/" target="_blank" rel="noopener">
+          <span class="badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.6l7.6 4.3v8.2L12 20.4l-7.6-4.3V7.9z"/><path d="M12 3.6v16.8M4.4 7.9l7.6 4.3 7.6-4.3"/></svg></span>
+            <div class="card-top"><h3>대전 자성교회 3층 3D 체험</h3><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 10.5 10.5 5.5M6.6 5.5h3.9v3.9"/></svg></span></div>
+            <p class="desc">카페·식당·복도·계단·엘리베이터까지 3층 공간을 직접 걸어 다니며 익혀 두는 3D 웹 체험입니다.</p>
+            <ul class="tags"><li>3D 공간</li><li>걸어 보기</li><li>모바일 지원</li></ul>
+        </a>
 
-      <a class="card" href="https://tarrypotter.github.io/tw-hub/recite/" target="_blank" rel="noopener">
-        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12.5a6.5 6.5 0 0 1-6.5 6.5H9l-4 3v-4.4A6.5 6.5 0 0 1 4.5 12 6.5 6.5 0 0 1 11 5.5h2.5A6.5 6.5 0 0 1 20 12v.5z"/><path d="M9.5 12.5h5"/></svg></span>
-        <span class="txt">
-          <h3>말씀 암송</h3>
-          <p class="desc">개역개정·NIV 한영 성경 구절을 읽기·듣기 → 빈칸 채우기 → 타이핑 연습 → 테스트, 네 단계로 외우는 암송 앱이에요.</p>
-        </span>
-        <span class="go" aria-hidden="true">↗</span>
-      </a>
-
-      <a class="card" href="https://tarrypotter.github.io/BMA/" target="_blank" rel="noopener">
-        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><path d="M4 6.5h.01M4 12h.01M4 17.5h.01"/></svg></span>
-        <span class="txt">
-          <h3>말씀하루 · 60구절</h3>
-          <p class="desc">60구절 성경 암송과 문제 풀이 테스트를 반복해서 익히는 학습 앱입니다.</p>
-        </span>
-        <span class="go" aria-hidden="true">↗</span>
-      </a>
-
-      <a class="card" href="https://tarrypotter.github.io/DJSC3F/" target="_blank" rel="noopener">
-        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l7.5 4.2v8.6L12 20.5l-7.5-4.2V7.7z"/><path d="M12 3.5v17M4.5 7.7l7.5 4.3 7.5-4.3"/></svg></span>
-        <span class="txt">
-          <h3>대전 자성교회 3층 3D 체험</h3>
-          <p class="desc">카페·식당·복도·화장실·계단·엘리베이터·키오스크까지, 3층 공간을 직접 걸어 다니며 둘러보는 3D 웹 체험이에요.</p>
-        </span>
-        <span class="go" aria-hidden="true">↗</span>
-      </a>
+      </div>
     </section>
   </main>
 
+  <section class="install" id="install" aria-labelledby="install-h">
+    <h2 id="install-h">홈 화면에 두고 쓰기</h2>
+    <p class="sub">앱처럼 주소창 없이 열리고, 한 번 열어 두면 전파가 약해도 바로 뜹니다.</p>
+    <ol class="steps" id="stepsIOS" hidden>
+      <li><span>사파리에서 이 페이지를 엽니다.</span></li>
+      <li><span>아래쪽 <b>공유</b> 버튼을 누릅니다.</span></li>
+      <li><span>목록에서 <b>홈 화면에 추가</b>를 고르고 <b>추가</b>를 누릅니다.</span></li>
+    </ol>
+    <ol class="steps" id="stepsOther" hidden>
+      <li><span>크롬·엣지로 이 페이지를 엽니다.</span></li>
+      <li><span>오른쪽 위 <b>⋮</b> 메뉴를 엽니다.</span></li>
+      <li><span><b>앱 설치</b>(또는 <b>홈 화면에 추가</b>)를 고릅니다.</span></li>
+    </ol>
+    <div class="install-foot">
+      <button class="btn" type="button" id="installBtn" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10M8.4 10.6 12 14.2l3.6-3.6"/><path d="M5 18.6h14"/></svg>
+        홈 화면에 추가
+      </button>
+      <p class="install-state" id="installState" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.8 9.6 17.4 19 8"/></svg>
+        <span>홈 화면에서 열리고 있어요.</span>
+      </p>
+      <p class="platform" id="platformHint">아이폰은 사파리, 안드로이드는 크롬에서 추가할 수 있어요.</p>
+    </div>
+  </section>
+
   <footer>
-    <p><b>세종월드교회</b> · 2026년 12월</p>
-    <p>운영진용 화면은 각 앱 안에서 따로 열립니다.</p>
-    <p>폰 홈 화면에 두고 쓰려면 사파리 공유 → 홈 화면에 추가를 눌러 주세요.</p>
+    <p><b>세종월드교회</b> · 2026</p>
+    <p>운영진용 화면(설교 등록·주문 관리·예약 승인)은 각 앱 안에서 따로 열립니다.</p>
   </footer>
 </div>
 
 <div id="updateBar" role="status"><span>새로 고친 화면이 있어요.</span><button type="button" id="updateBtn">새로 열기</button></div>
 
 <script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', function () {
-    navigator.serviceWorker.register('./sw.js').then(function (reg) {
-      var bar = document.getElementById('updateBar');
-      var btn = document.getElementById('updateBtn');
-      function offer(worker) {
-        bar.classList.add('on');
-        btn.onclick = function () {
-          btn.disabled = true;
-          btn.textContent = '여는 중…';
-          worker.postMessage({ type: 'skip-waiting' });
-        };
-      }
-      if (reg.waiting && navigator.serviceWorker.controller) offer(reg.waiting);
-      reg.addEventListener('updatefound', function () {
-        var sw = reg.installing;
-        if (!sw) return;
-        sw.addEventListener('statechange', function () {
-          if (sw.state === 'installed' && navigator.serviceWorker.controller) offer(sw);
-        });
-      });
-      navigator.serviceWorker.addEventListener('controllerchange', function () {
-        if (btn.disabled) location.reload();
-      });
-      // 앱을 다시 열 때마다 새 화면이 있는지 확인 (캐시에 묵히지 않게)
-      document.addEventListener('visibilitychange', function () {
-        if (document.visibilityState === 'visible') reg.update().catch(function () {});
-      });
-    }).catch(function () {});
+(function(){
+  /* ── 화면 밝기 ─────────────────────────── */
+  var root = document.documentElement;
+  var tc = document.getElementById('themeColor');
+  var themeBtn = document.getElementById('themeBtn');
+  var mq = window.matchMedia('(prefers-color-scheme: dark)');
+
+  function current(){
+    return root.dataset.theme || (mq.matches ? 'dark' : 'light');
+  }
+  function paint(){
+    var dark = current() === 'dark';
+    tc.setAttribute('content', dark ? '#0A110D' : '#F4F1E9');
+    themeBtn.setAttribute('aria-label', dark ? '밝은 화면으로 바꾸기' : '어두운 화면으로 바꾸기');
+    themeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+  }
+  themeBtn.addEventListener('click', function(){
+    var next = current() === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('sejong-theme', next); } catch (e) {}
+    paint();
   });
-}
+  mq.addEventListener('change', paint);
+  paint();
+
+  /* ── 분류 거르기 ───────────────────────── */
+  var pills = document.getElementById('pills');
+  var ind = document.getElementById('ind');
+  var btns = [].slice.call(pills.querySelectorAll('.pill'));
+  var groups = [].slice.call(document.querySelectorAll('.group'));
+  var live = document.getElementById('live');
+  var active = 'all';
+
+  function moveInd(){
+    var b = pills.querySelector('.pill[aria-pressed="true"]');
+    if (!b) return;
+    ind.style.width = b.offsetWidth + 'px';
+    ind.style.transform = 'translateX(' + b.offsetLeft + 'px)';
+  }
+  function apply(cat, announce){
+    active = cat;
+    btns.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.cat === cat ? 'true' : 'false'); });
+    groups.forEach(function(g){
+      g.hidden = cat !== 'all' && g.dataset.cat !== cat;
+      var h = g.querySelector('.grp');
+      if (h) h.hidden = cat !== 'all';
+    });
+    moveInd();
+    if (announce) live.textContent = cat === 'all' ? '앱 7개를 모두 보여 줍니다.' : (cat === 'word' ? '말씀·큐티 앱 4개를 보여 줍니다.' : '생활·공간 앱 3개를 보여 줍니다.');
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      if (b.dataset.cat === active) return;
+      var apps = document.getElementById('apps');
+      var top = apps.getBoundingClientRect().top;
+      if (top < 56) {
+        var y = window.scrollY + top - 62;
+        window.scrollTo({top: y < 0 ? 0 : y, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+      }
+      if (document.startViewTransition) {
+        document.startViewTransition(function(){ apply(b.dataset.cat, true); });
+      } else {
+        apply(b.dataset.cat, true);
+      }
+    });
+  });
+  window.addEventListener('resize', moveInd);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveInd);
+  apply('all', false);
+
+  /* ── 스크롤에 붙는 거르개 ──────────────── */
+  var filters = document.getElementById('filters');
+  function onScroll(){
+    var stuck = filters.getBoundingClientRect().top <= 1;
+    filters.classList.toggle('stuck', stuck);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  /* ── 홈 화면에 추가 ────────────────────── */
+  var stepsIOS = document.getElementById('stepsIOS');
+  var stepsOther = document.getElementById('stepsOther');
+  var installBtn = document.getElementById('installBtn');
+  var installState = document.getElementById('installState');
+  var platformHint = document.getElementById('platformHint');
+  var apple = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+
+  if (standalone) {
+    installState.hidden = false;
+    platformHint.hidden = true;
+  } else {
+    if (apple) { stepsIOS.hidden = false; platformHint.textContent = '아이폰은 사파리 공유 버튼에서 추가할 수 있어요.'; }
+    else { stepsOther.hidden = false; platformHint.textContent = '안드로이드·PC는 크롬 메뉴에서 설치할 수 있어요.'; }
+  }
+
+  var deferred = null;
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault();
+    deferred = e;
+    if (!standalone) { installBtn.hidden = false; }
+  });
+  installBtn.addEventListener('click', function(){
+    if (!deferred) return;
+    deferred.prompt();
+    deferred.userChoice.then(function(res){
+      if (res && res.outcome === 'accepted') {
+        installBtn.hidden = true;
+        installState.hidden = false;
+        stepsIOS.hidden = true; stepsOther.hidden = true;
+        installState.querySelector('span').textContent = '설치했어요. 홈 화면에서 열어 보세요.';
+      }
+      deferred = null;
+    }).catch(function(){});
+  });
+  window.addEventListener('appinstalled', function(){
+    installBtn.hidden = true;
+    installState.hidden = false;
+    installState.querySelector('span').textContent = '설치했어요. 홈 화면에서 열어 보세요.';
+    stepsIOS.hidden = true; stepsOther.hidden = true;
+    platformHint.hidden = true;
+  });
+
+  /* ── 새 버전 알림 ──────────────────────── */
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('./sw.js').then(function(reg){
+        var bar = document.getElementById('updateBar');
+        var btn = document.getElementById('updateBtn');
+        function offer(worker){
+          bar.classList.add('on');
+          btn.onclick = function(){
+            btn.disabled = true;
+            btn.textContent = '여는 중…';
+            worker.postMessage({type:'SKIP_WAITING'});
+          };
+        }
+        if (reg.waiting && navigator.serviceWorker.controller) offer(reg.waiting);
+        reg.addEventListener('updatefound', function(){
+          var sw = reg.installing;
+          if (!sw) return;
+          sw.addEventListener('statechange', function(){
+            if (sw.state === 'installed' && navigator.serviceWorker.controller) offer(sw);
+          });
+        });
+        navigator.serviceWorker.addEventListener('controllerchange', function(){
+          if (btn.disabled) location.reload();
+        });
+        document.addEventListener('visibilitychange', function(){
+          if (document.visibilityState === 'visible') reg.update().catch(function(){});
+        });
+      }).catch(function(){});
+    });
+  }
+})();
 </script>
 </body>
 </html>
