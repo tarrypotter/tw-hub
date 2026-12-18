@@ -2,7 +2,7 @@
    - 화면(index)은 네트워크 우선: 고친 내용이 캐시에 묵지 않게
    - 아이콘·매니페스트는 캐시 우선 + 뒤에서 갱신
    - 새 버전은 기다리지 않고 바로 활성화 */
-const VERSION = 'sejong-v2.0.0';
+const VERSION = 'sejong-v2.0.1';
 const SHELL = [
   './',
   './index.html',
