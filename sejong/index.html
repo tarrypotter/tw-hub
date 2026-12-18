@@ -260,6 +260,7 @@ main{margin:24px 0 0}
 :root[data-theme="dark"] .badge{box-shadow:inset 0 0 0 1px color-mix(in srgb, hsl(var(--h) 60% 60%) 20%, transparent),
   inset 0 1px 0 rgba(255,255,255,.05)}
 .badge svg{width:22px;height:22px;display:block}
+@media (min-width:900px){.desc{font-size:14px}.card h3{font-size:16.2px}}
 .card-top{grid-column:2;grid-row:1;min-width:0;padding-top:10px}
 .card h3{
   margin:0;font-size:15.8px;line-height:1.42;font-weight:700;letter-spacing:-.018em;
@@ -281,7 +282,7 @@ main{margin:24px 0 0}
   display:flex;gap:7px;align-items:flex-start;
   margin:11px 0 0;padding:8px 10px 8px 9px;border-radius:10px;
   background:var(--note);
-  font-size:11px;line-height:1.55;color:var(--ink-3);
+  font-size:11.5px;line-height:1.6;color:color-mix(in srgb, var(--ink-2) 82%, var(--ink-3));
   word-break:keep-all;
 }
 .note svg{flex:none;width:12px;height:12px;margin-top:2px;opacity:.85}
@@ -439,8 +440,8 @@ footer b{color:var(--ink-2);font-weight:650}
             <ul class="tags"><li>로그인 없이</li><li>기기 저장</li><li>멀티노트 연동</li></ul>
         </a>
 
-        <a class="card" style="--h:288" href="https://tarrypotter.github.io/tw-hub/recite/" target="_blank" rel="noopener">
-          <span class="badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 8.6c-1.9 0-3.4 1.4-3.4 3.2 0 1.7 1.3 3 3 3 1.4 0 2.3-.8 2.3-2 0-1.2-.9-2-2.3-2-.5 0-.9.1-1.2.3.2-.9 1-1.6 2-1.8"/><path d="M17.2 8.6c-1.9 0-3.4 1.4-3.4 3.2 0 1.7 1.3 3 3 3 1.4 0 2.3-.8 2.3-2 0-1.2-.9-2-2.3-2-.5 0-.9.1-1.2.3.2-.9 1-1.6 2-1.8"/><path d="M4.6 14.9V6.6A2.1 2.1 0 0 1 6.7 4.5h10.6a2.1 2.1 0 0 1 2.1 2.1v6.6a2.1 2.1 0 0 1-2.1 2.1H9.2l-4.6 3.2Z"/></svg></span>
+        <a class="card" style="--h:268" href="https://tarrypotter.github.io/tw-hub/recite/" target="_blank" rel="noopener">
+          <span class="badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M10.1 7.6c-2.1 0-3.7 1.6-3.7 3.6 0 1.9 1.4 3.3 3.3 3.3 1.6 0 2.7-1 2.7-2.4 0-1.3-1-2.3-2.4-2.3-.5 0-.9.1-1.2.3.3-1 1.2-1.6 2.3-1.8.3 0 .4-.2.3-.4 0-.2-.7-.3-1.3-.3Z"/><path d="M17.5 7.6c-2.1 0-3.7 1.6-3.7 3.6 0 1.9 1.4 3.3 3.3 3.3 1.6 0 2.7-1 2.7-2.4 0-1.3-1-2.3-2.4-2.3-.5 0-.9.1-1.2.3.3-1 1.2-1.6 2.3-1.8.3 0 .4-.2.3-.4 0-.2-.7-.3-1.3-.3Z"/></svg></span>
             <div class="card-top"><h3>말씀 암송</h3><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 10.5 10.5 5.5M6.6 5.5h3.9v3.9"/></svg></span></div>
             <p class="desc">개역개정·NIV 한영 구절을 읽고 듣고, 빈칸 채우기와 타이핑을 거쳐 테스트까지 네 단계로 외웁니다.</p>
             <ul class="tags"><li>한영 구절</li><li>4단계 학습</li><li>오프라인</li></ul>
