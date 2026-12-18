@@ -1,7 +1,7 @@
 {
  "format": "recite-verses",
  "version": 2,
- "updated": "2026-12-16",
+ "updated": "2026-12-18",
  "source": "tarrypotter/qt-multinote captions/index.json + tarrypotter/QT captions/index.json",
  "note": "세종월드교회 설교 본문 — 2026-10-11~2026-12-19 설교 36편(같은 본문은 최신 설교로 묶어 32개). 본문: 개역개정(대한성서공회) / NIV. 새 설교가 올라오면 index.json의 passage를 그대로 items에 더하면 앱에 반영됩니다.",
  "items": [
@@ -155,20 +155,25 @@
   },
   {
    "id": "psa42-5",
-   "title": "낙심되고 불안할 때(1)",
+   "title": "낙심되고 불안할 때",
    "date": "2026-12-18",
    "speaker": "임헌규 담임목사",
    "worship": "2026-12-18 금요예배",
-   "ref": "시편 42:5",
+   "ref": "시편 42:5, 11",
    "koVersion": "개역개정",
    "enVersion": "NIV",
-   "ko": "내 영혼아 네가 어찌하여 낙심하며 어찌하여 내 속에서 불안해 하는가 너는 하나님께 소망을 두라 그가 나타나 도우심으로 말미암아 내가 여전히 찬송하리로다",
-   "en": "Why, my soul, are you downcast? Why so disturbed within me? Put your hope in God, for I will yet praise him, my Savior and my God.",
+   "ko": "내 영혼아 네가 어찌하여 낙심하며 어찌하여 내 속에서 불안해 하는가 너는 하나님께 소망을 두라 그가 나타나 도우심으로 말미암아 내가 여전히 찬송하리로다 내 영혼아 네가 어찌하여 낙심하며 어찌하여 내 속에서 불안해 하는가 너는 하나님께 소망을 두라 나는 그가 나타나 도우심으로 말미암아 내 하나님을 여전히 찬송하리로다",
+   "en": "Why, my soul, are you downcast? Why so disturbed within me? Put your hope in God, for I will yet praise him, my Savior and my God. Why, my soul, are you downcast? Why so disturbed within me? Put your hope in God, for I will yet praise him, my Savior and my God.",
    "koVerses": [
     {
      "c": 42,
      "v": 5,
      "t": "내 영혼아 네가 어찌하여 낙심하며 어찌하여 내 속에서 불안해 하는가 너는 하나님께 소망을 두라 그가 나타나 도우심으로 말미암아 내가 여전히 찬송하리로다"
+    },
+    {
+     "c": 42,
+     "v": 11,
+     "t": "내 영혼아 네가 어찌하여 낙심하며 어찌하여 내 속에서 불안해 하는가 너는 하나님께 소망을 두라 나는 그가 나타나 도우심으로 말미암아 내 하나님을 여전히 찬송하리로다"
     }
    ],
    "enVerses": [
@@ -176,10 +181,15 @@
      "c": 42,
      "v": 5,
      "t": "Why, my soul, are you downcast? Why so disturbed within me? Put your hope in God, for I will yet praise him, my Savior and my God."
+    },
+    {
+     "c": 42,
+     "v": 11,
+     "t": "Why, my soul, are you downcast? Why so disturbed within me? Put your hope in God, for I will yet praise him, my Savior and my God."
     }
    ],
    "order": 2,
-   "source": "낙심되고 불안할 때(1) (2026-12-18)"
+   "source": "낙심되고 불안할 때 (2026-12-18)"
   },
   {
    "id": "mat25-14-30",
